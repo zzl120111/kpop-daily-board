@@ -1,0 +1,98 @@
+[
+ {
+  "platform": "melon",
+  "ok": true,
+  "chain": "①桌面版",
+  "rows": 100,
+  "ms": 1844,
+  "tried": []
+ },
+ {
+  "platform": "genie",
+  "ok": true,
+  "chain": "①桌面版",
+  "rows": 50,
+  "ms": 16193,
+  "tried": []
+ },
+ {
+  "platform": "bugs",
+  "ok": true,
+  "chain": "①移动渲染页",
+  "rows": 100,
+  "ms": 6191,
+  "tried": []
+ },
+ {
+  "platform": "flo",
+  "ok": true,
+  "chain": "①官方 API",
+  "rows": 100,
+  "ms": 1652,
+  "tried": []
+ },
+ {
+  "platform": "vibe",
+  "ok": true,
+  "chain": "①官方 API",
+  "rows": 100,
+  "ms": 1472,
+  "tried": []
+ },
+ {
+  "platform": "spotify_kr",
+  "ok": true,
+  "chain": "①kworb country",
+  "rows": 193,
+  "ms": 4972,
+  "tried": []
+ },
+ {
+  "platform": "spotify_global",
+  "ok": true,
+  "chain": "①kworb country",
+  "rows": 196,
+  "ms": 1502,
+  "tried": []
+ },
+ {
+  "platform": "apple_kr",
+  "ok": true,
+  "chain": "①官方 RSS kr",
+  "rows": 100,
+  "ms": 66455,
+  "tried": []
+ },
+ {
+  "platform": "youtube_rank",
+  "ok": true,
+  "chain": "①亚洲实时榜",
+  "rows": 100,
+  "ms": 1729,
+  "tried": []
+ },
+ {
+  "platform": "circle_kr",
+  "ok": true,
+  "chain": "①POST api W49",
+  "rows": 200,
+  "ms": 0,
+  "tried": []
+ },
+ {
+  "platform": "circle_global",
+  "ok": true,
+  "chain": "①POST api W49",
+  "rows": 200,
+  "ms": 0,
+  "tried": []
+ },
+ {
+  "platform": "youtube",
+  "ok": true,
+  "chain": "①artist页+单视频页",
+  "rows": 15,
+  "ms": 0,
+  "tried": []
+ }
+]

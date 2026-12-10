@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-POP 看板 · 归档</title><style>
+:root{--bg:#08080c;--fg:#eef0f7;--dim:#9aa0b8;--line:rgba(255,255,255,.10)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:
+  radial-gradient(900px 520px at 12% -8%,rgba(255,77,148,.26),transparent 60%),
+  radial-gradient(760px 460px at 88% 2%,rgba(122,92,255,.26),transparent 60%),
+  radial-gradient(680px 420px at 50% 104%,rgba(0,214,255,.16),transparent 60%),
+  var(--bg);
+  color:var(--fg);font:400 15px/1.6 -apple-system,"SF Pro Text","PingFang SC","Noto Sans SC",sans-serif;
+  padding:52px 22px 80px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.035));
+  border:1px solid rgba(255,255,255,.14);border-radius:22px;
+  backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:0 22px 60px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.16)}
+header{padding:30px 30px 26px;margin-bottom:22px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;inset:auto -40% -70% -40%;height:180px;
+  background:radial-gradient(closest-side,rgba(255,77,148,.45),transparent);filter:blur(28px)}
+h1{margin:0 0 8px;font-size:27px;letter-spacing:-.5px}
+.sub{color:var(--dim);font-size:13.5px}
+.pill{display:inline-block;margin-bottom:14px;padding:5px 12px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);
+  font:600 11px/1 "SF Mono",monospace;letter-spacing:1.6px;color:#cfd4e6}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li a{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:16px 20px;border-radius:16px;text-decoration:none;color:var(--fg);
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);
+  transition:transform .45s cubic-bezier(.19,1,.22,1),background .3s,border-color .3s}
+li a:hover{transform:translateY(-2px);background:rgba(255,255,255,.10);
+  border-color:rgba(255,255,255,.22)}
+.d{font:600 15px/1 "SF Mono",monospace;letter-spacing:.4px}
+.n{font-size:12px;color:var(--dim)}
+.dot{width:9px;height:9px;border-radius:50%;background:#2ff0b0;box-shadow:0 0 12px #2ff0b0;
+  flex:none;margin-right:12px}
+.row{display:flex;align-items:center}
+footer{margin-top:26px;text-align:center;color:#6f7590;font-size:12px}
+</style></head>
+<body><div class="wrap">
+<header class="glass"><div class="pill">K-POP DAILY · ARCHIVE</div>
+<h1>每日看板归档</h1>
+<div class="sub">保留最近 10 天，按日期倒序。点开即当日的完整音源与新闻看板。</div></header>
+<div class="glass" style="padding:18px"><ul><li><a href="../daily/2026-12-10.html"><span class="row"><i class="dot"></i><span class="d">2026-12-10</span></span><span class="n">最新</span></a></li></ul></div>
+<footer>最近更新 2026-12-10 17:12 · 每日 23:10 自动构建</footer>
+</div></body></html>
