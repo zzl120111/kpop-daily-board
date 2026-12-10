@@ -2,6 +2,72 @@
  "date": "2026-12-10",
  "items": [
   {
+   "tag": "一位",
+   "kind": "榜单",
+   "grade": "A",
+   "time": "12-10 09:45 KST",
+   "title": "ILLIT《체포하겠어》活动收官后拿下音放 7 冠王，全球榜同步长跑",
+   "body": "ILLIT 在 12 月 9 日 MBC M《Show Champion》凭迷你五辑《BREAK EVEN》主打《체포하겠어》再夺一位，<b>本次活动音放合计 7 冠</b>（《Music Bank》《Show! 音乐中心》《人气歌谣》各 1 次、《Show K-Pop》三连冠）。音源方面该曲在 Melon、Bugs、Genie 实时榜维持前列，并<b>守住 Apple Music 韩国「今日 TOP 100」第 1</b>；Billboard 12 月 12 日刊中列 Global 200 第 78、Global（除美）第 53，<b>连续 6 周在榜</b>，专辑《BREAK EVEN》连续 5 周留在 Billboard 200，为今年 K-POP 女团专辑最长在榜纪录。日本 Oricon 周间流媒体（12-14 期）与 Billboard Japan Hot 100（12-09 期）均进入前十。",
+   "sources": [
+    {
+     "name": "朝鲜日报",
+     "url": "https://www.chosun.com/english/kpop-culture-en/2026/12/10/DHOVDKVUORDV7EZUP77UVMLIAI/"
+    },
+    {
+     "name": "TV Daily",
+     "url": "http://www.tvdaily.co.kr/read.php3?aid=17968634021812952010&gopc=1"
+    },
+    {
+     "name": "TenAsia",
+     "url": "https://www.tenasia.co.kr/article/2026121011404"
+    },
+    {
+     "name": "Singles List",
+     "url": "https://www.slist.kr/news/articleView.html?idxno=788694"
+    },
+    {
+     "name": "CBC News",
+     "url": "https://www.cbci.co.kr/news/articleView.html?idxno=635135"
+    }
+   ]
+  },
+  {
+   "tag": "榜单",
+   "kind": "榜单",
+   "grade": "B",
+   "time": "12-10 22:00 KST",
+   "title": "Melon 12-10 实时：ILLIT 稳居 1 位，RESCENE 四曲同时前十",
+   "body": "Melon 22:00 实时榜显示，<b>ILLIT《체포하겠어》继续第 1</b>，A2O《NEON》升至第 2；RESCENE 以《With》《LOVE ATTACK》《백화요란 (Inside Out)》《Deja Vu》<b>四首同时进入前十</b>，为本轮回归最强团体密度。BIGBANG《기립 (GiiiRIP)》第 11，IVE《Looks Can Kill》第 14，ATEEZ《BAD》第 15，I.O.I《갑자기》第 11 附近徘徊。",
+   "sources": [
+    {
+     "name": "Melon 实时榜",
+     "url": "https://www.melon.com/index.htm"
+    },
+    {
+     "name": "Melon 移动版榜单",
+     "url": "https://m2.melon.com/cds/chart/android2/chartrealtime_list.htm"
+    }
+   ]
+  },
+  {
+   "tag": "预告",
+   "kind": "预告",
+   "grade": "B",
+   "time": "12-10 22:30 KST",
+   "title": "ILLIT 追加日本年末舞台：12-28 登 NTV《今年最常听的歌 年度音乐大赏 2026》",
+   "body": "ILLIT 日本官方账号宣布，组合将出演 <b>12 月 28 日 17:30（JST）</b>播出的日本电视台系特别节目《发表！今年最常听的歌～年度音乐大赏 2026～》。此前已确认 12-21 出演 TBS《CDTV Live! Live! 圣诞特别篇》，并于 12-23、24、26、27 在千叶 LaLa arena TOKYO-BAY 举办日本安可演唱会。",
+   "sources": [
+    {
+     "name": "ILLIT Official Japan（X）",
+     "url": "https://m.weibo.cn/detail/5374716175191017"
+    },
+    {
+     "name": "日本电视台 NTV",
+     "url": "https://www.ntv.co.jp/music-award/"
+    }
+   ]
+  },
+  {
    "tag": "榜单",
    "kind": "榜单",
    "grade": "A",
@@ -334,8 +400,16 @@
    "text": "ICHILLIN'《Winter Scent》聆听会 20:00（SFACTORY Live）"
   },
   {
-   "date": "12-16",
-   "text": "Melon 12 月第 3 周周间人气赏投票截止"
+   "date": "12-21",
+   "text": "ILLIT 出演 TBS《CDTV Live! Live! 圣诞特别篇》"
+  },
+  {
+   "date": "12-23~27",
+   "text": "ILLIT 日本安可演唱会（千叶 LaLa arena TOKYO-BAY）"
+  },
+  {
+   "date": "12-28",
+   "text": "ILLIT 出演 NTV《年度音乐大赏 2026》17:30 JST"
   },
   {
    "date": "每周三",

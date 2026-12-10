@@ -4,7 +4,7 @@
   "ok": true,
   "chain": "①桌面版",
   "rows": 100,
-  "ms": 1844,
+  "ms": 1955,
   "tried": []
  },
  {
@@ -12,7 +12,7 @@
   "ok": true,
   "chain": "①桌面版",
   "rows": 50,
-  "ms": 16193,
+  "ms": 25273,
   "tried": []
  },
  {
@@ -20,7 +20,7 @@
   "ok": true,
   "chain": "①移动渲染页",
   "rows": 100,
-  "ms": 6191,
+  "ms": 10858,
   "tried": []
  },
  {
@@ -28,7 +28,7 @@
   "ok": true,
   "chain": "①官方 API",
   "rows": 100,
-  "ms": 1652,
+  "ms": 930,
   "tried": []
  },
  {
@@ -36,7 +36,7 @@
   "ok": true,
   "chain": "①官方 API",
   "rows": 100,
-  "ms": 1472,
+  "ms": 16137,
   "tried": []
  },
  {
@@ -44,7 +44,7 @@
   "ok": true,
   "chain": "①kworb country",
   "rows": 193,
-  "ms": 4972,
+  "ms": 6801,
   "tried": []
  },
  {
@@ -52,23 +52,25 @@
   "ok": true,
   "chain": "①kworb country",
   "rows": 196,
-  "ms": 1502,
+  "ms": 8646,
   "tried": []
  },
  {
   "platform": "apple_kr",
   "ok": true,
-  "chain": "①官方 RSS kr",
+  "chain": "①官方 RSS kr（重试成功）",
   "rows": 100,
-  "ms": 66455,
-  "tried": []
+  "ms": 0,
+  "tried": [
+   "①官方 RSS kr 首次 502，重试成功"
+  ]
  },
  {
   "platform": "youtube_rank",
   "ok": true,
   "chain": "①亚洲实时榜",
   "rows": 100,
-  "ms": 1729,
+  "ms": 1022,
   "tried": []
  },
  {
