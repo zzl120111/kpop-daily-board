@@ -131,6 +131,7 @@ let MEMBK={};
   };
   const memxOf=m=>MEMX[String((m&&m.en)||'').toLowerCase()]||MEMX[String((m&&m.zh)||'')]||null;
   const SHORT={melon:'Melon',genie:'Genie',bugs:'Bugs',flo:'FLO',vibe:'VIBE',spotify_kr:'Spotify',apple_kr:'Apple'};
+  const gapTxt=()=>{const a=S.prevDate,b=S.date;if(!a||a==='—')return'无前一快照';const g=Math.round((new Date(b)-new Date(a))/86400000);return a+' → '+b+'（间隔 '+g+' 天）';};
   const dchg=d=>typeof d!=='number'||d===0?'':(d>0?'<span class="chgU">▲'+d+'</span>':'<span class="chgD">▼'+(-d)+'</span>');
   const _tn=s=>String(s||'').toLowerCase().replace(/\([^)]*\)/g,' ').replace(/[^0-9a-z\uac00-\ud7a3\u4e00-\u9fff]/g,'');
   const _ALIASM=new Map();
@@ -458,34 +459,43 @@ function buildFormer(src){const m={};((src&&src.items)||[]).forEach(it=>{
     const ak=_saMain(name)||_skey(name);
     const D=(SONGSMETA.dates||[]);
     if(!ak||!D.length) return null;
-    const best={}, cnt={}, plPeak={};
+    const plats=(SONGSMETA.plats||[]), PB={}, CNT={};
     Object.keys(SONGS).forEach(k=>{
       const s=SONGS[k]; if(!s) return;
       const hit=(s.ar||[]).some(a=>_saMain(a)===ak) || k.split('@')[1]===ak;
       if(!hit) return;
       (s.h||[]).forEach(h=>{
-        const di=h[0], pi=h[1], rk=h[2];
-        best[di]=Math.min(best[di]==null?999:best[di], rk);
-        cnt[di]=(cnt[di]||0)+1;
-        const pl=(SONGSMETA.plats||[])[pi];
-        if(pl){ plPeak[pl]=Math.min(plPeak[pl]==null?999:plPeak[pl], rk); }
+        const di=h[0], pl=plats[h[1]], rk=h[2];
+        if(!pl||typeof di!=='number'||typeof rk!=='number') return;
+        const m=PB[pl]||(PB[pl]={});
+        m[di]=Math.min(m[di]==null?999:m[di], rk);
+        CNT[di]=(CNT[di]||0)+1;
       });
     });
-    const idx=Object.keys(best).map(Number).sort((a,b)=>a-b);
+    const idx=Object.keys(CNT).map(Number).sort((a,b)=>a-b);
     if(!idx.length) return null;
-    return {dates:D, idx, best, cnt, plPeak, span:idx.length,
-            peak:Math.min(...idx.map(i=>best[i])), plD:D.length};
+    const plPeak={}, plDays={};
+    Object.keys(PB).forEach(pl=>{
+      plPeak[pl]=Math.min(...Object.values(PB[pl]));
+      plDays[pl]=Object.keys(PB[pl]).length;
+    });
+    return {dates:D, idx, PB, plPeak, plDays, span:idx.length,
+            peak:Math.min(...Object.values(plPeak)), plD:D.length};
   }
-  function rankTrend(series){
-    if(!series||series.idx.length<2) return '';
+  function plSeriesPts(series, pl){
+    const m=(series&&series.PB&&series.PB[pl])||null;
+    if(!m) return [];
+    return Object.keys(m).map(Number).sort((a,b)=>a-b).map(i=>[series.dates[i], m[i]]);
+  }
+  function tChart(pts){
+    if(!pts||pts.length<2) return '<p class="wnote">该平台仅 1 个快照日在榜，暂不成曲线。</p>';
     const w=320,h=104,pl=14,pr=14,pt=26,pb=22;
-    const pts=series.idx.map(i=>[series.dates[i],series.best[i],series.cnt[i]]);
     const mn=Math.min(...pts.map(p=>p[1])), mx=Math.max(...pts.map(p=>p[1])), flat=(mn===mx), rng=(mx-mn)||1;
     const X=i=>pl+(w-pl-pr)*i/(pts.length-1);
     const Y=v=>flat?((pt+h-pb)/2):(pt+(h-pt-pb)*((v-mn)/rng));
     const P=pts.map((p,i)=>[X(i),Y(p[1])]);
     const d='M'+P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');
-    const gid='ah'+Math.random().toString(36).slice(2,7);
+    const gid='tg'+Math.random().toString(36).slice(2,7);
     const dots=P.map((p,i)=>{
       const ty=Math.max(11,p[1]-7);
       return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.6" fill="#8f7dff"/>'
@@ -493,10 +503,28 @@ function buildFormer(src){const m={};((src&&src.items)||[]).forEach(it=>{
         +'<text x="'+p[0].toFixed(1)+'" y="'+(h-6)+'" fill="#8b93a8" font-size="8" text-anchor="middle">'+String(pts[i][0]||'').slice(5)+'</text>';
     }).join('');
     return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" style="width:100%;height:104px;display:block">'
-      +'<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f7dff" stop-opacity=".30"/><stop offset="1" stop-color="#8f7dff" stop-opacity="0"/></linearGradient></defs>'
+      +'<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f7dff" stop-opacity=".26"/><stop offset="1" stop-color="#8f7dff" stop-opacity="0"/></linearGradient></defs>'
       +(flat?'':'<path d="'+d+' L'+P[P.length-1][0].toFixed(1)+','+(h-14)+' L'+P[0][0].toFixed(1)+','+(h-14)+' Z" fill="url(#'+gid+')"/>')
       +'<path d="'+d+'" fill="none" stroke="#a893ff" stroke-width="1.8"/>'+dots+'</svg>';
   }
+  const TREG={};
+  function _plzh(pl){const i=(SONGSMETA.plats||[]).indexOf(pl);return (SONGSMETA.platsZh||[])[i]||pl;}
+  function tBlock(id,plats,getPts,pref){
+    if(!plats||!plats.length) return '';
+    const cur=plats.indexOf(pref)>=0?pref:plats[0];
+    TREG[id]={plats,getPts,plat:cur};
+    return '<div class="pltabs" id="tp-'+id+'" data-tpid="'+id+'">'
+      +plats.map(p=>'<b data-tp="'+id+'" data-pl="'+p+'"'+(p===cur?' class="on"':'')+'>'+_plzh(p)+'</b>').join('')+'</div>'
+      +'<div id="tb-'+id+'">'+tChart(getPts(cur))+'</div>';
+  }
+  document.addEventListener('click',function(e){
+    const b=e.target.closest?e.target.closest('[data-tp]'):null; if(!b) return;
+    const id=b.getAttribute('data-tp'), r=TREG[id]; if(!r) return;
+    const pl=b.getAttribute('data-pl'); r.plat=pl;
+    const box=document.getElementById('tb-'+id); if(box) box.innerHTML=tChart(r.getPts(pl));
+    const wrap=document.getElementById('tp-'+id);
+    if(wrap) Array.prototype.forEach.call(wrap.children,x=>x.classList.toggle('on',x===b));
+  });
 function artistView(name){
     const _cn=CANON.get(_exk(name)); if(_cn) name=_cn;
     const _cr=creditsOf(name);
@@ -554,6 +582,14 @@ function artistView(name){
       return {t,r:Math.min(...rs),song:s.title,d:s.dl[t.id]};
     }).filter(Boolean);
 
+    if(p&&p.up){
+      const _ups=Array.isArray(p.userrep)?p.userrep:[{note:p.note||'',ts:p.upt||''}];
+      add('userrep','上报收录','<div class="urep"><div class="urh"><span class="ubadge">用户上报 · 待核实</span>'
+        +'<em>不在榜单内也可收录，说明用于区分同名艺人</em></div>'
+        +_ups.slice(-4).map(u=>'<div class="uri"><p>'+esc(u.note||'（未填写说明）')+'</p>'
+          +'<div class="k">'+[u.ts?'上报于 '+esc(u.ts):'',u.rid?'编号 '+esc(u.rid):''].filter(Boolean).join(' · ')+'</div></div>').join('')
+        +'<p class="wnote">本条为读者上报补录，尚未与官方资料核对；若与已收录艺人同名，页面已按上报说明区分，核对后会补全公司、出道年与作品。</p></div>');
+    }
     add('stat','今日榜单成绩',
       '<div class="dstats"><div>在榜曲目<b>'+arr.length+'</b></div><div>最好名次<b>'+(best?'#'+best:'—')+'</b></div>'
       +'<div>覆盖平台<b>'+boards.length+'/7</b></div><div>MV 累计<b>'+(mvTot?fN(mvTot):'—')+'</b></div></div>'
@@ -565,6 +601,8 @@ function artistView(name){
     if(HS&&HS.span>=2){
       const dfull=HS.dates.length, firstI=HS.idx[0], lastI=HS.idx[HS.idx.length-1];
       const seenAll=HS.span===dfull;
+      const miss=[]; HS.dates.forEach((d,i)=>{if(HS.idx.indexOf(i)<0) miss.push(String(d).slice(5));});
+      const pls=Object.keys(HS.PB||{}).sort((a,b)=>HS.plPeak[a]-HS.plPeak[b]);
       const plRows=Object.keys(HS.plPeak||{}).sort((a,b)=>HS.plPeak[a]-HS.plPeak[b]).map(pl=>{
         const zh=(SONGSMETA.platsZh||[])[(SONGSMETA.plats||[]).indexOf(pl)]||pl;
         return '<div class="rc"><em>'+esc(zh)+'</em><b style="color:#c9b8ff">#'+HS.plPeak[pl]+'</b></div>';
@@ -572,10 +610,11 @@ function artistView(name){
       add('hist','多日在榜走势（'+HS.span+'/'+dfull+' 天）',
         '<div class="dstats"><div>在榜天数<b>'+HS.span+'/'+dfull+'</b></div><div>区间最好<b>#'+HS.peak+'</b></div>'
         +'<div>时间窗<b>'+String(HS.dates[firstI]||'').slice(5)+' → '+String(HS.dates[lastI]||'').slice(5)+'</b></div>'
-        +'<div>连续状态<b>'+(seenAll?'全窗在榜':('缺 '+String(HS.dates[firstI>0?0:dfull-1]||'').slice(5)))+'</b></div></div>'
-        +'<div style="margin:10px 0 2px"><div style="font-size:11px;color:#8b93a8;letter-spacing:.04em">每日最好位次（标签为当日名次）</div>'+rankTrend(HS)+'</div>'
+        +'<div>连续状态<b>'+(seenAll?'全窗在榜':('缺 '+miss.join('、')))+'</b></div></div>'
+        +'<div style="margin:12px 0 2px"><div style="font-size:11px;color:#8b93a8;letter-spacing:.04em">单平台每日最好位次（切换平台查看，不跨平台混合）</div>'
+        +tBlock('a'+String(name||'').replace(/[^0-9a-zA-Z\uac00-\ud7a3]/g,'').slice(0,10),pls,pl=>plSeriesPts(HS,pl),'melon')+'</div>'
         +(plRows?'<div class="rgrid">'+plRows+'</div>':'')
-        +'<p class="wnote">时序口径：按曲目档案库中该艺人全部在榜曲目按日取最好名次；未在榜的日期不插值。共 '+dfull+' 个快照日。</p>');
+        +'<p class="wnote">时序口径：按曲目档案库中该艺人在同一平台的在榜曲目按日取最好名次；未在榜的日期留空不插值。共 '+dfull+' 个快照日。</p>');
     }
 
     if(arr.length){
@@ -856,31 +895,13 @@ function artistView(name){
     if(ak){ const hit=ks.find(k=>k.split('@')[1]===ak); if(hit&&SONGS[hit]) return SONGS[hit]; }
     return SONGS[ks[0]]||null;
   }
-  function songTrend(rec){
-    const D=(SONGSMETA.dates||[]), best={};
-    (rec.h||[]).forEach(h=>{ if(typeof h[2]!=='number') return; const i=h[0];
-      best[i]=Math.min(best[i]==null?999:best[i],h[2]); });
-    const pts=[]; D.forEach((d,i)=>{ if(best[i]!=null&&best[i]<999) pts.push([d,best[i]]); });
-    if(pts.length<2) return '';
-    const w=320,h=104,pl=14,pr=14,pt=26,pb=22;
-    const mn=Math.min(...pts.map(p=>p[1])), mx=Math.max(...pts.map(p=>p[1])), flat=(mx===mn), rng=(mx-mn)||1;
-    const X=i=>pl+(w-pl-pr)*i/(pts.length-1);
-    const Y=v=>flat?((pt+h-pb)/2):(pt+(h-pt-pb)*((v-mn)/rng));
-    const P=pts.map((p,i)=>[X(i),Y(p[1])]);
-    const d='M'+P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');
-    const gid='tr'+Math.random().toString(36).slice(2,7);
-    const dots=P.map((p,i)=>{
-      const ty=Math.max(11,p[1]-7);
-      return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.6" fill="#c9b8ff"/>'
-        +'<text x="'+p[0].toFixed(1)+'" y="'+ty.toFixed(1)+'" fill="#6f6a95" font-weight="600" font-size="9" text-anchor="middle" font-family="SF Mono,monospace">#'+pts[i][1]+'</text>'
-        +'<text x="'+p[0].toFixed(1)+'" y="'+(h-6)+'" fill="#8b93a8" font-size="8" text-anchor="middle">'+String(pts[i][0]||'').slice(5)+'</text>';
-    }).join('');
-    return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" style="width:100%;height:104px;display:block">'
-      +'<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1">'
-      +'<stop offset="0" stop-color="#8f7dff" stop-opacity=".30"/><stop offset="1" stop-color="#8f7dff" stop-opacity="0"/>'
-      +'</linearGradient></defs>'
-      +(flat?'':'<path d="'+d+' L'+P[P.length-1][0].toFixed(1)+','+(h-14)+' L'+P[0][0].toFixed(1)+','+(h-14)+' Z" fill="url(#'+gid+')"/>')
-      +'<path d="'+d+'" fill="none" stroke="#a893ff" stroke-width="1.8"/>'+dots+'</svg>';
+  function songPts(rec, pl){
+    const pi=(SONGSMETA.plats||[]).indexOf(pl), day={};
+    (rec&&rec.h||[]).forEach(h=>{
+      if(h[1]!==pi) return;
+      const i=h[0]; day[i]=Math.min(day[i]==null?999:day[i],h[2]);
+    });
+    return Object.keys(day).map(Number).sort((x,y)=>x-y).map(i=>[(SONGSMETA.dates||[])[i],day[i]]);
   }
 /* ---------- 曲目页 ---------- */
   function songView(title,artist){
@@ -910,7 +931,7 @@ function artistView(name){
 
     add('stat','今日综合表现','<div class="dstats"><div>最好名次<b>'+(best?'#'+best:'—')+'</b></div><div>在榜平台<b>'+rows.length+'/7</b></div>'
       +'<div>平均位次<b>'+avg.toFixed(1)+'</b></div><div>MV 累计<b>'+(mv?fN(mv.total||0):'—')+'</b></div></div>'
-      +'<p class="wnote">变化口径：与昨日同平台快照对比；未进榜平台以「—」标注，不做插值。</p>');
+      +'<p class="wnote">变化口径：与 '+gapTxt()+' 同平台对比；未进榜平台以「—」标注，不做插值。</p>');
 
     const REC=songRec(title,artist);
     if(REC){
@@ -923,9 +944,10 @@ function artistView(name){
       add('arch','曲目档案（历史在榜）',
         '<div class="dstats"><div>在榜天数<b>'+(REC.d||0)+'</b></div><div>最高位次<b>#'+(REC.b||'—')+'</b></div>'
         +'<div>覆盖平台<b>'+npl+'</b></div><div>在榜区间<b>'+((REC.f||'').slice(5))+' → '+((REC.l||'').slice(5))+'</b></div></div>'
-        +(songTrend(REC)?('<div style="margin:10px 0 2px"><div style="font-size:11px;color:#8b93a8;letter-spacing:.04em">每日最佳位次走势（标签为当日最好名次）</div>'+songTrend(REC)+'</div>'):'')
+        +('<div style="margin:12px 0 2px"><div style="font-size:11px;color:#8b93a8;letter-spacing:.04em">单平台每日位次（切换平台查看，不跨平台混合）</div>'
+          +tBlock('s'+String(REC.t).replace(/[^0-9a-zA-Z\uac00-\ud7a3]/g,'').slice(0,8)+'x'+String(REC.ar&&REC.ar[0]||'').replace(/[^0-9a-zA-Z\uac00-\ud7a3]/g,'').slice(0,4),Object.keys(REC.p||{}),pl=>songPts(REC,pl),'melon')+'</div>')
         +'<div class="rgrid">'+plRows+'</div>'
-        +'<p class="wnote">曲目档案按曲名与主署名归并，数据来自 '+((SONGSMETA.dates||[]).length||0)+' 个快照日的七榜采集；同日多平台取最好名次。</p>');
+        +'<p class="wnote">曲目档案按曲名与主署名归并，数据来自 '+((SONGSMETA.dates||[]).length||0)+' 个快照日的七榜采集；同一平台同日多条只取最好名次，不跨平台混合。</p>');
     }
 
     if(rows.length){

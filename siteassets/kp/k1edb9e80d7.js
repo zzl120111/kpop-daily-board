@@ -404,8 +404,11 @@
       <div style="padding:10px 0 4px">
         <select id="repKind" class="ifield" style="margin-bottom:8px">
           <option>名字 / 译名有误</option><option>团体归属有误</option><option>合作曲误判</option>
-          <option>数据缺失</option><option>页面显示异常</option><option>其他</option>
+          <option>数据缺失</option><option>申请收录艺人 / 团体</option><option>页面显示异常</option><option>其他</option>
         </select>
+        <div id="repHint" class="k" style="display:none;margin:-2px 0 8px;line-height:1.65">
+          收录申请一律接收，但<strong>必须写清说明</strong>用于区分同名：所属公司 / 出道年份 / 代表作品 / 来源链接，任填两项以上即可入库（标「待核实」，可随时补充更正）。
+        </div>
         <input id="repTarget" class="ifield" placeholder="涉及条目（艺人 / 团体 / 榜单名）">
         <textarea id="repNote" class="ifield" placeholder="具体说明，越细越好（可留空）"></textarea>
         <div class="k" style="margin-top:8px">离线也能记；点「提交」会先问你允许联网与否。没成功的会留在这里，可随时「重新提交」。</div>
@@ -429,6 +432,12 @@
           }).join('');
           return bar+(REP.length?list:'<div class="aempty">还没有上报记录。</div>');
         })();
+    const _k=lib.querySelector('#repKind'), _h=lib.querySelector('#repHint'), _n=lib.querySelector('#repNote');
+    if(_k&&_h){
+      const _up=_k.value.indexOf('申请收录')>=0;
+      _h.style.display=_up?'block':'none';
+      if(_n) _n.placeholder=_up?'必填说明：所属公司 · 出道年份 · 代表作品 · 来源链接（同名请写区别）':'具体说明，越细越好（可留空）';
+    }
     const rb=lib.querySelector('#repRetry');
     if(rb) rb.textContent=pd?('重新提交全部（'+pd+'）'):'无待提交';
   }
@@ -453,6 +462,12 @@
     const kind=lib.querySelector('#repKind').value;
     const target=(lib.querySelector('#repTarget').value||'').trim();
     const note=(lib.querySelector('#repNote').value||'').trim();
+    const _isUp=String(kind).indexOf('申请收录')>=0;
+    if(!target){ alert('请填写要收录的艺人 / 团体名称。'); return; }
+    if(_isUp&&note.replace(/\s/g,'').length<12){
+      alert('收录申请需要说明，用来区分同名：\n请至少写清所属公司、出道年份、代表作品或来源链接中的两项。');
+      return;
+    }
     if(!target&&!note){ alert('至少写一句说明。'); return; }
     const rec={id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
       ts:new Date().toLocaleString('sv-SE'),kind,target,note,status:'本地',ok:0,rid:''};
@@ -466,8 +481,16 @@
     let ok=0; for(const x of p){ if(await repPush(x,false)) ok++; }
     alert('重新提交完成：成功 '+ok+' 条，失败 '+(p.length-ok)+' 条（仍留在本机，可再试）。');
   }
+  lib.addEventListener('change',e=>{ if(e.target&&e.target.id==='repKind') repRender&&repRefreshHint(); });
+  function repRefreshHint(){
+    const k=lib.querySelector('#repKind'), h=lib.querySelector('#repHint'), n=lib.querySelector('#repNote');
+    if(!k||!h) return;
+    const up=k.value.indexOf('申请收录')>=0;
+    h.style.display=up?'block':'none';
+    if(n) n.placeholder=up?'必填说明：所属公司 · 出道年份 · 代表作品 · 来源链接（同名请写区别）':'具体说明，越细越好（可留空）';
+  }
   lib.querySelector('#libReport').addEventListener('click',async()=>{
-    repRender(); repEl.classList.add('on');
+    repRender(); repRefreshHint(); repEl.classList.add('on');
     await loadRepl(); repRender();
   });
   repEl.addEventListener('click',e=>{
