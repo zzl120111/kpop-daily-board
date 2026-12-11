@@ -209,12 +209,11 @@ let MEMBK={};
   const MEMZH={tiffany:'黄美英',danielle:'丹妮尔',hanni:'范玉欣',giselle:'内永枝利',jake:'沈载伦',lisa:'拉莉莎',rosé:'朴彩英'};
   const MEML=[], MEMM=new Map();
   (function buildMem(){
-    BIO_RAW.forEach(b=>{
-      if(!b.members) return;
-      if(/一人|虚构|企划/.test(b.members)) return;
-      const gname=String((b.keys&&b.keys[0])||'');
+    const add=(members,gname)=>{
+      if(!members) return;
+      if(/一人|虚构|企划/.test(members)) return;
       const gk=artistKey(gname);
-      const list=String(b.members).split(/[、·,，\/]/).map(s=>s.trim()).filter(Boolean);
+      const list=String(members).split(/[、·,，\/]/).map(x=>x.trim()).filter(Boolean);
       if(list.length<2) return;
       list.forEach(tok=>{
         const clean=tok.replace(/（[^）]*）/g,'').trim();
@@ -225,8 +224,17 @@ let MEMBK={};
         else { en=clean; }
         if(!en&&!zh) return;
         const rec={id:(zh||en)+'@'+gk, en, zh, cn:(zh||MEMZH[(en||'').toLowerCase()]||''), group:gname, gkey:gk};
+        if(MEMM.has(rec.id)) return;
         MEML.push(rec); MEMM.set(rec.id,rec);
       });
+    };
+    BIO_RAW.forEach(b=>{ if(b.members) add(b.members, String((b.keys&&b.keys[0])||'')); });
+    /* 只有百科成员名单、没有 bio 词条的团体（如 A2O LITE）也要能开成员页 */
+    Object.keys(BK).forEach(k=>{
+      const v=BK[k]; if(!v||!v.members) return;
+      const gname=String((v.keys&&v.keys[0])||k);
+      let has=false; MEMM.forEach(mm=>{ if(!has&&mm.gkey===artistKey(gname)) has=true; });
+      if(!has) add(v.members, gname);
     });
   })();
   function memChips(gname,lim){
@@ -891,11 +899,11 @@ function artistView(name){
       if(v.name){const nk=String(v.name).toLowerCase();MEMBKN.set(nk,MEMBKN.has(nk)?'*':v);}});
     PROFM.clear(); Object.keys(PROF).forEach(k=>{ const v=PROF[k]; if(v&&Object.keys(v).length) PROFM.set(_exk(k),v); });
     MEML.length=0; MEMM.clear();
-    BIO_RAW.forEach(b=>{
-      if(!b.members) return;
-      if(/一人|虚构|企划/.test(b.members)) return;
-      const gname=String((b.keys&&b.keys[0])||''); const gk=artistKey(gname);
-      const list=String(b.members).split(/[、·,，\/]/).map(x=>x.trim()).filter(Boolean);
+    const _addMem=(members,gname)=>{
+      if(!members) return;
+      if(/一人|虚构|企划/.test(members)) return;
+      const gk=artistKey(gname);
+      const list=String(members).split(/[、·,，\/]/).map(x=>x.trim()).filter(Boolean);
       if(list.length<2) return;
       list.forEach(tok=>{
         const clean=tok.replace(/（[^）]*）/g,'').trim();
@@ -906,8 +914,17 @@ function artistView(name){
         else { en=clean; }
         if(!en&&!zh) return;
         const rec={id:(zh||en)+'@'+gk, en, zh, cn:(zh||MEMZH[(en||'').toLowerCase()]||''), group:gname, gkey:gk};
+        if(MEMM.has(rec.id)) return;
         MEML.push(rec); MEMM.set(rec.id,rec);
       });
+    };
+    BIO_RAW.forEach(b=>{ if(b.members) _addMem(b.members, String((b.keys&&b.keys[0])||'')); });
+    /* 百科有成员名单、但没有 bio 词条的团体（如 A2O LITE）：成员页同样要能打开 */
+    Object.keys(BK).forEach(k=>{
+      const v=BK[k]; if(!v||!v.members) return;
+      const gname=String((v.keys&&v.keys[0])||k);
+      let has=false; MEMM.forEach(mm=>{ if(!has&&mm.gkey===artistKey(gname)) has=true; });
+      if(!has) _addMem(v.members, gname);
     });
     FORMER=buildFormer(MCHG_D);
     try{ if(window.__buildBase) window.__buildBase(); }catch(e){}
