@@ -263,6 +263,37 @@ let MEMBK={};
       if(!has) add(v.members, gname);
     });
   })();
+  /* 同一个人只留一张页面：先按成员反查，命中就走成员页（个人成绩并入成员页） */
+  /* 同一个人只留一张页面：先按成员反查（含艺名/本名/外文名/韩文名），命中就走成员页 */
+  let _MAL=null, _MALV=-1;
+  function _memAliasMap(){
+    if(_MAL && _MALV===(window.__LIBV||0)) return _MAL;
+    const m=new Map();
+    const put=(n,rec)=>{const k=_exk(n); if(k&&k.length>=2&&!m.has(k)) m.set(k,rec);};
+    MEML.forEach(rec=>{[rec.en,rec.zh,rec.cn,rec.name].forEach(n=>put(n,rec));});
+    Object.keys(MEMBK).forEach(id=>{const v=MEMBK[id]||{};const inf=v.info||{};
+      put(v.name,v);put(v.title,v);
+      ['艺名','本名','外文名','别名'].forEach(f=>String(inf[f]||'').split(/[\/、,，;；]/)
+        .forEach(x=>put(String(x).replace(/（[^）]*）/g,''),v)));
+    });
+    _MAL=m;_MALV=(window.__LIBV||0);return m;
+  }
+  function memberByName(name){
+    const raw=String(name==null?'':name).trim();
+    if(!raw) return null;
+    if(/[,&＆+\/]|\bfeat\b|\sx\s/i.test(raw)) return null;      /* 合作署名不归并 */
+    const p=profOf(name);
+    if(p && /团|组|乐队/.test(p.type||'')) return null;              /* 团体名不归并 */
+    const b=bioOf(name);
+    if(b && b.members && String(b.members).split(/[、·,\/]/).length>1) return null;
+    const direct=MEMM.get(raw)||MEMM.get(raw.toLowerCase());
+    if(direct) return direct;
+    const hit=_memAliasMap().get(_exk(raw));
+    if(hit && hit.id) return MEMM.get(hit.id)||hit;
+    const mb=MEMBKN.get(raw.toLowerCase());
+    if(mb && mb!=='*' && mb.id) return MEMM.get(mb.id)||mb;
+    return null;
+  }
   function memChips(gname,lim){
     const gk=artistKey(gname);
     let ms=MEML.filter(m=>m.gkey===gk);
@@ -553,8 +584,17 @@ function artistView(name){
     const gbest=bestOf(gsongs);
     const gks=new Set([gk]); if(gbio&&gbio.keys) gbio.keys.forEach(k=>gks.add(artistKey(k)));
     const others=MEML.filter(o=>gks.has(o.gkey)&&o.id!==id);
-    const soloName=SOLOBYNAME.get(m.zh)||null;
-    const soloSongs=soloName?[...songMapOf(artistKey(soloName)).values()].sort((a,b)=>Math.min(...Object.values(a.rk))-Math.min(...Object.values(b.rk))):[];
+    /* 个人身份与团体身份合并到这一页：不再另开一张「个人歌手」页 */
+    const soloNames=[...new Set([m.en,m.zh,m.cn,mi['艺名'],String(mi['本名']||'').replace(/（[^）]*）/g,''),String(mi['外文名']||'').replace(/（[^）]*）/g,'')]
+      .map(x=>String(x||'').split(/[\/、,，]/)).reduce((a,b)=>a.concat(b),[]).map(x=>x.trim()).filter(x=>x&&x.length>=2))];
+    const soloProfs=[]; soloNames.forEach(n=>{const q=profOf(n); if(q&&soloProfs.indexOf(q)<0) soloProfs.push(q);});
+    const soloSp=soloProfs[0]||null;
+    const soloName=(SOLOBYNAME.get(m.zh)||soloNames.find(n=>[...songMapOf(artistKey(n)).values()].length)||null);
+    const soloSongs=(()=>{const mp=new Map();
+      soloNames.forEach(n=>{ songMapOf(artistKey(n)).forEach((v,k)=>{const cur=mp.get(k);
+        if(!cur) mp.set(k,{title:v.title,artist:v.artist,rk:Object.assign({},v.rk),dl:Object.assign({},v.dl)});
+        else Object.keys(v.rk).forEach(t=>{cur.rk[t]=cur.rk[t]?Math.min(cur.rk[t],v.rk[t]):v.rk[t];cur.dl[t]=cur.dl[t]==null?v.dl[t]:cur.dl[t];});});});
+      return [...mp.values()].sort((a,b)=>Math.min(...Object.values(a.rk))-Math.min(...Object.values(b.rk)));})();
     const gmvs=mvHits(m.group);
     const TOC=[],SEC=[];let idx=0;
     const add=(sid,label,html)=>{idx++;TOC.push('<a data-toc="w-'+sid+'">'+label+'</a>');SEC.push('<section class="wsec" id="w-'+sid+'"><h3><i>'+idx+'</i>'+label+'</h3>'+html+'</section>');};
@@ -575,13 +615,27 @@ function artistView(name){
       }).join('')+'</div>');
     }
 
-    if(soloName){
-      add('solo','个人活动与作品',
-        '<p class="wlead" style="margin-top:0">该成员另有个人歌手身份，站内独立页面：<a data-artist="'+esc(soloName)+'" style="color:#ff9cba;cursor:pointer">'+esc(prettyName(soloName))+' →</a></p>'
-        +(soloSongs.length?'<div class="songs">'+soloSongs.slice(0,10).map(s=>{
-          const chips=S.tabs.filter(t=>s.rk[t.id]).map(t=>'<i style="--c:'+t.color+'">'+(SHORT[t.id]||t.name)+' '+s.rk[t.id]+'</i>').join('');
+    if(soloSongs.length || soloSp || soloName){
+      let _sh='';
+      if(soloSongs.length){
+        _sh+='<div class="songs">'+soloSongs.slice(0,10).map(s=>{
+          const chips=S.tabs.filter(t=>s.rk[t.id]).map(t=>'<i style="--c:'+t.color+'">'+(SHORT[t.id]||t.name)+' '+s.rk[t.id]+dchg(s.dl[t.id])+'</i>').join('');
           return '<div class="song" data-t="'+esc(s.title)+'" data-a="'+esc(s.artist)+'"><span class="st">'+esc(s.title)+'</span><span class="sr">'+chips+'</span><span class="sx">›</span></div>';
-        }).join('')+'</div>':'<p class="wnote">个人作品今日未进入七榜。</p>'));
+        }).join('')+'</div>';
+      } else {
+        _sh+='<p class="wnote" style="margin-top:0">个人作品今日未进入七榜。</p>';
+      }
+      if(soloSp){
+        const _aw=(soloSp.aw||[]).slice(0,6).map(x=>'<li>'+esc(x)+'</li>').join('');
+        const _al=(soloSp.al||[]).slice(0,8).map(a=>'<li>'+esc(a[0])+' · '+esc(a[2]||'')+'</li>').join('');
+        if(_aw||_al){
+          _sh+='<div class="wgrid" style="margin-top:12px">'
+            +(_aw?'<div class="winfobox"><div class="ih">个人获奖</div><ul class="soloUl">'+_aw+'</ul></div>':'')
+            +(_al?'<div class="winfobox"><div class="ih">个人作品</div><ul class="soloUl">'+_al+'</ul></div>':'')+'</div>';
+        }
+        if(soloSp.co) _sh+='<p class="wnote">个人所属：'+esc(soloSp.co)+(soloSp.deb?' · '+esc(soloSp.deb)+' 出道':'')+'</p>';
+      }
+      add('solo','个人活动与作品',_sh);
     }
 
     if(mbk.lead){
@@ -914,7 +968,11 @@ function artistView(name){
       try{ await window.__ensureLib(); }catch(e){}
     },45000);
   };
-  window.openArtist=_withLib(name=>open(artistView(name),`艺人 · ${name}`));
+  window.openArtist=_withLib(name=>{
+    const mm=memberByName(name);
+    if(mm && mm.id) return open(memberView(mm.id),`成员 · ${mm.id.split('@')[0]}`);
+    return open(artistView(name),`艺人 · ${name}`);
+  });
   window.__openSong=_withLib((t,a)=>open(songView(t,a),`单曲 · ${t}`));
   window.__openMember=_withLib(id=>open(memberView(id),`成员 · ${id.split('@')[0]}`));
   window.__wiki={artistView,memberView,members:()=>MEML.map(m=>m.id),memList:()=>MEML.map(m=>({id:m.id,en:m.en,zh:m.zh,g:m.group}))};
