@@ -454,10 +454,11 @@ function artistView(name){
       }else{
       const rows=aMems.map(m=>{
         const x=memxOf(m)||{};
+        const y=(mbkOf(m)||{}).info||{};
         const bkl=bk&&bk.members?String(bk.members).split(/[、,，]/).map(s=>s.trim()):[];
-        const zhm=m.zh||m.cn||x.zh||'';
+        const zhm=m.zh||m.cn||x.zh||y['中文名']||'';
         return '<tr><td><span class="wsl" data-member="'+esc(m.id)+'">'+esc(m.en||m.zh)+'</span></td>'
-          +'<td>'+esc(zhm||'—')+'</td><td>'+esc(x.b||'—')+'</td><td>'+esc(x.pos||'—')+'</td><td>'+esc(x.nat||'—')+'</td></tr>';
+          +'<td>'+esc(zhm||'—')+'</td><td>'+esc(x.b||y['出生日期']||'—')+'</td><td>'+esc(x.pos||y['队内职务']||'—')+'</td><td>'+esc(x.nat||y['国籍']||'—')+'</td></tr>';
       }).join('');
       const _cands=m=>[m.en,m.zh,m.cn,m.name].map(_cl).filter(x=>x&&x.length>2);
       const extra=aNames.filter(n=>{const k=_cl(n);if(!k)return false;
@@ -607,9 +608,9 @@ function artistView(name){
     }
 
     if(others.length){
-      add('mates','同团其他成员（'+others.length+' 人）','<div class="mlist">'+others.map(o=>{
+      add('mates','同团其他成员（'+others.length+' 人）','<div class="mlist mflex">'+others.map(o=>{
         const ox=memxOf(o)||{};
-        return '<span class="mchip" data-member="'+esc(o.id)+'">'+esc(o.en||o.zh)+(o.zh&&o.en?'<s>'+esc(o.zh)+'</s>':'')+(ox.pos?'<u>'+esc(ox.pos.split(' · ')[0])+'</u>':'')+'</span>';
+        return '<span class="mchip" data-member="'+esc(o.id)+'"><b>'+esc(o.en||o.zh)+'</b>'+(o.zh&&o.en?'<s>'+esc(o.zh)+'</s>':'')+(ox.pos?'<u>'+esc(ox.pos.split(' · ')[0])+'</u>':'')+'</span>';
       }).join('')+'</div>');
     }
 
