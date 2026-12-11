@@ -269,8 +269,12 @@ let MEMBK={};
   function _memAliasMap(){
     if(_MAL && _MALV===(window.__LIBV||0)) return _MAL;
     const bag=new Map();                      /* 一个写法可能对上多人，冲突就不归并 */
-    const putRaw=(n,rec)=>{const k=_exk(String(n==null?'':n).replace(/\s+/g,'')); if(!k||k.length<2) return;
-      if(!bag.has(k)) bag.set(k,new Set()); bag.get(k).add(rec);};
+    const addKey=(k,rec)=>{ if(!k||k.length<2) return; if(!bag.has(k)) bag.set(k,new Set()); bag.get(k).add(rec); };
+    const putWhole=(n,rec)=>{                       /* 全名整串登记：外文名里常夹韩文/括号，拆开逐段登记 */
+      String(n==null?'':n).replace(/[（(][^）)]*[）)]/g,' ').split(/[\/／、,，;；]+/).forEach(seg=>{
+        const a=_exk(seg); addKey(a,rec);
+        const lat=_exk(seg.replace(/[\uac00-\ud7a3]+/g,' ')); if(lat!==a) addKey(lat,rec);
+      });};
     const put=(n,rec)=>_tok(n).forEach(t=>{
       const k=_exk(t); if(!k||k.length<2) return;
       if(!bag.has(k)) bag.set(k,new Set());
@@ -278,17 +282,31 @@ let MEMBK={};
     });
     const _tok=x=>String(x==null?'':x).replace(/[（(]/g,'|').replace(/[)）]/g,'|')
       .split(/[\/／、,，;；·|\s]+/).map(t=>t.trim()).filter(t=>t.length>=2);
-    MEML.forEach(rec=>{[rec.en,rec.zh,rec.cn,rec.name].forEach(n=>{put(n,rec);putRaw(n,rec);});});
+    MEML.forEach(rec=>{[rec.en,rec.zh,rec.cn,rec.name].forEach(n=>{put(n,rec);putWhole(n,rec);});});
     Object.keys(MEMBK).forEach(id=>{const v=MEMBK[id]||{};const inf=v.info||{};
       put(v.name,v);put(v.title,v);
       const _whole=x=>String(x==null?'':x).replace(/[（(][^）)]*[）)]/g,' ').replace(/\s+/g,' ').trim();
-      ['艺名','本名','外文名','别名'].forEach(f=>{put(inf[f],v);putRaw(_whole(inf[f]),v);});
+      ['艺名','本名','外文名','别名'].forEach(f=>{put(inf[f],v);putWhole(inf[f],v);});
       /* 韩文本名去掉姓，登记「只叫名」的写法（如 박지민 → 지민），冲突时自动作废 */
       _tok(inf['本名']).filter(t=>/^[\uac00-\ud7a3]{3,4}$/.test(t)).forEach(t=>put(t.slice(1),v));
     });
     const m=new Map();
     bag.forEach((set,k)=>{ if(set.size===1) m.set(k,[...set][0]); });
     _MAL=m;_MALV=(window.__LIBV||0);return m;
+  }
+  let _MSIG=null,_MSIGV=-1;
+  function _memSig(){
+    if(_MSIG&&_MSIGV===(window.__LIBV||0)) return _MSIG;
+    const m=new Map(), put=(n,rec)=>{
+      String(n==null?'':n).replace(/[（(][^）)]*[）)]/g,' ').split(/[\/／、,，;；|・]+/).forEach(seg=>{
+        const k=_exk(seg).replace(/\s+/g,''); if(k.length<2) return;
+        if(!m.has(k)) m.set(k,rec); else if(m.get(k)!==rec) m.set(k,'*');
+      });};
+    MEML.forEach(rec=>{[rec.en,rec.zh,rec.cn,rec.name].forEach(n=>put(n,rec));});
+    Object.keys(MEMBK).forEach(id=>{const v=MEMBK[id]||{};const inf=v.info||{};
+      put(v.name,v); put(v.title,v);
+      ['艺名','本名','外文名','别名'].forEach(f=>put(inf[f],v));});
+    _MSIG=m;_MSIGV=(window.__LIBV||0);return m;
   }
   function memberByName(name){
     const raw=String(name==null?'':name).trim();
@@ -300,10 +318,19 @@ let MEMBK={};
     if(b && b.members && String(b.members).split(/[、·,\/]/).length>1) return null;
     const direct=MEMM.get(raw)||MEMM.get(raw.toLowerCase());
     if(direct) return direct;
-    const hit=_memAliasMap().get(_exk(raw));
+    let hit=_memAliasMap().get(_exk(raw))||_memAliasMap().get(_exk(raw.replace(/\s+/g,'')));
     if(hit && hit.id) return MEMM.get(hit.id)||hit;
+    const sig=_memSig().get(_exk(raw).replace(/\s+/g,''));
+    if(sig&&sig!=='*'&&sig.id) return MEMM.get(sig.id)||sig;
     const mb=MEMBKN.get(raw.toLowerCase());
     if(mb && mb!=='*' && mb.id) return MEMM.get(mb.id)||mb;
+    /* 最后一道：成员字段逐一精确比对（去空格），唯一命中才归并 */
+    const nz=x=>_exk(String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'')).replace(/\s+/g,'');
+    const nk=nz(raw);
+    if(nk.length>=3){
+      const hits=MEML.filter(m=>[m.en,m.zh,m.cn,m.name].some(x=>x&&nz(x)===nk));
+      if(hits.length===1) return hits[0];
+    }
     return null;
   }
   const _mbInfo=id=>(((window.__MEMBK||{})[id]||{}).info)||{};
@@ -746,24 +773,24 @@ function artistView(name){
     const pts=[]; D.forEach((d,i)=>{ if(best[i]!=null&&best[i]<999) pts.push([d,best[i]]); });
     if(pts.length<2) return '';
     const w=320,h=104,pl=14,pr=14,pt=26,pb=22;
-    const mn=Math.min(...pts.map(p=>p[1])), mx=Math.max(...pts.map(p=>p[1])), rng=(mx-mn)||1;
+    const mn=Math.min(...pts.map(p=>p[1])), mx=Math.max(...pts.map(p=>p[1])), flat=(mx===mn), rng=(mx-mn)||1;
     const X=i=>pl+(w-pl-pr)*i/(pts.length-1);
-    const Y=v=>pt+(h-pt-pb)*((v-mn)/rng);
+    const Y=v=>flat?((pt+h-pb)/2):(pt+(h-pt-pb)*((v-mn)/rng));
     const P=pts.map((p,i)=>[X(i),Y(p[1])]);
     const d='M'+P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');
     const gid='tr'+Math.random().toString(36).slice(2,7);
     const dots=P.map((p,i)=>{
       const ty=Math.max(11,p[1]-7);
       return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.6" fill="#c9b8ff"/>'
-        +'<text x="'+p[0].toFixed(1)+'" y="'+ty.toFixed(1)+'" fill="#e9ecf6" font-size="9" text-anchor="middle" font-family="SF Mono,monospace">#'+pts[i][1]+'</text>'
+        +'<text x="'+p[0].toFixed(1)+'" y="'+ty.toFixed(1)+'" fill="#6f6a95" font-weight="600" font-size="9" text-anchor="middle" font-family="SF Mono,monospace">#'+pts[i][1]+'</text>'
         +'<text x="'+p[0].toFixed(1)+'" y="'+(h-6)+'" fill="#8b93a8" font-size="8" text-anchor="middle">'+String(pts[i][0]||'').slice(5)+'</text>';
     }).join('');
     return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" style="width:100%;height:104px;display:block">'
       +'<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1">'
       +'<stop offset="0" stop-color="#8f7dff" stop-opacity=".30"/><stop offset="1" stop-color="#8f7dff" stop-opacity="0"/>'
       +'</linearGradient></defs>'
-      +'<path d="'+d+' L'+P[P.length-1][0].toFixed(1)+','+(h-14)+' L'+P[0][0].toFixed(1)+','+(h-14)+' Z" fill="url(#'+gid+')"/>'
-      +'<path d="'+d+'" fill="none" stroke="#a893ff" stroke-width="1.6"/>'+dots+'</svg>';
+      +(flat?'':'<path d="'+d+' L'+P[P.length-1][0].toFixed(1)+','+(h-14)+' L'+P[0][0].toFixed(1)+','+(h-14)+' Z" fill="url(#'+gid+')"/>')
+      +'<path d="'+d+'" fill="none" stroke="#a893ff" stroke-width="1.8"/>'+dots+'</svg>';
   }
 /* ---------- 曲目页 ---------- */
   function songView(title,artist){
@@ -1046,6 +1073,13 @@ function artistView(name){
   window.openArtist=_withLib(name=>{
     const mm=memberByName(name);
     if(mm && mm.id) return open(memberView(mm.id),`成员 · ${mm.id.split('@')[0]}`);
+    /* 有个独立资料但属于某团体的人（如 JENNIE / Jisoo）：同一个人也只留成员页 */
+    let bb=null; try{ bb=bioOf(name); }catch(e){}
+    if(bb&&bb.belong){
+      const bk=artistKey(bb.belong), nk=artistKey(name);
+      const cand=MEML.filter(m=>artistKey(m.group)===bk && [m.en,m.zh,m.cn,m.name].some(x=>x&&artistKey(x)===nk));
+      if(cand.length===1) return open(memberView(cand[0].id),`成员 · ${cand[0].id.split('@')[0]}`);
+    }
     return open(artistView(name),`艺人 · ${name}`);
   });
   window.__openSong=_withLib((t,a)=>open(songView(t,a),`单曲 · ${t}`));
