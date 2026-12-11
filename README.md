@@ -2,11 +2,11 @@
 
 打开 Pages 首页即为**今日 + 历史总览**：上方点日期，下方直接切换到那一天的完整看板。
 
-- 首页：`index.html`（今日 + 最近 10 天，点选切换）
+- 首页：`index.html`（今日 + 最近 21 天，点选切换）
 - 单日快照：`daily/YYYY-MM-DD.html`（单文件自包含，可单独下载）
 - 原始数据：独立仓库 [`kpop-daily-data`](https://github.com/zzl120111/kpop-daily-data) 的 `data/YYYY-MM-DD/`（八榜原始 JSON + 人工核验后的 news.json）
 - 数据调用：`https://raw.githubusercontent.com/zzl120111/kpop-daily-data/main/data/YYYY-MM-DD/melon.json` 或 jsDelivr 同路径
-- 日报保留：每日 23:10 自动构建，HTML 快照滚动保留最近 10 天
-- 数据保留：数据不随日报删除，可被多天日报反复调用；仅当总量超过 300 MB 时按「最久未被调用」淘汰，且至少保留最近 14 天
+- 日报保留：每日 23:10 自动构建，HTML 快照滚动保留最近 21 天
+- 数据保留：数据不随日报删除，可被多天日报反复调用；仅当总量超过 512 MB 时按「最久未被调用」淘汰，且至少保留最近 30 天
 
 当前归档 3 天：2026-12-08 ~ 2026-12-10
