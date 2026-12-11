@@ -634,7 +634,7 @@ function artistView(name){
       +ir('类型','团体成员')
       +ir('艺名',m.en?esc(m.en):'')
       +ir('中文名',m.zh?esc(m.zh):(x.zh?esc(x.zh):''))
-      +ir('本名',mi['本名']?esc(mi['本名']):((String(mi['职业']||'')+String(mbk.lead||'')+String(m.lead||'')).indexOf('虚拟')>=0?'虚拟偶像 · 无公开本名':'暂无可靠公开来源'))
+      +ir('本名',mi['本名']?esc(mi['本名']):esc(mi['本名备注']||((String(mi['职业']||'')+String(mbk.lead||'')+String(m.lead||'')).indexOf('虚拟')>=0?'虚拟偶像 · 无公开本名':'暂无可靠公开来源')))
       +ir('外文名',mi['外文名']?esc(mi['外文名']):'')
       +ir('生日',(mi['出生日期']||x.b)?esc(mi['出生日期']||x.b):'')
       +ir('国籍',(mi['国籍']||x.nat)?esc(mi['国籍']||x.nat):'')
