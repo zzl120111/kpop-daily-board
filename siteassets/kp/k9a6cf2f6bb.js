@@ -92,7 +92,8 @@
         .sort((x,y)=>y.s-x.s||x.x.rk-y.x.rk).slice(0,8).map(o=>o.x);
       news=NEWSIDX.map((n,gi)=>({n,gi,s:Math.max(FZ(n.t,q),FZ(n.k,q))})).filter(o=>o.s>0)
         .sort((x,y)=>y.s-x.s).slice(0,6);
-      const cnt=art.length+song.length+news.length;
+      const _dbAll=window.__dbFuzzy?window.__dbFuzzy(q,40):[];
+      const cnt=art.length+song.length+news.length+Math.max(0,_dbAll.length-art.length);
       const ce=sf.querySelector('#sCnt'); if(ce) ce.textContent=cnt+' 条结果';
       if(!art.length&&!song.length&&!news.length){ const ce0=sf.querySelector('#sCnt'); if(ce0) ce0.textContent='无结果';
       res.innerHTML='<div class="semp">没有匹配结果 · 试试艺人英文名、韩文名或少打几个字母</div>'; rows=[]; cur=-1; return; }
@@ -100,6 +101,11 @@
       let h='';
       if(art.length){ h+='<div class="sgrp">艺人</div>'+art.map(a=>
         `<div class="srow" data-artist="${esc(a.name)}"><span class="si">A</span><span class="st"><b>${hl(a.name,q)}</b><i>${a.charts.size} 个榜单 · ${a.songs} 首在榜</i></span><span class="sr">#${a.best}</span><span class="star ${followed.includes(a.key)?'on':''}" data-star="${esc(a.name)}">★</span></div>`).join(''); }
+      const _db=window.__dbFuzzy?window.__dbFuzzy(q,14):[];
+      const _ak=n=>{try{return artistKey(n)}catch(e){return String(n||'').toLowerCase()}};
+      const dbArt=_db.filter(x=>!art.some(a=>_ak(a.name)===_ak(x.name))).slice(0,6);
+      if(dbArt.length){ h+='<div class="sgrp">资料库</div>'+dbArt.map(x=>
+        `<div class="srow" data-artist="${esc(x.name)}"><span class="si">D</span><span class="st"><b>${hl(x.name,q)}</b><i>${esc([x.type,x.status,x.why].filter(Boolean).join(' · '))}</i></span><span class="sr">›</span></div>`).join(''); }
       if(song.length){ h+='<div class="sgrp">歌曲</div>'+song.map(x=>
         `<div class="srow" data-song2="${esc(x.t)}" data-sa="${esc(x.a)}"><span class="si">♪</span><span class="st"><b>${hl(x.t,q)}</b><i>${hl(x.a,q)}</i></span><span class="sr">#${x.rk}</span></div>`).join(''); }
       if(news.length){ h+='<div class="sgrp">新闻</div>'+news.map(o=>{const n=o.n;
