@@ -369,7 +369,10 @@ function artistView(name){
         +(f.src&&/^https?:/.test(f.src)?'<a class="fms" href="'+esc(f.src)+'" target="_blank" rel="noopener">来源</a>':'')+'</div>'
         +'<p class="fmwhy">'+esc((f.r?f.r+' · ':'')+(f.why||''))+'</p></div>').join('')
       +'<p class="fmnote">口径：仅收录官方公告或主流媒体可核实的变动，网传未证实者不入表；台账核对至 '+(MCHG_D.updated||'—')+'。</p></div>'):'';
-    const memNames=b&&b.members?String(b.members).split(/[、·,，\/]/).map(s=>s.trim()).filter(Boolean):(p&&p.mem?String(p.mem).split(/[、·,，\/]/).map(s=>s.trim()).filter(Boolean):[]);
+    const _memRaw=String((b&&b.members)||(p&&p.mem)||'');
+    const memNote=(_memRaw.match(/（[^）]*）/g)||[]).map(x=>x.replace(/^（|）$/g,'')).join('；');
+    const _memCore=_memRaw.replace(/（[^）]*）/g,'').replace(/^\s*·\s*|\s*·\s*$/g,'');
+    const memNames=_memCore?_memCore.split(/[、·,，\/]/).map(s=>s.trim()).filter(Boolean):[];
     const aNames=(memNames||[]).filter(n=>{const k=_clM(n);if(!k)return true;return !_fmKeys.some(fk=>fk&&k.indexOf(fk)>=0);});
     const isGroup=(p&&/团|组|乐队/.test(p.type||''))||mems.length>1||memNames.length>2;
     const kind=(p&&p.type)||(isGroup?'K-POP 团体':(b&&b.belong?'个人歌手':'K-POP 艺人'));
@@ -466,7 +469,8 @@ function artistView(name){
         +'<p class="wnote">点击艺名进入成员页；生日与担当以公开资料为准，未核实项以「—」标注。'+( _fm.length?'上表仅列现役阵容，已退团成员单列于下方并以「退团」标注，不计入现役人数。':'')+'</p>');
       }
     }else if(memNames.length>2){
-      add('mem','成员构成',(memChips(name)||('<div class="mlist">'+memNames.map(x=>'<span class="mchip">'+esc(x)+'</span>').join('')+'</div>')));
+      add('mem','成员构成',(memChips(name)||('<div class="mlist">'+memNames.map(x=>'<span class="mchip">'+esc(x)+'</span>').join('')+'</div>')
+        +(memNote?'<p class="wnote mnote">'+esc(memNote)+'</p>':'')));
     }
 
     if(mvs.length){
@@ -507,9 +511,8 @@ function artistView(name){
     if(mvs.length) rel.push('<button data-gomv="'+esc(name)+'">MV 排行榜 →</button>');
     if(S.matrix&&S.matrix.some(m=>artistKey(m.name)===AK)) rel.push('<button data-gofocus="'+esc(name)+'">单团聚焦位次线 →</button>');
     rel.push('<button data-goboard="'+esc(name)+'">在分榜里检索 →</button>');
-    add('rel','关联页面','<div class="wrel">'+rel.join('')+'</div>');
-
-    add('plat','外部平台与核对入口','<div class="lgs">'+lgRow(name)+'</div>'
+    add('rel','关联入口','<div class="wrel">'+rel.join('')+'</div>'
+      +'<div class="lgs" style="margin-top:10px">'+lgRow(name)+'</div>'
       +(p&&p.site?'<p class="wnote">官方站点：<a href="'+p.site+'" target="_blank" rel="noopener" style="color:#9fb6ff">'+esc(p.site.replace(/^https?:\/\//,''))+'</a></p>':''));
 
     return '<h1 class="wtitle">'+esc(prettyName(name))+(((b&&b.zh)||(bk&&bk.zh))?'<em>'+esc((b&&b.zh)||bk.zh)+'</em>':'')+'</h1>'
@@ -618,9 +621,8 @@ function artistView(name){
     if(others.length) rel.push('<button data-gomember="'+esc(m.group)+'">回团体成员表 →</button>');
     if(gmvs.length) rel.push('<button data-gomv="'+esc(m.group)+'">团体 MV 排行 →</button>');
     if(S.matrix&&S.matrix.some(mx=>artistKey(mx.name)===gk)) rel.push('<button data-gofocus="'+esc(m.group)+'">单团聚焦 →</button>');
-    add('rel','关联页面','<div class="wrel">'+rel.join('')+'</div>');
-
-    add('plat','外部平台','<div class="lgs">'+lgRow(prettyName(m.group)+' '+disp)+'</div>');
+    add('rel','关联入口','<div class="wrel">'+rel.join('')+'</div>'
+      +'<div class="lgs" style="margin-top:10px">'+lgRow(prettyName(m.group)+' '+disp)+'</div>');
 
     return '<h1 class="wtitle">'+esc(disp)+((m.zh||m.cn)&&m.en?'<em>'+esc(m.en)+'</em>':'')+'</h1>'
       +'<div class="wmeta">'+esc(gp&&gp.type?gp.type+' 成员':'团体成员')+' · '+esc(prettyName(m.group))+(x.pos?' · '+esc(x.pos):'')+'</div>'
