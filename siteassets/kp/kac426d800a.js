@@ -426,6 +426,33 @@ function buildFormer(src){const m={};((src&&src.items)||[]).forEach(it=>{
 });
   Object.keys(m).forEach(k=>m[k].sort((x,y)=>String(y.to).localeCompare(String(x.to))));
   return m;}
+/* ---------- 档案证据层：可信度 / 完整度 / 同名待核 ---------- */
+
+  function confOf(p){
+    if(!p) return null;
+    const src=String(p.src||'');
+    if(/人工核对|人工复核/.test(src)) return {lv:'高',tag:'人工核对',c:'ok'};
+    if(/melon\+naver|naver\+melon/.test(src)) return {lv:'较高',tag:'Melon·Naver',c:'ok'};
+    if(/melon|naver/.test(src)) return {lv:'中',tag:'单源采集',c:'mid'};
+    if(/待补全|待核/.test(src)) return {lv:'待核',tag:'简介派生',c:'low'};
+    if(/自动建档/.test(src)) return {lv:'低',tag:'榜单快照',c:'low'};
+    return {lv:'未标',tag:'来源未标',c:'low'};
+  }
+  function scoreOf(p,b){
+    const t=(p&&p.tl)||[], aw=(p&&p.aw)||[], al=(p&&p.al)||[], txt=String((b&&b.txt)||'');
+    const items=[['公司',!!(p&&p.co)],['出道',!!(p&&p.deb)],['风格',!!(p&&p.style)],['年表',t.length>=3],
+                 ['荣誉',aw.length>=2],['作品',al.length>=2],['简介',txt.length>=180],['阵容',!!(p&&p.mem)]];
+    const hit=items.filter(x=>x[1]).length;
+    return {pct:Math.round(hit/items.length*100),miss:items.filter(x=>!x[1]).map(x=>x[0])};
+  }
+  function evidenceBar(p,b){
+    const c=confOf(p); if(!c) return '';
+    const sc=scoreOf(p,b);
+    return '<div class="evbar"><span class="evc ev-'+c.c+'">'+c.tag+' · 可信度'+c.lv+'</span>'
+      +'<span class="evs">完整度 <b>'+sc.pct+'%</b><i class="evt"><u style="width:'+sc.pct+'%"></u></i></span>'
+      +(sc.miss.length?'<span class="evm">待补：'+esc(sc.miss.slice(0,4).join('·'))+'</span>':'')
+      +'</div>';
+  }
 function artistView(name){
     const _cn=CANON.get(_exk(name)); if(_cn) name=_cn;
     const _cr=creditsOf(name);
@@ -598,6 +625,8 @@ function artistView(name){
 
     return '<h1 class="wtitle">'+esc(prettyName(name))+(((b&&b.zh)||(bk&&bk.zh))?'<em>'+esc((b&&b.zh)||bk.zh)+'</em>':'')+'</h1>'
       +'<div class="wmeta">'+esc(kind)+(p&&p.co?' · '+esc(p.co):'')+(p&&p.deb?' · 出道 '+esc(p.deb):'')+'</div>'
+      +evidenceBar(p,b)
+      +((window.__AMBIG||{})[artistKey(name)]?'<p class="ambw">⚠ '+esc((window.__AMBIG||{})[artistKey(name)])+'</p>':'')
       +'<div class="wlead">'+esc(lead)+'</div>'
       +'<nav class="wtoc">'+TOC.join('')+'</nav>'
       +'<div class="wgrid"><div class="winfobox"><div class="ih">基本资料</div>'
@@ -1091,7 +1120,7 @@ function artistView(name){
     Object.assign(BK,db.bk||{}); Object.assign(NAVER,db.naver||{}); Object.assign(MEMBK,db.membk||{});
     window.__MEMBK=MEMBK;
     Object.assign(PROF,db.prof||{}); Object.assign(EX,db.ex||{}); Object.assign(MEMX,db.memx||{});
-    SONGS=(db.songs&&db.songs.s)||{}; SONGSMETA=(db.songs&&db.songs.meta)||{};
+    SONGS=(db.songs&&db.songs.s)||{}; SONGSMETA=(db.songs&&db.songs.meta)||{}; window.__AMBIG=db.ambig||{};
     SONGSI.clear();
     Object.keys(SONGS).forEach(k=>{ const _t=_skey((SONGS[k]||{}).t); if(!_t) return;
       if(!SONGSI.has(_t)) SONGSI.set(_t,[]); SONGSI.get(_t).push(k); });
