@@ -108,9 +108,19 @@
         `<div class="srow" data-artist="${esc(a.name)}"><span class="si">A</span><span class="st"><b>${hl(a.name,q)}</b><i>${a.charts.size} 个榜单 · ${a.songs} 首在榜</i></span><span class="sr">#${a.best}</span><span class="star ${followed.includes(a.key)?'on':''}" data-star="${esc(a.name)}">★</span></div>`).join(''); }
       const _db=window.__dbFuzzy?window.__dbFuzzy(q,14):[];
       const _ak=n=>{try{return artistKey(n)}catch(e){return String(n||'').toLowerCase()}};
-      const dbArt=_db.filter(x=>!art.some(a=>_ak(a.name)===_ak(x.name))).slice(0,6);
-      if(dbArt.length){ h+='<div class="sgrp">资料库</div>'+dbArt.map(x=>
-        `<div class="srow" data-artist="${esc(x.name)}"><span class="si">D</span><span class="st"><b>${hl(x.name,q)}</b><i>${esc([x.type,x.status,x.why].filter(Boolean).join(' · '))}</i></span><span class="sr">›</span></div>`).join(''); }
+      const _mbf=n=>{try{return memberByName(n)}catch(e){return null}};
+      const dbArt=[], _seenM=new Set();
+      art.forEach(a=>{const mm=_mbf(a.name); if(mm&&mm.id) _seenM.add(String(mm.id));});
+      _db.filter(x=>!(x.why==='简介'&&q.length<5)&&!art.some(a=>_ak(a.name)===_ak(x.name))).forEach(x=>{
+        let mm=x.mid?{id:x.mid,zh:x.name}:null;
+        if(!mm) mm=_mbf(x.name);
+        if(!mm&&x.type==='成员') mm=_mbf(String(x.why||'').replace(/^成员\s*/,''));
+        if(mm&&mm.id){ const k=String(mm.id); if(_seenM.has(k)) return; _seenM.add(k);
+          dbArt.push({name:mm.zh||mm.en||x.name,tag:'成员 · '+(x.status||'已并入成员页'),mid:k}); return; }
+        dbArt.push({name:x.name,tag:[x.type,x.status,x.why].filter(Boolean).join(' · ')});
+      });
+      if(dbArt.length){ h+='<div class="sgrp">资料库</div>'+dbArt.slice(0,6).map(x=>
+        `<div class="srow"${x.mid?' data-member="'+esc(x.mid)+'"':' data-artist="'+esc(x.name)+'"'}><span class="si">D</span><span class="st"><b>${hl(x.name,q)}</b><i>${esc(x.tag||'')}</i></span><span class="sr">›</span></div>`).join(''); }
       if(song.length){ h+='<div class="sgrp">歌曲</div>'+song.map(x=>
         `<div class="srow" data-song2="${esc(x.t)}" data-sa="${esc(x.a)}"><span class="si">♪</span><span class="st"><b>${hl(x.t,q)}</b><i>${hl(x.a,q)}</i></span><span class="sr">#${x.rk}</span></div>`).join(''); }
       if(news.length){ h+='<div class="sgrp">新闻</div>'+news.map(o=>{const n=o.n;
@@ -129,6 +139,7 @@
   function hide(){ sf.classList.remove('on'); document.documentElement.style.overflow=''; }
   function pick(r){
     if(!r) return;
+    if(r.dataset.member){ hide(); try{open(memberView(r.dataset.member));}catch(e){} return; }
     if(r.dataset.artist){ hide(); window.openArtist(r.dataset.artist); return; }
     if(r.dataset.song2){ hide(); window.__openSong(r.dataset.song2, r.dataset.sa); return; }
     if(r.dataset.news){ const n=NEWSIDX[+r.dataset.news]; hide();
