@@ -937,19 +937,23 @@ function artistView(name){
 
     const REC=songRec(title,artist);
     if(REC){
-      const npl=Object.keys(REC.p||{}).length;
-      const plRows=Object.keys(REC.p||{}).sort((a,b)=>(REC.p[a].pk||999)-(REC.p[b].pk||999)).map(pl=>{
-        const zh=(SONGSMETA.platsZh||[])[(SONGSMETA.plats||[]).indexOf(pl)]||pl;
-        const v=REC.p[pl]||{};
-        return '<div class="rc"><em>'+esc(zh)+'</em><b style="color:#c9b8ff">#'+(v.pk||'—')+'</b></div>';
-      }).join('');
+      const _lim=String(S.date||'9999'), DTS=(SONGSMETA.dates||[]), PLS=(SONGSMETA.plats||[]);
+      const hs=(REC.h||[]).filter(h=>String(DTS[h[0]]||'')<=_lim);
+      const pk={}, daySet=new Set();
+      hs.forEach(h=>{daySet.add(h[0]);const pl=PLS[h[1]];if(pl)pk[pl]=Math.min(pk[pl]==null?999:pk[pl],h[2]);});
+      const dA=daySet.size;
+      const bA=Object.keys(pk).length?Math.min.apply(null,Object.values(pk)):null;
+      const di=[...daySet];
+      const lo=di.length?DTS[Math.min.apply(null,di)]:'', hi=di.length?DTS[Math.max.apply(null,di)]:'';
+      const plKeys=Object.keys(pk).sort((x,y)=>pk[x]-pk[y]);
+      const plRows=plKeys.map(pl=>'<div class="rc"><em>'+esc(_plzh(pl))+'</em><b style="color:#c9b8ff">#'+pk[pl]+'</b></div>').join('');
       add('arch','曲目档案（历史在榜）',
-        '<div class="dstats"><div>在榜天数<b>'+(REC.d||0)+'</b></div><div>最高位次<b>#'+(REC.b||'—')+'</b></div>'
-        +'<div>覆盖平台<b>'+npl+'</b></div><div>在榜区间<b>'+((REC.f||'').slice(5))+' → '+((REC.l||'').slice(5))+'</b></div></div>'
-        +('<div style="margin:12px 0 2px"><div style="font-size:11px;color:#8b93a8;letter-spacing:.04em">单平台每日位次（切换平台查看，不跨平台混合）</div>'
-          +tBlock('s'+String(REC.t).replace(/[^0-9a-zA-Z\uac00-\ud7a3]/g,'').slice(0,8)+'x'+String(REC.ar&&REC.ar[0]||'').replace(/[^0-9a-zA-Z\uac00-\ud7a3]/g,'').slice(0,4),Object.keys(REC.p||{}),pl=>songPts(REC,pl),'melon')+'</div>')
+        '<div class="dstats"><div>在榜天数<b>'+dA+'</b></div><div>最高位次<b>'+(bA?'#'+bA:'—')+'</b></div>'
+        +'<div>覆盖平台<b>'+plKeys.length+'</b></div><div>在榜区间<b>'+String(lo).slice(5)+' → '+String(hi).slice(5)+'</b></div></div>'
+        +'<div style="margin:12px 0 2px"><div style="font-size:11px;color:#8b93a8;letter-spacing:.04em">单平台每日位次（切换平台查看，不跨平台混合）</div>'
+        +tBlock('s'+String(REC.t).replace(/[^0-9a-zA-Z\uac00-\ud7a3]/g,'').slice(0,8)+'x'+String(REC.ar&&REC.ar[0]||'').replace(/[^0-9a-zA-Z\uac00-\ud7a3]/g,'').slice(0,4),plKeys,pl=>songPts(REC,pl),'melon')+'</div>'
         +'<div class="rgrid">'+plRows+'</div>'
-        +'<p class="wnote">曲目档案按曲名与主署名归并，数据来自 '+((SONGSMETA.dates||[]).length||0)+' 个快照日的七榜采集；同一平台同日多条只取最好名次，不跨平台混合。</p>');
+        +'<p class="wnote">曲目档案按曲名与主署名归并，仅取不晚于本页快照日（'+_lim+'）的 '+dA+' 天；同一平台同日多条只取最好名次，不跨平台混合。</p>');
     }
 
     if(rows.length){
