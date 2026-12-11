@@ -381,7 +381,7 @@
 
   /* ===== 7.1 · 问题上报：真实通道 + 断点重提 ===== */
   const repEl=lib.querySelector('#repp'), repBody=lib.querySelector('#repBody');
-  window.__REPLSNAP={"items": {"ymZCwVOCanNO": {"id": "ymZCwVOCanNO", "kind": "其他", "target": "", "note": "", "ver": "", "ts": "", "status": "已解决", "reply": "空包测试消息", "at": "2026-12-11 15:03:22", "by": "维护台"}, "rmxify6ikmn4h": {"id": "rmxify6ikmn4h", "kind": "名字 / 译名有误", "target": "验证通道 · NMIXX", "note": "自动测试：确认上报可入库", "ver": "", "ts": "2026-12-11 11:43:27", "status": "已解决", "reply": "通道连通性自测，确认上报可入库", "at": "2026-12-11 15:03:22", "by": "维护台"}, "rmxigfcskz3rx": {"id": "rmxigfcskz3rx", "kind": "数据缺失", "target": "A2OLITE", "note": "成员详细页", "ver": "", "ts": "2026-12-11 11:56:48", "status": "已解决", "reply": "成员索引已并入百科成员名单，A2O LITE 9 名成员均可打开成员页", "at": "2026-12-11 15:03:22", "by": "维护台"}, "rmximv3odr1g8": {"id": "rmximv3odr1g8", "kind": "其他", "target": "测试增删改查数据库内容（先增加并查询，试修改试查询，后删除，再查询）", "note": "", "ver": "V 26.12.11(84)", "ts": "2026-12-11 14:57:01", "status": "已解决", "reply": "维护台增删查改自测，功能正常", "at": "2026-12-11 15:03:22", "by": "维护台"}, "rmxiz594zwjt3": {"id": "rmxiz594zwjt3", "kind": "其他", "target": "你是谁", "note": "", "ver": "V 11.11.7(156)", "ts": "2026-12-11 20:40:50", "status": "无充分数据", "reply": "", "at": "2026-12-11 20:46:03", "by": "维护台"}}, "updated": "2026-12-11 20:46:03"};
+  window.__REPLSNAP={"items": {"ymZCwVOCanNO": {"id": "ymZCwVOCanNO", "kind": "其他", "target": "", "note": "", "ver": "", "ts": "", "status": "已解决", "reply": "空包测试消息", "at": "2026-12-11 15:03:22", "by": "维护台"}, "rmxify6ikmn4h": {"id": "rmxify6ikmn4h", "kind": "名字 / 译名有误", "target": "验证通道 · NMIXX", "note": "自动测试：确认上报可入库", "ver": "", "ts": "2026-12-11 11:43:27", "status": "已解决", "reply": "通道连通性自测，确认上报可入库", "at": "2026-12-11 15:03:22", "by": "维护台"}, "rmxigfcskz3rx": {"id": "rmxigfcskz3rx", "kind": "数据缺失", "target": "A2OLITE", "note": "成员详细页", "ver": "", "ts": "2026-12-11 11:56:48", "status": "已解决", "reply": "成员索引已并入百科成员名单，A2O LITE 9 名成员均可打开成员页", "at": "2026-12-11 15:03:22", "by": "维护台"}, "rmximv3odr1g8": {"id": "rmximv3odr1g8", "kind": "其他", "target": "测试增删改查数据库内容（先增加并查询，试修改试查询，后删除，再查询）", "note": "", "ver": "V 26.12.11(84)", "ts": "2026-12-11 14:57:01", "status": "已解决", "reply": "维护台增删查改自测，功能正常", "at": "2026-12-11 15:03:22", "by": "维护台"}, "rmxiz594zwjt3": {"id": "rmxiz594zwjt3", "kind": "其他", "target": "你是谁", "note": "", "ver": "V 11.11.7(156)", "ts": "2026-12-11 20:40:50", "status": "无充分数据", "reply": "", "at": "2026-12-11 20:46:03", "by": "维护台"}, "rmxizl7d1wicn": {"id": "rmxizl7d1wicn", "kind": "数据缺失", "target": "TUIDE", "note": "HYBE旗下新女团", "ver": "V 12.3.1(173)", "ts": "2026-12-11 20:53:14", "status": "已解决", "reply": "已补档案：TUIDE 为 HYBE 旗下 ABD 首个女团（7 人），2026-08-24 迷你一辑《TUNE & PLAY》出道，含公司/出道/成员页/荣誉/作品年表", "at": "2026-12-11 20:55:45", "by": "维护台"}}, "updated": "2026-12-11 20:55:45"};
   const REP_KEY='kpulse.reports.v1';
   const RP_EP=(window.KP_REPORT===undefined||window.KP_REPORT==='')
     ? 'https://ntfy.sh/kpulse-7f3a9c2d5e6b8f10' : window.KP_REPORT;
@@ -469,8 +469,7 @@
     const _isUp=String(kind).indexOf('申请收录')>=0;
     if(!target){ alert('请填写要收录的艺人 / 团体名称。'); return; }
     if(_isUp&&note.replace(/\s/g,'').length<12){
-      alert('收录申请需要说明，用来区分同名：\n请至少写清所属公司、出道年份、代表作品或来源链接中的两项。');
-      return;
+      if(!confirm('说明偏短，可能不足以区分同名艺人。\n建议补上公司、出道年份、代表作品或来源链接中的两项。\n仍要按现在的内容提交吗？')) return;
     }
     if(!target&&!note){ alert('至少写一句说明。'); return; }
     const rec={id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
