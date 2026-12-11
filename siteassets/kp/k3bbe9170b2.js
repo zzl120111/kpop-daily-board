@@ -119,9 +119,10 @@ let MEMBK={};
     const byName=MEMBKN.get(String(m.zh||m.en||'').toLowerCase());
     return (byName&&byName!=='*')?byName:null; };
   const PROFM=new Map();
-  Object.keys(PROF).forEach(k=>{ const v=PROF[k]; if(v&&Object.keys(v).length) PROFM.set(_exk(k),v); });
+  Object.keys(PROF).forEach(k=>{ const v=PROF[k]; if(v&&Object.keys(v).length){ const e=_exk(k); PROFM.set(e,v); const ns=e.replace(/\s+/g,''); if(ns!==e) PROFM.set(ns,v); } });
   const profOf=n=>{
-    const p=PROFM.get(_exk(n)), k=bkOf(n);
+    const _pf=x=>PROFM.get(_exk(x))||PROFM.get(_exk(x).replace(/\s+/g,''));
+    const p=_pf(n), k=bkOf(n);
     if(!k) return p;
     if(!p) return {type:k.type||'',co:k.co||'',deb:k.deb||'',debT:k.debT||'',fan:k.fan||'',aka:k.aka?[k.aka]:[],lead:k.lead||'',site:k.site||''};
     const mk=(a,b)=>{a=String(a||'').trim();b=String(b||'').trim();if(!a)return b;if(!b)return a;return b.length>a.length?b:a;};
@@ -931,7 +932,7 @@ function artistView(name){
       if(v.name){MEMBKM.set((v.name+'@'+v.g).toLowerCase(),v);
         try{MEMBKM.set((v.name+'@'+artistKey(v.g)).toLowerCase(),v);}catch(e){}}
       if(v.name){const nk=String(v.name).toLowerCase();MEMBKN.set(nk,MEMBKN.has(nk)?'*':v);}});
-    PROFM.clear(); Object.keys(PROF).forEach(k=>{ const v=PROF[k]; if(v&&Object.keys(v).length) PROFM.set(_exk(k),v); });
+    PROFM.clear(); Object.keys(PROF).forEach(k=>{ const v=PROF[k]; if(v&&Object.keys(v).length){ const e=_exk(k); PROFM.set(e,v); const ns=e.replace(/\s+/g,''); if(ns!==e) PROFM.set(ns,v); } });
     MEML.length=0; MEMM.clear();
     const _addMem=(members,gname)=>{
       if(!members) return;
