@@ -597,11 +597,13 @@ function artistView(name){
 
     if(p&&p.up){
       const _ups=Array.isArray(p.userrep)?p.userrep:[{note:p.note||'',ts:p.upt||''}];
-      add('userrep','上报收录','<div class="urep"><div class="urh"><span class="ubadge">用户上报 · 待核实</span>'
-        +'<em>不在榜单内也可收录，说明用于区分同名艺人</em></div>'
+      const _pend=(p.type==='待核实');
+      add('userrep','上报收录','<div class="urep"><div class="urh"><span class="ubadge">'
+        +(_pend?'用户上报 · 待核实':'用户上报 · 已并入档案')+'</span>'
+        +'<em>'+(_pend?'不在榜单内也可收录，说明用于区分同名艺人':'读者上报的说明已并入本页，用于区分同名')+'</em></div>'
         +_ups.slice(-4).map(u=>'<div class="uri"'+(u.quarantine?' data-q="1"':'')+'>'+(u.quarantine?'<span class="uq">已隔离 · 含指令性片段</span>':'')+'<p>'+esc(u.note||'（未填写说明）')+'</p>'
           +'<div class="k">'+[u.ts?'上报于 '+esc(u.ts):'',u.rid?'编号 '+esc(u.rid):''].filter(Boolean).join(' · ')+'</div></div>').join('')
-        +'<p class="wnote">本条为读者上报补录，尚未与官方资料核对；若与已收录艺人同名，页面已按上报说明区分，核对后会补全公司、出道年与作品。</p></div>');
+        +'<p class="wnote">'+(_pend?'本条为读者上报补录，尚未与官方资料核对；核对后会补全公司、出道年与作品。':'上报说明仅用于区分同名，档案内容取自榜单与官方资料。')+'</p></div>');
     }
     add('stat','今日榜单成绩',
       '<div class="dstats"><div>在榜曲目<b>'+arr.length+'</b></div><div>最好名次<b>'+(best?'#'+best:'—')+'</b></div>'
@@ -666,9 +668,10 @@ function artistView(name){
     if(mems.length){
       const _cl=_clM;
       const nmAct=aMems.length||aNames.length;
+      const _ended=/(解散|已结束|活动结束|限定)/.test(String((p&&(p.type||''))+((p&&p.debT)||'')));
       const hasDet=mems.some(m=>{const x=memxOf(m);return x&&(x.b||x.pos||x.nat||x.zh);});
       if(!hasDet){
-        add('mem','成员（现役 '+nmAct+' 人'+( _fm.length?' · 退团 '+_fm.length+' 人':'')+'）',memChips(name)
+        add('mem','成员（'+(_ended?'曾 '+nmAct+' 人':'现役 '+nmAct+' 人')+( _fm.length?' · 退团 '+_fm.length+' 人':'')+'）',memChips(name)
           +fmHTML
           +'<p class="wnote">该团体成员的生平与队内担当暂未取得可靠公开来源，仅列出署名；点击名字可进入成员页查看团体成绩与同团跳转。</p>');
       }else{
@@ -684,7 +687,7 @@ function artistView(name){
       const extra=aNames.filter(n=>{const k=_cl(n);if(!k)return false;
         if(_fmKeys.some(fk=>fk&&k.indexOf(fk)>=0)) return false;
         return !aMems.some(m=>_cands(m).some(c=>k===c||k.indexOf(c)>=0));});
-      add('mem','成员（现役 '+nmAct+' 人'+( _fm.length?' · 退团 '+_fm.length+' 人':'')+'）','<div class="twrap"><table class="wtab mtab"><thead><tr><th>艺名</th><th>中文名</th><th>生日</th><th>队内担当</th><th>国籍</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+      add('mem','成员（'+(_ended?'曾 '+nmAct+' 人':'现役 '+nmAct+' 人')+( _fm.length?' · 退团 '+_fm.length+' 人':'')+'）','<div class="twrap"><table class="wtab mtab"><thead><tr><th>艺名</th><th>中文名</th><th>生日</th><th>队内担当</th><th>国籍</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
         +(extra.length?'<p class="wnote">团体条目另列 '+extra.length+' 位成员（暂无独立简介）：'+extra.map(esc).join('、')+'</p>':'')
         +fmHTML
         +'<p class="wnote">点击艺名进入成员页；生日与担当以公开资料为准，未核实项以「—」标注。'+( _fm.length?'上表仅列现役阵容，已退团成员单列于下方并以「退团」标注，不计入现役人数。':'')+'</p>');
@@ -1223,7 +1226,7 @@ function artistView(name){
     window.__MEMBK=MEMBK;
     Object.assign(PROF,db.prof||{}); Object.assign(EX,db.ex||{}); Object.assign(MEMX,db.memx||{});
     try{ window.__memSync&&window.__memSync(db.prof); }catch(e){}
-    SONGS=(db.songs&&db.songs.s)||{}; SONGSMETA=(db.songs&&db.songs.meta)||{}; window.__AMBIG=db.ambig||{};
+    SONGS=(db.songs&&db.songs.s)||{}; SONGSMETA=(db.songs&&db.songs.meta)||{}; window.__AMBIG=db.ambig||{}; window.__ALIAS=db.alias||{};
     SONGSI.clear();
     Object.keys(SONGS).forEach(k=>{ const _t=_skey((SONGS[k]||{}).t); if(!_t) return;
       if(!SONGSI.has(_t)) SONGSI.set(_t,[]); SONGSI.get(_t).push(k); });
