@@ -2,7 +2,7 @@
 /* ================= 2.0 · 全局搜索 / 我的关注 / 今日时间轴 ================= */
 (function(){
   const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const NEWSIDX = [{"t": "ILLIT《체포하겠어》活动收官后拿下音放 7 冠王，全球榜同步长跑", "k": "榜单", "tm": "12-10 09:45 KST", "tag": "一位"}, {"t": "Melon 12-10 实时：ILLIT 稳居 1 位，RESCENE 四曲同时前十", "k": "榜单", "tm": "12-10 22:00 KST", "tag": "榜单"}, {"t": "ILLIT 追加日本年末舞台：12-28 登 NTV《今年最常听的歌 年度音乐大赏 2026》", "k": "预告", "tm": "12-10 22:30 KST", "tag": "预告"}, {"t": "Billboard「2026 百大歌曲」出炉：BTS《Swim》第 40，K-POP 最高", "k": "榜单", "tm": "12-10 14:55 KST", "tag": "榜单"}, {"t": "Circle 11 月月榜：BESTie 十三年前旧曲登顶全球 K-POP 榜", "k": "榜单", "tm": "12-10 15:08 KST", "tag": "榜单"}, {"t": "Circle 第 49 周：머무르七冠，BESTie 全球 K-POP 榜三连冠", "k": "榜单", "tm": "12-10 08:38 KST", "tag": "榜单"}, {"t": "ILLIT《BREAK EVEN》连续 5 周留在 Billboard 200，创今年女团最长", "k": "纪录", "tm": "12-10 09:27 WIB", "tag": "纪录"}, {"t": "SEVENTEEN 珉奎服替代役期间突袭发单曲《Helelleh》", "k": "回归", "tm": "12-10 今日 18:00 KST", "tag": "回归"}, {"t": "姜丹尼尔生日当天突袭发行新专《NEW TAKE》", "k": "回归", "tm": "12-10 今日 18:00 KST", "tag": "回归"}, {"t": "ICHILLIN' 发先行曲《Mirror (Dear.Willing)》，明年 1 月完整体回归", "k": "回归", "tm": "12-10 14:15 KST", "tag": "回归"}, {"t": "LIGHTSUM 首支圣诞曲《Merry Kiss (KR ver.)》今日发行", "k": "回归", "tm": "12-10 08:10 KST", "tag": "回归"}, {"t": "张允正自写自谱新曲《고비고비》，今日 12 时上线", "k": "发歌", "tm": "12-10 16:38 KST", "tag": "发歌"}, {"t": "TWS 日本单曲《SODA SODA》获日本唱片协会双白金", "k": "纪录", "tm": "12-10 今日", "tag": "纪录"}, {"t": "Chuu（前 LOONA）圣诞单曲《Christmas Tree》8 日已发行", "k": "发歌", "tm": "12-10 报道", "tag": "发歌"}, {"t": "双人组合「여동생」12 日发新曲《Because You're My Love》", "k": "预告", "tm": "12-10 10:12 KST", "tag": "预告"}, {"t": "BTS 凭《ARIRANG》巡演登 Billboard 年度 Top Tour 第 1，票房 5.863 亿美元创纪录", "k": "榜单", "tm": "12-10 08:33 KST", "tag": "年度榜"}, {"t": "TWICE 列 Billboard 年度 Top Tours 第 11，为榜上唯一 K-pop 女团", "k": "榜单", "tm": "12-10 KST", "tag": "年度榜"}, {"t": "TXT《PERFECT STORM》连续 2 周进入 Billboard 200 前 20（本周第 19）", "k": "榜单", "tm": "12-10 KST", "tag": "榜单"}, {"t": "CORTIS《GREENGREEN》Billboard 200 急升 117 位至第 70，累计第 21 周", "k": "榜单", "tm": "12-10 KST", "tag": "榜单"}, {"t": "ENHYPEN《THE SIN : BLISS》重新进榜 Billboard 200 第 172，累计 9 周", "k": "榜单", "tm": "12-10 KST", "tag": "榜单"}, {"t": "NMIXX 日本出道精选《N=MIXX》已发行，东京／大阪 12-19、12-20 办发行活动", "k": "发行", "tm": "12-10 KST", "tag": "发行"}, {"t": "南奎丽冬日单曲《첫눈이 뭐길래》已在 12-09 18:00 上线", "k": "发歌", "tm": "12-10 KST", "tag": "发歌"}];
+  const NEWSIDX = [];
   const KEY='kpulse.follow';
   const readF=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}};
   const writeF=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
@@ -167,11 +167,33 @@
     const list=tlFilter==='全部'?all:all.filter(n=>String(n.k||n.tag||'其他').trim()===tlFilter);
     el.innerHTML='<div class="tlf">'+kinds.map(k=>`<span class="tfc${k===tlFilter?' on':''}" data-k="${esc(k)}">${esc(k)}<b>${k==='全部'?all.length:all.filter(n=>String(n.k||n.tag||'其他').trim()===k).length}</b></span>`).join('')+'</div>'
       +'<div class="tlwrap">'+list.map(n=>
-      `<div class="tli"><div class="tt">${esc(tfmt(n.tm))}</div><div class="tn"><span class="tk">${esc(n.k||n.tag)}</span>${esc(n.t)}</div></div>`).join('')+'</div>';
+      `<div class="tli" role="button" tabindex="0" data-nid="${n.i==null?'':n.i}"${n.a?' data-artist="'+esc(n.a)+'"':''}><div class="tt">${esc(tfmt(n.tm))}</div><div class="tn"><span class="tk">${esc(n.k||n.tag)}</span>${esc(n.t)}<span class="tj" aria-hidden="true">${n.a?'艺人页 →':'原文 →'}</span></div></div>`).join('')+'</div>';
   }
   document.addEventListener('click',e=>{
     const c=e.target.closest&&e.target.closest('.tfc'); if(!c) return;
     tlFilter=c.dataset.k||'全部'; renderTL();
+  });
+  function tlGo(el){
+    if(!el) return;
+    const an=el.dataset.artist;
+    if(an&&window.openArtist){ window.openArtist(an); return; }
+    const nid=el.dataset.nid;
+    const art=nid?document.querySelector('#news .news[data-nid="'+nid+'"]'):null;
+    if(!art) return;
+    window.scrollTo({top:art.getBoundingClientRect().top+window.scrollY-88,behavior:'smooth'});
+    art.classList.add('tlhit');
+    setTimeout(()=>art.classList.remove('tlhit'),2200);
+    const h=art.querySelector('.nhead');
+    if(h&&!art.classList.contains('open')&&!h.getAttribute('aria-expanded').includes('true')) h.click();
+  }
+  document.addEventListener('click',e=>{
+    const t=e.target.closest&&e.target.closest('.tli'); if(!t) return;
+    tlGo(t);
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'&&e.key!==' ') return;
+    const t=e.target.closest&&e.target.closest('.tli'); if(!t) return;
+    e.preventDefault(); tlGo(t);
   });
 
   function init(){ renderMine(); renderTL(); }
