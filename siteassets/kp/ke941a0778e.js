@@ -16,8 +16,8 @@
   };
   const ORDER=['melon','genie','bugs','flo','vibe','spotify_kr','apple_kr','youtube','baike','wiki'];
   const pane=document.createElement('aside');pane.className='dpane';pane.id='dpane';
-  pane.innerHTML='<div class="dhead"><button id="dpBack" style="display:none">←</button>'+
-    '<div class="dt" id="dpCrumb">详情</div><button id="dpFav" type="button" title="关注此艺人" aria-pressed="false"><span class="sv">☆</span><em>关注</em></button><button id="dpClose">✕</button></div><div class="dbody" id="dpBody"></div>';
+  pane.innerHTML='<div class="dhead"><button id="dpBack" type="button" aria-label="返回" style="display:none">←</button>'+
+    '<div class="dt" id="dpCrumb">详情</div><button id="dpFav" type="button" title="关注此艺人" aria-pressed="false"><span class="sv">☆</span><em>关注</em></button><button id="dpClose" type="button" aria-label="关闭" title="关闭"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.9 2.9l6.2 6.2M9.1 2.9L2.9 9.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div><div class="dbody" id="dpBody"></div>';
   document.body.appendChild(pane);
   const mask=document.createElement('div');mask.className='dmask';document.body.appendChild(mask);
   const BODY=pane.querySelector('#dpBody'),CR=pane.querySelector('#dpCrumb'),BACK=pane.querySelector('#dpBack');
