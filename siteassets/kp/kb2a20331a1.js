@@ -39,6 +39,11 @@
       </div>`;
     }).join('');
   }
+  window.__followAPI={
+    list:()=>readF(),
+    has:n=>readF().some(x=>artistKey(x)===artistKey(n)),
+    toggle:n=>{const r=toggleFollow(n); window.__syncFav&&window.__syncFav(); return r;}
+  };
   function toggleFollow(name){
     const list=readF(), k=artistKey(name);
     const i=list.findIndex(x=>artistKey(x)===k);
