@@ -857,9 +857,16 @@ function artistView(name){
     if(window.__LIBV) return Promise.resolve(true);
     if(window.__LIBP) return window.__LIBP;
     window.__LIBP=(async()=>{
-      const o=await window.KPData.loadArtDB();
-      window.__setLib(o.data);
-      return true;
+      let last=null;
+      for(let i=0;i<3;i++){
+        try{
+          const o=await window.KPData.loadArtDB();
+          if(!o||!o.data) throw new Error('资料库包为空');
+          window.__setLib(o.data); window.__LIBERR=null; return true;
+        }catch(e){ last=e; if(i<2) await new Promise(r=>setTimeout(r,900*(i+1))); }
+      }
+      window.__LIBERR=String((last&&last.message)||last||'加载失败');
+      throw last||new Error('资料库加载失败');
     })();
     window.__LIBP.catch(()=>{window.__LIBP=null;});
     return window.__LIBP;

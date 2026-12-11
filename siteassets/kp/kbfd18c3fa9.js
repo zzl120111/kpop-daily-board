@@ -105,7 +105,9 @@
       if(ty!=='全部') a=a.filter(x=>String(x.type).includes(ty));
       if(kw) a=a.filter(x=>_hit(x,kw));
       a.sort((x,y)=>String(x.name).localeCompare(String(y.name),'zh'));
-      cnt.textContent=`${groups().length} 组 · 当前 ${a.length}`;
+      cnt.innerHTML=(!groups().length&&window.__LIBERR)
+        ? '资料库未就绪 · <span class="clink" id="libRetry">重试</span>'
+        : `${groups().length} 组 · 当前 ${a.length}`;
       grid.innerHTML=a.length?a.map(x=>{
         const mc=memOfGroup(x).length;
         const isLocal=!!OV.g[x.key];
@@ -131,6 +133,12 @@
     }
   }
 
+  lib.addEventListener('click',async e=>{
+    if(!e.target.closest||!e.target.closest('#libRetry')) return;
+    const t=e.target.closest('#libRetry'); t.textContent='加载中…';
+    try{ window.__LIBP=null; await window.__ensureLib(); }catch(err){}
+    paint();
+  });
   /* 编辑器 */
   const ed=lib.querySelector('#libEdit'), edBody=lib.querySelector('#leBody'), edTitle=lib.querySelector('#leTitle');
   let editing=null;

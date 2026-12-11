@@ -29,36 +29,52 @@ window.KPData=(function(){
     }
     return JSON.parse(new TextDecoder().decode(pt));
   }
+  /* 统一请求：超时中止 + 有限重试 + 镜像轮换 */
+  async function _get(url,bin,ms,tries){
+    ms=ms||12000; tries=tries||2;
+    let err=null;
+    for(let i=0;i<tries;i++){
+      let t=0;
+      try{
+        const ac=typeof AbortController!=='undefined'?new AbortController():null;
+        if(ac) t=setTimeout(()=>{try{ac.abort()}catch(e){}},ms);
+        const r=await fetch(url,{cache:'no-store',signal:ac?ac.signal:undefined});
+        if(t) clearTimeout(t);
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        return bin?new Uint8Array(await r.arrayBuffer()):await r.json();
+      }catch(e){ if(t) clearTimeout(t); err=e; if(i<tries-1) await new Promise(r=>setTimeout(r,300*(i+1))); }
+    }
+    throw err||new Error('请求失败');
+  }
   async function manifest(){
     if(MAN) return MAN;
     for(const b of BASES){
-      try{const r=await fetch(b+'/index.json',{cache:'no-store'});
-        if(r.ok){MAN=await r.json();MAN._base=b;return MAN;}}catch(e){}
+      try{ MAN=await _get(b+'/index.json?t='+Date.now(),false,9000,2); MAN._base=b; return MAN; }catch(e){}
     }
     throw new Error('清单不可达');
   }
+  const _DC={};
   async function load(date){
-    await manifest();
+    if(_DC[date]) return _DC[date];
+    const m=await manifest();
     let buf=null,err=null;
-    for(const b of BASES){
-      try{const r=await fetch(b+'/data/'+date+'.enc',{cache:'no-store'});
-        if(!r.ok) throw new Error('HTTP '+r.status); buf=new Uint8Array(await r.arrayBuffer()); break;}catch(e){err=e;}
+    for(const b of [m._base].concat(BASES).filter(Boolean)){
+      try{ buf=await _get(b+'/data/'+date+'.enc',true,14000,2); break; }catch(e){err=e;}
     }
     if(!buf) throw err||new Error('数据不可达');
-    return _open(buf,date);
+    const d=await _open(buf,date);
+    _DC[date]=d; return d;
   }
   async function loadArtDB(){
     let man=null,base=null;
     for(const b of BASES){
-      try{const r=await fetch(b+'/db/index.json?t='+Date.now(),{cache:'no-store'});
-        if(r.ok){man=await r.json();base=b;break;}}catch(e){}
+      try{ man=await _get(b+'/db/index.json?t='+Date.now(),false,9000,2); base=b; break; }catch(e){}
     }
     if(!man) throw new Error('资料库清单不可达');
-    const name=man.latest, url=base+'/db/'+name;
+    const name=man.latest;
     let buf=null;
-    for(const b of [base].concat(BASES)){
-      try{const r=await fetch(b+'/db/'+name,{cache:'no-store'});
-        if(!r.ok) throw new Error('HTTP '+r.status); buf=new Uint8Array(await r.arrayBuffer()); break;}catch(e){}
+    for(const b of [base].concat(BASES).filter(Boolean)){
+      try{ buf=await _get(b+'/db/'+name+'?t='+Date.now(),true,18000,2); break; }catch(e){}
     }
     if(!buf) throw new Error('资料库不可达');
     const aad=name.replace(/\.enc$/,'');
@@ -68,14 +84,12 @@ window.KPData=(function(){
   async function loadReports(){
     let man=null,base=null;
     for(const b of BASES){
-      try{const r=await fetch(b+'/db/index.json',{cache:'no-store'});
-        if(r.ok){man=await r.json();base=b;break;}}catch(e){}
+      try{ man=await _get(b+'/db/index.json?t='+Date.now(),false,9000,2); base=b; break; }catch(e){}
     }
     if(!man||!man.reports) return {items:{}};
     let buf=null;
-    for(const b of [base].concat(BASES)){
-      try{const r=await fetch(b+'/db/'+man.reports+'?t='+Date.now(),{cache:'no-store'});
-        if(r.ok){buf=new Uint8Array(await r.arrayBuffer());break;}}catch(e){}
+    for(const b of [base].concat(BASES).filter(Boolean)){
+      try{ buf=await _get(b+'/db/'+man.reports+'?t='+Date.now(),true,12000,2); break; }catch(e){}
     }
     if(!buf) return {items:{}};
     return await _open(buf, man.reports.replace(/\.enc$/,''));
