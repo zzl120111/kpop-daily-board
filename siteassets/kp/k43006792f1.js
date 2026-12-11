@@ -272,6 +272,8 @@ let MEMBK={};
       '<span class="mchip" data-member="'+esc(m.id)+'">'+esc(m.cn||m.zh||m.en)+((m.zh||m.cn)&&m.en?'<s>'+esc(m.en)+'</s>':'')+'</span>').join('')+'</div>';
   }
   function prettyName(n){
+    const _raw=String(n==null?'':n).trim();
+    if(/^[a-z]/.test(_raw)) return _raw;
     const _k=_aliasKey(n), _c=ALIAS[_k]||ALIASREV.get(_k); if(_c) return _c;
     const vs=nameVariants(n).filter(v=>/[A-Za-z]/.test(v)&&/[A-Z]/.test(v));
     if(!vs.length) return n;
