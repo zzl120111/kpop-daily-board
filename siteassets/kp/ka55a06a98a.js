@@ -23,7 +23,7 @@
     if(ALIAS[_aliasKey(a)]) return ALIAS[_aliasKey(a)];
     Object.keys(ALIAS).forEach(k=>{ if(s.indexOf(k)>=0) s=s.split(k).join(ALIAS[k]); });
     return s.replace(/\s+,/g,',').trim();};
-const S = {"date": "2026-10-10", "built": "2026-12-11 16:41", "matrix": [], "tabs": [{"id": "melon", "name": "Melon", "sub": "TOP100 日榜", "color": "#00cd3c", "rows": []}, {"id": "genie", "name": "Genie", "sub": "实时榜", "color": "#2d6cff", "rows": []}, {"id": "bugs", "name": "Bugs", "sub": "实时榜", "color": "#ff5a1f", "rows": []}, {"id": "flo", "name": "FLO", "sub": "实时榜", "color": "#5b3fd6", "rows": []}, {"id": "vibe", "name": "VIBE", "sub": "实时榜", "color": "#ff2d55", "rows": []}, {"id": "spotify_kr", "name": "Spotify KR", "sub": "每日榜", "color": "#1db954", "rows": []}, {"id": "apple_kr", "name": "Apple Music KR", "sub": "Top100", "color": "#fa2d48", "rows": []}], "circle": [], "circleGl": [], "glMax": 1, "yt": [], "status": [], "ones": {}, "ytDays": [], "ytTotal": [], "ytLines": [], "ytBars": [], "ytDonut": [], "ytKpi": {"total": 0, "avg": 0, "peak": 0, "peakDay": "", "days": 0}, "spBars": [], "trend": {"dates": [], "series": []}, "prevDate": "", "chg": {"boards": [], "rows": [], "date": ""}, "ytTop": {"pool": 0, "source": "", "candidates": 0}, "arch": [{"d": "2026-12-11", "cur": false, "url": "https://zzl120111.github.io/kpop-daily-board/daily/2026-12-11.html"}, {"d": "2026-12-10", "cur": false, "url": "https://zzl120111.github.io/kpop-daily-board/daily/2026-12-10.html"}, {"d": "2026-12-09", "cur": false, "url": "https://zzl120111.github.io/kpop-daily-board/daily/2026-12-09.html"}, {"d": "2026-12-08", "cur": false, "url": "https://zzl120111.github.io/kpop-daily-board/daily/2026-12-08.html"}]};
+const S = {"date": "2026-10-10", "built": "2026-12-11 21:06", "matrix": [], "tabs": [{"id": "melon", "name": "Melon", "sub": "TOP100 日榜", "color": "#00cd3c", "rows": []}, {"id": "genie", "name": "Genie", "sub": "实时榜", "color": "#2d6cff", "rows": []}, {"id": "bugs", "name": "Bugs", "sub": "实时榜", "color": "#ff5a1f", "rows": []}, {"id": "flo", "name": "FLO", "sub": "实时榜", "color": "#5b3fd6", "rows": []}, {"id": "vibe", "name": "VIBE", "sub": "实时榜", "color": "#ff2d55", "rows": []}, {"id": "spotify_kr", "name": "Spotify KR", "sub": "每日榜", "color": "#1db954", "rows": []}, {"id": "apple_kr", "name": "Apple Music KR", "sub": "Top100", "color": "#fa2d48", "rows": []}], "circle": [], "circleGl": [], "glMax": 1, "yt": [], "status": [], "ones": {}, "ytDays": [], "ytTotal": [], "ytLines": [], "ytBars": [], "ytDonut": [], "ytKpi": {"total": 0, "avg": 0, "peak": 0, "peakDay": "", "days": 0}, "spBars": [], "trend": {"dates": [], "series": []}, "prevDate": "", "chg": {"boards": [], "rows": [], "date": ""}, "ytTop": {"pool": 0, "source": "", "candidates": 0}, "arch": [{"d": "2026-12-10", "cur": false, "url": "https://zzl120111.github.io/kpop-daily-board/daily/2026-12-10.html"}, {"d": "2026-12-09", "cur": false, "url": "https://zzl120111.github.io/kpop-daily-board/daily/2026-12-09.html"}, {"d": "2026-12-08", "cur": false, "url": "https://zzl120111.github.io/kpop-daily-board/daily/2026-12-08.html"}]};
 const KPI = [];
 const CIRC_MAX = 1;
 const CH = S.tabs.map(t=>({id:t.id,name:t.name,color:t.color}));
@@ -46,12 +46,16 @@ const pickQuote = s => { const m=String(s).match(/['"“”‘’「」]([^'"“
   const EXM=new Map(); Object.keys(EX).forEach(k=>EXM.set(_exk(k),EX[k]));
 /* ==== 百科扩展档案：公司 / 出道 / 年表 / 作品 / 奖项（仅收录可核实的公开信息） ==== */
   let PROF={};;
+/* ==== 曲目档案库（每日榜单快照沉淀，随密文包下发） ==== */
+  let SONGS={}; let SONGSMETA={};
+  const SONGSI=new Map();
+  const _skey=s=>String(s||'').toLowerCase().replace(/\(.*?\)/g,' ').replace(/[^0-9a-z\uac00-\ud7a3]+/g,'');
 /* ==== 成员细节（生日 / 队内担当 / 国籍，取自公开资料，未核实者留空） ==== */
   let MEMX={};;
   const _exHit=b=>{let e=null;(b.keys||[]).forEach(k=>{if(!e)e=EXM.get(_exk(k))||null;});return e;};
   BIO_RAW.forEach(b=>{ const e=_exHit(b); if(e){ if(e.keys2) b.keys=(b.keys||[]).concat(e.keys2); Object.assign(b,e); } });
   BIO_RAW.forEach(b=>{ (b.keys||[]).forEach(k=>BIOM.set(String(k).toLowerCase().trim(),b)); });
-  const bioOf=name=>BIOM.get(_ak(name))||BIOM.get(_nm(name))||null;
+  const bioOf=name=>BIOM.get(_ak(name))||BIOM.get(_nm(name))||BIOM.get(String(name||'').toLowerCase().replace(/\s+/g,''))||null;
   function aliasesOf(name){
     const b=bioOf(name), set=new Set([_ak(name),_nm(name)]);
     if(b) (b.keys||[]).forEach(k=>set.add(String(k).toLowerCase().trim()));
@@ -691,8 +695,8 @@ function mini(vals,color,idx){
   const kp=[
     {n:mel.up,l:'Melon 上升',s:'较 '+S.prevDate+' 前移',c:'up'},
     {n:mel.down,l:'Melon 下降',s:'较 '+S.prevDate+' 后退',c:'dn'},
-    {n:mel.new,l:'Melon 新进榜',s:'昨日不在 TOP100',c:'nw'},
-    {n:mel.gone,l:'Melon 掉榜',s:'今日跌出 TOP100',c:'ot'}
+    {n:mel.new,l:'Melon 新进榜',s:'上次快照不在 TOP100',c:'nw'},
+    {n:mel.gone,l:'Melon 掉榜',s:'本次跌出 TOP100',c:'ot'}
   ];
   document.getElementById('chgKpi').innerHTML=kp.map(k=>
     `<div class="chgk ${k.c}"><div class="n">${k.n}</div><div class="l">${k.l}</div><div class="s">${k.s}</div></div>`).join('');

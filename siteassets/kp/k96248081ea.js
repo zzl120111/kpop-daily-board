@@ -39,6 +39,11 @@
       </div>`;
     }).join('');
   }
+  window.__followAPI={
+    list:()=>readF(),
+    has:n=>readF().some(x=>artistKey(x)===artistKey(n)),
+    toggle:n=>{const r=toggleFollow(n); window.__syncFav&&window.__syncFav(); return r;}
+  };
   function toggleFollow(name){
     const list=readF(), k=artistKey(name);
     const i=list.findIndex(x=>artistKey(x)===k);
@@ -92,7 +97,8 @@
         .sort((x,y)=>y.s-x.s||x.x.rk-y.x.rk).slice(0,8).map(o=>o.x);
       news=NEWSIDX.map((n,gi)=>({n,gi,s:Math.max(FZ(n.t,q),FZ(n.k,q))})).filter(o=>o.s>0)
         .sort((x,y)=>y.s-x.s).slice(0,6);
-      const cnt=art.length+song.length+news.length;
+      const _dbAll=window.__dbFuzzy?window.__dbFuzzy(q,40):[];
+      const cnt=art.length+song.length+news.length+Math.max(0,_dbAll.length-art.length);
       const ce=sf.querySelector('#sCnt'); if(ce) ce.textContent=cnt+' 条结果';
       if(!art.length&&!song.length&&!news.length){ const ce0=sf.querySelector('#sCnt'); if(ce0) ce0.textContent='无结果';
       res.innerHTML='<div class="semp">没有匹配结果 · 试试艺人英文名、韩文名或少打几个字母</div>'; rows=[]; cur=-1; return; }
@@ -100,6 +106,21 @@
       let h='';
       if(art.length){ h+='<div class="sgrp">艺人</div>'+art.map(a=>
         `<div class="srow" data-artist="${esc(a.name)}"><span class="si">A</span><span class="st"><b>${hl(a.name,q)}</b><i>${a.charts.size} 个榜单 · ${a.songs} 首在榜</i></span><span class="sr">#${a.best}</span><span class="star ${followed.includes(a.key)?'on':''}" data-star="${esc(a.name)}">★</span></div>`).join(''); }
+      const _db=window.__dbFuzzy?window.__dbFuzzy(q,14):[];
+      const _ak=n=>{try{return artistKey(n)}catch(e){return String(n||'').toLowerCase()}};
+      const _mbf=n=>{try{return memberByName(n)}catch(e){return null}};
+      const dbArt=[], _seenM=new Set();
+      art.forEach(a=>{const mm=_mbf(a.name); if(mm&&mm.id) _seenM.add(String(mm.id));});
+      _db.filter(x=>!(x.why==='简介'&&q.length<5)&&!art.some(a=>_ak(a.name)===_ak(x.name))).forEach(x=>{
+        let mm=x.mid?{id:x.mid,zh:x.name}:null;
+        if(!mm) mm=_mbf(x.name);
+        if(!mm&&x.type==='成员') mm=_mbf(String(x.why||'').replace(/^成员\s*/,''));
+        if(mm&&mm.id){ const k=String(mm.id); if(_seenM.has(k)) return; _seenM.add(k);
+          dbArt.push({name:mm.zh||mm.en||x.name,tag:'成员 · '+(x.status||'已并入成员页'),mid:k}); return; }
+        dbArt.push({name:x.name,tag:[x.type,x.status,x.why].filter(Boolean).join(' · ')});
+      });
+      if(dbArt.length){ h+='<div class="sgrp">资料库</div>'+dbArt.slice(0,6).map(x=>
+        `<div class="srow"${x.mid?' data-member="'+esc(x.mid)+'"':' data-artist="'+esc(x.name)+'"'}><span class="si">D</span><span class="st"><b>${hl(x.name,q)}</b><i>${esc(x.tag||'')}</i></span><span class="sr">›</span></div>`).join(''); }
       if(song.length){ h+='<div class="sgrp">歌曲</div>'+song.map(x=>
         `<div class="srow" data-song2="${esc(x.t)}" data-sa="${esc(x.a)}"><span class="si">♪</span><span class="st"><b>${hl(x.t,q)}</b><i>${hl(x.a,q)}</i></span><span class="sr">#${x.rk}</span></div>`).join(''); }
       if(news.length){ h+='<div class="sgrp">新闻</div>'+news.map(o=>{const n=o.n;
@@ -118,6 +139,7 @@
   function hide(){ sf.classList.remove('on'); document.documentElement.style.overflow=''; }
   function pick(r){
     if(!r) return;
+    if(r.dataset.member){ hide(); try{open(memberView(r.dataset.member));}catch(e){} return; }
     if(r.dataset.artist){ hide(); window.openArtist(r.dataset.artist); return; }
     if(r.dataset.song2){ hide(); window.__openSong(r.dataset.song2, r.dataset.sa); return; }
     if(r.dataset.news){ const n=NEWSIDX[+r.dataset.news]; hide();
@@ -161,11 +183,33 @@
     const list=tlFilter==='全部'?all:all.filter(n=>String(n.k||n.tag||'其他').trim()===tlFilter);
     el.innerHTML='<div class="tlf">'+kinds.map(k=>`<span class="tfc${k===tlFilter?' on':''}" data-k="${esc(k)}">${esc(k)}<b>${k==='全部'?all.length:all.filter(n=>String(n.k||n.tag||'其他').trim()===k).length}</b></span>`).join('')+'</div>'
       +'<div class="tlwrap">'+list.map(n=>
-      `<div class="tli"><div class="tt">${esc(tfmt(n.tm))}</div><div class="tn"><span class="tk">${esc(n.k||n.tag)}</span>${esc(n.t)}</div></div>`).join('')+'</div>';
+      `<div class="tli" role="button" tabindex="0" data-nid="${n.i==null?'':n.i}"${n.a?' data-artist="'+esc(n.a)+'"':''}><div class="tt">${esc(tfmt(n.tm))}</div><div class="tn"><span class="tk">${esc(n.k||n.tag)}</span>${esc(n.t)}<span class="tj" aria-hidden="true">${n.a?'艺人页 →':'原文 →'}</span></div></div>`).join('')+'</div>';
   }
   document.addEventListener('click',e=>{
     const c=e.target.closest&&e.target.closest('.tfc'); if(!c) return;
     tlFilter=c.dataset.k||'全部'; renderTL();
+  });
+  function tlGo(el){
+    if(!el) return;
+    const an=el.dataset.artist;
+    if(an&&window.openArtist){ window.openArtist(an); return; }
+    const nid=el.dataset.nid;
+    const art=nid?document.querySelector('#news .news[data-nid="'+nid+'"]'):null;
+    if(!art) return;
+    window.scrollTo({top:art.getBoundingClientRect().top+window.scrollY-88,behavior:'smooth'});
+    art.classList.add('tlhit');
+    setTimeout(()=>art.classList.remove('tlhit'),2200);
+    const h=art.querySelector('.nhead');
+    if(h&&!art.classList.contains('open')&&!h.getAttribute('aria-expanded').includes('true')) h.click();
+  }
+  document.addEventListener('click',e=>{
+    const t=e.target.closest&&e.target.closest('.tli'); if(!t) return;
+    tlGo(t);
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'&&e.key!==' ') return;
+    const t=e.target.closest&&e.target.closest('.tli'); if(!t) return;
+    e.preventDefault(); tlGo(t);
   });
 
   function init(){ renderMine(); renderTL(); }

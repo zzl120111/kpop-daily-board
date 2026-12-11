@@ -46,12 +46,23 @@ window.KPData=(function(){
     }
     throw err||new Error('请求失败');
   }
+  const NEED=114;   /* 构建时的资料库数据序号：清单落后于它说明 CDN 还在发旧包 */
   async function manifest(){
     if(MAN) return MAN;
-    for(const b of BASES){
-      try{ MAN=await _get(b+'/index.json?t='+Date.now(),false,9000,2); MAN._base=b; return MAN; }catch(e){}
+    let old=null;
+    for(let pass=0;pass<2;pass++){
+      for(const b of BASES){
+        try{
+          const u=b+'/index.json?t='+Date.now()+(pass?('&r='+Math.random().toString(36).slice(2)):'');
+          const m=await _get(u,false,9000,2); m._base=b;
+          if(!NEED || (m.n||0)>=NEED){ MAN=m; return MAN; }
+          old=old||m;
+        }catch(e){}
+      }
     }
-    throw new Error('清单不可达');
+    MAN=old; if(!MAN) throw new Error('清单不可达');
+    if(NEED&&(MAN.n||0)<NEED) window.__LIBSTALE=1;
+    return MAN;
   }
   const _DC={};
   async function load(date){

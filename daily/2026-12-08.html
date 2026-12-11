@@ -7,14 +7,20 @@
 <title>K-POP 每日音源 &amp; 新闻看板 · 2026-12-08</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
 <script src="../siteassets/kp/k0e93044d25.js"></script>
-<link rel="stylesheet" href="../siteassets/kp/k31afd35e08.css">
+<link rel="stylesheet" href="../siteassets/kp/k24b0bc8e6a.css">
 </head>
 <body>
 <a class="skl" href="#wrapmain">跳到主要内容</a>
 <div id="bg"><span class="ph"></span><i></i><i></i><i></i><i></i><span class="gr"></span></div>
 
 <div id="pagescrim" aria-hidden="true"></div>
-<nav><div class="navshell"><div class="navin">
+<svg id="kpLensSvg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none">
+  <filter id="kpLens" x="-8%" y="-40%" width="116%" height="180%" color-interpolation-filters="sRGB">
+    <feImage id="kpLensMap" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="56" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<nav><div class="navshell"><i class="navrefr" aria-hidden="true"></i><div class="navin">
   <button class="logo" id="logoBtn" title="返回选择日期" aria-label="K-PULSE 每日音源看板">
     <svg class="lgm" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
       <defs>
@@ -39,9 +45,9 @@
   <a href="#yt">MV 播放</a>
   <a href="#news">新闻</a>
   <a href="#meta">口径</a>
-</div><div class="stamp">2026-12-08 · V 12.3.3(179)</div></div></nav>
+</div><div class="stamp">V 12.4.0(186) <i class="vst">正式版</i><span class="vdata"> · data 26.12.11(113)</span></div></div></nav>
 
-<div class="gfloat glass" id="gfloat" title="玻璃动感 0–160；导航不透明度 0%（纯玻璃、不留白雾）–100%（最实）">
+<div class="gfloat glass" id="gfloat" title="玻璃动感 0–160；导航不透明度 0%（纯折射）–50%（雾化玻璃）–100%（实心）">
   <span id="gtog" role="button" tabindex="0" aria-label="调节显示效果" title="调节显示效果"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2.8 6.4h8.1"/><path d="M15 6.4h2.2"/><circle cx="13.1" cy="6.4" r="2"/><path d="M2.8 13.6h2.4"/><path d="M9.3 13.6h7.9"/><circle cx="7.2" cy="13.6" r="2"/></svg></span>
   <div class="grow"><span>玻璃动感</span>
     <input id="gintRange" type="range" min="0" max="160" value="100">
@@ -70,7 +76,7 @@
   <div class="hstats">
     <div class="hstat"><div class="n">8</div><div class="l">榜单口径</div></div>
     <div class="hstat"><div class="n">40</div><div class="l">组艺人跨榜对照</div></div>
-    <div class="hstat"><div class="n">12</div><div class="l">支 MV · 单日播放 TOP15</div></div>
+    <div class="hstat"><div class="n">0</div><div class="l">支 MV · 单日播放 TOP15</div></div>
     <div class="hstat"><div class="n">0</div><div class="l">条新闻 · 多源核验</div></div>
   </div>
 </header>
@@ -96,7 +102,7 @@
 <section id="chg" class="reveal">
   <div class="head">
     <h2><i>00</i>跨日变化</h2>
-    <p>— → 2026-12-08 · 同日同榜位次对比，新进/掉榜单列</p>
+    <p>2026-10-10 → 2026-12-08 · 同日同榜位次对比，新进/掉榜单列</p>
   </div>
   <div class="chgkpi" id="chgKpi"></div>
   <div class="glass panel inscard" style="margin-top:12px">
@@ -201,7 +207,7 @@
     <span class="chip" data-bn="50">TOP 50</span>
     <span class="chip" data-bn="100">TOP 100</span>
     <span class="chip" data-bn="200">TOP 200</span>
-    <span style="font-size:11.5px;color:var(--dim)">可选 20 / 50 / 100 / 200 位（各平台按自身上限截取）</span>
+    <span id="blimTip" style="font-size:11.5px;color:var(--dim)">按各榜真实收录档位显示</span>
   </div>
   <div class="src" style="margin:-8px 0 10px">数据源：Melon 日榜 / Genie·Bugs·FLO·VIBE 实时榜 / Spotify·Apple Music 韩国日榜 · Δ 对比前一日快照</div>
   <div class="btools">
@@ -285,7 +291,7 @@
 
   <div class="head" style="margin:34px 0 14px">
     <h2 style="font-size:15px">KPOP MV 播放 TOP 15 <small style="font-size:11px;color:var(--tx4);font-weight:500">按最新单日播放排序</small></h2>
-    <p>数据源：kworb.net YouTube 全球日榜筛出 K-pop MV ＋ 12 组艺人官方 MV，合计候选 12 支，取单日播放前 15；Δ 已剔除未结算占位日</p>
+    <p>数据源：kworb.net YouTube 全球日榜筛出 K-pop MV ＋ 12 组艺人官方 MV，合计候选 0 支，取单日播放前 15；Δ 已剔除未结算占位日</p>
   </div>
   <div class="glass panel" style="padding:0;overflow:hidden" id="ytMaster"></div>
 </section>
@@ -311,6 +317,12 @@
   <div class="metagrid">
     <div class="panel glass">
       <h3>口径说明</h3>
+      <div class="dbenc" style="margin:10px 0 12px;padding:10px 12px;border-radius:12px;border:1px dashed var(--line2);font-size:11.5px;line-height:1.7">
+        <b style="font-size:11.5px">原始数据仓库（加密）</b>
+        <p style="margin:4px 0 8px;color:var(--tx3)">仓库只存 AES-256-GCM 密文包（<code>data/YYYY-MM-DD.enc</code>），页面端用 PBKDF2 派生密钥、校验通过后才解出 JSON；仓库里看不到明文榜单。</p>
+        <button id="dbChk" type="button" style="font:inherit;font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid var(--line2);background:var(--surf1);color:var(--tx);cursor:pointer">拉取并解密最新一天</button>
+        <span id="dbChkOut" style="margin-left:8px;color:var(--tx3)"></span>
+      </div>
       <div class="note" style="margin-top:8px">
         · <b>Melon</b> 取 TOP100 日榜（每日 01:00 KST 结算前一日）；<b>Genie / Bugs / FLO / VIBE</b> 取实时榜，分钟级波动。<br>
         · <b>Spotify</b> 经 kworb 镜像，为累计流媒体与当日排名，故只用位次、不展示流媒体量。<br>
@@ -330,17 +342,21 @@
 
 </main>
 <footer>
-  <span>K-PULSE · V 12.3.3(179) · 玻璃拟态单文件看板 · 2026-12-08 / 2026-12-11 12:41 · <span class="clink" onclick="openChangelog&&openChangelog()">更新日志</span></span>
+  <span>K-PULSE · V 12.4.0(186) <i class="vst">正式版</i> · 数据版本 data 26.12.11(113) · 玻璃拟态单文件看板 · 快照 2026-12-08 / 构建 2026-12-11 21:06 · <span class="clink" onclick="openChangelog&&openChangelog()">更新日志</span></span>
   <span>
     <a href="https://zzl120111.github.io/kpop-daily-board/" target="_blank" rel="noopener"
        style="color:var(--tx3);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:1px">
-      GitHub 归档 · 最近 10 天 ↗</a>
+      GitHub 日报归档 · 10 天 ↗</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/zzl120111/kpop-daily-data" target="_blank" rel="noopener"
+       style="color:var(--tx3);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:1px">
+      数据仓库 · 长期保存 ↗</a>
     &nbsp;·&nbsp; Melon · Genie · Bugs · FLO · VIBE · Circle · kworb · Apple RSS
   </span>
 </footer>
 </div>
 
-<script src="../siteassets/kp/kd7a9d1ae48.js"></script>
+<script src="../siteassets/kp/k6641d51d77.js"></script>
 <script src="../siteassets/kp/k33c9e27ba2.js"></script>
 <div class="dlgwrap" id="dlgWrap">
   <div class="dlgmask" data-close></div>
@@ -354,7 +370,7 @@
 <script src="../siteassets/kp/k381017caec.js"></script>
 <script src="../siteassets/kp/ka38535b3c1.js"></script>
 <script src="../siteassets/kp/ka15979ea50.js"></script>
-<script src="../siteassets/kp/k80fd46dbe0.js"></script>
+<script src="../siteassets/kp/kf2271868d4.js"></script>
 
 
 <div class="ksheet" id="ksheet">
@@ -372,7 +388,7 @@
   </div>
 </div>
 <script src="../siteassets/kp/k5b0e5cd2ac.js"></script>
-<script src="../siteassets/kp/k8aa9179d0c.js"></script>
+<script src="../siteassets/kp/k7b25a3a863.js"></script>
 
 
 <div id="lib" aria-hidden="true">
@@ -444,33 +460,40 @@
 <div id="clog" aria-hidden="true">
   <div class="cbg" data-close></div>
   <div class="cpanel" role="dialog" aria-modal="true" aria-label="更新日志">
-    <div class="chead"><b>更新日志</b><span class="cver">v7.3.0 Beta <i class="cn">(57)</i></span><div class="sp"></div>
-      <button class="cx" data-close aria-label="关闭">×</button></div>
-    <div class="cnote">时间取自每次构建的自检记录；早期版本未留存记录，只标日期。</div>
+    <div class="chead"><b>更新日志</b><span class="cver">V 12.3.4 <i class="cn">(180)</i> <i class="vst">正式版</i> · data 26.12.11(113)</span><div class="sp"></div>
+      <button class="cx" data-close aria-label="关闭" title="关闭"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3.4 3.4l7.2 7.2M10.6 3.4l-7.2 7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+    <div class="cnote">时间取自每次构建的自检记录；早期版本未留存记录，只标日期。完整历史（v0.0.0 起）收在独立历史库，页面内联最近版本，更早的按需加载。</div>
+    <div class="cchklog" id="clogChk"></div>
     <div class="cbody" id="clogBody"></div>
     <div class="cfoot"><label class="cchk"><input type="checkbox" id="clogMute"><span class="cbox"></span>今日不再提醒</label><div class="sp"></div>
+      <button class="chist" id="clogMore" type="button" title="从历史库加载更早版本">更早版本</button>
+      <a class="chist" href="https://github.com/zzl120111/kpop-daily-log" target="_blank" rel="noopener">历史库 ↗</a>
       <button class="cok" data-close>知道了</button></div>
   </div>
 </div>
-<script src="../siteassets/kp/k0c6d15de34.js"></script>
+<script src="../siteassets/kp/k88dd487e38.js"></script>
 
-<script src="../siteassets/kp/ka7a25cb076.js"></script>
+<script src="../siteassets/kp/kaddaae56c3.js"></script>
 
-<script src="../siteassets/kp/keb8bf92a7d.js"></script>
+<script src="../siteassets/kp/k96248081ea.js"></script>
 
-<script src="../siteassets/kp/k4192456795.js"></script>
+<script src="../siteassets/kp/k4cb2d32b67.js"></script>
+
+<script src="../siteassets/kp/k8161fd7dee.js"></script>
 
 <script src="../siteassets/kp/k8ef053dbfa.js"></script>
 
-<script src="../siteassets/kp/k7310421d3a.js"></script>
+<script src="../siteassets/kp/k4ff8ee04e0.js"></script>
 
 <script src="../siteassets/kp/kaf52feb71e.js"></script>
 
-<script src="../siteassets/kp/k469ab5d57c.js"></script>
+<script src="../siteassets/kp/k651afca6fd.js"></script>
 <script src="../siteassets/kp/k14bc75793b.js"></script>
 <script src="../siteassets/kp/k3007754679.js"></script>
 <script src="../siteassets/kp/k5e75cfa09d.js"></script>
 <script src="../siteassets/kp/kdc44d42784.js"></script>
 <script src="../siteassets/kp/kece404db39.js"></script>
+<script src="../siteassets/kp/k01cbcc4bee.js"></script>
+<script src="../siteassets/kp/kc804b493fc.js"></script>
 </body>
 </html>

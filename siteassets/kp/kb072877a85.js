@@ -2,7 +2,7 @@
 /* ================= 2.0 · 全局搜索 / 我的关注 / 今日时间轴 ================= */
 (function(){
   const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const NEWSIDX = [];
+  const NEWSIDX = [{"t": "ILLIT《BREAK EVEN》Billboard 200 回升 39 位至第 139，创今年 K-pop 女团最长在榜", "k": "纪录", "tm": "12-09 10:48 KST", "tag": "纪录", "a": "ILLIT", "i": 0}, {"t": "ILLIT《체포하겠어》拿下《Show Champion》第 7 冠，生涯第 28 冠", "k": "一位", "tm": "12-09 18:05 WIB", "tag": "一位", "a": "ILLIT", "i": 1}, {"t": "BTS 入选 Genius「2026 年度艺人」，为榜单唯一韩国歌手", "k": "榜单", "tm": "12-09 07:48 KST", "tag": "年度榜", "a": "BTS", "i": 2}, {"t": "HYBE 旗下艺人 8 张专辑同时进入 Billboard 200", "k": "榜单", "tm": "12-09 03:09 KST", "tag": "榜单", "a": "CORTIS", "i": 3}, {"t": "CORTIS《GREENGREEN》Billboard 200 急升 117 位至第 70，累计第 21 周", "k": "榜单", "tm": "12-09 10:49 KST", "tag": "榜单", "a": "CORTIS", "i": 4}, {"t": "ENHYPEN《THE SIN : BLISS》重新进榜 Billboard 200 第 172，累计 9 周", "k": "榜单", "tm": "12-09 09:55 KST", "tag": "榜单", "a": "ENHYPEN", "i": 5}, {"t": "NMIXX 日本出道精选《N=MIXX》12-09 发行，《Birthday Wish -Japanese ver.-》MV 同步", "k": "发行", "tm": "12-09 15:40 JST", "tag": "发行", "a": "NMIXX", "i": 6}, {"t": "南奎丽（남규리）冬日单曲《첫눈이 뭐길래》发行，走乡村吉他路线", "k": "发歌", "tm": "12-09 18:00 KST", "tag": "发歌", "a": "", "i": 7}, {"t": "에일리밴드（Ailee Band）第二张单曲《Run Again》发行", "k": "发歌", "tm": "12-09 17:13 KST", "tag": "发歌", "a": "", "i": 8}, {"t": "R&B 创作歌手 Ellui 发行自作曲《NPC》", "k": "发歌", "tm": "12-09 08:50 KST", "tag": "发歌", "a": "", "i": 9}, {"t": "MARK LEE 拿下 Hanteo 12 月首周 World Chart 与专辑榜双冠", "k": "纪录", "tm": "12-09 KST", "tag": "纪录", "a": "", "i": 10}, {"t": "MEOVV 获 2026 AAA「Best Musician Group」，连续两年获奖（待核）", "k": "待核", "tm": "12-09 KST", "tag": "待核", "a": "MEOVV", "i": 11}, {"t": "HADES《ZOOM》发行后 4 曲＋2 伴奏进 Melon（最高 27 位），仅单榜命中", "k": "观察", "tm": "12-09 KST", "tag": "观察", "a": "VIBE", "i": 12}, {"t": "노브레인（No Brain）出道 30 周年企划 Part.2 上线", "k": "发行", "tm": "12-09 KST", "tag": "发行", "a": "", "i": 13}];
   const KEY='kpulse.follow';
   const readF=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}};
   const writeF=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
@@ -39,6 +39,11 @@
       </div>`;
     }).join('');
   }
+  window.__followAPI={
+    list:()=>readF(),
+    has:n=>readF().some(x=>artistKey(x)===artistKey(n)),
+    toggle:n=>{const r=toggleFollow(n); window.__syncFav&&window.__syncFav(); return r;}
+  };
   function toggleFollow(name){
     const list=readF(), k=artistKey(name);
     const i=list.findIndex(x=>artistKey(x)===k);
@@ -103,9 +108,19 @@
         `<div class="srow" data-artist="${esc(a.name)}"><span class="si">A</span><span class="st"><b>${hl(a.name,q)}</b><i>${a.charts.size} 个榜单 · ${a.songs} 首在榜</i></span><span class="sr">#${a.best}</span><span class="star ${followed.includes(a.key)?'on':''}" data-star="${esc(a.name)}">★</span></div>`).join(''); }
       const _db=window.__dbFuzzy?window.__dbFuzzy(q,14):[];
       const _ak=n=>{try{return artistKey(n)}catch(e){return String(n||'').toLowerCase()}};
-      const dbArt=_db.filter(x=>!art.some(a=>_ak(a.name)===_ak(x.name))).slice(0,6);
-      if(dbArt.length){ h+='<div class="sgrp">资料库</div>'+dbArt.map(x=>
-        `<div class="srow" data-artist="${esc(x.name)}"><span class="si">D</span><span class="st"><b>${hl(x.name,q)}</b><i>${esc([x.type,x.status,x.why].filter(Boolean).join(' · '))}</i></span><span class="sr">›</span></div>`).join(''); }
+      const _mbf=n=>{try{return memberByName(n)}catch(e){return null}};
+      const dbArt=[], _seenM=new Set();
+      art.forEach(a=>{const mm=_mbf(a.name); if(mm&&mm.id) _seenM.add(String(mm.id));});
+      _db.filter(x=>!(x.why==='简介'&&q.length<5)&&!art.some(a=>_ak(a.name)===_ak(x.name))).forEach(x=>{
+        let mm=x.mid?{id:x.mid,zh:x.name}:null;
+        if(!mm) mm=_mbf(x.name);
+        if(!mm&&x.type==='成员') mm=_mbf(String(x.why||'').replace(/^成员\s*/,''));
+        if(mm&&mm.id){ const k=String(mm.id); if(_seenM.has(k)) return; _seenM.add(k);
+          dbArt.push({name:mm.zh||mm.en||x.name,tag:'成员 · '+(x.status||'已并入成员页'),mid:k}); return; }
+        dbArt.push({name:x.name,tag:[x.type,x.status,x.why].filter(Boolean).join(' · ')});
+      });
+      if(dbArt.length){ h+='<div class="sgrp">资料库</div>'+dbArt.slice(0,6).map(x=>
+        `<div class="srow"${x.mid?' data-member="'+esc(x.mid)+'"':' data-artist="'+esc(x.name)+'"'}><span class="si">D</span><span class="st"><b>${hl(x.name,q)}</b><i>${esc(x.tag||'')}</i></span><span class="sr">›</span></div>`).join(''); }
       if(song.length){ h+='<div class="sgrp">歌曲</div>'+song.map(x=>
         `<div class="srow" data-song2="${esc(x.t)}" data-sa="${esc(x.a)}"><span class="si">♪</span><span class="st"><b>${hl(x.t,q)}</b><i>${hl(x.a,q)}</i></span><span class="sr">#${x.rk}</span></div>`).join(''); }
       if(news.length){ h+='<div class="sgrp">新闻</div>'+news.map(o=>{const n=o.n;
@@ -124,6 +139,7 @@
   function hide(){ sf.classList.remove('on'); document.documentElement.style.overflow=''; }
   function pick(r){
     if(!r) return;
+    if(r.dataset.member){ hide(); try{open(memberView(r.dataset.member));}catch(e){} return; }
     if(r.dataset.artist){ hide(); window.openArtist(r.dataset.artist); return; }
     if(r.dataset.song2){ hide(); window.__openSong(r.dataset.song2, r.dataset.sa); return; }
     if(r.dataset.news){ const n=NEWSIDX[+r.dataset.news]; hide();

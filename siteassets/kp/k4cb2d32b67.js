@@ -402,6 +402,15 @@
   const repSave=()=>{ try{ localStorage.setItem(REP_KEY,JSON.stringify(REP.slice(-200))) }catch(e){} };
   const repVer=()=>{ const t=document.querySelector('.stamp'); const m=t&&t.textContent.match(/V?\s*[\d.]+\([^)]*\)/); return m?m[0]:''; };
   const repPending=()=>REP.filter(x=>!x.ok);
+  /* 输入草稿：面板重绘/回信刷新时不清空，避免选好的类型被打回默认 */
+  const REPD={kind:'名字 / 译名有误',target:'',note:''};
+  function repBindDraft(){
+    const k=lib.querySelector('#repKind'), t=lib.querySelector('#repTarget'), n=lib.querySelector('#repNote');
+    if(k){ k.value=REPD.kind||k.options[0].value; k.onchange=()=>{REPD.kind=k.value;repRefreshHint&&repRefreshHint();}; }
+    if(t){ t.value=REPD.target||''; t.oninput=()=>{REPD.target=t.value;}; }
+    if(n){ n.value=REPD.note||''; n.oninput=()=>{REPD.note=n.value;}; }
+    repRefreshHint&&repRefreshHint();
+  }
   function repRender(){
     const pd=repPending().length;
     repBody.innerHTML=`
@@ -411,7 +420,7 @@
           <option>数据缺失</option><option>申请收录艺人 / 团体</option><option>页面显示异常</option><option>其他</option>
         </select>
         <div id="repHint" class="k" style="display:none;margin:-2px 0 8px;line-height:1.65">
-          收录申请一律接收，但<strong>必须写清说明</strong>用于区分同名：所属公司 / 出道年份 / 代表作品 / 来源链接，任填两项以上即可入库（标「待核实」，可随时补充更正）。
+          收录申请一律接收，<strong>只填名字也能提交</strong>；补一句说明（所属公司 / 出道年份 / 代表作品 / 来源链接）可避免同名混淆，入库后标「待核实」，可随时补充更正。
         </div>
         <input id="repTarget" class="ifield" placeholder="涉及条目（艺人 / 团体 / 榜单名）">
         <textarea id="repNote" class="ifield" placeholder="具体说明，越细越好（可留空）"></textarea>
@@ -432,7 +441,8 @@
               <span class="k">${esc(x.status)}</span><br><span class="k">${esc(x.note||'')}</span>
               ${rp?`<div class="rreply"><i>维护台回信</i>${esc(rp)}</div>`:''}
               <div class="k">${esc(x.ts)}${x.rid?' · '+esc(x.rid):''}
-                ${x.ok?'':` · <span class="clink" data-rep="${esc(x.id)}">重新提交</span>`}</div></div>`;
+                ${x.ok?'':` · <span class="clink" data-rep="${esc(x.id)}">重新提交</span>`}
+                ${String(x.kind||'').indexOf('申请收录')>=0?` · <span class="clink" data-repnote="${esc(x.id)}">补充说明</span>`:''}</div></div>`;
           }).join('');
           return bar+(REP.length?list:'<div class="aempty">还没有上报记录。</div>');
         })();
@@ -440,8 +450,9 @@
     if(_k&&_h){
       const _up=_k.value.indexOf('申请收录')>=0;
       _h.style.display=_up?'block':'none';
-      if(_n) _n.placeholder=_up?'必填说明：所属公司 · 出道年份 · 代表作品 · 来源链接（同名请写区别）':'具体说明，越细越好（可留空）';
+      if(_n) _n.placeholder=_up?'建议说明：所属公司 · 出道年份 · 代表作品 · 来源链接（可留空）':'具体说明，越细越好（可留空）';
     }
+    repBindDraft();
     const rb=lib.querySelector('#repRetry');
     if(rb) rb.textContent=pd?('重新提交全部（'+pd+'）'):'无待提交';
   }
@@ -465,13 +476,12 @@
   async function repSend(){
     const kind=lib.querySelector('#repKind').value;
     const target=(lib.querySelector('#repTarget').value||'').trim();
-    const note=(lib.querySelector('#repNote').value||'').trim();
+    const _noteRaw=(lib.querySelector('#repNote').value||'').trim();
     const _isUp=String(kind).indexOf('申请收录')>=0;
     if(!target){ alert('请填写要收录的艺人 / 团体名称。'); return; }
-    if(_isUp&&note.replace(/\s/g,'').length<12){
-      if(!confirm('说明偏短，可能不足以区分同名艺人。\n建议补上公司、出道年份、代表作品或来源链接中的两项。\n仍要按现在的内容提交吗？')) return;
-    }
+    const note=(_isUp&&!_noteRaw.replace(/\s/g,''))?'（先提交名称 · 说明待补，可日后补充）':_noteRaw;
     if(!target&&!note){ alert('至少写一句说明。'); return; }
+    REPD.kind=kind; REPD.target=target; REPD.note=note;
     const rec={id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
       ts:new Date().toLocaleString('sv-SE'),kind,target,note,status:'本地',ok:0,rid:''};
     REP.push(rec); repSave();
@@ -490,7 +500,7 @@
     if(!k||!h) return;
     const up=k.value.indexOf('申请收录')>=0;
     h.style.display=up?'block':'none';
-    if(n) n.placeholder=up?'必填说明：所属公司 · 出道年份 · 代表作品 · 来源链接（同名请写区别）':'具体说明，越细越好（可留空）';
+    if(n) n.placeholder=up?'建议说明：所属公司 · 出道年份 · 代表作品 · 来源链接（可留空）':'具体说明，越细越好（可留空）';
   }
   lib.querySelector('#libReport').addEventListener('click',async()=>{
     repRender(); repRefreshHint(); repEl.classList.add('on');
@@ -500,6 +510,19 @@
     if(e.target.id==='repX'){ repEl.classList.remove('on'); return; }
     if(e.target.id==='repSend'){ repSend(); return; }
     if(e.target.id==='repRetry'){ repRetryAll(); return; }
+    const rn=e.target.closest('[data-repnote]');
+    if(rn){
+      const it=REP.find(v=>v.id===rn.getAttribute('data-repnote'));
+      if(it){
+        const k=lib.querySelector('#repKind'), t=lib.querySelector('#repTarget'), n=lib.querySelector('#repNote');
+        if(k) k.value=String(it.kind||'').indexOf('申请收录')>=0?it.kind:'申请收录艺人 / 团体';
+        if(t) t.value=it.target||'';
+        if(n){ n.value=''; n.focus(); }
+        repRefreshHint();
+        try{ lib.querySelector('#repBody').scrollIntoView({block:'start',behavior:'smooth'}); }catch(_){}
+      }
+      return;
+    }
     const r=e.target.closest('[data-rep]');
     if(r){ const rec=REP.find(x=>x.id===r.dataset.rep); if(rec) repPush(rec,true); return; }
     if(e.target.id==='repCopy'){

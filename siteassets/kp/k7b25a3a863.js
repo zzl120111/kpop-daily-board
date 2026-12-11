@@ -263,6 +263,18 @@ let MEMBK={};
       let has=false; MEMM.forEach(mm=>{ if(!has&&mm.gkey===artistKey(gname)) has=true; });
       if(!has) add(v.members, gname);
     });
+    window.__memAdd=add;
+    /* 资料库到达后按团体档案的成员串重建名单，补上榜单外的上报收录条目 */
+    window.__memSync=function(src){
+      const P=src||PROF||{};
+      MEML.splice(0,MEML.length); MEMM.clear();
+      BIO_RAW.forEach(b=>{ if(b&&b.members) add(b.members, String((b.keys&&b.keys[0])||'')); });
+      Object.keys(P).forEach(k=>{ const pp=P[k]; if(pp&&pp.mem) add(pp.mem, k); });
+      Object.keys(BK||{}).forEach(k=>{ const v=BK[k]; if(!v||!v.members) return;
+        const gname=String((v.keys&&v.keys[0])||k);
+        let has=false; MEMM.forEach(mm=>{ if(!has&&mm.gkey===artistKey(gname)) has=true; });
+        if(!has) add(v.members, gname); });
+    };
   })();
   /* 同一个人只留一张页面：先按成员反查，命中就走成员页（个人成绩并入成员页） */
   /* 同一个人只留一张页面：先按成员反查（含艺名/本名/外文名/韩文名），命中就走成员页 */
@@ -1189,6 +1201,7 @@ function artistView(name){
     },45000);
   };
   window.openArtist=_withLib(name=>{
+    try{ if(window.__MEMMV!==window.__LIBV && window.__memSync){ window.__memSync(); window.__MEMMV=window.__LIBV; } }catch(e){}
     const mm=memberByName(name);
     if(mm && mm.id) return open(memberView(mm.id),`成员 · ${mm.id.split('@')[0]}`);
     /* 有个独立资料但属于某团体的人（如 JENNIE / Jisoo）：同一个人也只留成员页 */
@@ -1201,7 +1214,7 @@ function artistView(name){
     return open(artistView(name),`艺人 · ${name}`);
   });
   window.__openSong=_withLib((t,a)=>open(songView(t,a),`单曲 · ${t}`));
-  window.__openMember=_withLib(id=>open(memberView(id),`成员 · ${id.split('@')[0]}`));
+  window.__openMember=_withLib(id=>{ try{ window.__memSync&&window.__memSync(); window.__MEMMV=window.__LIBV; }catch(e){} return open(memberView(id),`成员 · ${id.split('@')[0]}`); });
   window.__wiki={artistView,memberView,members:()=>MEML.map(m=>m.id),memList:()=>MEML.map(m=>({id:m.id,en:m.en,zh:m.zh,g:m.group})),byName:n=>memberByName(n),aliasKeys:()=>[..._memAliasMap().keys()]};
   window.__LIB={BK,PROF,MEML};
   window.__setLib=function(db){
@@ -1209,6 +1222,7 @@ function artistView(name){
     Object.assign(BK,db.bk||{}); Object.assign(NAVER,db.naver||{}); Object.assign(MEMBK,db.membk||{});
     window.__MEMBK=MEMBK;
     Object.assign(PROF,db.prof||{}); Object.assign(EX,db.ex||{}); Object.assign(MEMX,db.memx||{});
+    try{ window.__memSync&&window.__memSync(db.prof); }catch(e){}
     SONGS=(db.songs&&db.songs.s)||{}; SONGSMETA=(db.songs&&db.songs.meta)||{}; window.__AMBIG=db.ambig||{};
     SONGSI.clear();
     Object.keys(SONGS).forEach(k=>{ const _t=_skey((SONGS[k]||{}).t); if(!_t) return;

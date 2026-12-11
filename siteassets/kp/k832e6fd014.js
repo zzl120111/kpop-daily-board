@@ -108,7 +108,7 @@
     members().forEach(m=>{
       const body=[m.name,m.en,m.zh,m.g].join(' ').normalize('NFKC').toLowerCase().replace(/\s+/g,'');
       if(NQ&&body.includes(NQ))
-        out.push({name:m.g||m.name,key:artistKey(m.g||m.name),type:'成员',status:'',why:'成员 '+(m.name||m.en),score:2.4});
+        out.push({name:(m.zh||m.name||m.en),key:artistKey(m.g||m.name),mid:String(m.id),type:'成员',status:m.g||'',why:'成员 '+(m.name||m.en),score:2.4});
     });
     return out.sort((a,b)=>b.score-a.score).slice(0,lim||12);
   };
@@ -381,31 +381,47 @@
 
   /* ===== 7.1 · 问题上报：真实通道 + 断点重提 ===== */
   const repEl=lib.querySelector('#repp'), repBody=lib.querySelector('#repBody');
+  window.__REPLSNAP={"items": {"ymZCwVOCanNO": {"id": "ymZCwVOCanNO", "kind": "其他", "target": "", "note": "", "ver": "", "ts": "", "status": "已解决", "reply": "空包测试消息", "at": "2026-12-11 15:03:22", "by": "维护台"}, "rmxify6ikmn4h": {"id": "rmxify6ikmn4h", "kind": "名字 / 译名有误", "target": "验证通道 · NMIXX", "note": "自动测试:确认上报可入库", "ver": "", "ts": "2026-12-11 11:43:27", "status": "已解决", "reply": "通道连通性自测，确认上报可入库", "at": "2026-12-11 15:03:22", "by": "维护台", "risk": 0, "hits": [], "quarantine": false}, "rmxigfcskz3rx": {"id": "rmxigfcskz3rx", "kind": "数据缺失", "target": "A2OLITE", "note": "成员详细页", "ver": "", "ts": "2026-12-11 11:56:48", "status": "已解决", "reply": "成员索引已并入百科成员名单，A2O LITE 9 名成员均可打开成员页", "at": "2026-12-11 15:03:22", "by": "维护台"}, "rmximv3odr1g8": {"id": "rmximv3odr1g8", "kind": "其他", "target": "测试增删改查数据库内容（先增加并查询，试修改试查询，后删除，再查询）", "note": "", "ver": "V 26.12.11(84)", "ts": "2026-12-11 14:57:01", "status": "已解决", "reply": "维护台增删查改自测，功能正常", "at": "2026-12-11 15:03:22", "by": "维护台"}, "rmxiz594zwjt3": {"id": "rmxiz594zwjt3", "kind": "其他", "target": "你是谁", "note": "", "ver": "V 11.11.7(156)", "ts": "2026-12-11 20:40:50", "status": "无充分数据", "reply": "", "at": "2026-12-11 20:46:03", "by": "维护台"}, "rmxizl7d1wicn": {"id": "rmxizl7d1wicn", "kind": "数据缺失", "target": "TUIDE", "note": "HYBE旗下新女团", "ver": "V 12.3.1(173)", "ts": "2026-12-11 20:53:14", "status": "已解决", "reply": "已补档案：TUIDE 为 HYBE 旗下 ABD 首个女团（7 人），2026-08-24 迷你一辑《TUNE & PLAY》出道，含公司/出道/成员页/荣誉/作品年表", "at": "2026-12-11 20:55:45", "by": "维护台"}, "rmxizz45dct0k": {"id": "rmxizz45dct0k", "kind": "申请收录艺人 / 团体", "target": "CLOSE YOUR EYES", "note": "(维护台自测提交,已作废,不建条目)", "ver": "12.3.6", "ts": "2026-12-11 21:10:02", "status": "已解决", "reply": "维护台自测记录，已作废，未建条目。", "at": "2026-12-11 21:10:02", "risk": 0, "hits": [], "quarantine": false}, "rmxj0160az9cc": {"id": "rmxj0160az9cc", "kind": "申请收录艺人 / 团体", "target": "CLOSE YOUR EYES", "note": "(维护台自测提交,已作废,不建条目)", "ver": "12.3.6", "ts": "2026-12-11 21:10:02", "status": "已解决", "reply": "维护台自测记录，已作废，未建条目。", "at": "2026-12-11 21:10:02", "risk": 0, "hits": [], "quarantine": false}, "rmxj029j8czjv": {"id": "rmxj029j8czjv", "kind": "申请收录艺人 / 团体", "target": "CLOSE YOUR EYES", "note": "(维护台自测提交,已作废,不建条目)", "ver": "12.3.6", "ts": "2026-12-11 21:10:02", "status": "已解决", "reply": "维护台自测记录，已作废，未建条目。", "at": "2026-12-11 21:10:02", "risk": 0, "hits": [], "quarantine": false}, "rmxj02b4je9uz": {"id": "rmxj02b4je9uz", "kind": "申请收录艺人 / 团体", "target": "CLOSE YOUR EYES", "note": "(维护台自测提交,已作废,不建条目)", "ver": "12.3.6", "ts": "2026-12-11 21:10:02", "status": "已解决", "reply": "维护台自测记录，已作废，未建条目。", "at": "2026-12-11 21:10:02", "risk": 0, "hits": [], "quarantine": false}}, "updated": "2026-12-11 20:55:45"};
   const REP_KEY='kpulse.reports.v1';
   const RP_EP=(window.KP_REPORT===undefined||window.KP_REPORT==='')
     ? 'https://ntfy.sh/kpulse-7f3a9c2d5e6b8f10' : window.KP_REPORT;
   let REP=[]; try{ REP=JSON.parse(localStorage.getItem(REP_KEY)||'[]')||[] }catch(e){ REP=[] }
   /* 回信台账：rid -> {status, reply, at} ；页面只读，维护台用 reports.py 写入 */
   let REPL={}, REPL_AT='';
+  try{ if(window.__REPLSNAP&&window.__REPLSNAP.items){ REPL=window.__REPLSNAP.items; REPL_AT=window.__REPLSNAP.updated||''; } }catch(e){}
   const RST={'已解决':'ok','无充分数据':'na','未解决':'no','待处理':'wait'};
   const rstOf=rec=>{ const it=REPL[rec.rid||rec.id]||REPL[rec.id]; return (it&&it.status)||'待处理'; };
   const repOf=rec=>{ const it=REPL[rec.rid||rec.id]||REPL[rec.id]; return (it&&it.reply)||''; };
   async function loadRepl(){
-    try{ const o=await window.KPData.loadReports(); REPL=(o&&o.items)||{}; REPL_AT=(o&&o.updated)||''; }
+    try{ const o=await window.KPData.loadReports(); const fresh=(o&&o.items)||{};
+      if(Object.keys(fresh).length){ REPL=fresh; REPL_AT=(o&&o.updated)||''; }   /* 拉到新数据才覆盖内置快照 */
+    }
     catch(e){ REPL=REPL||{}; }
     return REPL;
   }
   const repSave=()=>{ try{ localStorage.setItem(REP_KEY,JSON.stringify(REP.slice(-200))) }catch(e){} };
   const repVer=()=>{ const t=document.querySelector('.stamp'); const m=t&&t.textContent.match(/V?\s*[\d.]+\([^)]*\)/); return m?m[0]:''; };
   const repPending=()=>REP.filter(x=>!x.ok);
+  /* 输入草稿：面板重绘/回信刷新时不清空，避免选好的类型被打回默认 */
+  const REPD={kind:'名字 / 译名有误',target:'',note:''};
+  function repBindDraft(){
+    const k=lib.querySelector('#repKind'), t=lib.querySelector('#repTarget'), n=lib.querySelector('#repNote');
+    if(k){ k.value=REPD.kind||k.options[0].value; k.onchange=()=>{REPD.kind=k.value;repRefreshHint&&repRefreshHint();}; }
+    if(t){ t.value=REPD.target||''; t.oninput=()=>{REPD.target=t.value;}; }
+    if(n){ n.value=REPD.note||''; n.oninput=()=>{REPD.note=n.value;}; }
+    repRefreshHint&&repRefreshHint();
+  }
   function repRender(){
     const pd=repPending().length;
     repBody.innerHTML=`
       <div style="padding:10px 0 4px">
         <select id="repKind" class="ifield" style="margin-bottom:8px">
           <option>名字 / 译名有误</option><option>团体归属有误</option><option>合作曲误判</option>
-          <option>数据缺失</option><option>页面显示异常</option><option>其他</option>
+          <option>数据缺失</option><option>申请收录艺人 / 团体</option><option>页面显示异常</option><option>其他</option>
         </select>
+        <div id="repHint" class="k" style="display:none;margin:-2px 0 8px;line-height:1.65">
+          收录申请一律接收，<strong>只填名字也能提交</strong>；补一句说明（所属公司 / 出道年份 / 代表作品 / 来源链接）可避免同名混淆，入库后标「待核实」，可随时补充更正。
+        </div>
         <input id="repTarget" class="ifield" placeholder="涉及条目（艺人 / 团体 / 榜单名）">
         <textarea id="repNote" class="ifield" placeholder="具体说明，越细越好（可留空）"></textarea>
         <div class="k" style="margin-top:8px">离线也能记；点「提交」会先问你允许联网与否。没成功的会留在这里，可随时「重新提交」。</div>
@@ -425,10 +441,18 @@
               <span class="k">${esc(x.status)}</span><br><span class="k">${esc(x.note||'')}</span>
               ${rp?`<div class="rreply"><i>维护台回信</i>${esc(rp)}</div>`:''}
               <div class="k">${esc(x.ts)}${x.rid?' · '+esc(x.rid):''}
-                ${x.ok?'':` · <span class="clink" data-rep="${esc(x.id)}">重新提交</span>`}</div></div>`;
+                ${x.ok?'':` · <span class="clink" data-rep="${esc(x.id)}">重新提交</span>`}
+                ${String(x.kind||'').indexOf('申请收录')>=0?` · <span class="clink" data-repnote="${esc(x.id)}">补充说明</span>`:''}</div></div>`;
           }).join('');
           return bar+(REP.length?list:'<div class="aempty">还没有上报记录。</div>');
         })();
+    const _k=lib.querySelector('#repKind'), _h=lib.querySelector('#repHint'), _n=lib.querySelector('#repNote');
+    if(_k&&_h){
+      const _up=_k.value.indexOf('申请收录')>=0;
+      _h.style.display=_up?'block':'none';
+      if(_n) _n.placeholder=_up?'建议说明：所属公司 · 出道年份 · 代表作品 · 来源链接（可留空）':'具体说明，越细越好（可留空）';
+    }
+    repBindDraft();
     const rb=lib.querySelector('#repRetry');
     if(rb) rb.textContent=pd?('重新提交全部（'+pd+'）'):'无待提交';
   }
@@ -452,8 +476,12 @@
   async function repSend(){
     const kind=lib.querySelector('#repKind').value;
     const target=(lib.querySelector('#repTarget').value||'').trim();
-    const note=(lib.querySelector('#repNote').value||'').trim();
+    const _noteRaw=(lib.querySelector('#repNote').value||'').trim();
+    const _isUp=String(kind).indexOf('申请收录')>=0;
+    if(!target){ alert('请填写要收录的艺人 / 团体名称。'); return; }
+    const note=(_isUp&&!_noteRaw.replace(/\s/g,''))?'（先提交名称 · 说明待补，可日后补充）':_noteRaw;
     if(!target&&!note){ alert('至少写一句说明。'); return; }
+    REPD.kind=kind; REPD.target=target; REPD.note=note;
     const rec={id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
       ts:new Date().toLocaleString('sv-SE'),kind,target,note,status:'本地',ok:0,rid:''};
     REP.push(rec); repSave();
@@ -466,14 +494,35 @@
     let ok=0; for(const x of p){ if(await repPush(x,false)) ok++; }
     alert('重新提交完成：成功 '+ok+' 条，失败 '+(p.length-ok)+' 条（仍留在本机，可再试）。');
   }
+  lib.addEventListener('change',e=>{ if(e.target&&e.target.id==='repKind') repRender&&repRefreshHint(); });
+  function repRefreshHint(){
+    const k=lib.querySelector('#repKind'), h=lib.querySelector('#repHint'), n=lib.querySelector('#repNote');
+    if(!k||!h) return;
+    const up=k.value.indexOf('申请收录')>=0;
+    h.style.display=up?'block':'none';
+    if(n) n.placeholder=up?'建议说明：所属公司 · 出道年份 · 代表作品 · 来源链接（可留空）':'具体说明，越细越好（可留空）';
+  }
   lib.querySelector('#libReport').addEventListener('click',async()=>{
-    repRender(); repEl.classList.add('on');
+    repRender(); repRefreshHint(); repEl.classList.add('on');
     await loadRepl(); repRender();
   });
   repEl.addEventListener('click',e=>{
     if(e.target.id==='repX'){ repEl.classList.remove('on'); return; }
     if(e.target.id==='repSend'){ repSend(); return; }
     if(e.target.id==='repRetry'){ repRetryAll(); return; }
+    const rn=e.target.closest('[data-repnote]');
+    if(rn){
+      const it=REP.find(v=>v.id===rn.getAttribute('data-repnote'));
+      if(it){
+        const k=lib.querySelector('#repKind'), t=lib.querySelector('#repTarget'), n=lib.querySelector('#repNote');
+        if(k) k.value=String(it.kind||'').indexOf('申请收录')>=0?it.kind:'申请收录艺人 / 团体';
+        if(t) t.value=it.target||'';
+        if(n){ n.value=''; n.focus(); }
+        repRefreshHint();
+        try{ lib.querySelector('#repBody').scrollIntoView({block:'start',behavior:'smooth'}); }catch(_){}
+      }
+      return;
+    }
     const r=e.target.closest('[data-rep]');
     if(r){ const rec=REP.find(x=>x.id===r.dataset.rep); if(rec) repPush(rec,true); return; }
     if(e.target.id==='repCopy'){
