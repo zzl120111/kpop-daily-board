@@ -349,7 +349,8 @@ function artistView(name){
     const akaTxt=b&&(b.aka||[]).length?b.aka.join(' · '):'';
     const variants=(()=>{const seen=new Set([String(name).toLowerCase().trim()]),out=[]
       ;nameVariants(name).forEach(v=>{const k=String(v).toLowerCase().trim();if(!k||seen.has(k))return;seen.add(k);out.push(v);});return out;})();
-    const lead=(bk&&bk.lead?bk.lead:(b&&b.txt?b.txt:''))
+    const _bl=String((bk&&bk.lead)||''), _bt=String((b&&b.txt)||'');
+    const lead=(_bt.length>_bl.length?_bt:_bl)
       +` 截至 ${esc(S.date)} 当日快照，${isGroup?'该团体':''}共 ${arr.length} 首曲目进入七榜、覆盖 ${boards.length} 个平台${best?`，最好位列第 ${best} 位`:''}`
       +(mvs.length?`；MV 累计播放 ${fN(mvTot)} 次。`:'。');
     const TOC=[],SEC=[];let idx=0;
