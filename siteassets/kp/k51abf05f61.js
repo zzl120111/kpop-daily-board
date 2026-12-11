@@ -381,17 +381,21 @@
 
   /* ===== 7.1 · 问题上报：真实通道 + 断点重提 ===== */
   const repEl=lib.querySelector('#repp'), repBody=lib.querySelector('#repBody');
+  window.__REPLSNAP={"items": {"ymZCwVOCanNO": {"id": "ymZCwVOCanNO", "kind": "其他", "target": "", "note": "", "ver": "", "ts": "", "status": "已解决", "reply": "空包测试消息", "at": "2026-12-11 15:03:22", "by": "维护台"}, "rmxify6ikmn4h": {"id": "rmxify6ikmn4h", "kind": "名字 / 译名有误", "target": "验证通道 · NMIXX", "note": "自动测试：确认上报可入库", "ver": "", "ts": "2026-12-11 11:43:27", "status": "已解决", "reply": "通道连通性自测，确认上报可入库", "at": "2026-12-11 15:03:22", "by": "维护台"}, "rmxigfcskz3rx": {"id": "rmxigfcskz3rx", "kind": "数据缺失", "target": "A2OLITE", "note": "成员详细页", "ver": "", "ts": "2026-12-11 11:56:48", "status": "已解决", "reply": "成员索引已并入百科成员名单，A2O LITE 9 名成员均可打开成员页", "at": "2026-12-11 15:03:22", "by": "维护台"}, "rmximv3odr1g8": {"id": "rmximv3odr1g8", "kind": "其他", "target": "测试增删改查数据库内容（先增加并查询，试修改试查询，后删除，再查询）", "note": "", "ver": "V 26.12.11(84)", "ts": "2026-12-11 14:57:01", "status": "已解决", "reply": "维护台增删查改自测，功能正常", "at": "2026-12-11 15:03:22", "by": "维护台"}, "rmxiz594zwjt3": {"id": "rmxiz594zwjt3", "kind": "其他", "target": "你是谁", "note": "", "ver": "V 11.11.7(156)", "ts": "2026-12-11 20:40:50", "status": "无充分数据", "reply": "", "at": "2026-12-11 20:46:03", "by": "维护台"}}, "updated": "2026-12-11 20:46:03"};
   const REP_KEY='kpulse.reports.v1';
   const RP_EP=(window.KP_REPORT===undefined||window.KP_REPORT==='')
     ? 'https://ntfy.sh/kpulse-7f3a9c2d5e6b8f10' : window.KP_REPORT;
   let REP=[]; try{ REP=JSON.parse(localStorage.getItem(REP_KEY)||'[]')||[] }catch(e){ REP=[] }
   /* 回信台账：rid -> {status, reply, at} ；页面只读，维护台用 reports.py 写入 */
   let REPL={}, REPL_AT='';
+  try{ if(window.__REPLSNAP&&window.__REPLSNAP.items){ REPL=window.__REPLSNAP.items; REPL_AT=window.__REPLSNAP.updated||''; } }catch(e){}
   const RST={'已解决':'ok','无充分数据':'na','未解决':'no','待处理':'wait'};
   const rstOf=rec=>{ const it=REPL[rec.rid||rec.id]||REPL[rec.id]; return (it&&it.status)||'待处理'; };
   const repOf=rec=>{ const it=REPL[rec.rid||rec.id]||REPL[rec.id]; return (it&&it.reply)||''; };
   async function loadRepl(){
-    try{ const o=await window.KPData.loadReports(); REPL=(o&&o.items)||{}; REPL_AT=(o&&o.updated)||''; }
+    try{ const o=await window.KPData.loadReports(); const fresh=(o&&o.items)||{};
+      if(Object.keys(fresh).length){ REPL=fresh; REPL_AT=(o&&o.updated)||''; }   /* 拉到新数据才覆盖内置快照 */
+    }
     catch(e){ REPL=REPL||{}; }
     return REPL;
   }
