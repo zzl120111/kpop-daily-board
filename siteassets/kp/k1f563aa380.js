@@ -453,6 +453,50 @@ function buildFormer(src){const m={};((src&&src.items)||[]).forEach(it=>{
       +(sc.miss.length?'<span class="evm">待补：'+esc(sc.miss.slice(0,4).join('·'))+'</span>':'')
       +'</div>';
   }
+/* ---------- 榜单时序：艺人多日走势（来自曲目档案库） ---------- */
+  function artistSeries(name){
+    const ak=_saMain(name)||_skey(name);
+    const D=(SONGSMETA.dates||[]);
+    if(!ak||!D.length) return null;
+    const best={}, cnt={}, plPeak={};
+    Object.keys(SONGS).forEach(k=>{
+      const s=SONGS[k]; if(!s) return;
+      const hit=(s.ar||[]).some(a=>_saMain(a)===ak) || k.split('@')[1]===ak;
+      if(!hit) return;
+      (s.h||[]).forEach(h=>{
+        const di=h[0], pi=h[1], rk=h[2];
+        best[di]=Math.min(best[di]==null?999:best[di], rk);
+        cnt[di]=(cnt[di]||0)+1;
+        const pl=(SONGSMETA.plats||[])[pi];
+        if(pl){ plPeak[pl]=Math.min(plPeak[pl]==null?999:plPeak[pl], rk); }
+      });
+    });
+    const idx=Object.keys(best).map(Number).sort((a,b)=>a-b);
+    if(!idx.length) return null;
+    return {dates:D, idx, best, cnt, plPeak, span:idx.length,
+            peak:Math.min(...idx.map(i=>best[i])), plD:D.length};
+  }
+  function rankTrend(series){
+    if(!series||series.idx.length<2) return '';
+    const w=320,h=104,pl=14,pr=14,pt=26,pb=22;
+    const pts=series.idx.map(i=>[series.dates[i],series.best[i],series.cnt[i]]);
+    const mn=Math.min(...pts.map(p=>p[1])), mx=Math.max(...pts.map(p=>p[1])), flat=(mn===mx), rng=(mx-mn)||1;
+    const X=i=>pl+(w-pl-pr)*i/(pts.length-1);
+    const Y=v=>flat?((pt+h-pb)/2):(pt+(h-pt-pb)*((v-mn)/rng));
+    const P=pts.map((p,i)=>[X(i),Y(p[1])]);
+    const d='M'+P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');
+    const gid='ah'+Math.random().toString(36).slice(2,7);
+    const dots=P.map((p,i)=>{
+      const ty=Math.max(11,p[1]-7);
+      return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.6" fill="#8f7dff"/>'
+        +'<text x="'+p[0].toFixed(1)+'" y="'+ty.toFixed(1)+'" fill="#6f6a95" font-weight="600" font-size="9" text-anchor="middle" font-family="SF Mono,monospace">#'+pts[i][1]+'</text>'
+        +'<text x="'+p[0].toFixed(1)+'" y="'+(h-6)+'" fill="#8b93a8" font-size="8" text-anchor="middle">'+String(pts[i][0]||'').slice(5)+'</text>';
+    }).join('');
+    return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" style="width:100%;height:104px;display:block">'
+      +'<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f7dff" stop-opacity=".30"/><stop offset="1" stop-color="#8f7dff" stop-opacity="0"/></linearGradient></defs>'
+      +(flat?'':'<path d="'+d+' L'+P[P.length-1][0].toFixed(1)+','+(h-14)+' L'+P[0][0].toFixed(1)+','+(h-14)+' Z" fill="url(#'+gid+')"/>')
+      +'<path d="'+d+'" fill="none" stroke="#a893ff" stroke-width="1.8"/>'+dots+'</svg>';
+  }
 function artistView(name){
     const _cn=CANON.get(_exk(name)); if(_cn) name=_cn;
     const _cr=creditsOf(name);
@@ -516,6 +560,23 @@ function artistView(name){
       +'<div class="rgrid" style="margin-top:12px">'
       +(platBest.map(x=>'<div class="rc"><em>'+x.t.name+'</em><b style="color:'+x.t.color+'">#'+x.r+dchg(x.d)+'</b><s>'+esc(x.song)+'</s></div>').join('')||'<div class="rc na"><em>平台</em><b>—</b></div>')
       +'</div>');
+
+    const HS=artistSeries(name);
+    if(HS&&HS.span>=2){
+      const dfull=HS.dates.length, firstI=HS.idx[0], lastI=HS.idx[HS.idx.length-1];
+      const seenAll=HS.span===dfull;
+      const plRows=Object.keys(HS.plPeak||{}).sort((a,b)=>HS.plPeak[a]-HS.plPeak[b]).map(pl=>{
+        const zh=(SONGSMETA.platsZh||[])[(SONGSMETA.plats||[]).indexOf(pl)]||pl;
+        return '<div class="rc"><em>'+esc(zh)+'</em><b style="color:#c9b8ff">#'+HS.plPeak[pl]+'</b></div>';
+      }).join('');
+      add('hist','多日在榜走势（'+HS.span+'/'+dfull+' 天）',
+        '<div class="dstats"><div>在榜天数<b>'+HS.span+'/'+dfull+'</b></div><div>区间最好<b>#'+HS.peak+'</b></div>'
+        +'<div>时间窗<b>'+String(HS.dates[firstI]||'').slice(5)+' → '+String(HS.dates[lastI]||'').slice(5)+'</b></div>'
+        +'<div>连续状态<b>'+(seenAll?'全窗在榜':('缺 '+String(HS.dates[firstI>0?0:dfull-1]||'').slice(5)))+'</b></div></div>'
+        +'<div style="margin:10px 0 2px"><div style="font-size:11px;color:#8b93a8;letter-spacing:.04em">每日最好位次（标签为当日名次）</div>'+rankTrend(HS)+'</div>'
+        +(plRows?'<div class="rgrid">'+plRows+'</div>':'')
+        +'<p class="wnote">时序口径：按曲目档案库中该艺人全部在榜曲目按日取最好名次；未在榜的日期不插值。共 '+dfull+' 个快照日。</p>');
+    }
 
     if(arr.length){
       const head='<tr><th>曲目</th>'+S.tabs.map(t=>'<th>'+(SHORT[t.id]||t.name)+'</th>').join('')+'</tr>';
