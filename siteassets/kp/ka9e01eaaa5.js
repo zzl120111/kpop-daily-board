@@ -350,6 +350,16 @@
   const RP_EP=(window.KP_REPORT===undefined||window.KP_REPORT==='')
     ? 'https://ntfy.sh/kpulse-7f3a9c2d5e6b8f10' : window.KP_REPORT;
   let REP=[]; try{ REP=JSON.parse(localStorage.getItem(REP_KEY)||'[]')||[] }catch(e){ REP=[] }
+  /* 回信台账：rid -> {status, reply, at} ；页面只读，维护台用 reports.py 写入 */
+  let REPL={}, REPL_AT='';
+  const RST={'已解决':'ok','无充分数据':'na','未解决':'no','待处理':'wait'};
+  const rstOf=rec=>{ const it=REPL[rec.rid||rec.id]||REPL[rec.id]; return (it&&it.status)||'待处理'; };
+  const repOf=rec=>{ const it=REPL[rec.rid||rec.id]||REPL[rec.id]; return (it&&it.reply)||''; };
+  async function loadRepl(){
+    try{ const o=await window.KPData.loadReports(); REPL=(o&&o.items)||{}; REPL_AT=(o&&o.updated)||''; }
+    catch(e){ REPL=REPL||{}; }
+    return REPL;
+  }
   const repSave=()=>{ try{ localStorage.setItem(REP_KEY,JSON.stringify(REP.slice(-200))) }catch(e){} };
   const repVer=()=>{ const t=document.querySelector('.stamp'); const m=t&&t.textContent.match(/V?\s*[\d.]+\([^)]*\)/); return m?m[0]:''; };
   const repPending=()=>REP.filter(x=>!x.ok);
@@ -365,11 +375,25 @@
         <textarea id="repNote" class="ifield" placeholder="具体说明，越细越好（可留空）"></textarea>
         <div class="k" style="margin-top:8px">离线也能记；点「提交」会先问你允许联网与否。没成功的会留在这里，可随时「重新提交」。</div>
       </div>`
-      + (REP.length?REP.slice().reverse().map(x=>`<div class="sitem"><b>${esc(x.kind)}</b> ${esc(x.target||'—')}
-        <span class="k">${esc(x.status)}</span><br><span class="k">${esc(x.note||'')}</span>
-        <div class="k">${esc(x.ts)}${x.rid?' · '+esc(x.rid):''}
-          ${x.ok?'':` · <span class="clink" data-rep="${esc(x.id)}">重新提交</span>`}</div></div>`).join('')
-        :'<div class="aempty">还没有上报记录。</div>');
+      + (()=>{
+          const cnt={'已解决':0,'无充分数据':0,'未解决':0,'待处理':0};
+          REP.forEach(x=>{ const st=rstOf(x); cnt[st]=(cnt[st]||0)+1; });
+          const bar=REP.length?`<div class="rbar">
+            <span class="rlab">回信状态</span>
+            ${Object.keys(cnt).map(k=>`<span class="rchip ${RST[k]}"><i>${k}</i><b>${cnt[k]}</b></span>`).join('')}
+            <span class="sp"></span><span class="rwhen">${REPL_AT?'更新于 '+esc(REPL_AT):'尚未同步'}</span>
+          </div>`:'';
+          const list=REP.slice().reverse().map(x=>{
+            const st=rstOf(x), rp=repOf(x);
+            return `<div class="sitem"><b>${esc(x.kind)}</b> ${esc(x.target||'—')}
+              <span class="rbadge ${RST[st]}">${esc(st)}</span>
+              <span class="k">${esc(x.status)}</span><br><span class="k">${esc(x.note||'')}</span>
+              ${rp?`<div class="rreply"><i>维护台回信</i>${esc(rp)}</div>`:''}
+              <div class="k">${esc(x.ts)}${x.rid?' · '+esc(x.rid):''}
+                ${x.ok?'':` · <span class="clink" data-rep="${esc(x.id)}">重新提交</span>`}</div></div>`;
+          }).join('');
+          return bar+(REP.length?list:'<div class="aempty">还没有上报记录。</div>');
+        })();
     const rb=lib.querySelector('#repRetry');
     if(rb) rb.textContent=pd?('重新提交全部（'+pd+'）'):'无待提交';
   }
@@ -386,7 +410,9 @@
       const j=await r.json().catch(()=>({}));
       rec.ok=1; rec.rid=j.id||''; rec.status='已上报';
     }catch(e){ rec.ok=0; rec.status='待上报（'+String(e.message||'网络不可用').slice(0,36)+'）'; }
-    repSave(); repRender(); return !!rec.ok;
+    repSave(); repRender();
+    if(rec.ok){ await loadRepl(); repRender(); }
+    return !!rec.ok;
   }
   async function repSend(){
     const kind=lib.querySelector('#repKind').value;
@@ -405,7 +431,10 @@
     let ok=0; for(const x of p){ if(await repPush(x,false)) ok++; }
     alert('重新提交完成：成功 '+ok+' 条，失败 '+(p.length-ok)+' 条（仍留在本机，可再试）。');
   }
-  lib.querySelector('#libReport').addEventListener('click',()=>{ repRender(); repEl.classList.add('on'); });
+  lib.querySelector('#libReport').addEventListener('click',async()=>{
+    repRender(); repEl.classList.add('on');
+    await loadRepl(); repRender();
+  });
   repEl.addEventListener('click',e=>{
     if(e.target.id==='repX'){ repEl.classList.remove('on'); return; }
     if(e.target.id==='repSend'){ repSend(); return; }

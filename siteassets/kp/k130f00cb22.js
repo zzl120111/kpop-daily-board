@@ -50,7 +50,7 @@ window.KPData=(function(){
   async function loadArtDB(){
     let man=null,base=null;
     for(const b of BASES){
-      try{const r=await fetch(b+'/db/index.json',{cache:'no-store'});
+      try{const r=await fetch(b+'/db/index.json?t='+Date.now(),{cache:'no-store'});
         if(r.ok){man=await r.json();base=b;break;}}catch(e){}
     }
     if(!man) throw new Error('资料库清单不可达');
@@ -64,7 +64,23 @@ window.KPData=(function(){
     const aad=name.replace(/\.enc$/,'');
     return {meta:man, data:await _open(buf,aad)};
   }
-  return {load,manifest,loadArtDB};
+  /* 上报回信台账：db/index.json 的 reports 字段指向加密包 */
+  async function loadReports(){
+    let man=null,base=null;
+    for(const b of BASES){
+      try{const r=await fetch(b+'/db/index.json',{cache:'no-store'});
+        if(r.ok){man=await r.json();base=b;break;}}catch(e){}
+    }
+    if(!man||!man.reports) return {items:{}};
+    let buf=null;
+    for(const b of [base].concat(BASES)){
+      try{const r=await fetch(b+'/db/'+man.reports+'?t='+Date.now(),{cache:'no-store'});
+        if(r.ok){buf=new Uint8Array(await r.arrayBuffer());break;}}catch(e){}
+    }
+    if(!buf) return {items:{}};
+    return await _open(buf, man.reports.replace(/\.enc$/,''));
+  }
+  return {load,manifest,loadArtDB,loadReports};
 })();
 (function(){
   const go=()=>{ setTimeout(()=>{ if(window.__ensureLib) window.__ensureLib().catch(()=>{}); },600); };
