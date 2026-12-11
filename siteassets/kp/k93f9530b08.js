@@ -46,7 +46,7 @@ window.KPData=(function(){
     }
     throw err||new Error('请求失败');
   }
-  const NEED=99;   /* 构建时的资料库数据序号：清单落后于它说明 CDN 还在发旧包 */
+  const NEED=101;   /* 构建时的资料库数据序号：清单落后于它说明 CDN 还在发旧包 */
   async function manifest(){
     if(MAN) return MAN;
     let old=null;
