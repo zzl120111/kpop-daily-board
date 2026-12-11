@@ -902,6 +902,15 @@ function artistView(name){
     return window.__LIBP;
   };
   const _withLib=fn=>async(...a)=>{ try{ await window.__ensureLib(); }catch(e){ console.warn('资料库加载失败',e); } return fn(...a); };
+  /* 清单落后（CDN 还在发旧包）时：先按旧包可用，45 秒后自动换新包重绘一次 */
+  window.__libStaleRetry=function(){
+    if(!window.__LIBSTALE) return;
+    setTimeout(async()=>{
+      if(!window.__LIBSTALE) return;
+      window.__LIBSTALE=0; window.__LIBV=0; MAN=null; window.__LIBP=null;
+      try{ await window.__ensureLib(); }catch(e){}
+    },45000);
+  };
   window.openArtist=_withLib(name=>open(artistView(name),`艺人 · ${name}`));
   window.__openSong=_withLib((t,a)=>open(songView(t,a),`单曲 · ${t}`));
   window.__openMember=_withLib(id=>open(memberView(id),`成员 · ${id.split('@')[0]}`));
@@ -968,6 +977,7 @@ function artistView(name){
     window.__LIBV=(db&&db.v)||1;
     window.__LIB={BK,PROF,MEML};
     try{ document.dispatchEvent(new CustomEvent('kp:libready',{detail:{v:window.__LIBV}})); }catch(e){}
+    try{ window.__libStaleRetry&&window.__libStaleRetry(); }catch(e){}
   };
   mask.addEventListener('click',close);
   document.addEventListener('keydown',e=>{
