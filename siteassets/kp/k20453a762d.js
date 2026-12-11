@@ -466,6 +466,7 @@ function buildFormer(src){const m={};((src&&src.items)||[]).forEach(it=>{
       if(!hit) return;
       (s.h||[]).forEach(h=>{
         const di=h[0], pl=plats[h[1]], rk=h[2];
+        if(String((SONGSMETA.dates||[])[di]||'')>String(S.date||'9999')) return;
         if(!pl||typeof di!=='number'||typeof rk!=='number') return;
         const m=PB[pl]||(PB[pl]={});
         m[di]=Math.min(m[di]==null?999:m[di], rk);
@@ -899,6 +900,7 @@ function artistView(name){
     const pi=(SONGSMETA.plats||[]).indexOf(pl), day={};
     (rec&&rec.h||[]).forEach(h=>{
       if(h[1]!==pi) return;
+      if(String((SONGSMETA.dates||[])[h[0]]||'')>String(S.date||'9999')) return;
       const i=h[0]; day[i]=Math.min(day[i]==null?999:day[i],h[2]);
     });
     return Object.keys(day).map(Number).sort((x,y)=>x-y).map(i=>[(SONGSMETA.dates||[])[i],day[i]]);
