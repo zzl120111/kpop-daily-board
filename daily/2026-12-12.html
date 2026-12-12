@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='5' y1='7' x2='35' y2='33' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23ff5c96'/%3E%3Cstop offset='.48' stop-color='%238b5cff'/%3E%3Cstop offset='1' stop-color='%2322dcc0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='11' fill='%23090b12'/%3E%3Crect x='2.4' y='2.4' width='35.2' height='35.2' rx='9.6' fill='none' stroke='url(%23g)' stroke-width='1.6' opacity='.6'/%3E%3Cpath d='M13.6 10.4v19.2M28.4 10.6 15.7 20l12.9 9.4' fill='none' stroke='url(%23g)' stroke-width='2.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>K-POP 每日音源 &amp; 新闻看板 · 2026-12-12</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<script src="../siteassets/kp/k0e93044d25.js"></script>
+<link rel="stylesheet" href="../siteassets/kp/k757d8bae7f.css">
+</head>
+<body>
+<a class="skl" href="#wrapmain">跳到主要内容</a>
+<div id="bg"><span class="ph"></span><i></i><i></i><i></i><i></i><span class="gr"></span></div>
+
+<div id="pagescrim" aria-hidden="true"></div>
+<svg id="kpLensSvg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none">
+  <filter id="kpLens" x="-8%" y="-40%" width="116%" height="180%" color-interpolation-filters="sRGB">
+    <feImage id="kpLensMap" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="56" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<nav><div class="navshell"><i class="navrefr" aria-hidden="true"></i><div class="navin">
+  <button class="logo" id="logoBtn" title="返回选择日期" aria-label="K-PULSE 每日音源看板">
+    <svg class="lgm" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="kpG" x1="5" y1="7" x2="35" y2="33" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#ff5c96"/><stop offset=".48" stop-color="#8b5cff"/><stop offset="1" stop-color="#22dcc0"/>
+        </linearGradient>
+      </defs>
+      <rect x="2.4" y="2.4" width="35.2" height="35.2" rx="11.4" fill="none" stroke="url(#kpG)" stroke-width="1.6" opacity=".55"/>
+      <path d="M13.6 10.4v19.2M28.4 10.6 15.7 20l12.9 9.4" fill="none" stroke="url(#kpG)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="30.6" cy="9.4" r="2.15" fill="#ff5c96"/>
+    </svg>
+    <span class="lgw">K<i>·</i>PULSE</span>
+    <span class="lgd">Daily</span>
+  </button>
+  <a href="#chg">变化表</a>
+  <a href="#focus">单团聚焦</a>
+  <a href="javascript:void(0)" onclick="openLib&&openLib()">资料库</a>
+  <a href="#kpi">一位速览</a>
+  <a href="#matrix">跨榜矩阵</a>
+  <a href="#boards">分榜明细</a>
+  <a href="#circle">Circle</a>
+  <a href="#yt">MV 播放</a>
+  <a href="#news">新闻</a>
+  <a href="#meta">口径</a>
+</div><div class="stamp">V 13.3.11(247) <i class="vst">正式版</i><span class="vdata"> · data 26.12.12(14)</span></div></div></nav>
+
+<div class="gfloat glass" id="gfloat" title="玻璃动感 0–160；导航不透明度 0%（纯折射）–50%（雾化玻璃）–100%（实心）">
+  <span id="gtog" role="button" tabindex="0" aria-label="调节显示效果" title="调节显示效果"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2.8 6.4h8.1"/><path d="M15 6.4h2.2"/><circle cx="13.1" cy="6.4" r="2"/><path d="M2.8 13.6h2.4"/><path d="M9.3 13.6h7.9"/><circle cx="7.2" cy="13.6" r="2"/></svg></span>
+  <div class="grow"><span>玻璃动感</span>
+    <input id="gintRange" type="range" min="0" max="160" value="100">
+    <output id="gintVal">100</output></div>
+  <div class="grow"><span>不透明度</span>
+    <input id="navRange" type="range" min="0" max="100" value="55">
+    <output id="navVal">55%</output></div>
+  <div class="grow"><span>主题</span><div class="tseg" id="tseg"><b data-t="auto">自动</b><b data-t="light">浅</b><b data-t="dark">深</b></div></div>
+  <div class="grow gbg"><span>背景</span>
+    <div class="bseg" id="bseg"><b data-bg="aurora">柔光</b><b data-bg="plain">极简</b><b data-bg="grain">颗粒</b><b data-bg="photo">照片</b></div>
+    <button class="bpic" id="bpic" title="更换照片" aria-label="更换背景照片"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 16V4m0 0L8 8m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button>
+  </div>
+  <input type="file" id="bgfile" accept="image/*" hidden>
+</div>
+
+<button id="totop" type="button" aria-label="回到顶部" title="回到顶部">
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5V4.8"/><path d="M5.2 9.6 10 4.8l4.8 4.8"/></svg>
+</button>
+
+<main class="wrap" id="wrapmain" tabindex="-1">
+
+<header class="hero glass reveal">
+  <div class="kicker">DAILY CHART · NEWS · OFFICIAL MV</div>
+  <h1>K-POP 每日音源<br><em>与新闻总览</em></h1>
+  <p class="sub">韩国五大音源、Circle 周榜、Spotify、Apple Music 与 YouTube 官方 MV 日播放，全部直采平台原始页面；新闻逐条标注信源与核验等级。<b>数字均为抓取当日实值，缺失即留空，不做插值。</b></p>
+  <div class="hstats">
+    <div class="hstat"><div class="n">8</div><div class="l">榜单口径</div></div>
+    <div class="hstat"><div class="n">40</div><div class="l">组艺人跨榜对照</div></div>
+    <div class="hstat"><div class="n">15</div><div class="l">支 MV · 单日播放 TOP15</div></div>
+    <div class="hstat"><div class="n">14</div><div class="l">条新闻 · 多源核验</div></div>
+  </div>
+</header>
+
+
+
+<section id="mine" class="reveal">
+  <div class="head">
+    <h2><i>★</i>我的关注</h2>
+    <p>搜索结果里点 ☆ 关注，今日最佳名次实时同步；只存本地，不上传</p>
+  </div>
+  <div class="minebar" id="mineBar"></div>
+</section>
+
+<section id="tl" class="reveal">
+  <div class="head">
+    <h2><i>⏱</i>今日时间轴</h2>
+    <p>按发布时间串起当日要闻，预告节点置灰</p>
+  </div>
+  <div class="glass panel tlwrap" id="tlWrap"></div>
+</section>
+
+<section id="chg" class="reveal">
+  <div class="head">
+    <h2><i>00</i>跨日变化</h2>
+    <p>2026-12-11 → 2026-12-12 · 同日同榜位次对比，新进/掉榜单列</p>
+  </div>
+  <div class="chgkpi" id="chgKpi"></div>
+  <div class="glass panel inscard" style="margin-top:12px">
+    <h3>各榜变动构成 <small>100 位以内</small></h3>
+    <div class="chgboards" id="chgBoards"></div>
+  </div>
+  <div class="glass panel" style="margin-top:12px">
+    <h3>Melon 变动最大 <small>按 |Δ| 排序 · Top 18</small></h3>
+    <div class="chgrow hd" style="border-bottom:1px solid rgba(255,255,255,.1);color:var(--dim);font-size:10px;letter-spacing:.4px;padding-bottom:7px">
+      <span class="idx">#</span><span>曲目 · 艺人</span><span class="rk">昨日</span><span class="rk">今日</span><span class="dl">变化</span>
+    </div>
+    <div id="chgRows"></div>
+  </div>
+</section>
+
+
+<section id="ins" class="reveal">
+  <div class="head">
+    <h2><i>◎</i>数据洞察</h2>
+    <p>按日汇总后一次成页：切换筛选与日期只在本页完成，不重复请求平台接口</p>
+  </div>
+  <div class="insgrid">
+    <div class="glass panel inscard"><h4>平台收录规模 <small>行 / 日</small></h4><div id="insPlat"></div></div>
+    <div class="glass panel inscard"><h4>跨榜覆盖 TOP8 <small>CHARTS × ARTIST</small></h4><div id="insArt"></div></div>
+  </div>
+  <div class="glass panel" style="margin-top:12px">
+    <h4 style="font-size:12px;color:var(--mut);margin-bottom:8px">数据日 <small style="font-family:var(--mono);font-size:9.5px;color:var(--dim)">当前日渲染本页，历史日跳归档</small></h4>
+    <div class="dtchips" id="insDates"></div>
+    <div class="dbnote" id="insNote"></div>
+  </div>
+</section>
+
+
+<section id="lab" class="reveal">
+  <div class="head">
+    <h2><i>⇄</i>日环比实验室</h2>
+    <p>同一平台同一曲目跨日名次比对：新进榜、掉榜、上升最快各取前 8</p>
+  </div>
+  <div class="insgrid cmpgrid">
+    <div class="glass panel inscard"><h4>新进榜 <small id="cmpPrev">NEW</small></h4><div id="cmpNew"></div></div>
+    <div class="glass panel inscard"><h4>上升最快 <small>UP</small></h4><div id="cmpUp"></div></div>
+    <div class="glass panel inscard"><h4>掉出榜 <small>OUT</small></h4><div id="cmpOut"></div></div>
+  </div>
+</section>
+
+<section id="focus" class="reveal">
+  <div class="head">
+    <h2><i>01</i>单团聚焦</h2>
+    <p>选一个团，看它在 7 个平台的位次折线；点越靠上越强</p>
+  </div>
+  <div class="focusbar" id="focusBar"></div>
+  <div class="focuscard glass">
+    <div class="focustop">
+      <span class="nm" id="fName">—</span>
+      <span class="bg2" id="fMeta"></span>
+      <span class="sc">综合分 <b id="fAvg">—</b></span>
+    </div>
+    <div class="lgen" id="fLegend"></div>
+    <div class="chartbox" id="fChart"></div>
+    <div class="flist" id="fList"></div>
+    <div class="footnote" id="fNote"></div>
+  </div>
+</section>
+
+<section id="kpi" class="reveal">
+  <div class="head">
+    <h2><i>02</i>今日一位速览</h2>
+    <p>各榜榜首，原样采用平台页面第一位</p>
+  </div>
+  <div class="kpis" id="kpiGrid"></div>
+</section>
+
+<section id="matrix" class="reveal">
+  <div class="head">
+    <h2><i>03</i>跨榜交叉矩阵</h2>
+    <p>以艺人对齐，取该艺人在各榜最高位曲目；「—」表示当日未进该榜前 100</p>
+  </div>
+  <div class="focusbar">
+    <input class="gsel" id="q" placeholder="搜艺人 / 歌名（中·英·韩，支持模糊）" style="min-width:220px">
+    <span class="chip on" data-n="20">TOP 20</span>
+    <span class="chip" data-n="40">TOP 40</span>
+    <span class="chip" data-n="99">全部</span>
+    <span style="font-size:11.5px;color:var(--dim)">综合分 = 各榜位次均值（未上榜按 101 计）</span>
+  </div>
+  <div class="glass scroll">
+    <table id="matrixTable">
+      <thead><tr id="mhead"></tr></thead>
+      <tbody id="mbody"></tbody>
+    </table>
+  </div>
+  <div class="mxcards" id="mxCards"></div>
+</section>
+
+<section id="boards" class="reveal">
+  <div class="head">
+    <h2><i>04</i>分榜完整明细</h2>
+    <p>韩文/英文名不统一属正常</p>
+  </div>
+  <div class="tabbar" id="tabbar"></div>
+  <div class="focusbar" id="blim" style="margin:-4px 0 12px">
+    <span class="chip on" data-bn="20">TOP 20</span>
+    <span class="chip" data-bn="50">TOP 50</span>
+    <span class="chip" data-bn="100">TOP 100</span>
+    <span class="chip" data-bn="200">TOP 200</span>
+    <span id="blimTip" style="font-size:11.5px;color:var(--dim)">按各榜真实收录档位显示</span>
+  </div>
+  <div class="src" style="margin:-8px 0 10px">数据源：Melon 日榜 / Genie·Bugs·FLO·VIBE 实时榜 / Spotify·Apple Music 韩国日榜 · Δ 对比前一日快照</div>
+  <div class="btools">
+    <div class="bsearch">
+      <span class="ic">🔍</span>
+      <input id="bq2" type="search" placeholder="搜曲名 / 艺人（中 · 英 · 韩，支持模糊）" autocomplete="off" spellcheck="false">
+      <span class="kx">/</span>
+    </div>
+    <div class="focusbar" id="bsortbar" style="margin:0">
+      <span class="chip on" data-bs="rank">原榜</span>
+      <span class="chip" data-bs="up">涨最多</span>
+      <span class="chip" data-bs="down">跌最多</span>
+      <span class="chip" data-bs="new">新进</span>
+    </div>
+    <div class="bdice" id="dice" title="随机挖一首">🎲 随机挖一首</div>
+    <div class="bdice" id="kbtn" title="快捷键（?）" style="padding:8px 10px">⌨</div>
+    <div class="bhit" id="bhit"></div>
+  </div>
+  <div class="board glass" id="boardBox"></div>
+</section>
+
+<section id="circle" class="reveal">
+  <div class="head">
+    <h2><i>05</i>Circle Chart 第 49 周</h2>
+    <p>统计区间 11/29–12/05；条长为 Circle 指数，非占比</p>
+  </div>
+  <div class="cgrid">
+    <div class="panel glass">
+      <h3>数字榜 TOP 15 <small>CIRCLE DIGITAL · W49</small></h3>
+      <div id="circBars"></div><div class="src">源：Circle Chart 官网 circlechart.kr · 第 49 周（11/29–12/05）数字榜</div>
+    </div>
+    <div class="panel glass">
+      <h3>全球榜 TOP 10 <small>CIRCLE GLOBAL · W49</small></h3>
+      <div id="circGl"></div><div class="src">源：Circle Chart 官网 · 第 49 周全球榜</div>
+    </div>
+  </div>
+</section>
+
+<section id="yt" class="reveal">
+  <div class="head">
+    <h2><i>06</i>播放量走势</h2>
+    <p>单位：次播放 · kworb 逐日差分，非估算</p>
+  </div>
+
+  <div class="ytkpi" id="ytKpiBox"></div>
+
+  <div class="glass panel wide" style="margin-top:12px;padding:20px 22px">
+    <h3>每日总播放量 <small>TOP15 MV 合计 · 仅含完整结算日</small></h3>
+    <div class="bigchart" id="ytTotalChart"></div><div class="src">源：kworb.net 各 MV 单视频页累计播放，逐日差分得日播放</div>
+  </div>
+
+  <div class="two">
+    <div class="glass panel">
+      <h3>Top 6 单曲日播放 <small>单位：次 · 纵轴自适应</small></h3>
+      <div class="bigchart" id="ytLinesChart"></div>
+      <div class="ytlg" id="ytLegend"></div>
+      <div class="minstats" id="ytLineStats"></div><div class="src">源：同上 · 纵轴取对数，曲线含当日实值标签</div>
+    </div>
+    <div class="glass panel">
+      <h3>窗口内累计榜 <small>Top 10</small></h3>
+      <div class="blist" id="ytBarsBox"></div><div class="src">源：同上 · 近 14 日日播放求和</div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="glass panel">
+      <h3>团体播放占比 <small>窗口内累计</small></h3>
+      <div class="donut"><div id="ytDonut"></div><div class="dlg" id="ytDLg"></div><div class="src">源：同上 · 按团体口径归并（跨团合作记首位团体）</div></div>
+    </div>
+    <div class="glass panel">
+      <h3>Spotify 韩国累计播放 <small>按累计流媒体排序 · Top 12</small></h3>
+      <div class="blist" id="spBox"></div><div class="src">源：kworb Spotify 韩国日榜累计流媒体（累计值，非日增）</div>
+    </div>
+  </div>
+
+  <div class="glass panel" style="margin-top:12px">
+    <h3>音源综合走势 <small>综合分 = 七榜位次均值，数值越低越强</small></h3>
+    <div class="bigchart" id="trendChart"></div>
+    <div class="footnote" id="trendNote"></div><div class="src">源：七榜每日位次快照（本地 kp/data ＋ GitHub 归档）· 未上榜按 101 计</div>
+  </div>
+
+  <div class="head" style="margin:34px 0 14px">
+    <h2 style="font-size:15px">KPOP MV 播放 TOP 15 <small style="font-size:11px;color:var(--tx4);font-weight:500">按最新单日播放排序</small></h2>
+    <p>数据源：kworb.net YouTube 全球日榜筛出 K-pop MV ＋ 12 组艺人官方 MV，合计候选 27 支，取单日播放前 15；Δ 已剔除未结算占位日</p>
+  </div>
+  <div class="glass panel" style="padding:0;overflow:hidden" id="ytMaster"></div>
+</section>
+
+<section id="news" class="reveal">
+  <div class="head">
+    <h2><i>07</i>今日 KPOP 新闻</h2>
+    <p>A = 两家以上独立信源交叉确认；B = 单一信源但属官方口径</p>
+  </div>
+  <div class="nfilter" id="newsFilter"></div>
+  <div class="newsgrid">
+    <article class="news glass it" data-nid="0">
+      <button class="nhead" type="button" aria-expanded="false">
+        <span class="ntop"><span class="tag t榜单">一位</span>
+          <span class="time">12-12 16:34 KST</span><span class="badge ok">A · 双源确认</span></span>
+        <span class="nttl">ILLIT《체포하겠어》零出演拿下《音乐中心》一位，音放累计 8 冠</span>
+        <span class="nsum">12 月 12 日 MBC《Show! 音乐中心》一位候补为 RESCENE《With》、ILLIT《체포하겠어》、A2O LITE《NEON》，最终 ILLIT…</span>
+        <span class="nchev" aria-hidden="true"></span>
+      </button>
+      <div class="nbody"><div class="ninner">
+        <p>12 月 12 日 MBC《Show! 音乐中心》一位候补为 RESCENE《With》、ILLIT《체포하겠어》、A2O LITE《NEON》，最终 ILLIT 以<b>总分 7935 分</b>夺冠，A2O LITE 第 2、RESCENE 第 3。这是《체포하겠어》的<b>第 8 个音放一位</b>（此前 Music Bank、音乐中心、人气歌谣各 1 次、Show K-POP 三连冠、Show Champion），也是 ILLIT 出道以来<b>第 31 个一位</b>；当天组合已结束宣传活动、未上台仍封顶。</p>
+        <div class="srcs">信源：<a href="http://m.stoo.com/article.php?aid=110339140654" target="_blank" rel="noopener">스포츠투데이</a><a href="https://kpop-fandom.com/headlines/illit-youre-under-arrest-music-core-win-december-12/" target="_blank" rel="noopener">kpop-fandom</a><a href="https://daebak.tokyo/2026/12/12/illit-youre-under-arrest-8th-win/" target="_blank" rel="noopener">デバク</a></div>
+      </div></div>
+    </article>
+    <article class="news glass it" data-nid="1">
+      <button class="nhead" type="button" aria-expanded="false">
+        <span class="ntop"><span class="tag t榜单">榜单</span>
+          <span class="time">12-12 06:40 KST</span><span class="badge ok">A · 双源确认</span></span>
+        <span class="nttl">AI 项目 머무르守住 Melon/Genie/Bugs/FLO/VIBE 五榜日冠，BESTie 13 年逆袭曲居次</span>
+        <span class="nsum">截至 12 日收盘，AI 音乐项目머무르（MEOMURU）《꿈꾸던 어른이 되었나요?》继续霸占 Melon、Genie、Bugs、FLO、VIBE 五大韩区实时/…</span>
+        <span class="nchev" aria-hidden="true"></span>
+      </button>
+      <div class="nbody"><div class="ninner">
+        <p>截至 12 日收盘，AI 音乐项目<b>머무르（MEOMURU）《꿈꾸던 어른이 되었나요?》</b>继续霸占 Melon、Genie、Bugs、FLO、VIBE 五大韩区实时/日榜 <b>1 位</b>；2013 年发行的 BESTie《연애의 조건（Love Options）》靠短视频翻红，稳坐<b>第 2</b>。머니투데이 12 日稿指出，该曲由制作团队 GLORYWAVE 用 SUNO 生成旋律与主唱、人工完成后期，11 月 13 日登上 Melon TOP100 一位、11 月 29 日拿下《人气歌谣》一位，是全球首个「无歌手」的音源+音放双料一位。</p>
+        <div class="srcs">信源：<a href="https://supple.kr/news/cmxjieosakqbfvrxhpphz8jad" target="_blank" rel="noopener">머니투데이（서플）</a><a href="https://news.dlwlrmaon.com/articles/182512" target="_blank" rel="noopener">씨네21（IT뉴스모아）</a></div>
+      </div></div>
+    </article>
+    <article class="news glass it" data-nid="2">
+      <button class="nhead" type="button" aria-expanded="false">
+        <span class="ntop"><span class="tag t榜单">纪录</span>
+          <span class="time">12-10 08:38 KST</span><span class="badge ok">A · 双源确认</span></span>
+        <span class="nttl">Circle 49 周次：머무르 7 个部门一位，BESTie 全球 K-pop 榜三连冠，Mark Lee 专辑榜一位</span>
+        <span class="nsum">韩国音乐内容协会公布的 Circle 第 49 周（11 月 29 日—12 月 5 日）榜单（12 月 10 日发布）中，머무르《꿈꾸던 어른이 되었나요?》横扫…</span>
+        <span class="nchev" aria-hidden="true"></span>
+      </button>
+      <div class="nbody"><div class="ninner">
+        <p>韩国音乐内容协会公布的 Circle 第 49 周（11 月 29 日—12 月 5 日）榜单（12 月 10 日发布）中，머무르《꿈꾸던 어른이 되었나요?》横扫<b>数字、流媒体、BGM、铃声、彩铃、V 彩铃、练歌房 7 个部门一位</b>；BESTie《연애의 조건》<b>全球 K-pop 榜三连冠</b>。专辑榜由 Mark Lee《WINDMILL》登顶，零售专辑榜一位为 EXO-KASE《Waking Up The City》。11 月月榜方面，A2O 与 A2O LITE 以《NEON》连庄数字+流媒双冠（Circle 指数 8028 万 7627）。</p>
+        <div class="srcs">信源：<a href="https://www.slist.kr/news/articleView.html?idxno=788649" target="_blank" rel="noopener">싱글리스트</a><a href="https://zapzee.net/2026/12/10/november-2026-circle-chart-bestie-txt-and-ateez-le/" target="_blank" rel="noopener">ZAPZEE</a><a href="https://www.topstarnews.net/news/articleView.html?idxno=16298262" target="_blank" rel="noopener">톱스타뉴스</a></div>
+      </div></div>
+    </article>
+    <article class="news glass it" data-nid="3">
+      <button class="nhead" type="button" aria-expanded="false">
+        <span class="ntop"><span class="tag t榜单">纪录</span>
+          <span class="time">12-12 09:30 KST</span><span class="badge ok">A · 双源确认</span></span>
+        <span class="nttl">Billboard 200（12-12 期）7 张 K-pop 专辑同时在榜，CORTIS 累计 20 周</span>
+        <span class="nsum">Billboard 200 12 月 12 日刊共 7 张 K-pop 专辑在榜：TXT《PERFECT STORM》由第 3 跌至 19，ATEEZ《GOLDEN…</span>
+        <span class="nchev" aria-hidden="true"></span>
+      </button>
+      <div class="nbody"><div class="ninner">
+        <p>Billboard 200 12 月 12 日刊共 <b>7 张 K-pop 专辑</b>在榜：TXT《PERFECT STORM》由第 3 跌至 <b>19</b>，ATEEZ《GOLDEN HOUR : Part.6》12→<b>32</b>，Stray Kids《This & That》90→<b>50</b>，BTS《ARIRANG》65→<b>55</b>，CORTIS《GREENGREEN》187→<b>70</b>（累计 20 周，成为史上第二支达成 20 周的 K-pop 男团），ILLIT《BREAK EVEN》<b>139</b>，ENHYPEN《THE SIN : BLISS》回榜 <b>172</b>。Global 200 上 BTS《Swim》<b>44</b>、ILLIT《You're Under Arrest》<b>78</b>。同日 HYBE 系艺人在该榜合计 8 张（含 KATSEYE 三张 EP）。</p>
+        <div class="srcs">信源：<a href="https://mag.nonol.co.kr/en/article/20261212-caf5d6" target="_blank" rel="noopener">노놀 매거진</a><a href="https://mobile.newsis.com/view/NISX20261208_0003901051" target="_blank" rel="noopener">뉴시스</a><a href="https://jp.sportalkorea.com/news/articleView.html?idxno=53628" target="_blank" rel="noopener">スポータルコリア</a></div>
+      </div></div>
+    </article>
+    <article class="news glass it" data-nid="4">
+      <button class="nhead" type="button" aria-expanded="false">
+        <span class="ntop"><span class="tag t纪录">纪录</span>
+          <span class="time">12-09 11:23 KST</span><span class="badge ok">A · 双源确认</span></span>
+        <span class="nttl">ILLIT《BREAK EVEN》连续 5 周留在 Billboard 200，创今年 K-pop 女团最长在榜</span>
+        <span class="nsum">BELIFT LAB 确认，ILLIT 迷你五辑《BREAK EVEN》在 12 月 12 日刊的 Billboard 200 上连续 5 周在榜（本周升至 139…</span>
+        <span class="nchev" aria-hidden="true"></span>
+      </button>
+      <div class="nbody"><div class="ninner">
+        <p>BELIFT LAB 确认，ILLIT 迷你五辑《BREAK EVEN》在 12 月 12 日刊的 Billboard 200 上<b>连续 5 周在榜</b>（本周升至 139 位），为 2026 年 K-pop 女团专辑最长在榜纪录，五张 EP 全部进过该榜。主打《체포하겠어》重回 <b>Hot Dance/Pop Songs 第 10</b>，Global 200 <b>78</b>、Global（除美）<b>53</b>；在韩区维持 Apple Music「今日 TOP 100」<b>1 位</b>、Spotify 韩国 Daily Top Songs <b>1 位</b>（12 月 6 日刊起），日本 Apple Music 第 3。</p>
+        <div class="srcs">信源：<a href="https://www.koreatimes.co.kr/entertainment/k-pop/20261209/illit-scores-k-pop-girl-groups-longest-billboard-200-run-of-2026" target="_blank" rel="noopener">The Korea Times</a><a href="https://www.chosun.com/entertainments/music/2026/12/10/MEYGMOJRGE3GINJQGM4TKMJSGE/" target="_blank" rel="noopener">조선일보</a><a href="https://www.medcom.id/hiburan/musik/zNAdqWeK-mini-album-illit-break-even-bertahan-lima-pekan-di-billboard-200-cetak-rekor-grup-k-pop-perempuan" target="_blank" rel="noopener">Medcom.id</a></div>
+      </div></div>
+    </article>
+    <article class="news glass it" data-nid="5">
+      <button class="nhead" type="button" aria-expanded="false">
+        <span class="ntop"><span class="tag t回归">回归</span>
+          <span class="time">12-11 10:35 KST</span><span class="badge ok">A · 双源确认</span></span>
+        <span class="nttl">Stray Kids 12 月 17 日发《SKZ-REPLAY 2026 Pt.2》，21 首自作曲主打《Irreplaceable》</span>
+        <span class="nsum">JYP 于 10 日公开曲目表，确认 Stray Kids 数码专辑《SKZ-REPLAY 2026 Pt.2》12 月 17 日 14:00（KST）上线，共 2…</span>
+        <span class="nchev" aria-hidden="true"></span>
+      </button>
+      <div class="nbody"><div class="ninner">
+        <p>JYP 于 10 日公开曲目表，确认 Stray Kids 数码专辑《SKZ-REPLAY 2026 Pt.2》<b>12 月 17 日 14:00（KST）</b>上线，共 <b>21 首</b>：新曲《Irreplaceable》（Bang Chan·Changbin·Hyunjin 与 VERSACHOI 合作）领衔，另含《Christmas Love (Korean Version)》——日本正规二辑《Giant》收录曲的韩语版、《1, 2, 3, 4, 5 (Feat. BAE of NMIXX)》，以及在纽约 Governor's Ball 音乐节上演过的《부작용（Festival Version）》。18 首为此前仅通过 SKZ-RECORD/SKZ-PLAYER 公开的旧自作曲首次正式发行。组合 12 日在台北开「Run It」巡演，2027 年 1 月 1—2 日首尔特别演唱会。</p>
+        <div class="srcs">信源：<a href="https://m.koreaherald.com/article/10966546" target="_blank" rel="noopener">The Korea Herald</a><a href="https://billboard.com.br/stray-kids-skz-replay-2026-pt-2-tracklist/" target="_blank" rel="noopener">Billboard Brasil</a><a href="https://www.nc.press/news/articleView.html?idxno=633134" target="_blank" rel="noopener">뉴스컬처</a><a href="https://www.topstarnews.net/news/articleView.html?idxno=16298557" target="_blank" rel="noopener">톱스타뉴스</a></div>
+      </div></div>
+    </article>
+    <article class="news glass it" data-nid="6">
+      <button class="nhead" type="button" aria-expanded="false">
+        <span class="ntop"><span class="tag t纪录">纪录</span>
+          <span class="time">12-11 13:53 KST</span><span class="badge ok">A · 双源确认</span></span>
+        <span class="nttl">Mark Lee《WINDMILL》初动 51 万 8095 张，主打 MV 12 日 0 点公开</span>
+        <span class="nsum">Hanteo 12 月 11 日数据：Mark Lee（前 NCT）12 月 4 日发行的正规专辑《WINDMILL》初动 518,095 张，其中发行首日 452…</span>
+        <span class="nchev" aria-hidden="true"></span>
+      </button>
+      <div class="nbody"><div class="ninner">
+        <p>Hanteo 12 月 11 日数据：Mark Lee（前 NCT）12 月 4 日发行的正规专辑《WINDMILL》<b>初动 518,095 张</b>，其中<b>发行首日 452,613 张</b>，达成半百万销量；同时拿下 Circle 专辑榜周冠、泰国/印尼/马来/智利/秘鲁等 <b>7 个国家和地区</b> iTunes Top Album 一位。专辑 12 首歌全部由他参与作词作曲，主打《"What's your dream?", "Don't have one"》MV 由格莱美获奖导演 Dave Meyers 执导，<b>12 日 0 点（KST）</b>上线，片头署名「DIRECTED BY DAVE MEYERS」。</p>
+        <div class="srcs">信源：<a href="https://www.tenasia.co.kr/article/2026121143144" target="_blank" rel="noopener">텐아시아</a><a href="https://www.starnewskorea.com/music/2026/12/11/2026121113291958015" target="_blank" rel="noopener">스타뉴스</a><a href="https://www.topstarnews.net/news/articleView.html?idxno=16298871" target="_blank" rel="noopener">톱스타뉴스</a><a href="https://kpop-fandom.com/headlines/mark-lee-windmill-first-week-sales-hanteo/" target="_blank" rel="noopener">kpop-fandom</a></div>
+      </div></div>
+    </article>
+    <article class="news glass it" data-nid="7">
+      <button class="nhead" type="button" aria-expanded="false">
+        <span class="ntop"><span class="tag t发歌">发歌</span>
+          <span class="time">12-12 12:00 KST</span><span class="badge ok">A · 双源确认</span></span>
+        <span class="nttl">TWLV 发行单曲《열두시(12:00)》，当晚开 TWLV DAY 单独公演</span>
+        <span class="nsum">唱作人 TWLV 12 日正午通过 Unique Music Company 发行新单曲《열두시（12:00）》，主打乐队编制与直白副歌，写「放下年少的莽撞与犹豫…</span>
+        <span class="nchev" aria-hidden="true"></span>
+      </button>
+      <div class="nbody"><div class="ninner">
+        <p>唱作人 TWLV 12 日<b>正午</b>通过 Unique Music Company 发行新单曲《열두시（12:00）》，主打乐队编制与直白副歌，写「放下年少的莽撞与犹豫、走向完整自由」的青春宣言；同日 <b>18:00</b> 在首尔麻浦区西桥洞生기工作室举办 Full Band Set 单独公演「TWLV DAY」，首演新曲。</p>
+        <div class="srcs">信源：<a href="https://www.bntnews.co.kr/article/view/bnt202612110236" target="_blank" rel="noopener">bnt뉴스</a><a href="https://kidol.com.br/musica/chevee-newkin-e-twlv-entre-os-lancamentos-de-12-de-dezembro" target="_blank" rel="noopener">KiDOL</a></div>
+      </div></div>
+    </article>
+    <article class="news glass it" data-nid="8">
+      <button class="nhead" type="button" aria-expanded="false">
+        <span class="ntop"><span class="tag t发歌">发歌</span>
+          <span class="time">12-12 18:00 KST</span><span class="badge ok">A · 双源确认</span></span>
+        <span class="nttl">女声二重唱 Sisters 发行《Because You&#x27;re My Love》，写「青春的恋爱」</span>
+        <span class="nsum">H.O.I Entertainment 旗下双人组 Sisters（소현、혜민）12 日 18:00 发行新单曲《Because You&#x27;re My Love》，公…</span>
+        <span class="nchev" aria-hidden="true"></span>
+      </button>
+      <div class="nbody"><div class="ninner">
+        <p>H.O.I Entertainment 旗下双人组 Sisters（소현、혜민）12 日 <b>18:00</b> 发行新单曲《Because You're My Love》，公司称延续前作「以自作曲记录日常情绪」的路数，本次聚焦<b>青春的恋爱</b>；9 日已放出两人学院风概念照。此前代表作包括《초록 여름 매미》《안경을 벗어봐》《최애》《하늘에는 기적 같은 일이》等。</p>
+        <div class="srcs">信源：<a href="https://www.starnewskorea.com/en/music/2026/12/10/2026121010030420470" target="_blank" rel="noopener">스타뉴스</a><a href="https://koreantrend-research.jp/219541/" target="_blank" rel="noopener">韓国トレンド研究所</a></div>
+      </div></div>
+    </article>
+    <article class="news glass it" data-nid="9">
+      <button class="nhead" type="button" aria-expanded="false">
+        <span class="ntop"><span class="tag t预告">预告</span>
+          <span class="time">12-12 00:00 KST</span><span class="badge ok">A · 双源确认</span></span>
+        <span class="nttl">NouerA 公开《TOAST》首支预告，迷你专辑定档 2027 年 1 月 6 日</span>
+        <span class="nsum">NouerA 12 日公开迷你专辑《TOAST》首支预告影像，官宣 2027 年 1 月 6 日 18:00（KST）发行。</span>
+        <span class="nchev" aria-hidden="true"></span>
+      </button>
+      <div class="nbody"><div class="ninner">
+        <p>NouerA 12 日公开迷你专辑《TOAST》首支预告影像，官宣 <b>2027 年 1 月 6 日 18:00（KST）</b>发行。预告以吐司与早餐意象切入，延续组合去年以《숨》《PLANET》建立的世界观叙事，是他们在 2027 年的首张迷你专辑。</p>
+        <div class="srcs">信源：<a href="https://www.soompi.com/article/1896483wpp/nouera-announces-comeback-date-with-toast-teaser" target="_blank" rel="noopener">Soompi</a><a href="https://thekpopsource-dvu867ihqz.live-website.com/nouera-announces-comeback-date-with-toast-teaser/" target="_blank" rel="noopener">The Kpop Source</a></div>
+      </div></div>
+    </article>
+    <article class="news glass it" data-nid="10">
+      <button class="nhead" type="button" aria-expanded="false">
+        <span class="ntop"><span class="tag t回归">回归</span>
+          <span class="time">12-12 14:22 KST</span><span class="badge ok">A · 双源确认</span></span>
+        <span class="nttl">NewJeans 官宣 Haerin·Hyein 两人体制新专辑，2027 年上半年发行</span>
+        <span class="nsum">ADOR 12 日表示，NewJeans 将在 2027 年上半年发行由 Haerin、Hyein 参与的新专辑，两人从企划初期就投入制作，期间经历三次海外作曲营。</span>
+        <span class="nchev" aria-hidden="true"></span>
+      </button>
+      <div class="nbody"><div class="ninner">
+        <p>ADOR 12 日表示，NewJeans 将在 <b>2027 年上半年</b>发行由 <b>Haerin、Hyein</b> 参与的新专辑，两人从企划初期就投入制作，期间经历三次海外作曲营。Spotify 同日数据显示，组合累计流媒体突破 <b>84 亿</b>，近 28 天月收听 <b>超 1300 万</b>；收录曲《New Jeans》累计 <b>600,187,829</b> 次，成为组合第 6 首破 6 亿的歌曲，《OMG》本月进入 Billions Club，《Ditto》逼近 10 亿。组合已休整两年多，热度未减。</p>
+        <div class="srcs">信源：<a href="https://www.chosun.com/english/kpop-culture-en/2026/12/12/46GT2MLWR5DMVOZQ2F4WIKXO5U/" target="_blank" rel="noopener">조선일보（OSEN）</a><a href="https://wisevoter.com/world/2026/12/12/newjeans-two-member-album-2027" target="_blank" rel="noopener">Wisevoter</a></div>
+      </div></div>
+    </article>
+    <article class="news glass it" data-nid="11">
+      <button class="nhead" type="button" aria-expanded="false">
+        <span class="ntop"><span class="tag t预告">榜单</span>
+          <span class="time">12-12 17:00 JST</span><span class="badge ok">A · 双源确认</span></span>
+        <span class="nttl">年末舞台开跑：Music Bank 东京国立竞技场连开两晚，SBS 歌谣大战 44 组</span>
+        <span class="nsum">KBS「2026 Music Bank Global Festival in Japan」12—13 日在东京 MUFG 体育场（国立竞技场）举行，共 25 组：1…</span>
+        <span class="nchev" aria-hidden="true"></span>
+      </button>
+      <div class="nbody"><div class="ninner">
+        <p>KBS「2026 Music Bank Global Festival in Japan」12—13 日在东京 MUFG 体育场（国立竞技场）举行，共 <b>25 组</b>：12 日 12 组含 aespa、ATEEZ、RIIZE、MISAMO、NAYEON、NiziU、TWS、NCT WISH、Hearts2Hearts；13 日 13 组含 Stray Kids、IVE、LE SSERAFIM、BOYNEXTDOOR、ZEROBASEONE、RESCENE、CORTIS。MC 为金载沅+Sana（12 日）、金载沅+张元英（13 日），日本 Hulu 12 月 29—30 日 20:30 独家播出。SBS 歌谣大战 12 月 24—25 日在日山 KINTEX 举行，创社 30 周年首次跨两日，<b>44 组</b>出演。</p>
+        <div class="srcs">信源：<a href="https://music-bank.jp/" target="_blank" rel="noopener">Music Bank 官方站</a><a href="https://mag.nonol.co.kr/en/article/20261212-caf5d6" target="_blank" rel="noopener">노놀 매거진</a><a href="https://kpoplives.net/posts/2026-music-bank-global-festival-japan-lineup-mcs-hulu-watch-guide/" target="_blank" rel="noopener">KPOP LIVES</a></div>
+      </div></div>
+    </article>
+    <article class="news glass it" data-nid="12">
+      <button class="nhead" type="button" aria-expanded="false">
+        <span class="ntop"><span class="tag t榜单">榜单</span>
+          <span class="time">12-11 13:54 KST</span><span class="badge ok">A · 双源确认</span></span>
+        <span class="nttl">《Music Bank》本放停播 4 周，12 月 18 日转场首尔开 KBS 歌谣大祝祭</span>
+        <span class="nsum">KBS 12 月 11 日播出《Music Bank》特辑后，正规直播将停播 4 周（12 月 11、18、25 日及 2027 年 1 月 1 日），2027 年 1 月 8 日复播。</span>
+        <span class="nchev" aria-hidden="true"></span>
+      </button>
+      <div class="nbody"><div class="ninner">
+        <p>KBS 12 月 11 日播出《Music Bank》特辑后，正规直播将<b>停播 4 周</b>（12 月 11、18、25 日及 2027 年 1 月 1 日），<b>2027 年 1 月 8 日</b>复播。停播期间年末舞台改由线下承接：东京「Music Bank Global Festival」12—13 日，首尔「KBS 歌谣大祝祭 Global Festival」<b>12 月 18 日</b>，两场都由金载沅与朴持厚分头主持。</p>
+        <div class="srcs">信源：<a href="https://www.bntnews.co.kr/article/view/bnt202612110215" target="_blank" rel="noopener">bnt뉴스</a><a href="https://mag.nonol.co.kr/en/article/20261212-caf5d6" target="_blank" rel="noopener">노놀 매거진</a></div>
+      </div></div>
+    </article>
+    <article class="news glass it" data-nid="13">
+      <button class="nhead" type="button" aria-expanded="false">
+        <span class="ntop"><span class="tag t发歌">发歌</span>
+          <span class="time">12-12 12:00 KST</span><span class="badge warn">B · 单一官方源</span></span>
+        <span class="nttl">12 日正午发歌清单：che!vee 首张 EP、NewKin《alone》MV 等同期上线</span>
+        <span class="nsum">12 日正午（KST）一批中小体量作品集中上线：双人组 che!vee 发行首张 EP《che!vee&#x27;s zip》（5 首，含《RUN!!》《Bubble Bub…</span>
+        <span class="nchev" aria-hidden="true"></span>
+      </button>
+      <div class="nbody"><div class="ninner">
+        <p>12 日正午（KST）一批中小体量作品集中上线：双人组 <b>che!vee</b> 发行首张 EP《che!vee's zip》（5 首，含《RUN!!》《Bubble Bubble》两支 MV，2023 年起以单曲活动）；<b>NewKin</b> 公开企划《LOG IN: ERROR》中的《alone》MV；Jin Jin-kyung 发抒情曲《The Sad Snowman》，Marusol（feat. 孙유진）发《The Dying Smile》。以上目前主要见于单一榜单/发行汇总稿，暂列 B 档。</p>
+        <div class="srcs">信源：<a href="https://kidol.com.br/musica/chevee-newkin-e-twlv-entre-os-lancamentos-de-12-de-dezembro" target="_blank" rel="noopener">KiDOL</a></div>
+      </div></div>
+    </article></div>
+  <div class="prev glass">
+    <h3>接下来 7 天</h3>
+    <ul><li><span class="pd">12-13</span>Music Bank Global Festival 东京第二日（Stray Kids、IVE、LE SSERAFIM、RESCENE、CORTIS 等 13 组）</li><li><span class="pd">12-17</span>Stray Kids《SKZ-REPLAY 2026 Pt.2》21 首 14:00 发行</li><li><span class="pd">12-18</span>KBS 歌谣大祝祭 Global Festival（首尔）</li><li><span class="pd">12-23~24 / 26~27</span>ILLIT 日本安可演唱会（千叶 LaLa arena TOKYO-BAY）</li><li><span class="pd">12-24~25</span>SBS 歌谣大战 30 周年（日山 KINTEX，44 组）</li><li><span class="pd">2027-01-06</span>NouerA 迷你专辑《TOAST》18:00 发行</li><li><span class="pd">2027-01-18</span>ZEROBASEONE 新专辑（随后 2 月首尔启动「INTO THE V」巡演）</li></ul>
+  </div>
+</section>
+
+<section id="meta" class="reveal">
+  <div class="head">
+    <h2><i>08</i>数据口径与抓取状态</h2>
+    <p>每次刷新重跑抓取链路，失败平台标红，不沿用旧值</p>
+  </div>
+  <div class="metagrid">
+    <div class="panel glass">
+      <h3>口径说明</h3>
+      <div class="dbenc" style="margin:10px 0 12px;padding:10px 12px;border-radius:12px;border:1px dashed var(--line2);font-size:11.5px;line-height:1.7">
+        <b style="font-size:11.5px">原始数据仓库（加密）</b>
+        <p style="margin:4px 0 8px;color:var(--tx3)">仓库只存 AES-256-GCM 密文包（<code>data/YYYY-MM-DD.enc</code>），页面端用 PBKDF2 派生密钥、校验通过后才解出 JSON；仓库里看不到明文榜单。</p>
+        <button id="dbChk" type="button" style="font:inherit;font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid var(--line2);background:var(--surf1);color:var(--tx);cursor:pointer">拉取并解密最新一天</button>
+        <span id="dbChkOut" style="margin-left:8px;color:var(--tx3)"></span>
+      </div>
+      <div class="note" style="margin-top:8px">
+        · <b>Melon</b> 取 TOP100 日榜（每日 01:00 KST 结算前一日）；<b>Genie / Bugs / FLO / VIBE</b> 取实时榜，分钟级波动。<br>
+        · <b>Spotify</b> 经 kworb 镜像，为累计流媒体与当日排名，故只用位次、不展示流媒体量。<br>
+        · <b>Apple Music</b> 取官方 RSS 最常播放 100，滚动更新。<br>
+        · <b>Circle</b> 为周榜（周三发布），与实时榜有 3–5 天时差属正常。<br>
+        · <b>YouTube</b> 日增 = 相邻两日累计播放之差，剔除未定稿末行。<br>
+        · <b>YouTube 亚洲实时榜</b>中的非 K-pop 曲目（印度电影曲、旁遮普语歌曲、宗教歌曲等 94 首）只登记备注，不进曲目档案与数据库。<br>
+        · 聚焦折线为<b>艺人级</b>对齐：某榜有多首时取最高位，故不等于歌曲级一一对应。<br>
+        · 各站中英译名不统一（如 <code>체포하겠어</code> / <code>You're Under Arrest</code>），不做歌曲名强行合并。
+      </div>
+    </div>
+    <div class="panel glass">
+      <h3>抓取状态 <small id="okCnt"></small></h3>
+      <div id="stBox" style="margin-top:8px"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <span>K-PULSE · V 13.3.11(247) <i class="vst">正式版</i> · 数据版本 data 26.12.12(14) · 玻璃拟态单文件看板 · 快照 2026-12-12 / 构建 2026-12-12 23:27 · <span class="clink" onclick="openChangelog&&openChangelog()">更新日志</span></span>
+  <span>
+    <a href="https://zzl120111.github.io/kpop-daily-board/" target="_blank" rel="noopener"
+       style="color:var(--tx3);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:1px">
+      GitHub 日报归档 · 10 天 ↗</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/zzl120111/kpop-daily-data" target="_blank" rel="noopener"
+       style="color:var(--tx3);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:1px">
+      数据仓库 · 长期保存 ↗</a>
+    &nbsp;·&nbsp; Melon · Genie · Bugs · FLO · VIBE · Circle · kworb · Apple RSS
+  </span>
+</footer>
+</div>
+
+<script src="../siteassets/kp/ke4ff13008a.js"></script>
+<script src="../siteassets/kp/k33c9e27ba2.js"></script>
+<div class="dlgwrap" id="dlgWrap">
+  <div class="dlgmask" data-close></div>
+  <div class="dlgbox glass" id="dlgBox">
+    <div class="x" data-close>✕</div>
+    <h3 id="dlgTitle">明细</h3>
+    <div class="sub" id="dlgSub"></div>
+    <div id="dlgBody"></div>
+  </div>
+</div>
+<script src="../siteassets/kp/k381017caec.js"></script>
+<script src="../siteassets/kp/ka38535b3c1.js"></script>
+<script src="../siteassets/kp/ka15979ea50.js"></script>
+<script src="../siteassets/kp/kf2271868d4.js"></script>
+
+
+<div class="ksheet" id="ksheet">
+  <div class="mask" data-kclose></div>
+  <div class="card glass">
+    <h4>⌨ 快捷键 · 玩法</h4>
+    <div class="krow"><span>跳到第 N 个区块</span><span><kbd>1</kbd>–<kbd>7</kbd></span></div>
+    <div class="krow"><span>切换上一个 / 下一个平台</span><span><kbd>←</kbd><kbd>→</kbd></span></div>
+    <div class="krow"><span>搜索艺人或曲名</span><span><kbd>/</kbd></span></div>
+    <div class="krow"><span>随机挖一首，看它在七个榜的位次</span><span><kbd>R</kbd></span></div>
+    <div class="krow"><span>点整行或歌名 = 曲目详情</span><span>点击</span></div>
+    <div class="krow"><span>点艺人名 = 艺人页（在榜曲目 + 平台直达）</span><span>点击</span></div>
+    <div class="krow"><span>关掉抽屉 / 退出输入</span><span><kbd>Esc</kbd></span></div>
+    <div class="krow"><span>手机上榜单左右滑也能切平台</span><span>↔</span></div>
+  </div>
+</div>
+<script src="../siteassets/kp/k5b0e5cd2ac.js"></script>
+<script src="../siteassets/kp/ka098af97c3.js"></script>
+
+
+<div id="lib" aria-hidden="true">
+  <div class="lwrap">
+    <div class="lhead"><b>资料库</b><i id="libCnt">—</i><div class="sp"></div>
+      <button class="lx" id="libX" aria-label="关闭">×</button></div>
+    <div class="lbar">
+      <div class="lsearch"><span style="color:var(--tx4)">⌕</span><input id="libQ" placeholder="搜团体 / 成员 / 公司 / 英文名…" autocomplete="off"><button class="lgo" id="libGo" type="button">搜索</button></div>
+      <span class="lchip on" data-mode="group">团体</span>
+      <span class="lchip" data-mode="member">成员</span>
+    </div>
+    <div class="lbar">
+      <span class="lchip t on" data-ty="全部">全部</span>
+      <span class="lchip t" data-ty="男团">男团</span>
+      <span class="lchip t" data-ty="女团">女团</span>
+      <span class="lchip t" data-ty="混声">混声</span>
+      <span class="lchip t" data-ty="乐队">乐队</span>
+      <span class="lchip t" data-ty="企划">企划</span>
+      <span class="lchip t" data-ty="个人">个人</span>
+    </div>
+    <div class="lbar tools">
+      <span class="lbtn" id="libAdd">＋ 新增</span>
+      <span class="lbtn" id="libCheck">✓ 自检</span>
+      <span class="lbtn" id="libExport">⤓ 导出</span>
+      <span class="lbtn" id="libImport">⤒ 导入</span>
+      <span class="lbtn" id="libReset">↺ 撤销本地改动</span>
+      <span class="lbtn" id="libStage">⌛ 待审 <b id="libStageN">0</b></span>
+      <span class="lbtn" id="libReport">! 上报</span>
+      <span class="lbtn" id="libAudit">≡ 记录</span>
+      <span class="lbtn ghost" id="libMaint">维护入口</span>
+      <span class="ldirty" id="libDirty"></span>
+      <input type="file" id="libFile" accept=".json" style="display:none">
+    </div>
+    <div class="lchk" id="libChk"></div>
+    <div class="lgrid" id="libGrid"></div>
+  </div>
+
+  <div id="stgp"><div class="stgBox">
+    <div class="lhd"><b>待审改动</b><span class="sp"></span><button class="lx" id="stgX">×</button></div>
+    <div class="stgBody" id="stgBody"></div>
+    <div class="stgFoot">
+      <span class="lbtn ghost" id="stgDrop">丢弃</span>
+      <span class="lbtn" id="stgChk">先自检</span>
+      <span class="sp"></span>
+      <span class="lbtn ok" id="stgOk">自检并上架</span>
+    </div>
+  </div></div>
+  <div id="audp"><div class="audBox">
+    <div class="lhd"><b>操作记录</b><span class="sp"></span><button class="lx" id="audX">×</button></div>
+    <div class="audBody" id="audBody"></div>
+  </div></div>
+  <div id="repp"><div class="stgBox">
+    <div class="lhd"><b>问题上报</b><span class="sp"></span><button class="lx" id="repX">×</button></div>
+    <div class="stgBody" id="repBody"></div>
+    <div class="stgFoot">
+      <span class="lbtn ghost" id="repCopy">复制全部</span>
+      <span class="lbtn ghost" id="repRetry">无待提交</span>
+      <span class="sp"></span>
+      <span class="lbtn ok" id="repSend">提交</span>
+    </div>
+  </div></div>
+  <div class="ledit" id="libEdit"><div class="lebox">
+    <div class="lhd"><b id="leTitle">编辑条目</b><span class="sp"></span><button class="lx" id="leX">×</button></div>
+    <div class="lebody" id="leBody"></div>
+    <div class="lefoot"><span class="lbtn ghost" id="leCancel">取消</span><span class="lbtn ok" id="leSave">保存</span></div>
+  </div></div>
+</div>
+<div id="libf"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.2h4.1a2 2 0 0 1 2 2v10a1.6 1.6 0 0 0-1.6-1.6H4z"/><path d="M16 4.2h-4.1a2 2 0 0 0-2 2v10a1.6 1.6 0 0 1 1.6-1.6H16z"/></svg><span>资料库</span><i>全量</i></div>
+<div id="clog" aria-hidden="true">
+  <div class="cbg" data-close></div>
+  <div class="cpanel" role="dialog" aria-modal="true" aria-label="更新日志">
+    <div class="chead"><b>更新日志</b><span class="cver">V 13.3.11 <i class="cn">(247)</i> <i class="vst">正式版</i> · data 26.12.12(14)</span><div class="sp"></div>
+      <button class="cx" data-close aria-label="关闭" title="关闭"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3.4 3.4l7.2 7.2M10.6 3.4l-7.2 7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+    <div class="cnote">时间取自每次构建的自检记录；早期版本未留存记录，只标日期。完整历史（v0.0.0 起）收在独立历史库，页面内联最近版本，更早的按需加载。</div>
+    <div class="cchklog" id="clogChk"></div>
+    <div class="cbody" id="clogBody"></div>
+    <div class="cfoot"><label class="cchk"><input type="checkbox" id="clogMute"><span class="cbox"></span>今日不再提醒</label><div class="sp"></div>
+      <button class="chist" id="clogMore" type="button" title="从历史库加载更早版本">更早版本</button>
+      <a class="chist" href="https://github.com/zzl120111/kpop-daily-log" target="_blank" rel="noopener">历史库 ↗</a>
+      <button class="cok" data-close>知道了</button></div>
+  </div>
+</div>
+<script src="../siteassets/kp/k03901a9dab.js"></script>
+
+<script src="../siteassets/kp/kf0266b635c.js"></script>
+
+<script src="../siteassets/kp/k939b9dd92f.js"></script>
+
+<script src="../siteassets/kp/kabb8af9f3a.js"></script>
+
+<script src="../siteassets/kp/kac037f6b34.js"></script>
+
+<script src="../siteassets/kp/k5c12009917.js"></script>
+
+<script src="../siteassets/kp/k4ff8ee04e0.js"></script>
+
+<script src="../siteassets/kp/kaf52feb71e.js"></script>
+
+<script src="../siteassets/kp/k651afca6fd.js"></script>
+<script src="../siteassets/kp/k14bc75793b.js"></script>
+<script src="../siteassets/kp/k3007754679.js"></script>
+<script src="../siteassets/kp/k5e75cfa09d.js"></script>
+<script src="../siteassets/kp/kdc44d42784.js"></script>
+<script src="../siteassets/kp/kece404db39.js"></script>
+<script src="../siteassets/kp/k01cbcc4bee.js"></script>
+<script src="../siteassets/kp/kc804b493fc.js"></script>
+</body>
+</html>
