@@ -1,3 +1,8 @@
+## 15.1.1 — 2026-12-15 03:44:12
+
+- `reports.py` 接入新数据源：list / reply 改为读 `report_list.json` 并经 `report_core.transition` 写状态，旧台账降级为兼容视图，彻底消除「旧台账与新库分叉」隐患
+- 状态映射 待处理→pending、未解决→accepted、已解决→closed、无充分数据→rejected，回信仍沿用原命令行习惯
+
 ## 15.1.0 — 2026-12-15 03:18:56
 
 - 上报单一可信源：新建 `data/reports/report_list.json`，统一六状态 `pending/accepted/resolved/closed/rejected/exempt`，巡检、复核、前端面板全部读同一数据源，废除各处自写判断
