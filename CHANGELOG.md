@@ -1,3 +1,12 @@
+## 15.1.0 — 2026-12-15 03:18:56
+
+- 上报单一可信源：新建 `data/reports/report_list.json`，统一六状态 `pending/accepted/resolved/closed/rejected/exempt`，巡检、复核、前端面板全部读同一数据源，废除各处自写判断
+- 幂等防重复：`report_id` 用稳定 UUID，另以 `dedup_key`（实体类型+实体 ID+问题类型）做幂等主键；同主键重复检测只更新 `last_detected`，终态（closed/rejected/exempt）一律跳过不重开，根治"同一问题反复生成上报"
+- 自动复核：新增 `health/report_reconcile.py`，人工标记 `resolved` 后必须经下一轮复核重新检测异常，通过才 `closed`（写 verified_at），失败退回 `accepted`；人工无法直接一键 closed
+- 豁免链路：新增 `exempt_list.json`，合理特例永久跳过并附理由；`history` 只追加，所有状态变更留存操作人/时间/备注，巡检无权覆盖人工标记
+- 前端面板重写：六状态统计看板、待处理/归档折叠/豁免分区、history 与快照展示；维护码本地校验解锁后生成标准化变更包（纯静态不暴露 token），提交携带稳定关联 ID
+- 旧台账 25 条平滑迁移（24 closed / 1 rejected），幂等、非法转移拦截、复核通过/退回、豁免跳过场景测试全部通过
+
 ## 15.0.0 — 2026-12-15 02:30:22
 
 - 新增私有仓库 **kpop-daily-vault**：上报回信台账、问题截图、运维日志、加密保险库 `vault.enc`、加密资料库与曲目库备份，以及永久 `manifest.json` 索引；外界匿名不可见、不可写
