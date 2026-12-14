@@ -1,3 +1,7 @@
+## 15.1.2 — 2026-12-15 04:25:00
+
+- 修复 kworb 解析丢榜首：首行 `<tr class="d2">` 带属性导致正则只匹配裸 `<tr>`，Spotify 韩国榜长期缺 #1（页面显示 ILLIT 为首，实际榜首为 BESTie《Love Options》）。正则改为 `<tr[^>]*>`，同时覆盖 kworb 全部榜单解析路径
+
 ## 15.1.1 — 2026-12-15 03:44:12
 
 - `reports.py` 接入新数据源：list / reply 改为读 `report_list.json` 并经 `report_core.transition` 写状态，旧台账降级为兼容视图，彻底消除「旧台账与新库分叉」隐患
