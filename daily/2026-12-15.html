@@ -6,7 +6,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='5' y1='7' x2='35' y2='33' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23ff5c96'/%3E%3Cstop offset='.48' stop-color='%238b5cff'/%3E%3Cstop offset='1' stop-color='%2322dcc0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='11' fill='%23090b12'/%3E%3Crect x='2.4' y='2.4' width='35.2' height='35.2' rx='9.6' fill='none' stroke='url(%23g)' stroke-width='1.6' opacity='.6'/%3E%3Cpath d='M13.6 10.4v19.2M28.4 10.6 15.7 20l12.9 9.4' fill='none' stroke='url(%23g)' stroke-width='2.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>K-POP 每日音源 &amp; 新闻看板 · 2026-12-15</title>
 <script src="../siteassets/kp/k0e93044d25.js"></script>
-<link rel="stylesheet" href="../siteassets/kp/kbeea7286a2.css">
+<link rel="stylesheet" href="../siteassets/kp/kc319b91158.css">
 </head>
 <body>
 <a class="skl" href="#wrapmain">跳到主要内容</a>
@@ -41,6 +41,7 @@
   <a href="#generations">世代研判</a>
   <a href="#quality">资料库状态</a>
   <a href="#index">全域索引</a>
+  <a href="#sound">音源大数据</a>
   <a href="javascript:void(0)" onclick="openLib&&openLib()">资料库</a>
   <a href="#kpi">一位速览</a>
   <a href="#matrix">跨榜矩阵</a>
@@ -49,7 +50,7 @@
   <a href="#yt">MV 播放</a>
   <a href="#news">新闻</a>
   <a href="#meta">口径</a>
-</div><div class="stamp">V 20.3.0.1(357) <i class="vst">测试版</i><span class="vdata"> · data 26.12.15(52)</span></div></div></nav>
+</div><div class="stamp">V 20.4.0.0(359) <i class="vst">测试版</i><span class="vdata"> · data 26.12.15(53)</span></div></div></nav>
 
 <div class="gfloat glass" id="gfloat" title="玻璃动感 0–160；导航不透明度 0%（纯折射）–50%（雾化玻璃）–100%（实心）">
   <span id="gtog" role="button" tabindex="0" aria-label="调节显示效果" title="调节显示效果"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2.8 6.4h8.1"/><path d="M15 6.4h2.2"/><circle cx="13.1" cy="6.4" r="2"/><path d="M2.8 13.6h2.4"/><path d="M9.3 13.6h7.9"/><circle cx="7.2" cy="13.6" r="2"/></svg></span>
@@ -399,6 +400,40 @@
   </div>
 </section>
 
+<section id="sound" class="reveal">
+  <div class="head">
+    <h2><i>06·10</i>音源大数据</h2>
+    <p>由逐日快照现场复算：在榜时长、纪录殿堂、单日异动、冷门长尾与团体六维雷达；缺榜不计分，不插值</p>
+  </div>
+
+  <div class="glass panel" style="padding:16px 20px">
+    <div class="qn" id="sdN"></div>
+    <div class="sdrec" id="sdRec"></div>
+  </div>
+
+  <div class="two" style="margin-top:12px">
+    <div class="glass panel">
+      <h3>异动告警 <small id="sdMoveDay">最近两个快照日</small></h3>
+      <div class="sdmove" id="sdMove"></div>
+    </div>
+    <div class="glass panel">
+      <h3>冷门曲库 <small id="sdRareN">跨榜长尾</small></h3>
+      <div class="sdlist" id="sdRare"></div>
+    </div>
+  </div>
+
+  <div class="glass panel" style="margin-top:12px">
+    <h3>团体六维雷达 <small>在榜曲数 · 榜一位 · 最佳位次 · 跨榜数 · 在榜天数 · 综合分（各维以本组最高为 100）</small></h3>
+    <div class="sdchips" id="sdChips"></div>
+    <div class="sdradar" id="sdRadar"></div>
+  </div>
+
+  <div class="glass panel" style="margin-top:12px">
+    <h3>平台覆盖 <small>今日进入各榜的 KPOP 曲目数</small></h3>
+    <div class="sdcov" id="sdCov"></div>
+  </div>
+</section>
+
 <section id="news" class="reveal">
   <div class="head">
     <h2><i>07</i>今日 KPOP 新闻</h2>
@@ -642,7 +677,7 @@
 
 </main>
 <footer>
-  <span>K-PULSE · V 20.3.0.1(357)(beta 2) <i class="vst">测试版</i> · 数据版本 data 26.12.15(52) · 玻璃拟态单文件看板 · 快照 2026-12-15 / 构建 2026-12-15 23:41 · <span class="clink" onclick="openChangelog&&openChangelog()">更新日志</span></span>
+  <span>K-PULSE · V 20.4.0.0(359)(beta 2) <i class="vst">测试版</i> · 数据版本 data 26.12.15(53) · 玻璃拟态单文件看板 · 快照 2026-12-15 / 构建 2026-12-16 00:10 · <span class="clink" onclick="openChangelog&&openChangelog()">更新日志</span></span>
   <span>
     <a href="https://zzl120111.github.io/kpop-daily-board/" target="_blank" rel="noopener"
        style="color:var(--tx3);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:1px">
@@ -656,7 +691,7 @@
 </footer>
 </div>
 
-<script src="../siteassets/kp/keda68e5d81.js"></script>
+<script src="../siteassets/kp/k646a98f913.js"></script>
 <script src="../siteassets/kp/k33c9e27ba2.js"></script>
 <div class="dlgwrap" id="dlgWrap">
   <div class="dlgmask" data-close></div>
@@ -688,7 +723,7 @@
   </div>
 </div>
 <script src="../siteassets/kp/k5b0e5cd2ac.js"></script>
-<script src="../siteassets/kp/k13e614fd9a.js"></script>
+<script src="../siteassets/kp/kf11a9e8261.js"></script>
 
 
 <div id="lib" aria-hidden="true">
@@ -771,7 +806,7 @@
 <div id="clog" aria-hidden="true">
   <div class="cbg" data-close></div>
   <div class="cpanel" role="dialog" aria-modal="true" aria-label="更新日志">
-    <div class="chead"><b>更新日志</b><span class="cver">V 20.3.0.1 <i class="cn">(357)</i>(beta 2) <i class="vst">测试版</i> · data 26.12.15(52)</span><div class="sp"></div>
+    <div class="chead"><b>更新日志</b><span class="cver">V 20.4.0.0 <i class="cn">(359)</i>(beta 2) <i class="vst">测试版</i> · data 26.12.15(53)</span><div class="sp"></div>
       <button class="cx" data-close aria-label="关闭" title="关闭"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3.4 3.4l7.2 7.2M10.6 3.4l-7.2 7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
     <div class="cnote">时间取自每次构建的自检记录；早期版本未留存记录，只标日期。完整历史（v0.0.0 起）收在独立历史库，页面内联最近版本，更早的按需加载。</div>
     <div class="cchklog" id="clogChk"></div>
@@ -782,7 +817,7 @@
       <button class="cok" data-close>知道了</button></div>
   </div>
 </div>
-<script src="../siteassets/kp/ka4df657ec2.js"></script>
+<script src="../siteassets/kp/k709f647604.js"></script>
 
 <script src="../siteassets/kp/kd309b99665.js"></script>
 
@@ -790,9 +825,9 @@
 
 <script src="../siteassets/kp/k9424a686f6.js"></script>
 
-<script src="../siteassets/kp/k541141a078.js"></script>
+<script src="../siteassets/kp/k7370e2c828.js"></script>
 
-<script src="../siteassets/kp/kbe6e1a895c.js"></script>
+<script src="../siteassets/kp/k654f7bee6d.js"></script>
 
 <script src="../siteassets/kp/k4ff8ee04e0.js"></script>
 
@@ -810,5 +845,6 @@
 <script src="../siteassets/kp/ke26b3a48fb.js"></script>
 <script src="../siteassets/kp/k3743b0fee1.js"></script>
 <script src="../siteassets/kp/k4baa0fdfec.js"></script>
+<script src="../siteassets/kp/kc7360ac0d3.js"></script>
 <script src="../siteassets/kp/k9d38632c2e.js"></script></body>
 </html>
