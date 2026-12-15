@@ -157,8 +157,18 @@
 
     if (row) {
       var tt = row.querySelector('.tt');
-      var title = tt ? (tt.querySelector('a') || tt).textContent.trim() : '';
-      var artist = tt && tt.querySelector('em') ? tt.querySelector('em').textContent.trim() : '';
+      var emEl = tt ? tt.querySelector('em') : null;
+      var link = tt ? tt.querySelector('a') : null;
+      var artist = emEl ? emEl.textContent.trim() : '';
+      var title = '';
+      if (link) {
+        title = link.textContent.trim();
+      } else if (tt) {
+        var clone = tt.cloneNode(true);
+        var e2 = clone.querySelector('em');
+        if (e2) e2.remove();
+        title = clone.textContent.trim();
+      }
       var rk = $$('.rk', row).map(function (n) { return (n.textContent || '').trim(); });
       var dl = $('.dl', row);
       var delta = dl ? (dl.textContent || '').trim() : '';
