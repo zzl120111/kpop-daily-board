@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSET = "siteassets/visual"
 CSS = "v21.css"
 JS = "v21.js"
-VER = "21.0.1.0"
+VER = "21.0.2.0"
 
 BEGIN = "<!-- v21-visual:begin -->"
 END = "<!-- v21-visual:end -->"

@@ -206,6 +206,32 @@ html.v21 .v21-lead .vv{
   color:transparent;
 }
 
+html.v21[data-theme="light"] .v21-lead{
+  background:rgba(255,255,255,.9);
+  border-color:rgba(14,20,36,.14);
+  box-shadow:0 22px 50px -34px rgba(16,21,42,.42);
+}
+html.v21[data-theme="light"] .v21-lead::before{
+  opacity:.5;
+}
+html.v21[data-theme="light"] .v21-lead .tag{
+  color:#b81b5c;
+  background:rgba(255,92,150,.13);
+  border-color:rgba(226,60,120,.34);
+}
+html.v21[data-theme="light"] .v21-lead .ttl{
+  color:#0c1224;
+}
+html.v21[data-theme="light"] .v21-lead .meta{
+  color:#5b6480;
+}
+html.v21[data-theme="light"] .v21-lead .vv{
+  background:linear-gradient(120deg,#e02d6c,#7a45e0 46%,#0b9e88);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
 html.v21 .v21-num{
   font-variant-numeric:tabular-nums;
   font-feature-settings:"tnum" 1;
