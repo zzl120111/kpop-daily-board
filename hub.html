@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-POP 每日音源与新闻看板 · 今日 + 历史</title>
+<style>
+:root{--bg:#07070c;--fg:#eef1f9;--dim:#98a0ba;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;background:
+  radial-gradient(1000px 560px at 8% -10%,rgba(255,77,148,.28),transparent 62%),
+  radial-gradient(860px 520px at 92% -4%,rgba(122,92,255,.30),transparent 62%),
+  radial-gradient(780px 460px at 50% 108%,rgba(0,214,255,.16),transparent 62%),
+  var(--bg);
+  color:var(--fg);font:400 15px/1.6 -apple-system,"SF Pro Text","PingFang SC","Noto Sans SC",sans-serif;
+  padding:26px 18px 40px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.032));
+  border:1px solid rgba(255,255,255,.13);border-radius:22px;
+  backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:0 24px 60px rgba(0,0,0,.44),inset 0 1px 0 rgba(255,255,255,.16)}
+.hero{padding:26px 28px 22px;margin-bottom:16px;position:relative;overflow:hidden;
+  animation:rise .8s cubic-bezier(.19,1,.22,1) both}
+.hero:after{content:"";position:absolute;inset:auto -30% -120% -30%;height:260px;
+  background:radial-gradient(closest-side,rgba(255,77,148,.42),transparent);filter:blur(34px)}
+.pill{display:inline-block;margin-bottom:12px;padding:5px 12px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);
+  font:600 10.5px/1 "SF Mono",monospace;letter-spacing:1.8px;color:#d3d8ea}
+h1{margin:0 0 7px;font-size:30px;letter-spacing:-.7px;line-height:1.16}
+h1 em{font-style:normal;background:linear-gradient(96deg,#ff4d94,#a06bff 55%,#39d6ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--dim);font-size:13.5px}
+.sub b{color:#e8ebf5;font-weight:600}
+
+/* 日期切换 */
+.bar{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:6px;
+  scrollbar-width:none}
+.bar::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 15px;border-radius:999px;cursor:pointer;user-select:none;
+  border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.055);
+  color:#c9cfe3;font:600 12.5px/1 "SF Mono",monospace;letter-spacing:.3px;
+  transition:transform .5s cubic-bezier(.19,1,.22,1),background .3s,border-color .3s,color .3s}
+.chip:hover{transform:translateY(-2px);background:rgba(255,255,255,.1)}
+.chip small{display:block;margin-top:5px;font:500 10px/1 -apple-system,sans-serif;
+  letter-spacing:0;color:#7d8499}
+.chip.on{background:linear-gradient(140deg,rgba(255,77,148,.92),rgba(150,92,255,.92));
+  border-color:rgba(255,255,255,.4);color:#fff;box-shadow:0 10px 26px rgba(255,77,148,.28)}
+.chip.on small{color:rgba(255,255,255,.95)}
+
+/* KPI */
+.kpi{display:flex;gap:8px;flex-wrap:wrap;padding:0 28px 18px}
+.k{display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:13px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);min-width:0}
+.k i{font:700 9.5px/1 "SF Mono",monospace;letter-spacing:.9px;color:#8e96ad;font-style:normal}
+.k span{font-size:12px;color:#e6e9f4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  max-width:190px}
+.k b{color:#ff7ab0;font-weight:700;font-size:11.5px}
+
+/* 看板容器 */
+.frameBox{position:relative;overflow:hidden;animation:rise .8s .1s cubic-bezier(.19,1,.22,1) both}
+.frameTop{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.09)}
+.frameTop .t{font:600 11px/1 "SF Mono",monospace;letter-spacing:1.4px;color:#a9b0c6}
+.frameTop a{color:#fff;text-decoration:none;font-size:12px;padding:6px 12px;border-radius:999px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);transition:background .3s}
+.frameTop a:hover{background:rgba(255,255,255,.2)}
+iframe{display:block;width:100%;height:calc(100vh - 330px);min-height:620px;border:0;
+  background:#07070c}
+footer{margin-top:18px;text-align:center;color:#6f7590;font-size:12px;line-height:1.9}
+footer a{color:#b9c0d6}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:720px){
+  body{padding:16px 12px 30px}
+  .hero{padding:22px 18px 18px}
+  h1{font-size:23px}
+  .kpi{padding:0 18px 14px;gap:6px}
+  .k span{max-width:150px;font-size:11.5px}
+  iframe{height:calc(100vh - 300px);min-height:520px}
+}
+</style></head>
+<body><div class="wrap">
+
+<section class="hero glass">
+  <div class="pill">K-POP DAILY · 今日 + 最近 21 天</div>
+  <h1>每日音源成绩与新闻 <em>总览</em></h1>
+  <div class="sub">上方选日期，下方直接看那一天的完整看板（玻璃版）· <b>共 8 天</b> ·
+    每日 23:10 出当日日报（未到点不生成），超过 21 天自动清理</div>
+</section>
+
+<div class="bar"><div class="chip" data-d="2026-12-14">最新 · 12-14<small>周一</small></div><div class="chip" data-d="2026-12-13">12-13<small>周日</small></div><div class="chip" data-d="2026-12-12">12-12<small>周六</small></div><div class="chip" data-d="2026-12-11">12-11<small>周五</small></div><div class="chip" data-d="2026-12-10">12-10<small>周四</small></div><div class="chip" data-d="2026-12-09">12-09<small>周三</small></div><div class="chip" data-d="2026-12-08">12-08<small>周二</small></div><div class="chip" data-d="2026-10-10">10-10<small>周六</small></div></div>
+
+<section class="glass" style="overflow:hidden">
+  <div class="kpi" id="kpi"></div>
+</section>
+
+<section class="glass frameBox" style="margin-top:14px">
+  <div class="frameTop"><span class="t" id="lab">—</span>
+    <a id="open" href="daily/2026-12-14.html" target="_blank" rel="noopener">新窗口打开 ↗</a></div>
+  <iframe id="fr" src="daily/2026-12-14.html" loading="lazy" title="每日看板"></iframe>
+</section>
+
+<footer>
+  GitHub 仓库 <a href="https://github.com/zzl120111/kpop-daily-board">kpop-daily-board</a> ·
+  日报快照保留最近 21 天 · 单日快照在 <a href="daily/2026-12-14.html">daily/</a> 目录 ·
+  原始数据在 <a href="https://github.com/zzl120111/kpop-daily-data">kpop-daily-data</a>（长期保存，可按日调用）<br>
+  数据源：Melon · Genie · Bugs · FLO · VIBE · Spotify KR · Apple Music KR · Circle · kwave YouTube
+</footer>
+</div>
+<script>
+const DATA = {"2026-12-14": {"charts": [{"k": "melon", "n": "Melon", "kind": "日榜", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "genie", "n": "Genie", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "bugs", "n": "Bugs", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "flo", "n": "FLO", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "vibe", "n": "VIBE", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "spotify_kr", "n": "Spotify KR", "kind": "日榜", "t": "체포하겠어", "a": "ILLIT"}, {"k": "apple_kr", "n": "Apple Music KR", "kind": "Top100", "t": "Love Options", "a": "베스티"}, {"k": "circle_kr", "n": "Circle", "kind": "周榜", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}], "news": 20, "kb": 55}, "2026-12-13": {"charts": [{"k": "melon", "n": "Melon", "kind": "日榜", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "genie", "n": "Genie", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "bugs", "n": "Bugs", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "flo", "n": "FLO", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "vibe", "n": "VIBE", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "spotify_kr", "n": "Spotify KR", "kind": "日榜", "t": "체포하겠어", "a": "ILLIT"}, {"k": "apple_kr", "n": "Apple Music KR", "kind": "Top100", "t": "체포하겠어", "a": "아일릿"}, {"k": "circle_kr", "n": "Circle", "kind": "周榜", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}], "news": 14, "kb": 52}, "2026-12-12": {"charts": [{"k": "melon", "n": "Melon", "kind": "日榜", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "genie", "n": "Genie", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "bugs", "n": "Bugs", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "flo", "n": "FLO", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "vibe", "n": "VIBE", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "spotify_kr", "n": "Spotify KR", "kind": "日榜", "t": "체포하겠어", "a": "ILLIT"}, {"k": "apple_kr", "n": "Apple Music KR", "kind": "Top100", "t": "체포하겠어", "a": "아일릿"}, {"k": "circle_kr", "n": "Circle", "kind": "周榜", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}], "news": 14, "kb": 49}, "2026-12-11": {"charts": [{"k": "melon", "n": "Melon", "kind": "日榜", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "bugs", "n": "Bugs", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "flo", "n": "FLO", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "vibe", "n": "VIBE", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "spotify_kr", "n": "Spotify KR", "kind": "日榜", "t": "체포하겠어", "a": "ILLIT"}, {"k": "apple_kr", "n": "Apple Music KR", "kind": "Top100", "t": "체포하겠어", "a": "아일릿"}, {"k": "circle_kr", "n": "Circle", "kind": "周榜", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}], "news": 13, "kb": 44}, "2026-12-10": {"charts": [{"k": "melon", "n": "Melon", "kind": "日榜", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "genie", "n": "Genie", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "bugs", "n": "Bugs", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "flo", "n": "FLO", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "vibe", "n": "VIBE", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "spotify_kr", "n": "Spotify KR", "kind": "日榜", "t": "체포하겠어", "a": "ILLIT"}, {"k": "circle_kr", "n": "Circle", "kind": "周榜", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}], "news": 22, "kb": 56}, "2026-12-09": {"charts": [{"k": "melon", "n": "Melon", "kind": "日榜", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "genie", "n": "Genie", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "bugs", "n": "Bugs", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "flo", "n": "FLO", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "vibe", "n": "VIBE", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "spotify_kr", "n": "Spotify KR", "kind": "日榜", "t": "The Adult I Dreamed Of", "a": "머무르"}, {"k": "apple_kr", "n": "Apple Music KR", "kind": "Top100", "t": "체포하겠어", "a": "아일릿"}, {"k": "circle_kr", "n": "Circle", "kind": "周榜", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}], "news": 14, "kb": 44}, "2026-12-08": {"charts": [{"k": "melon", "n": "Melon", "kind": "日榜", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "genie", "n": "Genie", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "bugs", "n": "Bugs", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "flo", "n": "FLO", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "vibe", "n": "VIBE", "kind": "实时", "t": "꿈꾸던 어른이 되었나요?", "a": "머무르"}, {"k": "spotify_kr", "n": "Spotify KR", "kind": "日榜", "t": "체포하겠어", "a": "ILLIT"}, {"k": "apple_kr", "n": "Apple Music KR", "kind": "Top100", "t": "체포하겠어", "a": "아일릿"}], "news": 0, "kb": 26}, "2026-10-10": {"charts": [], "news": 0, "kb": 26}};
+const today = "2026-12-14";
+const realToday = "2026-12-15";   /* 未到 23:10 时不把「最新一天」当作今日 */
+function paint(day){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.d===day));
+  const box=document.getElementById('kpi'), d=DATA[day]||{charts:[]};
+  box.innerHTML = d.charts.length ? d.charts.map(c=>
+     `<div class="k"><i>${c.n}</i><b>1</b><span>${c.t}${c.a?' · '+c.a:''}</span></div>`).join('')
+     : '<div class="k"><span>该日无榜单摘要</span></div>';
+  document.getElementById('fr').src='daily/'+day+'.html';
+  document.getElementById('open').href='daily/'+day+'.html';
+  const dt=new Date(day+'T00:00:00');
+  document.getElementById('lab').textContent=day+(day===realToday?' · 今日':(day===today?' · 最新':''));
+  history.replaceState(null,'','?d='+day);
+}
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>paint(c.dataset.d));
+const q=new URLSearchParams(location.search).get('d');
+paint(q&&DATA[q]?q:today);
+</script>
+</body></html>
