@@ -60,7 +60,7 @@ html.v21 :is(#kpi,#matrix,#boards,#circle,#yt,#index,#sound,#quality,#meta) .gla
 }
 
 html.v21 .wrap>section{
-  scroll-margin-top:96px;
+  scroll-margin-top:132px;
 }
 html.v21 .wrap>section+section{
   margin-top:var(--v21-sp);
@@ -93,7 +93,7 @@ html.v21 #v21rail{
   position:fixed;
   left:50%;
   transform:translateX(-50%);
-  top:calc(env(safe-area-inset-top,0px) + 62px);
+  top:calc(env(safe-area-inset-top,0px) + 80px);
   z-index:60;
   max-width:min(1120px,calc(100vw - 28px));
   display:none;
@@ -250,6 +250,9 @@ html.v21 .v21-scrollable{
   html.v21 #v21prog{transition:none}
 }
 
+@media (max-width:899px){
+  html.v21 .wrap>section{scroll-margin-top:96px}
+}
 @media (max-width:640px){
   html.v21{--v21-sp:44px}
   html.v21 .glass{border-radius:14px;backdrop-filter:blur(8px) saturate(120%)}
