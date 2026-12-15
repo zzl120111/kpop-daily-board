@@ -9,8 +9,10 @@ html.v21{
   --v21-ink:#eef2fb;
   --v21-ink2:#9aa5bd;
   --v21-sp:64px;
+  --v21-rail:rgba(10,13,22,.80);
 }
 html.v21[data-theme="light"]{
+  --v21-rail:rgba(255,255,255,.88);
   --v21-l1:rgba(255,255,255,.70);
   --v21-l2:rgba(255,255,255,.86);
   --v21-l3:rgba(255,255,255,.96);
@@ -102,9 +104,9 @@ html.v21 #v21rail{
   border-radius:14px;
   overflow-x:auto;
   scrollbar-width:none;
-  background:var(--v21-l2);
+  background:var(--v21-rail);
   border:1px solid var(--v21-b1);
-  -webkit-backdrop-filter:blur(22px) saturate(160%);
+  -webkit-backdrop-filter:blur(26px) saturate(170%);
   backdrop-filter:blur(22px) saturate(160%);
   box-shadow:0 16px 40px -26px rgba(0,0,0,.9);
 }
