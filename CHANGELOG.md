@@ -1,3 +1,13 @@
+## 15.2.0 — 2026-12-15 10:35:00
+
+- 上报系统闭环改造：根治「已修复但面板仍显示未处理、巡检重复生成同一条上报」。六状态机（pending/accepted/resolved/closed/rejected/exempt）保持不变，补齐执行端与自动推进
+- 新增变更包执行端：面板维护模式导出的 `report_patch.json` 可由 `reports.py apply` 批量落库，逐条校验合法转移，错误条目跳过并记录，不再只能手工改状态
+- 自动复核扩展：`report_reconcile` 新增开放记录自动推进——pending/accepted 记录带 `snapshot.check` 且异常已消失时自动转 resolved，resolved 复核通过自动 closed、失败退回 accepted；无 check 的保留在人工队列
+- 兜底强制结案：`reports.py force-close` 与面板「强制结案」按钮，理由必填，history 永久留痕；新增 `exempt`、`reconcile` 命令
+- 上报独立日志：所有 ingest/transition/复核/豁免事件写入 `logs/report/report.log`（JSONL，5MB 轮转保留 3 份），与巡检日志、资料库日志分开
+- 面板运行时对账：打开上报面板时从数据仓库拉取 `reports/index.json` 最新索引，按 dedup_key 合并，未重新构建也能显示真实终态；索引行补 dedup_key，sync_github 同步该明文索引
+- 仓库体积治理：清理 12-10 一次性调试截图 265 张（121MB），仓库回落至 195MB
+
 ## 15.1.3 — 2026-12-15 06:05:00
 
 - 修复成员索引双键重复：成员串分别挂在英文键与韩文键（ENHYPEN / 엔하이픈）时会被拆成两套成员，ENHYPEN 现役被算成 12 人。新增组键归一 `_kpg`（按组档案 keys 取拉丁主键）与 `_memDedup`（同组按艺名/中文名反查合并），现役回到 6 人
