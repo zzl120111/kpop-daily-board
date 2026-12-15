@@ -472,7 +472,7 @@
   };
   const libRecOf=rec=>byKey[rec.dedup_key]||null;
   /* 输入草稿：面板重绘/回信刷新时不清空，避免选好的类型被打回默认 */
-  const IS_BETA=false;
+  const IS_BETA=true;
   const DIAG={on:false,events:[],t0:Date.now(),_on:0};
   function diagDesc(el){
     if(!el)return '?';
