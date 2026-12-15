@@ -6,7 +6,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='5' y1='7' x2='35' y2='33' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23ff5c96'/%3E%3Cstop offset='.48' stop-color='%238b5cff'/%3E%3Cstop offset='1' stop-color='%2322dcc0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='11' fill='%23090b12'/%3E%3Crect x='2.4' y='2.4' width='35.2' height='35.2' rx='9.6' fill='none' stroke='url(%23g)' stroke-width='1.6' opacity='.6'/%3E%3Cpath d='M13.6 10.4v19.2M28.4 10.6 15.7 20l12.9 9.4' fill='none' stroke='url(%23g)' stroke-width='2.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>K-POP 每日音源 &amp; 新闻看板 · 2026-12-14</title>
 <script src="../siteassets/kp/k0e93044d25.js"></script>
-<link rel="stylesheet" href="../siteassets/kp/k79802a0156.css">
+<link rel="stylesheet" href="../siteassets/kp/kbeea7286a2.css">
 </head>
 <body>
 <a class="skl" href="#wrapmain">跳到主要内容</a>
@@ -34,6 +34,7 @@
     <span class="lgw">K<i>·</i>PULSE</span>
     <span class="lgd">Daily</span>
   </button>
+  <a href="#portal">门户</a>
   <a href="#chg">变化表</a>
   <a href="#focus">单团聚焦</a>
   <a href="#trendPanel">音源趋势</a>
@@ -48,7 +49,7 @@
   <a href="#yt">MV 播放</a>
   <a href="#news">新闻</a>
   <a href="#meta">口径</a>
-</div><div class="stamp">V 20.2.0.0(352) <i class="vst">测试版</i><span class="vdata"> · data 26.12.14(33)</span></div></div></nav>
+</div><div class="stamp">V 20.3.0.0(353) <i class="vst">测试版</i><span class="vdata"> · data 26.12.14(33)</span></div></div></nav>
 
 <div class="gfloat glass" id="gfloat" title="玻璃动感 0–160；导航不透明度 0%（纯折射）–50%（雾化玻璃）–100%（实心）">
   <span id="gtog" role="button" tabindex="0" aria-label="调节显示效果" title="调节显示效果"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2.8 6.4h8.1"/><path d="M15 6.4h2.2"/><circle cx="13.1" cy="6.4" r="2"/><path d="M2.8 13.6h2.4"/><path d="M9.3 13.6h7.9"/><circle cx="7.2" cy="13.6" r="2"/></svg></span>
@@ -84,6 +85,27 @@
   </div>
 </header>
 
+<section id="portal" class="reveal">
+  <div class="head">
+    <h2><i>00</i>门户总览</h2>
+    <p>今日快照 + 八大入口：音源、要闻、世代、资料库、索引一屏跳转，数字全部取自本次构建</p>
+  </div>
+  <div class="glass panel" style="padding:16px 18px">
+    <div class="psnap" id="pSnap"></div>
+    <div class="ptiles" id="pTile"></div>
+  </div>
+  <div class="two" style="margin-top:12px">
+    <div class="glass panel">
+      <h3>今日音源 TOP 5 <small id="pSongDay">跨榜加权</small></h3>
+      <div class="plist" id="pSongs"></div>
+    </div>
+    <div class="glass panel">
+      <h3>今日要闻 <small id="pNewsN">按发布时间</small></h3>
+      <div class="plist" id="pNews"></div>
+    </div>
+  </div>
+</section>
+
 
 
 <section id="mine" class="reveal">
@@ -104,7 +126,7 @@
 
 <section id="chg" class="reveal">
   <div class="head">
-    <h2><i>00</i>跨日变化</h2>
+    <h2><i>00·2</i>跨日变化</h2>
     <p>2026-12-13 → 2026-12-14 · 同日同榜位次对比，新进/掉榜单列</p>
   </div>
   <div class="chgkpi" id="chgKpi"></div>
@@ -685,7 +707,7 @@
 
 </main>
 <footer>
-  <span>K-PULSE · V 20.2.0.0(352)(beta 2) <i class="vst">测试版</i> · 数据版本 data 26.12.14(33) · 玻璃拟态单文件看板 · 快照 2026-12-14 / 构建 2026-12-15 22:00 · <span class="clink" onclick="openChangelog&&openChangelog()">更新日志</span></span>
+  <span>K-PULSE · V 20.3.0.0(353)(beta 2) <i class="vst">测试版</i> · 数据版本 data 26.12.14(33) · 玻璃拟态单文件看板 · 快照 2026-12-14 / 构建 2026-12-15 22:22 · <span class="clink" onclick="openChangelog&&openChangelog()">更新日志</span></span>
   <span>
     <a href="https://zzl120111.github.io/kpop-daily-board/" target="_blank" rel="noopener"
        style="color:var(--tx3);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:1px">
@@ -699,7 +721,7 @@
 </footer>
 </div>
 
-<script src="../siteassets/kp/kfb2fc77682.js"></script>
+<script src="../siteassets/kp/k3a58ab9ddd.js"></script>
 <script src="../siteassets/kp/k33c9e27ba2.js"></script>
 <div class="dlgwrap" id="dlgWrap">
   <div class="dlgmask" data-close></div>
@@ -731,7 +753,7 @@
   </div>
 </div>
 <script src="../siteassets/kp/k5b0e5cd2ac.js"></script>
-<script src="../siteassets/kp/ka10ebb09f1.js"></script>
+<script src="../siteassets/kp/k70e0932ca5.js"></script>
 
 
 <div id="lib" aria-hidden="true">
@@ -814,7 +836,7 @@
 <div id="clog" aria-hidden="true">
   <div class="cbg" data-close></div>
   <div class="cpanel" role="dialog" aria-modal="true" aria-label="更新日志">
-    <div class="chead"><b>更新日志</b><span class="cver">V 20.2.0.0 <i class="cn">(352)</i>(beta 2) <i class="vst">测试版</i> · data 26.12.14(33)</span><div class="sp"></div>
+    <div class="chead"><b>更新日志</b><span class="cver">V 20.3.0.0 <i class="cn">(353)</i>(beta 2) <i class="vst">测试版</i> · data 26.12.14(33)</span><div class="sp"></div>
       <button class="cx" data-close aria-label="关闭" title="关闭"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3.4 3.4l7.2 7.2M10.6 3.4l-7.2 7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
     <div class="cnote">时间取自每次构建的自检记录；早期版本未留存记录，只标日期。完整历史（v0.0.0 起）收在独立历史库，页面内联最近版本，更早的按需加载。</div>
     <div class="cchklog" id="clogChk"></div>
@@ -825,11 +847,11 @@
       <button class="cok" data-close>知道了</button></div>
   </div>
 </div>
-<script src="../siteassets/kp/kb78f974c6d.js"></script>
+<script src="../siteassets/kp/k0484dd1ee8.js"></script>
 
 <script src="../siteassets/kp/k857f4e3563.js"></script>
 
-<script src="../siteassets/kp/kee6f2220b8.js"></script>
+<script src="../siteassets/kp/k227e651c31.js"></script>
 
 <script src="../siteassets/kp/k9424a686f6.js"></script>
 
@@ -852,5 +874,6 @@
 <script src="../siteassets/kp/k907c29199b.js"></script>
 <script src="../siteassets/kp/ke26b3a48fb.js"></script>
 <script src="../siteassets/kp/k3743b0fee1.js"></script>
-<script src="../siteassets/kp/k4baa0fdfec.js"></script></body>
+<script src="../siteassets/kp/k4baa0fdfec.js"></script>
+<script src="../siteassets/kp/k9d38632c2e.js"></script></body>
 </html>
