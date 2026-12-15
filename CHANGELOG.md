@@ -1,3 +1,11 @@
+## 16.0.0 — 2026-12-15 11:51:20
+
+- 上报闭环自动化补齐：新入库上报自动构造 `snapshot.check`——申请收录/资料缺失生成 name_present 复核条件，修复后下一轮自动 pending→resolved→closed；翻译/退团等需外部确认的显式标 manual，不再留空 check
+- 复核引擎新增 name_present 检查：跨团体库/成员库检索对象是否已收录，不依赖预知数据键，收录即自动结案
+- 上报本地门禁：新增 `report_lint` 并接入巡检，校验 report_id/dedup_key 唯一性、状态与实体类型合法、history 结构、终态时间戳、豁免理由，坏数据发布前直接判 fail 阻断
+- 远端 PR 门禁：新增 `deploy/pr-precheck.yml`，数据仓库 PR 校验上报索引结构与计数一致性，sync_github 自动部署到 `.github/workflows`
+- 动态代际体系基石：新增 `data/config/generation_rules.json`（五代区间、特殊规则、可迭代 override）与 `gen_engine` 判定引擎，按出道年份全量重算代际并产出 generation_map；缺年份一律 unknown 不插值，代际随规则动态更新
+
 ## 15.2.0 — 2026-12-15 10:35:00
 
 - 上报系统闭环改造：根治「已修复但面板仍显示未处理、巡检重复生成同一条上报」。六状态机（pending/accepted/resolved/closed/rejected/exempt）保持不变，补齐执行端与自动推进
