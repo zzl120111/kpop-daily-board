@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>K-PULSE UNIVERSE</title>
-<meta name="description" content="去日报化的 KPOP 多世界：音乐、百科、游戏、娱乐、粉丝空间">
+<meta name="description" content="K-PULSE UNIVERSE · 多世界 KPOP 平台：音乐、百科、游戏、娱乐、粉丝空间，多语言 + 智能搜索 + 本地智能体">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%238b9cf7'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%230a0b14'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./app.css">
 </head>
 <body>
@@ -15,37 +16,54 @@
       <span class="brand-txt">K-PULSE<small>UNIVERSE</small></span>
     </a>
     <div class="top-actions">
-      <button id="searchBtn" class="icon-btn" aria-label="搜索">
+      <button id="searchBtn" class="icon-btn" aria-label="search" data-i18n="common.search">
         <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M10 4a6 6 0 103.7 10.7l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0010 4zm0 2a4 4 0 110 8 4 4 0 010-8z"/></svg>
       </button>
-      <button id="themeBtn" class="icon-btn" aria-label="切换主题">
+      <button id="agentBtn" class="icon-btn" aria-label="agent">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a2 2 0 012 2v1.1a7 7 0 015 6.7V18a2 2 0 01-2 2H7a2 2 0 01-2-2v-6.2a7 7 0 015-6.7V4a2 2 0 012-2zm-3 9a1.4 1.4 0 100 2.8 1.4 1.4 0 000-2.8zm6 0a1.4 1.4 0 100 2.8 1.4 1.4 0 000-2.8zM9 16.5h6a3 3 0 01-6 0z"/></svg>
+      </button>
+      <button id="langBtn" class="icon-btn lang-btn" aria-label="language">中</button>
+      <button id="themeBtn" class="icon-btn" aria-label="theme">
         <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 3a9 9 0 109 9 7 7 0 01-9-9z"/></svg>
       </button>
     </div>
   </header>
 
+  <!-- 智能搜索 + 智能体 浮层 -->
   <div id="searchOverlay" class="search-overlay" hidden>
     <div class="search-box">
-      <input id="searchInput" type="search" placeholder="搜索艺人、歌曲、团体…" autocomplete="off">
-      <button id="searchClose" class="icon-btn" aria-label="关闭">
+      <input id="searchInput" type="search" autocomplete="off" data-i18n-ph="search.placeholder">
+      <button id="searchClose" class="icon-btn" aria-label="close">
         <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6.4 5L5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"/></svg>
       </button>
     </div>
+
+    <div id="agentPanel" class="agent-panel">
+      <div class="agent-head">
+        <span class="agent-dot"></span>
+        <span data-i18n="agent.title">K-PULSE 智能体</span>
+      </div>
+      <p class="agent-greet" data-i18n="agent.greet"></p>
+      <div id="predictBox" class="predict-box"></div>
+    </div>
+
     <div id="searchResults" class="search-results"></div>
   </div>
 
   <main id="view" class="view" aria-live="polite"></main>
 
-  <nav class="worldnav" aria-label="世界导航">
-    <a href="#/portal" data-world="portal"><span class="wn-ico">◈</span><span class="wn-txt">门户</span></a>
-    <a href="#/music" data-world="music"><span class="wn-ico">♫</span><span class="wn-txt">音乐</span></a>
-    <a href="#/pedia" data-world="pedia"><span class="wn-ico">⬡</span><span class="wn-txt">百科</span></a>
-    <a href="#/arcade" data-world="arcade"><span class="wn-ico">🎮</span><span class="wn-txt">游戏</span></a>
-    <a href="#/ent" data-world="ent"><span class="wn-ico">✦</span><span class="wn-txt">娱乐</span></a>
-    <a href="#/space" data-world="space"><span class="wn-ico">★</span><span class="wn-txt">我的</span></a>
+  <nav class="worldnav" aria-label="world nav">
+    <a href="#/portal" data-world="portal"><span class="wn-ico">◈</span><span class="wn-txt" data-i18n="nav.portal">门户</span></a>
+    <a href="#/music" data-world="music"><span class="wn-ico">♫</span><span class="wn-txt" data-i18n="nav.music">音乐</span></a>
+    <a href="#/pedia" data-world="pedia"><span class="wn-ico">⬡</span><span class="wn-txt" data-i18n="nav.pedia">百科</span></a>
+    <a href="#/arcade" data-world="arcade"><span class="wn-ico">🎮</span><span class="wn-txt" data-i18n="nav.arcade">游戏</span></a>
+    <a href="#/ent" data-world="ent"><span class="wn-ico">✦</span><span class="wn-txt" data-i18n="nav.ent">娱乐</span></a>
+    <a href="#/space" data-world="space"><span class="wn-ico">★</span><span class="wn-txt" data-i18n="nav.space">我的</span></a>
   </nav>
 </div>
+<script src="./i18n.js"></script>
 <script src="./app.js"></script>
+<script src="./brain.js"></script>
 <script src="./views.js"></script>
 </body>
 </html>

@@ -1,4 +1,6 @@
-/* K-PULSE UNIVERSE application */
+/* K-PULSE UNIVERSE application core
+ * 数据层：加密日报 + 加密知识库（kb）同源，全部本地解密，零登录、零付费。
+ */
 (function () {
   "use strict";
 
@@ -16,10 +18,9 @@
   };
 
   var PLATFORM_LABEL = {
-    melon: "Melon", genie: "Genie", bugs: "Bugs!", flo: "FLO", vibe: "Vibe",
-    apple_kr: "Apple Music KR", spotify_kr: "Spotify KR", spotify_global: "Spotify Global",
-    circle_kr: "Circle KR", circle_global: "Circle Global", youtube_rank: "YouTube 实时榜",
-    youtube: "YouTube", youtube_top: "YouTube Top"
+    melon: "Melon", genie: "Genie", bugs: "Bugs!", flo: "FLO", vibe: "VIBE",
+    apple_kr: "Apple KR", spotify_kr: "Spotify KR", spotify_global: "Spotify Global",
+    circle_kr: "Circle KR", circle_global: "Circle Global", youtube_rank: "YouTube"
   };
 
   /* ---------- utilities ---------- */
@@ -37,8 +38,15 @@
     document.body.appendChild(t);
     setTimeout(function () { t.remove(); }, 2200);
   }
+  function shuffle(a) {
+    var r = a.slice();
+    for (var i = r.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = r[i]; r[i] = r[j]; r[j] = t;
+    }
+    return r;
+  }
 
-  /* ---------- local storage ---------- */
   var store = {
     get: function (k, d) {
       try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; }
@@ -47,18 +55,8 @@
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
 
-  /* ---------- crypto data layer ---------- */
+  /* ---------- crypto ---------- */
   var cache = {};
-  function buf2hex(buf) {
-    return Array.prototype.map.call(new Uint8Array(buf), function (b) {
-      return ("0" + b.toString(16)).slice(-2);
-    }).join("");
-  }
-  function hex2buf(hex) {
-    var a = new Uint8Array(hex.length / 2);
-    for (var i = 0; i < a.length; i++) a[i] = parseInt(hex.substr(i * 2, 2), 16);
-    return a;
-  }
   function deriveKey(saltBuf) {
     var enc = new TextEncoder();
     return crypto.subtle.importKey("raw", enc.encode(PASS), "PBKDF2", false, ["deriveKey"])
@@ -76,110 +74,169 @@
   function fetchJSON(url) {
     return fetch(url).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
   }
-  function getManifest() {
-    if (cache.manifest) return Promise.resolve(cache.manifest);
-    return fetchJSON(DATA_BASE + "/index.json").then(function (m) { cache.manifest = m; return m; })
-      .catch(function () { return fetchJSON(RAW_BASE + "/index.json").then(function (m) { cache.manifest = m; return m; }); });
+  function fetchBuf(url) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); });
   }
-  function loadDay(date) {
-    if (cache[date]) return Promise.resolve(cache[date]);
-    var url = DATA_BASE + "/data/" + date + ".enc";
-    return fetch(url).then(function (r) {
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.arrayBuffer();
-    }).then(function (ab) {
-      var raw = new Uint8Array(ab);
-      var magic = String.fromCharCode.apply(null, raw.slice(0, 4));
-      var salt = raw.slice(4, 20), nonce = raw.slice(20, 32), blob = raw.slice(32);
-      return deriveKey(salt).then(function (key) {
-        return crypto.subtle.decrypt({ name: "AES-GCM", iv: nonce, additionalData: new TextEncoder().encode(date) }, key, blob);
-      }).then(function (pt) {
-        var u8 = new Uint8Array(pt);
-        var gz = u8[0] === 0x1f && u8[1] === 0x8b;
-        return gz ? gunzip(pt) : pt;
-      }).then(function (final) {
-        var obj = JSON.parse(new TextDecoder().decode(final));
-        cache[date] = obj;
-        return obj;
-      });
-    }).catch(function (e) {
-      if (url === DATA_BASE + "/data/" + date + ".enc") {
-        url = RAW_BASE + "/data/" + date + ".enc";
-        return loadDayRaw(date);
-      }
-      throw e;
-    });
+  function tryBoth(path, asJson) {
+    var fx = asJson ? fetchJSON : fetchBuf;
+    return fx(DATA_BASE + path).catch(function () { return fx(RAW_BASE + path); });
   }
-  function loadDayRaw(date) {
-    return fetch(RAW_BASE + "/data/" + date + ".enc").then(function (r) {
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.arrayBuffer();
-    }).then(function (ab) {
-      var raw = new Uint8Array(ab);
-      var salt = raw.slice(4, 20), nonce = raw.slice(20, 32), blob = raw.slice(32);
-      return deriveKey(salt).then(function (key) {
-        return crypto.subtle.decrypt({ name: "AES-GCM", iv: nonce, additionalData: new TextEncoder().encode(date) }, key, blob);
-      }).then(function (pt) {
-        var u8 = new Uint8Array(pt);
-        var gz = u8[0] === 0x1f && u8[1] === 0x8b;
-        return gz ? gunzip(pt) : pt;
-      }).then(function (final) {
-        var obj = JSON.parse(new TextDecoder().decode(final));
-        cache[date] = obj; return obj;
-      });
-    });
+  function decryptPack(ab, aad) {
+    var raw = new Uint8Array(ab);
+    var salt = raw.slice(4, 20), nonce = raw.slice(20, 32), blob = raw.slice(32);
+    return deriveKey(salt).then(function (key) {
+      return crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: nonce, additionalData: new TextEncoder().encode(aad) }, key, blob);
+    }).then(function (pt) {
+      var u8 = new Uint8Array(pt);
+      var gz = u8[0] === 0x1f && u8[1] === 0x8b;
+      return gz ? gunzip(pt) : pt;
+    }).then(function (final) { return JSON.parse(new TextDecoder().decode(final)); });
   }
 
+  /* ---------- daily data ---------- */
+  function getManifest() {
+    if (cache.manifest) return Promise.resolve(cache.manifest);
+    return tryBoth("/index.json", true).then(function (m) { cache.manifest = m; return m; });
+  }
+  function loadDay(date) {
+    if (cache["d" + date]) return Promise.resolve(cache["d" + date]);
+    return tryBoth("/data/" + date + ".enc", false)
+      .then(function (ab) { return decryptPack(ab, date); })
+      .then(function (obj) { cache["d" + date] = obj; return obj; });
+  }
   function latestDay() {
     return getManifest().then(function (m) {
-      var valid = m.days.filter(function (d) { return d.bytes > 500; }).map(function (d) { return d.date; });
+      var valid = (m.days || []).filter(function (d) { return d.bytes > 500; }).map(function (d) { return d.date; });
       return valid.sort().pop();
     });
   }
+  function prevDays(date, n) {
+    return getManifest().then(function (m) {
+      var all = (m.days || []).filter(function (d) { return d.bytes > 500; })
+        .map(function (d) { return d.date; }).sort();
+      var i = all.indexOf(date);
+      return all.slice(Math.max(0, i - n), i);
+    });
+  }
   function payloadRows(dayObj, platform) {
-    var p = dayObj.files[platform + ".json"];
+    var p = dayObj && dayObj.files && dayObj.files[platform + ".json"];
     if (!p || typeof p !== "object") return null;
     return p.rows || null;
   }
+  function dayPlatforms(dayObj) {
+    if (!dayObj || !dayObj.files) return [];
+    return Object.keys(dayObj.files).filter(function (f) {
+      return /\.json$/.test(f) && f !== "status.json" && f !== "rev.json";
+    }).map(function (f) { return f.replace(/\.json$/, ""); });
+  }
 
-  /* ---------- entity resolution (built-in roster) ---------- */
-  var ENTITY = {
-    groups: {
-      blackpink: ["BLACKPINK", "블랙핑크"], aespa: ["aespa", "에스파"],
-      "le sserafim": ["LE SSERAFIM", "르세라핌"], nmixx: ["NMIXX", "엔믹스"],
-      bts: ["BTS", "방탄소년단"], exo: ["EXO", "엑소"], gidle: ["(G)I-DLE", "(여자)아이들"],
-      txt: ["TXT", "TOMORROW X TOGETHER"], enhypen: ["ENHYPEN", "엔하이픈"],
-      ateez: ["ATEEZ", "에이티즈"], got7: ["GOT7", "갓세븐"], snsd: ["Girls' Generation", "소녀시대"],
-      day6: ["DAY6", "데이식스"], ive: ["IVE", "아이브"], illit: ["ILLIT", "아일릿"],
-      mamamoo: ["MAMAMOO", "마마무"], bigbang: ["BIGBANG", "빅뱅"], akmu: ["AKMU", "악뮤"],
-      newjeans: ["NewJeans", "뉴진스"], tws: ["TWS", "투어스"], cortis: ["CORTIS", "코르티스"],
-      "hearts2hearts": ["Hearts2Hearts", "하츠투하츠"], rescene: ["RESCENE", "리센느"],
-      kiiikiii: ["KiiiKiii", "키키"], plave: ["PLAVE", "플레이브"], bestie: ["BESTIE", "베스티"],
-      epikhigh: ["Epik High", "에픽하이"], dynamicduo: ["Dynamic Duo", "다이나믹듀오"],
-      allday: ["AllDay Project"], davichi: ["Davichi", "다비치"]
-    },
-    canon: {}
-  };
-  Object.keys(ENTITY.groups).forEach(function (c) {
-    ENTITY.canon[norm(c)] = c;
-    ENTITY.groups[c].forEach(function (a) { ENTITY.canon[norm(a)] = c; });
-  });
-  function resolveEntity(name) { return ENTITY.canon[norm(name)] || null; }
+  /* ---------- knowledge base ---------- */
+  var KB = { ready: false, byKey: {}, alias: {}, list: [] };
 
-  /* exposed for views */
+  function buildKB(pack) {
+    KB.byKey = {};
+    KB.alias = pack.alias || {};
+    KB.list = pack.entities || [];
+    KB.list.forEach(function (e) { KB.byKey[e.k] = e; });
+    KB.stats = pack.stats || {};
+    KB.plats = pack.plats || [];
+    KB.platsZh = pack.platsZh || [];
+    KB.dates = pack.dates || [];
+    KB.ready = true;
+  }
+  function getKbName() {
+    return getManifest().then(function (m) {
+      if (m.kb) return String(m.kb);
+      return tryBoth("/db/index.json", true).then(function (dbm) {
+        if (!dbm.kb) throw new Error("kb 未发布");
+        return String(dbm.kb);
+      });
+    });
+  }
+  function ensureKB() {
+    if (KB.ready) return Promise.resolve(KB);
+    if (cache.kbPromise) return cache.kbPromise;
+    cache.kbPromise = getKbName().then(function (name) {
+      cache.kbName = name.replace(/\.enc$/, "");
+      return tryBoth("/db/" + name, false);
+    }).then(function (ab) {
+      return decryptPack(ab, cache.kbName);
+    }).then(function (pack) { buildKB(pack); return KB; })
+      .catch(function (e) { cache.kbPromise = null; throw e; });
+    return cache.kbPromise;
+  }
+
+  function canon(name) {
+    var n = norm(name);
+    if (!n || !KB.ready) return null;
+    if (KB.alias[n]) return KB.alias[n];
+    return KB.byKey[n] ? n : null;
+  }
+  function entity(name) {
+    var k = canon(name);
+    return k ? KB.byKey[k] || null : null;
+  }
+  function allEntities() { return KB.list || []; }
+  function songsOf(key) {
+    var e = KB.byKey[key];
+    return (e && e.songs) || [];
+  }
+  function entityDayRows(day, key) {
+    var out = [];
+    dayPlatforms(day).forEach(function (plat) {
+      var rows = payloadRows(day, plat);
+      if (!rows) return;
+      rows.forEach(function (r) {
+        if (canon(r.artist) === key) out.push({ plat: plat, rank: r.rank, title: r.title, artist: r.artist });
+      });
+    });
+    return out.sort(function (a, b) { return a.rank - b.rank; });
+  }
+  function spark(hist, color) {
+    if (!hist || !hist.length) return "";
+    var byDay = {};
+    hist.forEach(function (h) {
+      var d = h[0], r = h[2];
+      if (!byDay[d] || r < byDay[d]) byDay[d] = r;
+    });
+    var days = Object.keys(byDay).map(Number).sort(function (a, b) { return a - b; });
+    if (days.length < 2) return "";
+    var vals = days.map(function (d) { return byDay[d]; });
+    var max = Math.max.apply(null, vals), min = Math.min.apply(null, vals);
+    var W = 240, H = 48, pad = 5;
+    var pts = vals.map(function (v, i) {
+      var x = pad + (i / (vals.length - 1)) * (W - pad * 2);
+      var y = max === min ? H / 2 : pad + ((v - min) / (max - min)) * (H - pad * 2);
+      return [x, y];
+    });
+    var d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+    return '<svg class="spark" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path d="' + d + '" fill="none" stroke="' + (color || "var(--accent)") + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+  }
+
   window.KPU = {
-    store: store, toast: toast, esc: esc, norm: norm,
-    getManifest: getManifest, loadDay: loadDay, latestDay: latestDay,
-    payloadRows: payloadRows, resolveEntity: resolveEntity,
-    PLATFORM_LABEL: PLATFORM_LABEL, WORLDS: WORLDS
+    store: store, toast: toast, esc: esc, norm: norm, shuffle: shuffle,
+    getManifest: getManifest, loadDay: loadDay, latestDay: latestDay, prevDays: prevDays,
+    payloadRows: payloadRows, dayPlatforms: dayPlatforms,
+    PLATFORM_LABEL: PLATFORM_LABEL, WORLDS: WORLDS,
+    loadKB: ensureKB, kb: function () { return KB; },
+    canon: canon, entity: entity, allEntities: allEntities, songsOf: songsOf,
+    entityDayRows: entityDayRows, spark: spark,
+    resolveEntity: function (n) { return canon(n); }
   };
 
   /* ---------- router ---------- */
   var view = $("#view");
-  function currentWorld() {
-    var h = location.hash.replace(/^#\/?/, "").split("?")[0] || "portal";
-    return WORLDS[h] ? h : "portal";
+  function route() {
+    var h = location.hash.replace(/^#\/?/, "");
+    var parts = h.split("?")[0].split("/").filter(Boolean);
+    var w = parts[0] || "portal";
+    if (!WORLDS[w]) w = "portal";
+    return { world: w, sub: parts[1] ? decodeURIComponent(parts[1]) : "", parts: parts };
   }
+  window.KPU.go = function (path) { location.hash = "#/" + path; };
+
   function setActiveNav(world) {
     $all(".worldnav a").forEach(function (a) {
       a.classList.toggle("active", a.getAttribute("data-world") === world);
@@ -188,20 +245,22 @@
     document.documentElement.style.setProperty("--accent", c);
     document.documentElement.style.setProperty("--active", c);
   }
+
   function render() {
-    var world = currentWorld();
-    setActiveNav(world);
+    var r = route();
+    setActiveNav(r.world);
     view.classList.remove("fade");
     void view.offsetWidth;
     view.classList.add("fade");
-    var fn = VIEWS[world] || VIEWS.portal;
-    Promise.resolve(fn(view)).catch(function (e) {
-      view.innerHTML = '<div class="empty-state"><div class="big">⚠</div><div>视图加载失败：' + esc(e.message) + "</div></div>";
-    });
+    var fn = VIEWS[r.world] || VIEWS.portal;
+    Promise.resolve()
+      .then(function () { return fn(view, r); })
+      .catch(function (e) {
+        view.innerHTML = '<div class="empty-state"><div class="big">⚠</div><div>视图加载失败：' + esc(e.message) + "</div></div>";
+      });
   }
   window.addEventListener("hashchange", render);
 
-  /* VIEWS is populated by view modules */
   var VIEWS = window.KPU_VIEWS = {};
 
   /* ---------- theme ---------- */
@@ -213,36 +272,95 @@
     store.set("kp_theme", next);
   });
 
-  /* ---------- search ---------- */
+  /* ---------- i18n application ---------- */
+  function applyI18n() {
+    var I = window.KPU_I18N;
+    $all("[data-i18n]").forEach(function (el) { el.textContent = I.t(el.getAttribute("data-i18n")); });
+    $all("[data-i18n-ph]").forEach(function (el) { el.placeholder = I.t(el.getAttribute("data-i18n-ph")); });
+    var lb = $("#langBtn");
+    if (lb) lb.textContent = I.label(I.lang());
+    document.documentElement.setAttribute("lang", I.lang());
+  }
+
+  $("#langBtn").addEventListener("click", function () {
+    var I = window.KPU_I18N;
+    var order = I.langs;
+    var next = order[(order.indexOf(I.lang()) + 1) % order.length];
+    I.set(next);
+    applyI18n();
+    render();
+  });
+
+  /* ---------- smart search + agent overlay ---------- */
   var overlay = $("#searchOverlay");
-  $("#searchBtn").addEventListener("click", function () {
-    overlay.hidden = false; $("#searchInput").focus();
-  });
+  var searchInput = $("#searchInput");
+  var resultsBox = $("#searchResults");
+  var predictBox = $("#predictBox");
+
+  function openOverlay(focusAgent) {
+    overlay.hidden = false;
+    paintPredictions();
+    resultsBox.innerHTML = "";
+    searchInput.value = "";
+    setTimeout(function () { searchInput.focus(); }, 60);
+  }
+  $("#searchBtn").addEventListener("click", function () { openOverlay(false); });
+  $("#agentBtn").addEventListener("click", function () { openOverlay(true); });
   $("#searchClose").addEventListener("click", function () { overlay.hidden = true; });
-  $("#searchInput").addEventListener("input", function () {
+
+  function paintPredictions() {
+    var B = window.KPU_BRAIN;
+    ensureKB().then(function () {
+      var list = B.predict();
+      predictBox.innerHTML = list.length ? list.map(function (p) {
+        return '<a class="predict-chip" href="' + p.href + '">' + esc(p.label) + "</a>";
+      }).join("") : "";
+    }).catch(function () { predictBox.innerHTML = ""; });
+  }
+
+  var debounce = null;
+  searchInput.addEventListener("input", function () {
     var q = this.value.trim();
-    if (q.length < 1) { $("#searchResults").innerHTML = ""; return; }
-    runSearch(q);
+    clearTimeout(debounce);
+    if (!q) { resultsBox.innerHTML = ""; return; }
+    debounce = setTimeout(function () { runSmart(q); }, 180);
   });
-  function runSearch(q) {
-    latestDay().then(function (date) { return loadDay(date); }).then(function (day) {
-      var rows = (payloadRows(day, "melon") || []);
-      var hits = rows.filter(function (r) {
-        return r.title.toLowerCase().indexOf(q.toLowerCase()) >= 0 ||
-               r.artist.toLowerCase().indexOf(q.toLowerCase()) >= 0;
-      }).slice(0, 20);
-      $("#searchResults").innerHTML = hits.length
-        ? hits.map(function (r) {
-          return '<div class="sr-item"><span class="k">' + esc(r.title) + '</span><span class="s">' + esc(r.artist) + " · #" + r.rank + "</span></div>";
-        }).join("")
-        : '<div class="empty-state">没有匹配“' + esc(q) + "”的结果</div>";
+  searchInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      var q = this.value.trim();
+      if (q) {
+        var ans = window.KPU_BRAIN.ask(q);
+        if (ans.items[0]) location.hash = ans.items[0].href;
+      }
+    }
+  });
+
+  function runSmart(q) {
+    ensureKB().then(function () {
+      var res = window.KPU_BRAIN.smartSearch(q);
+      if (!res.items.length) {
+        resultsBox.innerHTML = '<div class="empty-state">' + esc(window.KPU_I18N.t("search.noResult", { q: q })) + "</div>";
+        return;
+      }
+      resultsBox.innerHTML = res.items.map(function (it) {
+        if (it.type === "action") {
+          return '<a class="sr-item action-item" href="' + it.href + '">' +
+            '<span class="k">' + esc(it.label) + '</span></a>';
+        }
+        return '<a class="sr-item" href="' + it.href + '">' +
+          '<span class="k">' + esc(it.label) + '</span><span class="s">' + esc(it.sub || "") + "</span></a>";
+      }).join("");
+    }).catch(function () {
+      resultsBox.innerHTML = '<div class="empty-state">' + esc(window.KPU_I18N.t("search.kbFail")) + "</div>";
     });
   }
 
-  /* kick off: wait until view modules (views.js) have registered on KPU_VIEWS */
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", render);
-  } else {
+  /* ---------- boot ---------- */
+  function boot() {
+    applyI18n();
     render();
+    ensureKB().catch(function () {});
   }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
 })();
