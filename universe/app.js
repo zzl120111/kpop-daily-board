@@ -6,6 +6,8 @@
 
   var DATA_BASE = "https://cdn.jsdelivr.net/gh/zzl120111/kpop-daily-data@main";
   var RAW_BASE = "https://raw.githubusercontent.com/zzl120111/kpop-daily-data/main";
+  var DATA_SHA = "f39b3a15fd9aa0199f0dee662e2e81d17bf545a7";
+  var KB_BASE = "https://cdn.jsdelivr.net/gh/zzl120111/kpop-daily-data@" + DATA_SHA;
   var PASS = "KPL-data-26x";
 
   var WORLDS = {
@@ -148,14 +150,10 @@
   function getKbName() {
     return getManifest().then(function (m) {
       if (m.kb) return String(m.kb);
-      return fetchJSON(DATA_BASE + "/db/index.json").catch(function () { return null; })
-        .then(function (cdm) {
-          if (cdm && cdm.kb) return String(cdm.kb);
-          return fetchJSON(RAW_BASE + "/db/index.json").then(function (rdm) {
-            if (!rdm.kb) throw new Error("kb 未发布");
-            return String(rdm.kb);
-          });
-        });
+      return fetchJSON(KB_BASE + "/db/index.json").then(function (kdm) {
+        if (!kdm.kb) throw new Error("kb 未发布");
+        return String(kdm.kb);
+      });
     });
   }
   function ensureKB() {
@@ -163,7 +161,7 @@
     if (cache.kbPromise) return cache.kbPromise;
     cache.kbPromise = getKbName().then(function (name) {
       cache.kbName = name.replace(/\.enc$/, "");
-      return tryBoth("/db/" + name, false);
+      return fetchBuf(KB_BASE + "/db/" + name);
     }).then(function (ab) {
       return decryptPack(ab, cache.kbName);
     }).then(function (pack) { buildKB(pack); return KB; })
