@@ -148,10 +148,14 @@
   function getKbName() {
     return getManifest().then(function (m) {
       if (m.kb) return String(m.kb);
-      return tryBoth("/db/index.json", true).then(function (dbm) {
-        if (!dbm.kb) throw new Error("kb 未发布");
-        return String(dbm.kb);
-      });
+      return fetchJSON(DATA_BASE + "/db/index.json").catch(function () { return null; })
+        .then(function (cdm) {
+          if (cdm && cdm.kb) return String(cdm.kb);
+          return fetchJSON(RAW_BASE + "/db/index.json").then(function (rdm) {
+            if (!rdm.kb) throw new Error("kb 未发布");
+            return String(rdm.kb);
+          });
+        });
     });
   }
   function ensureKB() {
