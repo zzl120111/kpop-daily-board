@@ -1,0 +1,36 @@
+name: Production responsive quality audit
+
+on:
+  pull_request:
+    paths:
+      - "index.html"
+      - "styles.css"
+      - "scripts/responsive_audit.py"
+      - ".github/workflows/responsive-quality.yml"
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "styles.css"
+      - "scripts/responsive_audit.py"
+      - ".github/workflows/responsive-quality.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  responsive-static-audit:
+    name: Responsive source and accessibility checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile audit script
+        run: python -m py_compile scripts/responsive_audit.py
+      - name: Audit page structure and responsive safeguards
+        run: python scripts/responsive_audit.py

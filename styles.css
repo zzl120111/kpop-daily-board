@@ -68,3 +68,19 @@ code{overflow-wrap:anywhere;word-break:break-word}
   .panel,.glass{padding-left:12px;padding-right:12px}
   .hstats,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* 22.5.4 responsive polish: keyboard access, real content wrapper, scroll affordances */
+main.wrap{width:100%;max-width:1180px;min-width:0;margin-inline:auto}
+:where(main.wrap,.wrap,.reveal,.panel,.glass,.two,.insgrid,.cmpgrid){min-width:0;max-width:100%}
+.navin:focus-visible,.scroll:focus-visible,.dpane .twrap:focus-visible{outline:2px solid var(--pink,#ff5c96);outline-offset:3px}
+.scroll{overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:rgba(140,160,220,.55) transparent}
+.scroll::-webkit-scrollbar,.dpane .twrap::-webkit-scrollbar{height:7px}
+.scroll::-webkit-scrollbar-track,.dpane .twrap::-webkit-scrollbar-track{background:transparent}
+.scroll::-webkit-scrollbar-thumb,.dpane .twrap::-webkit-scrollbar-thumb{background:rgba(140,160,220,.42);border-radius:99px}
+.dpane .twrap{max-width:100%;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:rgba(140,160,220,.5) transparent}
+@media(max-width:640px){
+  main.wrap{padding-left:clamp(10px,3vw,18px);padding-right:clamp(10px,3vw,18px)}
+  .dpane .twrap .mtab{min-width:560px}
+  .scroll{border-radius:14px}
+}
+@media(max-width:380px){main.wrap{padding-left:9px;padding-right:9px}}
