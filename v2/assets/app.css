@@ -6,3 +6,7 @@
 @media(max-width:380px){.stats{grid-template-columns:1fr 1fr}.top-actions .secondary{display:none}.main{padding-inline:11px}}
 
 .chart-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-size:12px}.chart-svg{display:block;width:100%;height:auto;overflow:visible;min-width:0}.chart-legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;color:var(--muted);font-size:10px}.chart-legend b{color:var(--text)}
+
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(pointer:coarse){.nav-item,.btn,.mobile-menu{min-height:44px;min-width:44px}}
