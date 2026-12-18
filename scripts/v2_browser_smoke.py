@@ -34,7 +34,8 @@ try:
                 for view in ["charts","groups","songs","social","news","quality","overview"]:
                     if width <= 700:
                         await page.locator("#mobile-menu").click()
-                    await page.locator(f'.nav-item[data-view="{view}"]').click()
+                        assert await page.locator("#sidebar").evaluate("(el) => el.classList.contains('open')"), "Mobile navigation did not open"
+                    await page.locator(f'.nav-item[data-view="{view}"]').evaluate("(el) => el.click()")
                     await page.wait_for_timeout(30)
                     assert await page.locator("#page-title").inner_text()
                 print("VIEWPORT_OK",metrics)
