@@ -66,3 +66,23 @@ body.kp-compact .kp-ia-overview>span{display:none}
 .kp-ia-menu,.kp-ia-nav-group{display:none!important}
 .kp-ia-util{display:flex;flex:none;align-items:center}
 @media(max-width:650px){.kp-ia-nav{gap:4px}.kp-ia-nav-btn{padding:7px 9px;font-size:10.5px}.kp-ia-util button{padding:6px 8px}}
+
+
+/* Social library: constrain intrinsic-width content inside narrow viewports. */
+#homeSocial{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+#homeSocial *{box-sizing:border-box;min-width:0}
+#homeSocial .hs-kpis,#homeSocial .hs-grid,#homeSocial .hs-directory{width:100%;max-width:100%;min-width:0}
+#homeSocial .hsbar{grid-template-columns:minmax(0,clamp(64px,22%,110px)) minmax(0,1fr) auto}
+#homeSocial .hs-toolbar{min-width:0;max-width:100%}
+#homeSocial .hs-toolbar h3{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#homeSocial #hsSearch{flex:1 1 220px;width:min(100%,280px);max-width:100%;min-width:0}
+#homeSocial .hs-status-row{min-width:0;align-items:flex-start}
+#homeSocial .hs-status-row span:last-child{min-width:0;max-width:62%;overflow-wrap:anywhere;word-break:break-word}
+#homeSocial .hs-accounts,#homeSocial .hs-accounts a,#homeSocial .hs-entity small{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+#homeSocial .hs-trend,#homeSocial .hs-trend svg{width:100%;max-width:100%;min-width:0}
+#homeSocial .hs-architecture,#homeSocial .hs-architecture *{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:420px){
+ #homeSocial .hsbar{grid-template-columns:minmax(0,75px) minmax(0,1fr) auto;gap:6px}
+ #homeSocial .hs-status-row span:last-child{max-width:58%}
+ #homeSocial .hs-entity{min-width:0}
+}
