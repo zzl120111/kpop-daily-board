@@ -1,0 +1,48 @@
+name: Production responsive browser smoke test
+
+on:
+  pull_request:
+    paths:
+      - "index.html"
+      - "styles.css"
+      - "scripts/responsive_browser_smoke.py"
+      - ".github/workflows/responsive-browser.yml"
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "styles.css"
+      - "scripts/responsive_browser_smoke.py"
+      - ".github/workflows/responsive-browser.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chromium-viewports:
+    name: Chromium responsive viewports
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Run responsive browser smoke test
+        run: python scripts/responsive_browser_smoke.py
+      - name: Upload viewport screenshots and metrics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: responsive-chromium-screenshots
+          path: artifacts/responsive/
+          if-no-files-found: ignore
+          retention-days: 14
