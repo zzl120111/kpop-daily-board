@@ -88,9 +88,8 @@ def main() -> int:
     if not page.matrix_focusable:
         errors.append("matrix scroller needs keyboard focus and an accessible name")
 
-    clean_css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
-    clean_css = re.sub(r"""'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*" """, "", clean_css)
-    if clean_css.count("{") != clean_css.count("}"):
+    # Preserve literal braces in CSS content strings and data-URI payloads.
+    if css.count("{") != css.count("}"):
         errors.append("CSS brace count is unbalanced")
     if not re.search(r"@media\s*\(\s*max-width\s*:\s*(?:640|760)px", css):
         errors.append("missing mobile breakpoint at 640px or 760px")
