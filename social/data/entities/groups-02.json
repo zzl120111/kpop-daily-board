@@ -8,7 +8,7 @@
       "entity_id": "social:me-i",
       "display_name": "Me:I",
       "entity_type": "group",
-      "generation": null,
+      "generation": "待核实",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -16,13 +16,15 @@
         "checked_at": "2026-12-13"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": "official_me_i"
+      "candidate_handle": "official_me_i",
+      "generation_rule": "official_group_debut_date",
+      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
     },
     {
       "entity_id": "social:meovv",
       "display_name": "MEOVV",
       "entity_type": "group",
-      "generation": null,
+      "generation": "6代",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -30,13 +32,16 @@
         "checked_at": "2026-12-13"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": "meovv"
+      "candidate_handle": "meovv",
+      "official_debut_date": "2024-09-06",
+      "generation_rule": "official_group_debut_date",
+      "generation_source": "https://kprofiles.com/kpop-groups-debut-dates/"
     },
     {
       "entity_id": "social:monsta-x",
       "display_name": "MONSTA X",
       "entity_type": "group",
-      "generation": null,
+      "generation": "待核实",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -44,13 +49,15 @@
         "checked_at": "2026-12-13"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": "official_monsta_x"
+      "candidate_handle": "official_monsta_x",
+      "generation_rule": "official_group_debut_date",
+      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
     },
     {
       "entity_id": "social:n-flying",
       "display_name": "N.Flying",
       "entity_type": "group",
-      "generation": null,
+      "generation": "待核实",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -58,13 +65,15 @@
         "checked_at": "2026-12-13"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": "letsroll_nf"
+      "candidate_handle": "letsroll_nf",
+      "generation_rule": "official_group_debut_date",
+      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
     },
     {
       "entity_id": "social:nct-127",
       "display_name": "NCT 127",
       "entity_type": "group",
-      "generation": null,
+      "generation": "待核实",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -72,13 +81,15 @@
         "checked_at": "2026-12-13"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": "nct127"
+      "candidate_handle": "nct127",
+      "generation_rule": "official_group_debut_date",
+      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
     },
     {
       "entity_id": "social:newjeans",
       "display_name": "NewJeans",
       "entity_type": "group",
-      "generation": null,
+      "generation": "5代",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -86,13 +97,16 @@
         "checked_at": "2026-12-13"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": "newjeans_official"
+      "candidate_handle": "newjeans_official",
+      "official_debut_date": "2022-07-22",
+      "generation_rule": "official_group_debut_date",
+      "generation_source": "https://dbkpop.com/db/2023-k-pop-debuts-and-rookie-groups/"
     },
     {
       "entity_id": "social:nmixx",
       "display_name": "NMIXX",
       "entity_type": "group",
-      "generation": null,
+      "generation": "待核实",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -100,13 +114,15 @@
         "checked_at": "2026-12-13"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": "nmixx_official"
+      "candidate_handle": "nmixx_official",
+      "generation_rule": "official_group_debut_date",
+      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
     },
     {
       "entity_id": "social:nowz",
       "display_name": "NOWZ",
       "entity_type": "group",
-      "generation": null,
+      "generation": "6代",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -114,13 +130,16 @@
         "checked_at": "2026-12-13"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": "nowz_official"
+      "candidate_handle": "nowz_official",
+      "official_debut_date": "2024-04-02",
+      "generation_rule": "official_group_debut_date",
+      "generation_source": "https://kprofiles.com/kpop-groups-debut-dates/"
     },
     {
       "entity_id": "social:onewe",
       "display_name": "ONEWE",
       "entity_type": "group",
-      "generation": null,
+      "generation": "待核实",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -128,13 +147,15 @@
         "checked_at": "2026-12-13"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": "official_ONEWE"
+      "candidate_handle": "official_ONEWE",
+      "generation_rule": "official_group_debut_date",
+      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
     },
     {
       "entity_id": "social:p1harmony",
       "display_name": "P1Harmony",
       "entity_type": "group",
-      "generation": null,
+      "generation": "待核实",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -142,13 +163,15 @@
         "checked_at": "2026-12-13"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": "p1h_official"
+      "candidate_handle": "p1h_official",
+      "generation_rule": "official_group_debut_date",
+      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
     },
     {
       "entity_id": "social:red-velvet",
       "display_name": "Red Velvet",
       "entity_type": "group",
-      "generation": null,
+      "generation": "待核实",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -156,13 +179,15 @@
         "checked_at": "2026-12-13"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": "redvelvet.smtown"
+      "candidate_handle": "redvelvet.smtown",
+      "generation_rule": "official_group_debut_date",
+      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
     },
     {
       "entity_id": "social:riize",
       "display_name": "RIIZE",
       "entity_type": "group",
-      "generation": null,
+      "generation": "待核实",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -170,13 +195,15 @@
         "checked_at": "2026-12-13"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": "riize_official"
+      "candidate_handle": "riize_official",
+      "generation_rule": "official_group_debut_date",
+      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
     },
     {
       "entity_id": "social:seventeen",
       "display_name": "SEVENTEEN",
       "entity_type": "group",
-      "generation": null,
+      "generation": "待核实",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -184,13 +211,15 @@
         "checked_at": "2026-12-13"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": "saythename_17"
+      "candidate_handle": "saythename_17",
+      "generation_rule": "official_group_debut_date",
+      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
     },
     {
       "entity_id": "social:sf9",
       "display_name": "SF9",
       "entity_type": "group",
-      "generation": null,
+      "generation": "待核实",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -198,13 +227,15 @@
         "checked_at": "2026-12-13"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": "sf9official"
+      "candidate_handle": "sf9official",
+      "generation_rule": "official_group_debut_date",
+      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
     },
     {
       "entity_id": "social:shinee",
       "display_name": "SHINee",
       "entity_type": "group",
-      "generation": null,
+      "generation": "待核实",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -212,13 +243,15 @@
         "checked_at": "2026-12-13"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": "shinee"
+      "candidate_handle": "shinee",
+      "generation_rule": "official_group_debut_date",
+      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
     },
     {
       "entity_id": "social:stray-kids",
       "display_name": "Stray Kids",
       "entity_type": "group",
-      "generation": null,
+      "generation": "待核实",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -226,13 +259,15 @@
         "checked_at": "2026-12-13"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": "realstraykids"
+      "candidate_handle": "realstraykids",
+      "generation_rule": "official_group_debut_date",
+      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
     },
     {
       "entity_id": "social:super-junior",
       "display_name": "SUPER JUNIOR",
       "entity_type": "group",
-      "generation": null,
+      "generation": "待核实",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -240,13 +275,15 @@
         "checked_at": "2026-12-13"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": "superjunior"
+      "candidate_handle": "superjunior",
+      "generation_rule": "official_group_debut_date",
+      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
     },
     {
       "entity_id": "social:the-new-six-tnx",
       "display_name": "THE NEW SIX (TNX)",
       "entity_type": "group",
-      "generation": null,
+      "generation": "待核实",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -254,13 +291,15 @@
         "checked_at": "2026-12-13"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": "official.tnx"
+      "candidate_handle": "official.tnx",
+      "generation_rule": "official_group_debut_date",
+      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
     },
     {
       "entity_id": "social:tomorrow-x-together",
       "display_name": "TOMORROW X TOGETHER",
       "entity_type": "group",
-      "generation": null,
+      "generation": "待核实",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -268,13 +307,15 @@
         "checked_at": "2026-12-13"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": "txt_bighit"
+      "candidate_handle": "txt_bighit",
+      "generation_rule": "official_group_debut_date",
+      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
     },
     {
       "entity_id": "social:treasure",
       "display_name": "TREASURE",
       "entity_type": "group",
-      "generation": null,
+      "generation": "待核实",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -282,13 +323,15 @@
         "checked_at": "2026-12-13"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": "yg_treasure_official"
+      "candidate_handle": "yg_treasure_official",
+      "generation_rule": "official_group_debut_date",
+      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
     },
     {
       "entity_id": "social:tvxq",
       "display_name": "TVXQ!",
       "entity_type": "group",
-      "generation": null,
+      "generation": "待核实",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -296,13 +339,15 @@
         "checked_at": "2026-12-13"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": "tvxq.official"
+      "candidate_handle": "tvxq.official",
+      "generation_rule": "official_group_debut_date",
+      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
     },
     {
       "entity_id": "social:twice",
       "display_name": "TWICE",
       "entity_type": "group",
-      "generation": null,
+      "generation": "待核实",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/person/twice/",
@@ -310,13 +355,15 @@
         "checked_at": "2026-11-26"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": null
+      "candidate_handle": null,
+      "generation_rule": "official_group_debut_date",
+      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
     },
     {
       "entity_id": "social:wayv",
       "display_name": "WayV",
       "entity_type": "group",
-      "generation": null,
+      "generation": "待核实",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -324,13 +371,15 @@
         "checked_at": "2026-12-13"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": "wayvofficial"
+      "candidate_handle": "wayvofficial",
+      "generation_rule": "official_group_debut_date",
+      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
     },
     {
       "entity_id": "social:wjsn",
       "display_name": "WJSN",
       "entity_type": "group",
-      "generation": null,
+      "generation": "待核实",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -338,13 +387,15 @@
         "checked_at": "2026-12-13"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": "wjsn_cosmic"
+      "candidate_handle": "wjsn_cosmic",
+      "generation_rule": "official_group_debut_date",
+      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
     },
     {
       "entity_id": "social:xlov",
       "display_name": "XLOV",
       "entity_type": "group",
-      "generation": null,
+      "generation": "6代",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -352,7 +403,10 @@
         "checked_at": "2026-12-13"
       },
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
-      "candidate_handle": "xlov_official"
+      "candidate_handle": "xlov_official",
+      "official_debut_date": "2025-01-07",
+      "generation_rule": "official_group_debut_date",
+      "generation_source": "https://kprofiles.com/k-pop-groups-that-debuted-2025-2026/"
     }
   ]
 }
