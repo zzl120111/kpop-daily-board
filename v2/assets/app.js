@@ -36,7 +36,7 @@ function loadGroups(db){const rows=[];const seen=new Set();for(const table of ["
 
 function card(label,value,foot,accent=""){return '<article class="card"><div class="stat-label">'+label+'</div><div class="stat-value '+accent+'">'+value+'</div><div class="stat-foot">'+foot+'</div></article>';}
 function section(title,sub){return '<div class="section-head"><div><h2>'+title+'</h2><p>'+sub+'</p></div></div>';}
-function generationBars(){const gs=state.policy?.generations||[];const counts=gs.map(g=>({g,count:state.groups.filter(x=>x.generation.n===g.number).length}));const max=Math.max(1,...counts.map(x=>x.count));return '<div class="bar-list">'+counts.map(x=>'<div class="bar-row"><span>'+x.g.label_zh+'</span><div class="bar-track"><div class="bar-fill" style="width:'+(x.count/max*100)+'%"></div></div><span class="bar-count">'+fmt(x.count)+'</span></div>').join("")+'</div>';}
+function generationBars(){const gs=state.policy?.generations||[];const counts=gs.map(g=>({g,count:state.groups.filter(x=>x.generation.n===g.number).length}));const max=Math.max(1,...counts.map(x=>x.count));return '<div class="bar-list">'+counts.map(x=>'<div class="bar-row"><span>'+x.g.label+'</span><div class="bar-track"><div class="bar-fill" style="width:'+(x.count/max*100)+'%"></div></div><span class="bar-count">'+fmt(x.count)+'</span></div>').join("")+'</div>';}
 function overview(){
  const m=state.manifest||{},a=state.artistManifest||{},days=m.days||[],files=state.obsManifest?.files||[],records=files.reduce((n,x)=>n+Number(x.records||0),0),platforms=new Set(files.map(x=>x.platform_id)).size,social=state.socialData||{};
  return '<div class="grid stats">'+card("历史日报快照",fmt(days.length),"加密日报清单中的日期")+card("历史观测分区",fmt(files.length),"已登记的 JSONL 数据分区")+card("观测记录",fmt(records),"各平台原始记录，不跨平台合并")+card("覆盖平台",fmt(platforms),"排名、播放量及其他指标")+'</div>'+
@@ -44,8 +44,8 @@ function overview(){
  '<div class="grid two-col"><article class="card"><div class="panel-title">数据清单</div><div class="data-list">'+
  '<div class="data-item"><span>日报索引更新时间</span><b>'+escapeHtml(m.updated||"未读取")+'</b></div>'+
  '<div class="data-item"><span>最新日报日期</span><b>'+escapeHtml(days.at(-1)?.date||"未读取")+'</b></div>'+
- '<div class="data-item"><span>艺人数据库版本</span><b>'+escapeHtml(a.latest||"加密包索引已读取")+'</b></div>'+
- '<div class="data-item"><span>艺人库记录量</span><b>'+fmt(Object.values(a.entries||{}).reduce((x,y)=>x+Number(y||0),0))+'</b></div>'+
+ '<div class="data-item"><span>艺人数据库版本</span><b>'+escapeHtml(("公开资料库 v"+(a.source_version||"—")))+'</b></div>'+
+ '<div class="data-item"><span>艺人库记录量</span><b>'+fmt(Object.values(a.tables||{}).reduce((x,y)=>x+Number(y||0),0))+'</b></div>'+
  '<div class="data-item"><span>观测索引更新时间</span><b>'+escapeHtml(state.obsManifest?.updated_at||"未读取")+'</b></div>'+
  '<div class="data-item"><span>平台注册表</span><b>'+fmt(state.registries?.platforms?.platforms?.length||0)+'</b></div>'+
  '</div></article><article class="card"><div class="panel-title">已恢复数据模块</div><div class="data-list">'+
@@ -77,7 +77,7 @@ function socialView(){
  const d=state.socialData||{};
  if(!state.socialLoaded)return section("社交数据","读取已有分块社交数据库、账号目录及历史月度指标。")+'<div class="empty"><b>正在读取社交数据</b>正在加载账号、历史指标和来源状态。</div>';
  const latest=new Map();
- for(const r of (d.metrics||[])){const k=[r.entity_id,r.platform,r.metric].join("|");if(!latest.has(k))latest.set(k,r);}
+ for(const r of (d.metrics||[])){const k=[r.entity_id,r.platform,r.metric].join("|"),old=latest.get(k);if(!old||String(r.observed_at||"")>String(old.observed_at||""))latest.set(k,r);}
  const rows=[...latest.values()];
  const platformCounts=Object.entries(d.manifest?.platforms||{}).map(([p,x])=>'<div class="data-item"><span>'+escapeHtml(p)+' · 历史指标</span><b>'+fmt(x.metricCount||0)+'</b></div>').join("");
  return section("社交数据","读取现有账号目录和月度快照。第三方档案快照不等同实时 API；缺少授权的数据不会推测或填零。")+
@@ -145,7 +145,7 @@ function groupsView(){
  return head+stats+toolbar+'<div class="entity-grid">'+(cards||'<div class="empty">没有匹配记录。</div>')+'</div>'+(list.length>600?'<p class="panel-sub">显示前 600 项，请缩小搜索范围。</p>':"");}
 function entityDetailView(e){
  const meta=[["所属公司",e.company],["出道日期",e.debut],["实体类型",e.type||kindLabel(e.kind)],["官方主页",e.site],["原始数据表",[...e.tables].join(" / ")],["别名数量",e.aliases.length]].map(([k,v])=>'<div class="entity-meta-item"><span>'+escapeHtml(k)+'</span><b>'+escapeHtml(v||"未记录")+'</b></div>').join("");
- const desc=entityField(e,["intro","description","bio","summary","profile","about","desc"]),bio=e.bio.map(x=>{const v=x.text||x.bio||x.content||x.description||x.intro||x.summary||"";return v?'<p>'+escapeHtml(v)+'</p>':"";}).join("");
+ const desc=entityField(e,["intro","description","bio","summary","profile","about","desc","lead","sub"]),bio=e.bio.map(x=>{const v=x.text||x.txt||x.bio||x.content||x.description||x.intro||x.summary||"";return v?'<p>'+escapeHtml(v)+'</p>':"";}).join("");
  const members=e.membersList.length?e.membersList.map(m=>'<article class="member-card"><b>'+escapeHtml(m.name)+'</b><span class="panel-sub">'+escapeHtml(m.detail?.birth||m.detail?.birth_date||m.detail?.dob||"生日未记录")+'</span><span class="panel-sub">'+escapeHtml(m.detail?.nationality||m.detail?.country||"国籍未记录")+'</span></article>').join(""):'<div class="empty">未能从当前数据库可靠解析成员关系。</div>';
  const songs=e.songs.length?'<div class="table-wrap"><table><thead><tr><th>作品</th><th>发行日期</th><th>类型</th></tr></thead><tbody>'+e.songs.map(x=>'<tr><td>'+escapeHtml(x.title||x.name||x.canonical_title||x.key||"未命名")+'</td><td>'+escapeHtml(x.release_date||x.date||"未记录")+'</td><td>'+escapeHtml(x.type||x.kind||"未标注")+'</td></tr>').join("")+'</tbody></table></div>':'<div class="empty">当前百科包没有足够的明确作品关联记录。</div>';
  const aliases=e.aliases.map(x=>'<span class="tag">'+escapeHtml(x)+'</span>').join(" ");
@@ -160,15 +160,21 @@ function entityDetailView(e){
 }
 function lockedEncyclopedia(){return section("K-POP 艺人百科","公开艺人数据库尚未加载。")+"<div class='empty'><b>艺人百科数据尚未加载</b>请刷新数据中心；访问者不需要解密口令。</div>";}
 
-function quality(){const q=state.artistManifest?.data_quality||{};const conflicts=q.cross_table_conflicts||[];const missing=q.missing_group_debut_dates||{};return section("数据质量审计","读取现有数据中心 manifest 中已记录的审计结果。")+'<div class="grid stats">'+card("跨表字段冲突",fmt(conflicts.length),"现有 manifest 记录的冲突条数","stat-accent")+card("别名碰撞",fmt(q.duplicate_alias_collision_count||0),"仅作为审计候选，不自动合并")+card("BK 缺失出道日期",fmt(missing.bk?.length||0),"需要逐项核验")+card("PROF 缺失出道日期",fmt(missing.prof?.length||0),"需要逐项核验")+'</div><div class="grid two-col" style="margin-top:14px"><article class="card"><div class="panel-title">代际旧数据统计</div><div class="data-list">'+Object.entries(q.generation_counts||{}).map(([k,v])=>'<div class="data-item"><span>'+k+' · 团体数</span><b>'+fmt(v.groups)+'</b></div><div class="data-item"><span>'+k+' · 旧五代标签</span><b>'+fmt(v.fifth)+'</b></div><div class="data-item"><span>'+k+' · 旧六代标签</span><b>'+fmt(v.sixth)+'</b></div>').join("")+'</div></article><article class="card"><div class="panel-title">审计结论</div><p class="callout">旧库仍使用「五代=2018–2022、六代=2023+」字段。新架构会将其保留为 legacy 标签，并按新的连续代际政策重新计算；不能直接覆盖旧字段。</p><p class="panel-sub">审计时间：'+escapeHtml(q.checked_at||"未记录")+'</p></article></div><div class="section-head"><div><h2>跨表冲突样例</h2><p>来源值冲突必须保留，不自动选择一方覆盖。</p></div></div><div class="table-wrap"><table><thead><tr><th>BK 记录</th><th>字段</th><th>BK 值</th><th>PROF 值 / 原因</th></tr></thead><tbody>'+conflicts.slice(0,80).map(x=>'<tr><td>'+escapeHtml(x.bk)+'</td><td>'+escapeHtml(x.field||"别名")+'</td><td>'+escapeHtml(x.bk_value||"—")+'</td><td>'+escapeHtml(x.profile_value||x.reason||"—")+'</td></tr>').join("")+'</tbody></table></div>';}
-
+function quality(){
+ const all=state.entities||[],groups=all.filter(e=>["group","band"].includes(e.kind)&&e.genScope==="kpop_group"),counts={};
+ for(const e of groups){const k=e.generation.label;counts[k]=(counts[k]||0)+1;}
+ const audit=state.db?.audit||{};
+ return section("数据质量审计","基于已公开的实体库和来源审计；非 K-pop 实体不参与代际统计。")+
+ '<div class="grid stats">'+card("百科实体",fmt(all.length),"跨表别名聚合后的实体")+card("K-pop 团体",fmt(groups.length),"排除个人与非 K-pop 项目")+card("待核实代际",fmt(groups.filter(e=>e.generation.status==="unverified").length),"缺少可靠出道日期")+card("不适用代际",fmt(all.filter(e=>e.generation.status==="not_applicable").length),"个人艺人 / 非 K-pop / 企划母体")+'</div>'+
+ '<div class="grid two-col"><article class="card"><div class="panel-title">粉丝圈常见代际划分</div><div class="data-list">'+Object.entries(counts).map(([k,v])=>'<div class="data-item"><span>'+escapeHtml(k)+'</span><b>'+fmt(v)+' 个团体</b></div>').join("")+'</div><p class="panel-sub">一代约 1996–2002；二代约 2003–2011；三代约 2012–2017；四代约 2018–2022；五代自 2023 年起。边界并非官方统一规定。</p></article><article class="card"><div class="panel-title">数据来源审计</div><p class="panel-sub">资料库版本：'+escapeHtml(state.artistManifest?.source_version||"—")+' · 更新时间：'+escapeHtml(state.artistManifest?.source_updated||"—")+'</p><p class="panel-sub">源数据审计更新时间：'+escapeHtml(audit.updated||"—")+'</p><p class="callout">代际只对明确标记为 K-pop 团体的记录计算；非 K-pop 艺人、个人艺人、企划母体均显示「不适用」。缺失日期显示「待核实」，不按歌曲年份推断。</p></article></div>';
+}
 async function fetchText(url){const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status+" "+url);return r.text();}
 function parseJsonl(t){return t.split(/\\r?\\n/).filter(Boolean).map(line=>{try{return JSON.parse(line)}catch(e){return null}}).filter(Boolean);}
 async function loadChartData(){
  if(state.chartLoaded||state.chartLoading||!state.obsManifest)return;state.chartLoading=true;
  try{const files=state.obsManifest.files||[],all=await Promise.all(files.map(async f=>{try{return parseJsonl(await fetchText(DATA_BASE+"/observations/"+f.path));}catch(e){return []}}));
  const dedup=new Map();for(const rows of all)for(const r of rows){if(!r.entity_id||!r.platform_id||!r.metric||!r.event_date)continue;const k=[r.entity_id,r.platform_id,r.metric,r.event_date].join("|"),old=dedup.get(k);if(!old||String(r.collected_at||"")>String(old.collected_at||""))dedup.set(k,r);}
- state.observations=[...dedup.values()].sort((a,b)=>a.event_date.localeCompare(b.event_date));state.chartLoaded=true;
+ state.observations=[...dedup.values()].filter(r=>String(r.event_date)>="2026-11-01").sort((a,b)=>a.event_date.localeCompare(b.event_date));state.chartLoaded=true;
  }catch(e){state.chartError=e.message;}finally{state.chartLoading=false;if(["charts","songs"].includes(state.view))render();}
 }
 function chartsView(){
