@@ -1,0 +1,97 @@
+{
+  "schema": "k-pulse-verified-spotify-profile-links.v1",
+  "purpose": "Catalog identity cross-link only; independent release and artist credits, not a bio, status, or roster source.",
+  "records": [
+    {
+      "profile_key": "secret",
+      "platform_display_name": "Secret",
+      "spotify_artist_id": "503DjcVO5Ku1NgLPhVuNg7",
+      "spotify_artist_url": "https://open.spotify.com/artist/503DjcVO5Ku1NgLPhVuNg7",
+      "spotify_evidence": {
+        "title": "Madonna",
+        "url": "https://open.spotify.com/track/5FxdI27T3lOVPjLPFQHuTC"
+      },
+      "corroborating_urls": [
+        "https://www.melon.com/artist/detail.htm?artistId=435121"
+      ]
+    },
+    {
+      "profile_key": "rainbow",
+      "platform_display_name": "RAINBOW",
+      "spotify_artist_id": "7xDyxRXgFgOZhdtLtkYR1y",
+      "spotify_artist_url": "https://open.spotify.com/artist/7xDyxRXgFgOZhdtLtkYR1y",
+      "spotify_evidence": {
+        "title": "Don’t Touch",
+        "url": "https://open.spotify.com/track/1pGFRbIz1eS2A1Q1EPBIQz"
+      },
+      "corroborating_urls": [
+        "https://music.apple.com/us/album/gossip-girl-ep/1393943900"
+      ]
+    },
+    {
+      "profile_key": "9muses",
+      "platform_display_name": "9MUSES",
+      "spotify_artist_id": "55tJwpPIz9BMrSLM45iEXX",
+      "spotify_artist_url": "https://open.spotify.com/artist/55tJwpPIz9BMrSLM45iEXX",
+      "spotify_evidence": {
+        "title": "GLUE",
+        "url": "https://open.spotify.com/album/7u5VZKF4PGeeR0jiMu3VHW"
+      },
+      "corroborating_urls": [
+        "https://www.melon.com/artist/detail.htm?artistId=465680"
+      ]
+    },
+    {
+      "profile_key": "dalshabet",
+      "platform_display_name": "Dalshabet",
+      "spotify_artist_id": "10xsuRNvidaOLxWd3fRIel",
+      "spotify_artist_url": "https://open.spotify.com/artist/10xsuRNvidaOLxWd3fRIel",
+      "spotify_evidence": {
+        "title": "Supa Dupa Diva",
+        "url": "https://open.spotify.com/album/3VrXPAQrLayGAJOgKLwVcr"
+      },
+      "corroborating_urls": [
+        "https://www.melon.com/album/detail.htm?albumId=1123990"
+      ]
+    },
+    {
+      "profile_key": "girl's day",
+      "platform_display_name": "Girl's Day",
+      "spotify_artist_id": "13kJgvU22LHMsJtGWLmx7W",
+      "spotify_artist_url": "https://open.spotify.com/artist/13kJgvU22LHMsJtGWLmx7W",
+      "spotify_evidence": {
+        "title": "Expectation",
+        "url": "https://open.spotify.com/album/6i7jOkcHET6SbPPmK7KXmr"
+      },
+      "corroborating_urls": [
+        "https://www.melon.com/artist/detail.htm?artistId=482762"
+      ]
+    },
+    {
+      "profile_key": "miss a",
+      "platform_display_name": "miss A",
+      "spotify_artist_id": "1BEohdSWSBggmO979tzRwW",
+      "spotify_artist_url": "https://open.spotify.com/artist/1BEohdSWSBggmO979tzRwW",
+      "spotify_evidence": {
+        "title": "Break It (Bad But Good)",
+        "url": "https://open.spotify.com/track/4Kv68xpzPD1FmIhWOpTayO"
+      },
+      "corroborating_urls": [
+        "https://www.melon.com/artist/detail.htm?artistId=481481"
+      ]
+    },
+    {
+      "profile_key": "a2o lite",
+      "platform_display_name": "A2O LITE",
+      "spotify_artist_id": "0Vkn28k7P4K95Ce3knN0hQ",
+      "spotify_artist_url": "https://open.spotify.com/artist/0Vkn28k7P4K95Ce3knN0hQ",
+      "spotify_evidence": {
+        "title": "NEON",
+        "url": "https://open.spotify.com/artist/0Vkn28k7P4K95Ce3knN0hQ"
+      },
+      "corroborating_urls": [
+        "https://prtimes.jp/main/html/rd/p/000000008.000192898.html"
+      ]
+    }
+  ]
+}

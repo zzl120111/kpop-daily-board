@@ -47,6 +47,7 @@ def script_value(html, id, data=None):
 
 def render(version, cfg, artists, count, stamp, provisional):
     day=stamp[:10]
+    prior=get(MANIFEST) if MANIFEST.is_file() else {}
     full=f"v{version}({count})"
     library="v"+artists["version"]
     daily=cfg["daily_snapshot"]
@@ -64,7 +65,7 @@ def render(version, cfg, artists, count, stamp, provisional):
             html=sections(html,"data-kp-clog-version",1,full+" · 资料库 "+library)
             old=script_value(html,"clogReleaseNotes")
             history=script_value(html,"clogReleaseHistory")
-            if old.get("ver")!=version:
+            if old.get("ver")!=version and not prior.get("provisional"):
                 history=[old,*history]
             html=script_value(html,"clogReleaseHistory",history)
             html=script_value(html,"clogReleaseNotes",{"title":cfg["title"],"date":day,"ver":version,"counter":count,"items":cfg["notes"]})
@@ -73,7 +74,8 @@ def render(version, cfg, artists, count, stamp, provisional):
     entry="## "+version+" — "+stamp+"\n\n"+"\n".join("- "+item for item in cfg["notes"])+"\n\n"
     change=ROOT/"CHANGELOG.md"
     old=change.read_text(encoding="utf-8")
-    if old.startswith("## "+version+" — "):
+    prior_is_draft=prior.get("provisional") and old.startswith("## "+str(prior.get("v"))+" — ")
+    if old.startswith("## "+version+" — ") or prior_is_draft:
         old=re.split(r'(?m)^(?=## )',old,maxsplit=2)[-1]
     change.write_text(entry+old,encoding="utf-8")
     save(MANIFEST,{"v":version,"chk":str(count),"day":day,"ts":stamp,"scope":cfg["published_scope"],
@@ -146,6 +148,7 @@ def main():
         ("首页艺人身份及原始榜位",["scripts/home_artist_identity_smoke.py",*flags]),
         ("热度表快照数值",["scripts/heat_data_smoke.py",*flags]),
         ("艺人及歌曲历史走势",["scripts/rank_chart_smoke.py",*flags,*fixtures]),
+        ("图表点选、资料库复核口径与厂牌目录",["scripts/chart_catalog_inspection_smoke.py",*flags]),
     ]
     checks=[{"name":"版本号、快照与资料库哈希","status":"PASS"}]
     def run_check(test):

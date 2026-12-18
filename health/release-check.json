@@ -1,8 +1,8 @@
 {
-  "version": "22.5.11",
-  "counter": 448,
+  "version": "23.0.0",
+  "counter": 449,
   "status": "PASS",
-  "checked_at": "2026-12-18 22:37:25",
+  "checked_at": "2026-12-18 22:43:50",
   "scope": "formal-pages / public artist data, not daily ingestion",
   "checks": [
     {
@@ -31,6 +31,10 @@
     },
     {
       "name": "艺人及歌曲历史走势",
+      "status": "PASS"
+    },
+    {
+      "name": "图表点选、资料库复核口径与厂牌目录",
       "status": "PASS"
     }
   ]

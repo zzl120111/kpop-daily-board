@@ -1,0 +1,8 @@
+.kp-radar-svg{width:min(100%,420px);height:auto;display:block;margin-inline:auto;flex:none}
+.kp-radar-svg [data-radar-point]{cursor:pointer}
+.kp-radar-data{display:grid;gap:5px;min-width:0}
+.kp-radar-data .kp-radar-metric{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;gap:8px;text-align:left;align-items:center;padding:7px 9px;min-height:38px;border-radius:8px;border:1px solid var(--line2);background:var(--surf1);color:var(--tx);cursor:pointer;font:inherit;font-size:12px}
+.kp-radar-data .kp-radar-metric[aria-pressed=true]{background:var(--surf2);border-color:var(--violet,#a893ff)}
+.kp-radar-data small{color:var(--tx2)}
+.kp-radar-reading{font-size:12px;line-height:1.4;color:var(--tx2);min-height:27px}
+.kp-radar-data button:focus-visible{outline:2px solid var(--violet,#a893ff);outline-offset:2px}

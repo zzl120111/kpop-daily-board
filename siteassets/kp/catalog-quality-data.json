@@ -1,0 +1,37 @@
+{
+  "source_version": "7.2.0",
+  "source_commit": "c94763357dc1778bd4112f026d62a458adc1acd6",
+  "artist_profiles": 548,
+  "groups": 125,
+  "member_cards": 83,
+  "sourced_member_cards": 83,
+  "curated_groups": 45,
+  "core_fields": 89,
+  "fields": [
+    {
+      "label": "出道日期或年份",
+      "present": 125
+    },
+    {
+      "label": "公司原始字段",
+      "present": 112
+    },
+    {
+      "label": "成员名单或成员链接",
+      "present": 91
+    },
+    {
+      "label": "曲风",
+      "present": 81
+    }
+  ],
+  "all_gaps": {
+    "encyclopedia_link_not_found": 426,
+    "no_curated_fact_source": 497,
+    "bio_link_not_found": 57,
+    "debut_missing": 354,
+    "style_missing": 402,
+    "company_missing": 351,
+    "roster_missing": 38
+  }
+}
