@@ -1,14 +1,8 @@
-/* K-PULSE UNIVERSE application core
- * 数据层：加密日报 + 加密知识库（kb）同源，全部本地解密，零登录、零付费。
- */
+/* K-PULSE UNIVERSE application core: public data, local preferences. */
 (function () {
   "use strict";
 
-  var DATA_BASE = "https://cdn.jsdelivr.net/gh/zzl120111/kpop-daily-data@main";
-  var RAW_BASE = "https://raw.githubusercontent.com/zzl120111/kpop-daily-data/main";
-  var DATA_SHA = "f39b3a15fd9aa0199f0dee662e2e81d17bf545a7";
-  var KB_BASE = "https://cdn.jsdelivr.net/gh/zzl120111/kpop-daily-data@" + DATA_SHA;
-  var PASS = "KPL-data-26x";
+  var publicData = window.KPU_PUBLIC;
 
   var WORLDS = {
     portal: { color: "#8b9cf7", name: "门户" },
@@ -33,7 +27,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function norm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9가-힣]/g, ""); }
+  function norm(s) { return publicData.norm(s); }
   function toast(msg) {
     var t = document.createElement("div");
     t.className = "toast"; t.textContent = msg;
@@ -57,65 +51,18 @@
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
 
-  /* ---------- crypto ---------- */
-  var cache = {};
-  function deriveKey(saltBuf) {
-    var enc = new TextEncoder();
-    return crypto.subtle.importKey("raw", enc.encode(PASS), "PBKDF2", false, ["deriveKey"])
-      .then(function (base) {
-        return crypto.subtle.deriveKey(
-          { name: "PBKDF2", salt: saltBuf, iterations: 200000, hash: "SHA-256" },
-          base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
-      });
-  }
-  function gunzip(buf) {
-    if (typeof DecompressionStream === "undefined") return Promise.resolve(buf);
-    var stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
-    return new Response(stream).arrayBuffer();
-  }
-  function fetchJSON(url) {
-    return fetch(url).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
-  }
-  function fetchBuf(url) {
-    return fetch(url).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); });
-  }
-  function tryBoth(path, asJson) {
-    var fx = asJson ? fetchJSON : fetchBuf;
-    return fx(DATA_BASE + path).catch(function () { return fx(RAW_BASE + path); });
-  }
-  function decryptPack(ab, aad) {
-    var raw = new Uint8Array(ab);
-    var salt = raw.slice(4, 20), nonce = raw.slice(20, 32), blob = raw.slice(32);
-    return deriveKey(salt).then(function (key) {
-      return crypto.subtle.decrypt(
-        { name: "AES-GCM", iv: nonce, additionalData: new TextEncoder().encode(aad) }, key, blob);
-    }).then(function (pt) {
-      var u8 = new Uint8Array(pt);
-      var gz = u8[0] === 0x1f && u8[1] === 0x8b;
-      return gz ? gunzip(pt) : pt;
-    }).then(function (final) { return JSON.parse(new TextDecoder().decode(final)); });
-  }
-
-  /* ---------- daily data ---------- */
-  function getManifest() {
-    if (cache.manifest) return Promise.resolve(cache.manifest);
-    return tryBoth("/index.json", true).then(function (m) { cache.manifest = m; return m; });
-  }
-  function loadDay(date) {
-    if (cache["d" + date]) return Promise.resolve(cache["d" + date]);
-    return tryBoth("/data/" + date + ".enc", false)
-      .then(function (ab) { return decryptPack(ab, date); })
-      .then(function (obj) { cache["d" + date] = obj; return obj; });
-  }
+  /* ---------- public data ---------- */
+  var getManifest = publicData.getManifest;
+  var loadDay = publicData.loadDay;
   function latestDay() {
     return getManifest().then(function (m) {
-      var valid = (m.days || []).filter(function (d) { return d.bytes > 500; }).map(function (d) { return d.date; });
+      var valid = (m.days || []).map(function (d) { return d.date; });
       return valid.sort().pop();
     });
   }
   function prevDays(date, n) {
     return getManifest().then(function (m) {
-      var all = (m.days || []).filter(function (d) { return d.bytes > 500; })
+      var all = (m.days || [])
         .map(function (d) { return d.date; }).sort();
       var i = all.indexOf(date);
       return all.slice(Math.max(0, i - n), i);
@@ -134,46 +81,29 @@
   }
 
   /* ---------- knowledge base ---------- */
-  var KB = { ready: false, byKey: {}, alias: {}, list: [] };
+  var KB = { ready: false, byKey: Object.create(null), alias: Object.create(null), list: [] };
 
   function buildKB(pack) {
-    KB.byKey = {};
+    KB.byKey = Object.create(null);
     KB.alias = pack.alias || {};
     KB.list = pack.entities || [];
     KB.list.forEach(function (e) { KB.byKey[e.k] = e; });
     KB.stats = pack.stats || {};
+    KB.generations = pack.generations || [];
     KB.plats = pack.plats || [];
     KB.platsZh = pack.platsZh || [];
     KB.dates = pack.dates || [];
     KB.ready = true;
   }
-  function getKbName() {
-    return getManifest().then(function (m) {
-      if (m.kb) return String(m.kb);
-      return fetchJSON(KB_BASE + "/db/index.json").then(function (kdm) {
-        if (!kdm.kb) throw new Error("kb 未发布");
-        return String(kdm.kb);
-      });
-    });
-  }
   function ensureKB() {
     if (KB.ready) return Promise.resolve(KB);
-    if (cache.kbPromise) return cache.kbPromise;
-    cache.kbPromise = getKbName().then(function (name) {
-      cache.kbName = name.replace(/\.enc$/, "");
-      return fetchBuf(KB_BASE + "/db/" + name);
-    }).then(function (ab) {
-      return decryptPack(ab, cache.kbName);
-    }).then(function (pack) { buildKB(pack); return KB; })
-      .catch(function (e) { cache.kbPromise = null; throw e; });
-    return cache.kbPromise;
+    return publicData.loadKB().then(function (pack) { buildKB(pack); return KB; });
   }
 
   function canon(name) {
     var n = norm(name);
     if (!n || !KB.ready) return null;
-    if (KB.alias[n]) return KB.alias[n];
-    return KB.byKey[n] ? n : null;
+    return KB.alias[n] || null;
   }
   function entity(name) {
     var k = canon(name);

@@ -43,9 +43,10 @@
       }).join("") + "</div>" +
       '<div id="pulseBox"></div>';
 
+    var heroStats = $("#heroStats", node), pulseBox = $("#pulseBox", node);
     K.loadKB().then(function (kb) {
       var s = kb.stats || {};
-      $("#heroStats", node).innerHTML = [
+      heroStats.innerHTML = [
         ["portal.stat.entities", s.entities || 0], ["portal.stat.bio", s.withBio || 0],
         ["portal.stat.alias", s.aliasCount || 0], ["portal.stat.songs", s.withSongs || 0],
         ["portal.stat.gen", s.withGen || 0]
@@ -53,13 +54,13 @@
         return '<div class="hs"><b>' + x[1] + '</b><span>' + T.t(x[0]) + "</span></div>";
       }).join("");
     }).catch(function () {
-      $("#heroStats", node).innerHTML = '<div class="hs"><b>—</b><span>' + T.t("common.loading") + "</span></div>";
+      heroStats.innerHTML = '<div class="hs"><b>—</b><span>' + T.t("common.loading") + "</span></div>";
     });
 
     K.latestDay().then(function (date) {
       return K.loadDay(date).then(function (day) {
         var rows = K.payloadRows(day, "melon") || [];
-        $("#pulseBox", node).innerHTML =
+        pulseBox.innerHTML =
           title("portal.pulse") + " · " + date +
           '<div class="pulse">' + rows.slice(0, 5).map(function (r) {
             return '<a class="pulse-item" href="#/music"><div class="rk">#' + r.rank + "</div>" +
@@ -68,7 +69,7 @@
           '<a class="link-row" href="../index.html">' + T.t("portal.toBoard") + "</a>";
       });
     }).catch(function () {
-      $("#pulseBox", node).innerHTML = title("portal.pulse") + empty("portal.offline", "portal.offlineSub");
+      pulseBox.innerHTML = title("portal.pulse") + empty("portal.offline", "portal.offlineSub");
     });
   };
 
@@ -210,7 +211,9 @@
           K.esc(K.PLATFORM_LABEL[state.platform] || state.platform) + " · " + T.t("music.chain") + " " +
           K.esc(p.chain || "—") + " · " + T.t("music.snapshot") + " " + K.esc(date) + " · " +
           T.t("music.rows") + " " + rows.length + "<br>" + T.t("music.rule") +
-          '<a href="../daily/' + date + '.html" class="inline-link"> ' + T.t("music.viewRaw") + "</a></div></div>";
+          (p.sources || []).map(function (url) {
+            return '<a href="' + K.esc(url) + '" class="inline-link" target="_blank" rel="noopener"> ' + T.t("music.viewRaw") + "</a>";
+          }).join(" · ") + "</div></div>";
       }
     }
 
@@ -476,13 +479,12 @@
     }
 
     function genMode(kb) {
-      var order = ["一代", "二代", "三代", "四代", "五代", "六代"];
-      var buckets = {};
+      var order = kb.generations || [];
+      var buckets = Object.create(null);
       kb.list.forEach(function (e) {
         if (!e.g) return;
-        var g = String(e.g).match(/[一二三四五六]代/);
-        if (!g) return;
-        (buckets[g[0]] = buckets[g[0]] || []).push(e);
+        if (!order.includes(e.g)) return;
+        (buckets[e.g] = buckets[e.g] || []).push(e);
       });
       var max = Math.max.apply(null, order.map(function (o) { return (buckets[o] || []).length; }).concat([1]));
       var total = order.reduce(function (a, o) { return a + (buckets[o] || []).length; }, 0);
@@ -490,12 +492,12 @@
         '<div class="card"><h3 style="margin:0 0 12px">' + T.t("pedia.genTitle") + "</h3>" +
         order.map(function (o) {
           var n = (buckets[o] || []).length;
-          return '<div class="genrow"><div class="gl">' + o + '</div><div class="gbar"><i style="width:' + pct(n, max) + '%"></i></div>' +
+          return '<div class="genrow"><div class="gl">' + K.esc(o) + '</div><div class="gbar"><i style="width:' + pct(n, max) + '%"></i></div>' +
             '<div class="gn">' + n + "</div></div>";
         }).join("") +
         '<div class="muted tiny" style="margin-top:10px">' + T.t("pedia.genRule1", { n: total }) + "</div></div>" +
         order.filter(function (o) { return buckets[o] && buckets[o].length; }).map(function (o) {
-          return '<div class="card"><h3 style="margin:0 0 10px">' + o + ' <span class="pill soft">' + buckets[o].length + "</span></h3>" +
+          return '<div class="card"><h3 style="margin:0 0 10px">' + K.esc(o) + ' <span class="pill soft">' + buckets[o].length + "</span></h3>" +
             '<div class="tagwrap">' + buckets[o].slice(0, 40).map(function (e) {
               return '<a class="tag plain" href="#/pedia/' + encodeURIComponent(e.k) + '">' + K.esc(e.n) + "</a>";
             }).join("") + "</div></div>";
