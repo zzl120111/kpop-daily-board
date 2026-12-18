@@ -7,6 +7,7 @@
 <title>K-POP 每日音源 &amp; 新闻看板 · 2026-12-17</title>
 <script src="./siteassets/kp/k0e93044d25.js"></script>
 <link rel="stylesheet" href="./siteassets/kp/kb3f7cfc7a3.css">
+<style>.stamp button.clink{background:none;border:0;padding:0;font:inherit}.stamp button.clink:focus-visible{outline:2px solid currentColor;outline-offset:3px}#clog.on{display:grid;place-items:center;padding:12px;box-sizing:border-box}#clog .cpanel{width:min(100%,520px);min-width:0;margin:0;max-height:calc(100dvh - 24px);box-sizing:border-box}#clog .chead,#clog .cfoot{flex-shrink:0}#clog .cx{flex-shrink:0}#clog .cfoot{flex-wrap:wrap}#clog .cbody{min-height:0}</style>
 </head>
 <body>
 <a class="skl" href="#wrapmain">跳到主要内容</a>
@@ -835,7 +836,7 @@
 
 </main>
 <footer>
-  <span>K-PULSE · V 22.4.0(437) <i class="vst">正式版</i> · 数据版本 data 26.12.17(32) · 玻璃拟态单文件看板 · 快照 2026-12-17 / 构建 2026-12-18 12:12 · <span class="clink" onclick="openChangelog&&openChangelog()">更新日志</span></span>
+  <span>K-PULSE · V 22.4.0(437) <i class="vst">正式版</i> · 数据版本 data 26.12.17(32) · 玻璃拟态单文件看板 · 快照 2026-12-17 / 构建 2026-12-18 12:12 · <button type="button" class="clink" aria-haspopup="dialog" aria-controls="clog">更新日志</button></span>
   <span>
     <a href="https://zzl120111.github.io/kpop-daily-board/" target="_blank" rel="noopener"
        style="color:var(--tx3);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:1px">
@@ -961,21 +962,22 @@
   </div></div>
 </div>
 <div id="libf"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.2h4.1a2 2 0 0 1 2 2v10a1.6 1.6 0 0 0-1.6-1.6H4z"/><path d="M16 4.2h-4.1a2 2 0 0 0-2 2v10a1.6 1.6 0 0 1 1.6-1.6H16z"/></svg><span>资料库</span><i>全量</i></div>
-<div id="clog" aria-hidden="true">
+<div id="clog" role="dialog" aria-modal="true" aria-label="更新日志" aria-hidden="true" data-release="2026-12-18-artist-navigation">
   <div class="cbg" data-close></div>
-  <div class="cpanel" role="dialog" aria-modal="true" aria-label="更新日志">
+  <div class="cpanel">
     <div class="chead"><b>更新日志</b><span class="cver">V 22.4.0 <i class="cn">(437)</i> <i class="vst">正式版</i> · data 26.12.17(32)</span><div class="sp"></div>
       <button class="cx" data-close aria-label="关闭" title="关闭"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3.4 3.4l7.2 7.2M10.6 3.4l-7.2 7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
-    <div class="cnote">时间取自每次构建的自检记录；早期版本未留存记录，只标日期。完整历史（v0.0.0 起）收在独立历史库，页面内联最近版本，更早的按需加载。</div>
+    <div class="cnote">每次正式版更新后，首次打开首页会显示本次改动。同一版不会重复提醒，也可随时从页脚打开。更早版本可从历史库加载。</div>
     <div class="cchklog" id="clogChk"></div>
     <div class="cbody" id="clogBody"></div>
-    <div class="cfoot"><label class="cchk"><input type="checkbox" id="clogMute"><span class="cbox"></span>今日不再提醒</label><div class="sp"></div>
+    <div class="cfoot"><div class="sp"></div>
       <button class="chist" id="clogMore" type="button" title="从历史库加载更早版本">更早版本</button>
       <a class="chist" href="https://github.com/zzl120111/kpop-daily-log" target="_blank" rel="noopener">历史库 ↗</a>
       <button class="cok" data-close>知道了</button></div>
   </div>
 </div>
-<script src="./siteassets/kp/k1ce206f38e.js"></script>
+<script type="application/json" id="clogReleaseNotes">{"title": "艺人资料与首页导航", "date": "2026-12-18", "items": ["首页艺人入口按身份跳转。合作演出打开合作资料，不再误跳到单个成员。", "首页已核实的中、英、韩艺人别名合并显示；同名不同人和原始榜位保留。", "资料库新增 83 份公开成员档案，可往返个人档案与所属团体。", "恢复艺人月历，支持筛选生日、出道纪念、回归发行和公开行程。", "每次正式版更新后，用户首次打开首页会看到更新日志；刷新当前版本不会重复弹出。"]}</script>
+<script src="./siteassets/kp/home-changelog-v1.js"></script>
 
 <script src="./siteassets/kp/k857f4e3563.js"></script>
 <script src="./siteassets/kp/artist-public-v4.js"></script>
