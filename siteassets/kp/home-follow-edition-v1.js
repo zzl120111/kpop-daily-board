@@ -220,7 +220,7 @@
       let h='';
       if(art.length){ h+='<div class="sgrp">艺人</div>'+art.map(a=>
         `<div class="srow" data-score="${a.searchScore}" data-artist="${esc(a.route||a.name)}"><span class="si">A</span><span class="st"><b>${hl(a.name,q)}</b><i>${a.searchScore<45?'近似名称 · ':''}${a.charts.size} 个榜单 · ${a.songs} 首在榜</i></span><span class="sr">#${a.best}</span><span class="star ${followed.includes(a.key)?'on':''}" data-star="${esc(a.name)}">★</span></div>`).join(''); }
-      const dbArt=[], seenMembers=new Set(), seenArtists=new Set(art.map(a=>artistKey(a.name)));
+      const dbArt=[], seenMembers=new Set(), seenArtists=new Set(art.map(a=>a.key));
       _dbAll.forEach(x=>{
         if(x.mid){
           const k=String(x.mid); if(seenMembers.has(k))return; seenMembers.add(k);
@@ -341,13 +341,20 @@
       const evs=todayEvents();
       const other=evs.filter(e=>![e.name,e.g].filter(Boolean).some(blk));
       const mine=other.filter(e=>[e.name,e.g].filter(Boolean).some(fol));
-      const stamp=document.querySelector('[data-kp-version-line]')?.textContent||'';
-      const day=/日报快照\s+(\d{4}-\d{2}-\d{2})/.exec(stamp)?.[1];
-      let h='<div class="nsec"><div class="nsec-t">已发布日报</div><div class="nrow">'+(day?'最新已发布快照：'+esc(day):'尚未读到已发布快照日期')+'</div></div>';
-      h+='<div class="nsec"><div class="nsec-t">关注艺人今日动态</div>';
+      const issue=document.documentElement.dataset.reportDate||'';
+      const dateCopy={
+        'zh-CN':['当前日报刊期','实时行程 · 韩国日期','关注艺人实时行程','全站实时行程'],
+        'zh-TW':['目前日報刊期','即時行程・韓國日期','追蹤藝人即時行程','全站即時行程'],
+        'zh-HK':['目前日報刊期','即時日程・韓國日期','關注藝人即時日程','全站即時日程'],
+        'zh-MO':['當前日報刊期','即時行程・韓國日期','關注藝人即時行程','全站即時行程'],
+        en:['Current issue date','Live schedule · Korea date','Live schedule for followed artists','Live schedule for all artists'],
+        ko:['현재 일보 발행일','실시간 일정 · 한국 날짜','팔로우한 아티스트 일정','전체 아티스트 실시간 일정']
+      }[document.documentElement.lang]||['当前日报刊期','实时行程 · 韩国日期','关注艺人实时行程','全站实时行程'];
+      let h='<div class="nsec" data-kp-copy-owned="yes"><div class="nsec-t">'+esc(dateCopy[0])+'</div><div class="nrow" id="kp-notice-issue-date">'+esc(/^\d{4}-\d{2}-\d{2}$/.test(issue)?issue:'—')+'</div></div>';
+      h+='<div class="nsec"><div class="nsec-t" id="kp-notice-live-date" data-kp-copy-owned="yes">'+esc(dateCopy[1])+' · '+esc(kstDate())+'</div><div class="nsec-t" data-kp-copy-owned="yes">'+esc(dateCopy[2])+'</div>';
       h+=mine.length?mine.map(evRow).join(''):'<div class="nrow dim">今日关注列表暂无生日 / 回归 / 出道纪念</div>';
       h+='</div>';
-      if(other.length){ h+='<div class="nsec"><div class="nsec-t">今日全站日程（已屏蔽不感兴趣）</div>'+other.map(evRow).join('')+'</div>'; }
+      if(other.length){ h+='<div class="nsec"><div class="nsec-t" data-kp-copy-owned="yes">'+esc(dateCopy[3])+'</div>'+other.map(evRow).join('')+'</div>'; }
       h+='<div class="nsec"><div class="nsec-t">关掉网页也想收到提醒？</div><div class="nrow"><div><a class="nbtn" href="./artists/calendar.html">去月历添加到系统日历</a><i>本站不发送后台通知。导入活动后，由手机或电脑上的日历应用按你的通知设置提醒。</i></div></div></div>';
       body.innerHTML=h;
     }
@@ -358,6 +365,7 @@
     function close(){ nf.classList.remove('on'); document.documentElement.style.overflow=''; }
     nf.addEventListener('click',e=>{ if(e.target.closest('[data-nclose]')) close(); });
     document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&nf.classList.contains('on')) close(); });
+    document.addEventListener('kp:locale',()=>{if(nf.classList.contains('on'))render();});
     window.openNotice=open;
   })();
 

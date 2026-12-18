@@ -1,72 +1,60 @@
 {
-  "title": "修复日刊动态卡片和三地繁中",
+  "title": "新增 TME 艺人榜、Circle 零售快照和成员原名搜索",
   "published_scope": "formal-pages",
   "daily_snapshot": {
     "date": "2026-12-18",
     "version": "26.12.18(1)"
   },
   "notes": [
-    "日刊专题严格使用刊期；日历和关注行程独立显示当前日期。生日、日程、总览及来源说明按所选语言显示。",
-    "总览从本期实际榜单和可比快照计算：18 日刊含 8 张有数据的榜单、950 条名次；快照上升 197 条、下降 150 条，不当作正式日榜涨跌。",
-    "台湾、香港、澳门用词规范附用法与来源；相同用法不硬改，艺名差异按地区标注。",
-    "艺人资料库、月历、公司目录补齐已发现的标题、筛选与提示文案；更新日志可随语言切换，未译的历史记录注明可查看原文。",
-    "新闻增强加入发行后公开留言小样本：ILLIT 相关讨论 4 条回复分项计数，不当作 18 日全天，也不代表全网。",
-    "搜索优先展示精确艺名、别名和歌曲，同名时要求选择；近似匹配单独提示，不改榜单原始署名。"
+    "12 月 18 日刊补入 QQ 音乐官方发布的 Global-K Chart TME 分榜前 10，另列热度，不当作单曲播放量。",
+    "收录 Circle 韩国时间 23:00 的实体零售专辑快照 50 条，保留并列；另链接独立 MV 增量榜，不扮成官方视频榜。",
+    "艺人搜索按已核实的原文艺名匹配，可用 이서 找到 IVE 的 LEESEO，联合署名仍与独立艺人分开。",
+    "首页生日及出道纪念按首尔日期切换，旧刊按刊期保留。提醒中心单独标明日报刊期和韩国实时行程。"
   ],
   "localized_notes": {
     "zh-TW": {
-      "title": "修正日刊卡片與三地繁中用語",
+      "title": "補充榜單與觀察",
       "items": [
-        "日刊專題依刊期呈現；月曆和追蹤行程另列。生日、行程、總覽與資料來源說明會隨語言切換。",
-        "12 月 18 日刊共收錄 8 份榜單、950 筆名次；留存快照比較為 197 筆上升、150 筆下降，不是正式日榜的升降。",
-        "新增台灣、香港、澳門用語規範；藝名差異依地區附上來源，不刻意改寫共通用語。",
-        "補上藝人資料庫、月曆與公司目錄的標題和篩選文案。更新紀錄可切換語言；舊版若尚未翻譯，可開啟原文。",
-        "新聞分析新增發行後公開留言小樣本：ILLIT 相關討論共 4 則回覆，不代表 18 日全天或整體民意。",
-        "搜尋優先顯示完全相符的藝名、別名和歌曲。同名時由使用者選擇，近似結果另作標記。"
+        "QQ 音樂於 12 月 18 日公布前十名。熱度綜合收聽、互動和推薦等，不是播放次數。",
+        "韓國時間 12 月 18 日 23:00，收錄 50 筆實體零售紀錄，保留並列名次。不是日榜結算。 12 月 17 日 06:00 至 18 日 06:00（韓國時間）；原站列出 50 支 MV，不是 YouTube 官方榜單。",
+        "以韓文藝名 이서 搜尋可找到 IVE 的 LEESEO。",
+        "首頁生日及出道紀念依首爾日期切換；舊刊保留該期日期，通知區分列日報刊期與即時行程。"
       ]
     },
     "zh-HK": {
-      "title": "修正日報卡片及三地繁體中文用語",
+      "title": "補充排行榜及觀察",
       "items": [
-        "日報專題以刊出日期為準；日曆及關注日程另列。生日、日程、總覽及來源說明跟隨語言設定。",
-        "12 月 18 日刊共收錄 8 個排行榜、950 項排名；比較存檔得出 197 項上升及 150 項下跌，不等於正式日榜升跌。",
-        "加入台灣、香港及澳門用語準則；不同地區的藝名寫法分別列明來源，通用字詞毋須刻意改寫。",
-        "補回藝人資料庫、日曆及機構目錄的標題和篩選文字。更新紀錄可切換語言；未譯的舊版本可查看原文。",
-        "新聞分析加入新歌推出後的公開留言小樣本：ILLIT 相關討論共 4 則回覆，並非 18 日全日統計。",
-        "搜尋優先顯示完全吻合的藝名、別稱及歌曲；遇有同名可自行選擇，近似結果另作提示。"
+        "QQ 音樂於 12 月 18 日公布首十位。熱度綜合收聽、互動和推薦等，並非播放次數。",
+        "韓國時間 12 月 18 日 23:00 的 50 項實體零售紀錄，保留並列名次，並非全日結算。 12 月 17 日 06:00 至 18 日 06:00（韓國時間）；原網站列出 50 支 MV，並非 YouTube 官方排行榜。",
+        "搜尋韓文藝名 이서 可找到 IVE 的 LEESEO。",
+        "首頁生日及出道周年按韓國日期切換；舊刊保留原刊期，通知中心另列即時日程。"
       ]
     },
     "zh-MO": {
-      "title": "修正日報專題及三地繁體中文用語",
+      "title": "補充排行榜及觀察",
       "items": [
-        "日報專題按刊期展示；日曆和藝人行程另列。生日、行程、總覽及資料來源說明按所選語言顯示。",
-        "12 月 18 日刊收錄 8 個排行榜及 950 項排名；同口徑存檔比較錄得 197 項上升、150 項下降，不作正式日榜升跌。",
-        "新增台灣、香港和澳門用語準則；藝名有地區差異時列明資料來源，通用詞不另作改寫。",
-        "補充藝人資料庫、日曆與機構目錄標題及篩選文字。更新紀錄可切換語言，未譯的舊記錄可查閱原文。",
-        "新聞分析增設推出新歌後的公開留言小樣本：ILLIT 相關討論共 4 則回覆，不作 18 日全日統計。",
-        "搜尋優先顯示完全符合的藝名、別名及歌曲；如遇同名由用戶選擇，並標示相近結果。"
+        "QQ 音樂於 12 月 18 日公佈首十位。熱度綜合收聽、互動及推薦等，不作播放次數。",
+        "韓國時間 12 月 18 日 23:00 的 50 項實體零售紀錄，保留並列，並非全日結算。 12 月 17 日 06:00 至 18 日 06:00（韓國時間）；原網站列出 50 支 MV，並非 YouTube 官方排行榜。",
+        "可用韓文藝名 이서 搜尋 IVE 的 LEESEO。",
+        "首頁生日及出道周年依韓國日期切換；舊刊維持原刊期，通知中心另列即時行程。"
       ]
     },
     "en": {
-      "title": "Fixed issue cards, source labels and regional Chinese copy",
+      "title": "Additional charts and observations",
       "items": [
-        "Issue cards follow the issue date. The current calendar and followed-artist events are separate. Cards, summaries and data notes follow the selected language.",
-        "The December 18 issue includes 950 ranks across eight charts. There were 197 risers and 150 fallers between archived snapshots, not between final daily charts.",
-        "Added an editorial guide for Taiwan, Hong Kong and Macao. Artist-name variants cite their regional sources; shared vocabulary stays shared.",
-        "Added missing catalog, calendar and organization controls. The changelog switches languages, and untranslated entries link to their original text.",
-        "News analysis adds four public replies from one post-release ILLIT discussion. The sample does not represent December 18 as a whole or all fans.",
-        "Exact names, aliases and songs appear first. Ambiguous exact matches require a choice, and approximate names are marked."
+        "QQ Music published these top 10 acts on December 18. This composite reflects listening, engagement and recommendations; it is not a stream count.",
+        "50 retail album entries as reported at 23:00 KST on December 18, with ties preserved. This is not the finalized daily chart. The publisher lists 50 music videos for 06:00 KST December 17 to 06:00 December 18. This is not an official YouTube chart.",
+        "Search the official Korean stage name 이서 to find LEESEO of IVE.",
+        "Homepage birthdays and debut anniversaries follow Seoul midnight. Archives retain the issue date; notifications label live events separately."
       ]
     },
     "ko": {
-      "title": "일보 카드, 자료 출처 및 지역별 중국어 문구 수정",
+      "title": "추가 차트와 관측 자료",
       "items": [
-        "일보 카드는 발행일 기준으로 표시하고 현재 달력과 팔로우 일정은 따로 제공합니다. 카드·개요·자료 설명은 선택한 언어로 표시합니다.",
-        "12월 18일 호는 8개 차트에서 순위 950건을 수록했습니다. 보관 스냅샷을 비교한 결과 197건이 상승하고 150건이 하락했으며, 공식 일간 차트의 변동은 아닙니다.",
-        "대만·홍콩·마카오에서 쓰는 표현의 편집 기준을 마련했습니다. 활동명 표기가 다르면 지역별 출처를 함께 표시합니다.",
-        "아티스트 자료실·달력·기관 목록에 빠진 제목과 필터 문구를 채웠습니다. 업데이트 기록에서 언어를 바꿀 수 있으며, 번역되지 않은 항목에는 원문을 표시합니다.",
-        "뉴스 분석에 ILLIT 발매 후 공개 답글 4개를 추가했습니다. 18일 전체나 팬 전체의 반응을 대표하지 않습니다.",
-        "정확히 일치하는 활동명·별명·곡이 먼저 표시됩니다. 동명이인은 직접 선택하고, 유사 검색 결과는 따로 표시합니다."
+        "QQ뮤직이 12월 18일 공개한 상위 10팀입니다. 청취·참여·추천 등을 반영한 종합 순위로, 재생 횟수가 아닙니다.",
+        "한국 시간 12월 18일 23시 기준 실물 소매 앨범 기록 50건입니다. 공동 순위를 유지하며 일간 확정치가 아닙니다. 한국 시간 12월 17일 06시부터 18일 06시까지의 뮤직비디오 50편을 원문에서 확인할 수 있습니다. 유튜브 공식 차트가 아닙니다.",
+        "공식 활동명 이서로 IVE의 LEESEO를 검색할 수 있습니다.",
+        "홈의 생일과 데뷔 기념일은 한국 자정에 바뀝니다. 지난 호의 날짜는 유지되며 실시간 일정은 알림에서 따로 표시합니다."
       ]
     }
   }

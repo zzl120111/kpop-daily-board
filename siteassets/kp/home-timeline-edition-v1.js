@@ -150,11 +150,8 @@ const GSTAT=window.GSTAT=(window.KPReport.GSTAT||{});
       return {off:Math.round((c-t)/86400000),age:(by?c.getFullYear()-by:0),
               md:p2(c.getMonth()+1)+'-'+p2(c.getDate())};
     }
-    function kstKey(now){
-      var n=now||new Date(), m=-n.getTimezoneOffset();
-      var k=new Date(n.getTime()+(540-m)*60000);
-      return key(k);
-    }
+    const koreaDate=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'});
+    function kstKey(now){return koreaDate.format(now||new Date());}
     function kstDiff(){
       var m=-new Date().getTimezoneOffset(), d=(m-540)/60;
       if(d===0) return '你与韩国同时区（KST UTC+9）';
@@ -171,9 +168,10 @@ const GSTAT=window.GSTAT=(window.KPReport.GSTAT||{});
     var detail=document.getElementById('mcDetail'), mtitle=document.getElementById('mcTitle'),
         tz=document.getElementById('mcTz'), calN=document.getElementById('nxCalN');
     var B=(CALP||{}).bdays||[], DD=window.KPHomeArtists.unique((CALP||{}).debuts||[],'name'), CB=(CALP||{}).cbs||[];
-    var now0=new Date(), viewY=now0.getFullYear(), viewM=now0.getMonth(),
-        selISO=KPT.key(now0), lastLocal=KPT.key(now0), lastKst=KPT.kstKey(now0);
+    var now0=new Date(), koreanISO=KPT.kstKey(now0), viewY=Number(koreanISO.slice(0,4)), viewM=Number(koreanISO.slice(5,7))-1,
+        selISO=koreanISO, lastLocal=KPT.key(now0), lastKst=koreanISO;
     const reportDay=document.documentElement.dataset.reportDate;
+    const archive=/\/daily\/\d{4}-\d{2}-\d{2}\.html$/i.test(location.pathname);
     const copy={"zh-CN":{"birthday":"生日","comeback":"回归","debut":"出道纪念","release":"新歌发行","teaser":"预告","schedule":"我的日程","live":"未来 14 天的关注艺人日程，不计入本期日报","korean":"韩国时间","local":"本地时间","member":"查看成员","group":"查看团体","news":"查看新闻","sources":"来源","noEvent":"当天没有已核实的行程。","koreaCalendar":"行程按韩国日期显示","report":"本期日刊"},"zh-TW":{"birthday":"生日","comeback":"回歸","debut":"出道紀念","release":"新歌發行","teaser":"預告","schedule":"我的行程","live":"未來 14 天的追蹤藝人行程，與本期日報分開","korean":"韓國時間","local":"本地時間","member":"查看成員","group":"查看團體","news":"查看新聞","sources":"資料來源","noEvent":"這天沒有已查核的行程。","koreaCalendar":"行程以韓國日期為準","report":"本期日刊"},"zh-HK":{"birthday":"生日","comeback":"回歸","debut":"出道周年","release":"推出新歌","teaser":"預告","schedule":"我的日程","live":"未來 14 日的關注藝人日程，不屬本期日報","korean":"韓國時間","local":"本地時間","member":"查看成員","group":"查看組合","news":"查看新聞","sources":"資料來源","noEvent":"當日未有已核實的日程。","koreaCalendar":"日程按韓國日期顯示","report":"本期日報"},"zh-MO":{"birthday":"生日","comeback":"回歸","debut":"出道周年","release":"推出新歌","teaser":"預告","schedule":"我的行程","live":"未來 14 日的關注藝人行程，不列入本期日報","korean":"韓國時間","local":"本地時間","member":"查閱成員","group":"查閱組合","news":"查閱新聞","sources":"資料來源","noEvent":"當日暫無已核實的行程。","koreaCalendar":"行程按韓國日期編排","report":"本期日報"},"en":{"birthday":"Birthday","comeback":"Comeback","debut":"Debut anniversary","release":"New music","teaser":"Teaser","schedule":"My upcoming events","live":"Followed artists · next 14 days · not part of this issue","korean":"Korea time","local":"Local time","member":"View member","group":"View group","news":"View news","sources":"Sources","noEvent":"No verified events for this date.","koreaCalendar":"Events use the date in Korea","report":"This issue"},"ko":{"birthday":"생일","comeback":"컴백","debut":"데뷔 기념일","release":"신곡 발매","teaser":"예고","schedule":"내 일정","live":"팔로우한 아티스트의 향후 14일 일정 · 이 호에 포함되지 않음","korean":"한국 시간","local":"현지 시간","member":"멤버 보기","group":"그룹 보기","news":"뉴스 보기","sources":"출처","noEvent":"확인된 일정이 없습니다.","koreaCalendar":"일정은 한국 날짜 기준입니다","report":"이번 호"}};
     const locale=()=>copy[document.documentElement.lang]?document.documentElement.lang:'zh-CN';
     const tr=k=>copy[locale()][k];
@@ -282,8 +280,7 @@ const GSTAT=window.GSTAT=(window.KPReport.GSTAT||{});
       viewM++; if(viewM>11){viewM=0;viewY++;} renderAll();
     });
     document.getElementById('mcToday').addEventListener('click',function(){
-      var n=new Date(); viewY=n.getFullYear(); viewM=n.getMonth();
-      selISO=KPT.key(n); renderAll();
+      selISO=KPT.kstKey(new Date());viewY=Number(selISO.slice(0,4));viewM=Number(selISO.slice(5,7))-1;renderAll();
     });
 
     /* 事件条目统一显示名：成员条目按 id 取官方外名，团体/回归保留原名 */
@@ -300,15 +297,15 @@ const GSTAT=window.GSTAT=(window.KPReport.GSTAT||{});
       return e.name||'';
     }
 
-    /* Spotlight is tied to the published issue, not the viewer's current day. */
+    /* Home birthdays follow Seoul; dates in archived editions stay archival. */
     function special(){
-      var wrap=document.getElementById('specialHome'), kst=reportDay;
+      var wrap=document.getElementById('specialHome'), kst=archive?reportDay:KPT.kstKey(new Date());
       if(!/^\d{4}-\d{2}-\d{2}$/.test(kst||''))return;
       var map=buildMap(day(kst)), all=map[kst]||[];
       var evs=all.filter(function(e){return e.type!=='c'&&!_blk(e.name);});
       var html='';
       evs.forEach(function(e){
-        var short=tr('report')+' · '+tr('korean')+' '+kst;
+        var short=(archive?tr('report')+' · ':'')+tr('korean')+' '+kst;
         if(e.type==='b'){
           html+='<div class="spcard birth"><div class="kicker">'+E(tr('birthday'))+'</div>'
             +'<h3>'+E(_evDisp(e))+' · '+E(age(e.age))+'</h3>'
@@ -325,7 +322,8 @@ const GSTAT=window.GSTAT=(window.KPReport.GSTAT||{});
             +'<div class="row"><button data-sa="'+E(e.name)+'">'+E(tr('group'))+'</button></div></div>';
         }
       });
-      wrap.dataset.issueDate=kst;
+      wrap.dataset.spotlightDate=kst;
+      if(archive)wrap.dataset.issueDate=kst;
       wrap.innerHTML=html;wrap.style.display=html?'block':'none';
     }
     document.getElementById('specialHome').addEventListener('click',function(e){

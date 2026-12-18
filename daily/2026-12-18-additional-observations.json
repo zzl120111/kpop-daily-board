@@ -1,0 +1,381 @@
+{
+  "schema": "kpulse-daily-additional-observations.v1",
+  "edition_date": "2026-12-18",
+  "retrieved_at_utc": "2026-12-18T18:42:08+00:00",
+  "excluded_from_song_chart_totals": true,
+  "sources": {
+    "global_k_tme_artist": {
+      "publisher": "QQ Music",
+      "display_date": "2026-12-18",
+      "published_local_time": "12:11",
+      "timezone": "Asia/Shanghai",
+      "scope": "QQ Music subchart of Global-K Chart; composite artist/credited act rankings, not track streams",
+      "rank_count": 10,
+      "source_url": "https://m.weibo.cn/2/detail/5377448596212258",
+      "publisher_index_url": "https://www.sina.cn/media/2169129705",
+      "methodology_url": "https://www.sina.cn/news/detail/5302786142503510.html",
+      "rows": [
+        {
+          "rank": 1,
+          "artist": "BIGBANG"
+        },
+        {
+          "rank": 2,
+          "artist": "YUQI (宋雨琦)"
+        },
+        {
+          "rank": 3,
+          "artist": "BESTie"
+        },
+        {
+          "rank": 4,
+          "artist": "EXO-KASE"
+        },
+        {
+          "rank": 5,
+          "artist": "G-DRAGON"
+        },
+        {
+          "rank": 6,
+          "artist": "RIIZE"
+        },
+        {
+          "rank": 7,
+          "artist": "BTS"
+        },
+        {
+          "rank": 8,
+          "artist": "aespa"
+        },
+        {
+          "rank": 9,
+          "artist": "THE8 (徐明浩)"
+        },
+        {
+          "rank": 10,
+          "artist": "EXO"
+        }
+      ]
+    },
+    "circle_retail_23": {
+      "publisher": "Circle Chart",
+      "type": "hourly_cumulative_retail_album_snapshot",
+      "reported_hour": "2026-12-18T23:00:00+09:00",
+      "scope": "retail album sales, preserving ties; not the final daily chart",
+      "ranked_entries": 50,
+      "source_url": "https://circlechart.kr/page_chart/retail.circle?termGbn=hour&yyyymmdd=20261218&thishour=23",
+      "response_sha256": "3b91f1e385d710684d078c67fb7b86635478cd5851d46cf69eb5300613de32be",
+      "rows": [
+        {
+          "rank": 1,
+          "artist": "CORTIS (코르티스)",
+          "album": "GREENGREEN_playextended",
+          "copies": 7358
+        },
+        {
+          "rank": 2,
+          "artist": "태연 (TAEYEON)",
+          "album": "Unspecial - The 4th Album",
+          "copies": 1216
+        },
+        {
+          "rank": 3,
+          "artist": "태연 (TAEYEON)",
+          "album": "Unspecial - The 4th Album (SMC)",
+          "copies": 246
+        },
+        {
+          "rank": 4,
+          "artist": "LNGSHOT",
+          "album": "S.W.I.S.H. (kiwee album)",
+          "copies": 203
+        },
+        {
+          "rank": 5,
+          "artist": "태연 (TAEYEON)",
+          "album": "Unspecial - The 4th Album (Nemo)",
+          "copies": 174
+        },
+        {
+          "rank": 6,
+          "artist": "방탄소년단",
+          "album": "MAP OF THE SOUL : PERSONA",
+          "copies": 113
+        },
+        {
+          "rank": 7,
+          "artist": "제니 (JENNIE)",
+          "album": "Fallen Angel",
+          "copies": 97
+        },
+        {
+          "rank": 8,
+          "artist": "ATEEZ (에이티즈)",
+          "album": "GOLDEN HOUR : Part.6",
+          "copies": 65
+        },
+        {
+          "rank": 9,
+          "artist": "ATEEZ (에이티즈)",
+          "album": "ZERO : FEVER Part.3",
+          "copies": 61
+        },
+        {
+          "rank": 10,
+          "artist": "ATEEZ (에이티즈)",
+          "album": "THE WORLD EP.FIN : WILL",
+          "copies": 60
+        },
+        {
+          "rank": 10,
+          "artist": "방탄소년단",
+          "album": "ARIRANG",
+          "copies": 60
+        },
+        {
+          "rank": 12,
+          "artist": "LNGSHOT",
+          "album": "S.W.I.S.H.",
+          "copies": 59
+        },
+        {
+          "rank": 13,
+          "artist": "Mark Lee",
+          "album": "WINDMILL",
+          "copies": 57
+        },
+        {
+          "rank": 14,
+          "artist": "EXO-KASE",
+          "album": "Waking Up The City - The 1st Mini Album",
+          "copies": 55
+        },
+        {
+          "rank": 15,
+          "artist": "김지웅 (ZEROBASEONE)",
+          "album": "NOISE IN BLUE",
+          "copies": 46
+        },
+        {
+          "rank": 16,
+          "artist": "TWS (투어스)",
+          "album": "TO US",
+          "copies": 45
+        },
+        {
+          "rank": 17,
+          "artist": "KATSEYE",
+          "album": "WILD",
+          "copies": 44
+        },
+        {
+          "rank": 18,
+          "artist": "Mark Lee",
+          "album": "WINDMILL (WITHVUU)",
+          "copies": 40
+        },
+        {
+          "rank": 19,
+          "artist": "RESCENE (리센느)",
+          "album": "PULSE",
+          "copies": 37
+        },
+        {
+          "rank": 20,
+          "artist": "CORTIS (코르티스)",
+          "album": "GREENGREEN (Weverse)",
+          "copies": 36
+        },
+        {
+          "rank": 21,
+          "artist": "IVE (아이브)",
+          "album": "Looks Can Kill (Nemo)",
+          "copies": 35
+        },
+        {
+          "rank": 21,
+          "artist": "방탄소년단",
+          "album": "ARIRANG (Weverse)",
+          "copies": 35
+        },
+        {
+          "rank": 21,
+          "artist": "CORTIS (코르티스)",
+          "album": "COLOR OUTSIDE THE LINES (Weverse)",
+          "copies": 35
+        },
+        {
+          "rank": 24,
+          "artist": "ENHYPEN",
+          "album": "THE SIN : PARALLEL WORLD",
+          "copies": 34
+        },
+        {
+          "rank": 25,
+          "artist": "실리카겔",
+          "album": "실리카겔",
+          "copies": 33
+        },
+        {
+          "rank": 26,
+          "artist": "KATSEYE",
+          "album": "BEAUTIFUL CHAOS",
+          "copies": 30
+        },
+        {
+          "rank": 27,
+          "artist": "NCT WISH",
+          "album": "I SPY - The 4th Mini Album",
+          "copies": 28
+        },
+        {
+          "rank": 27,
+          "artist": "김광석",
+          "album": "2Nd (LP)",
+          "copies": 28
+        },
+        {
+          "rank": 27,
+          "artist": "아일릿(ILLIT)",
+          "album": "BREAK EVEN",
+          "copies": 28
+        },
+        {
+          "rank": 30,
+          "artist": "아일릿(ILLIT)",
+          "album": "MAMIHLAPINATAPAI",
+          "copies": 27
+        },
+        {
+          "rank": 30,
+          "artist": "정국",
+          "album": "GOLDEN",
+          "copies": 27
+        },
+        {
+          "rank": 30,
+          "artist": "검정치마 (The Black Skirts)",
+          "album": "TEAM BABY",
+          "copies": 27
+        },
+        {
+          "rank": 30,
+          "artist": "투모로우바이투게더",
+          "album": "PERFECT STORM",
+          "copies": 27
+        },
+        {
+          "rank": 34,
+          "artist": "김광석",
+          "album": "1 (LP)",
+          "copies": 24
+        },
+        {
+          "rank": 35,
+          "artist": "RESCENE (리센느)",
+          "album": "PULSE (WITHVUU)",
+          "copies": 23
+        },
+        {
+          "rank": 36,
+          "artist": "Hearts2Hearts (하츠투하츠)",
+          "album": "FOCUS - The 1st Mini Album",
+          "copies": 21
+        },
+        {
+          "rank": 37,
+          "artist": "ATEEZ (에이티즈)",
+          "album": "THE WORLD EP.1 : MOVEMENT",
+          "copies": 20
+        },
+        {
+          "rank": 38,
+          "artist": "방탄소년단",
+          "album": "화양연화 pt.1",
+          "copies": 19
+        },
+        {
+          "rank": 39,
+          "artist": "PLAVE",
+          "album": "HYPERDRIVE (POCA)",
+          "copies": 18
+        },
+        {
+          "rank": 39,
+          "artist": "정국",
+          "album": "GOLDEN (Weverse)",
+          "copies": 18
+        },
+        {
+          "rank": 41,
+          "artist": "카이 (KAI)",
+          "album": "Rover - The 3rd Mini Album",
+          "copies": 17
+        },
+        {
+          "rank": 41,
+          "artist": "CORTIS (코르티스)",
+          "album": "COLOR OUTSIDE THE LINES",
+          "copies": 17
+        },
+        {
+          "rank": 43,
+          "artist": "BOYNEXTDOOR",
+          "album": "WHO!",
+          "copies": 16
+        },
+        {
+          "rank": 43,
+          "artist": "BOYNEXTDOOR",
+          "album": "HOME: DELUXE",
+          "copies": 16
+        },
+        {
+          "rank": 45,
+          "artist": "TWS (투어스)",
+          "album": "5th Mini Album `NO TRAGEDY`",
+          "copies": 15
+        },
+        {
+          "rank": 45,
+          "artist": "Kenshi Yonezu",
+          "album": "[수입] Chainsaw Man The Movie: Reze Arc Original Soundtrack -Summer's End- (LP)",
+          "copies": 15
+        },
+        {
+          "rank": 47,
+          "artist": "",
+          "album": "",
+          "copies": 14
+        },
+        {
+          "rank": 47,
+          "artist": "Hearts2Hearts (하츠투하츠)",
+          "album": "Lemon Tang - The 2nd Mini Album",
+          "copies": 14
+        },
+        {
+          "rank": 47,
+          "artist": "NCT DREAM",
+          "album": "DREAM AFTER DREAM",
+          "copies": 14
+        },
+        {
+          "rank": 47,
+          "artist": "방탄소년단",
+          "album": "MAP OF THE SOUL : 7",
+          "copies": 14
+        }
+      ]
+    },
+    "mv_growth_reference": {
+      "publisher": "KPOP MAGAZINE",
+      "type": "third_party_24h_mv_growth",
+      "source_url": "https://thekpopmagazine.com/charts/daily/?date=2026-12-18",
+      "window_start": "2026-12-17T06:00:00+09:00",
+      "window_end": "2026-12-18T06:00:00+09:00",
+      "listed_entries": 50,
+      "note": "Editorially selected music videos. Independent, not the official YouTube chart. Linked reference only."
+    }
+  }
+}

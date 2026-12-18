@@ -32,12 +32,28 @@
   });
   const memberLookup=window.__MEMBK||{};
   const sameId=new Map(Object.entries(memberLookup).map(([id,v])=>[id.toLowerCase(),v]));
+  // A generated roster ID may use a stage name rather than the source profile ID.
+  // Bridge only within the same group and only on a unique, exact stored name.
+  const normIdentity=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+  const byRosterName=new Map();
+  for(const [id,v] of Object.entries(memberLookup)){
+    if(!v)continue;
+    const group=artistKey(v.g||id.split('@').pop());
+    const aliases=Array.isArray(v.legacy_aliases)?v.legacy_aliases:[];
+    for(const name of [v.disp,v.name,v.title,v.info?.['艺名'],...aliases]){
+      if(!group||!normIdentity(name))continue;
+      const key=JSON.stringify([group,normIdentity(name)]);
+      const choices=byRosterName.get(key)||new Set();choices.add(id);byRosterName.set(key,choices);
+    }
+  }
   MEML.forEach(m=>{
     if(BASE.m.has(m.id))return;
-    // Only use explicit fields from the same member ID, not surname or close-string guesses.
-    const meta=sameId.get(String(m.id).toLowerCase())||{}, info=meta.info||{};
+    const group=artistKey(m.group||m.gkey);
+    const ids=new Set([m.en,m.zh,m.cn,m.name].flatMap(n=>[...(byRosterName.get(JSON.stringify([group,normIdentity(n)]))||[])]));
+    const matchedId=ids.size===1?ids.values().next().value:null;
+    const meta=sameId.get(String(m.id).toLowerCase())||(matchedId?memberLookup[matchedId]:null)||{}, info=meta.info||{};
     const split=n=>String(n||'').split(/[、,，／/;；（()）]+/).map(a=>a.trim()).filter(Boolean);
-    const originals=[info['本名'],info['外文名'],info['艺名']].flatMap(split);
+    const originals=[info['原文艺名'],info['本名'],info['外文名'],info['艺名']].flatMap(split);
     const hangul=originals.flatMap(n=>n.match(/[\p{Script=Hangul}]+/gu)||[]).filter(n=>n.length>1);
     const keys=[m.cn,m.zh,m.en,m.name,meta.disp,...originals,...hangul].filter(Boolean);
     BASE.m.set(m.id,{id:m.id,name:(window.dispMemName?window.dispMemName(m,meta):(m.cn||m.zh||m.en)),en:m.en||'',zh:m.zh||'',g:m.group||'',keys,src:'百科'});
