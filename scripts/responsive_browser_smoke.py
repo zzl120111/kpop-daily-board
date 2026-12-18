@@ -41,7 +41,10 @@ def test(base, args):
                 return r.continue_()
             return r.abort()
         page.route("**/*", route)
-        page.on("pageerror", lambda e: errors.append(str(e)))
+        phase = "load formal homepage"
+        def record_error(e):
+            errors.append({"action": phase, "url": page.url, "message": e.message, "stack": e.stack})
+        page.on("pageerror", record_error)
         try:
             response = page.goto(base + "/", wait_until="domcontentloaded")
             assert response.status == 200 and urlparse(page.url).path == "/"
@@ -97,12 +100,18 @@ def test(base, args):
             inline.click()
             expect(page.locator("#dpane.on h1")).to_contain_text("SULLYOON", ignore_case=True)
             page.locator("#dpClose").click()
+            phase = "open artist calendar from the formal menu"
             trigger.click()
             menu.get_by_role("link", name="艺人月历").click()
             expect(page.locator("#month")).not_to_be_empty()
             assert urlparse(page.url).path == "/artists/calendar.html"
             page.locator("#next").click()
             expect(page.locator("#grid").locator("button").first).to_be_visible()
+            phase = "browser back to the homepage"
+            page.go_back(wait_until="domcontentloaded")
+            expect(trigger).to_be_visible()
+            phase = "open member browser with reduced motion enabled"
+            page.emulate_media(reduced_motion="reduce")
             page.goto(base + "/artists/member.html?id=nmixx-sullyoon", wait_until="domcontentloaded")
             expect(page.get_by_role("heading", name="SULLYOON", exact=True)).to_be_visible()
             assert not errors, errors
