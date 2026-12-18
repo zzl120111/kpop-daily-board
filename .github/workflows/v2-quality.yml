@@ -1,7 +1,7 @@
 name: K-POP DAILY Next validation
 on:
   push:
-    branches: [rebuild/2026-12-18]
+    branches: [main, rebuild/2026-12-18]
     paths:
       - "v2/**"
       - ".github/workflows/v2-quality.yml"
