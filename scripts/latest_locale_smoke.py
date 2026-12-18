@@ -25,9 +25,11 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=ROOT)) as s,syn
   active=json.loads((ROOT/"latest-daily.json").read_text())
   expect(page).to_have_url(origin+"/"+active["path"])
   if active["date"]!="2026-12-18":page.goto(origin+"/daily/2026-12-18.html")
+  page.goto(origin+"/#portal",wait_until="domcontentloaded")
+  expect(page).to_have_url(origin+"/"+active["path"])
   expect(page.get_by_role("dialog",name="更新日志")).to_be_visible()
   page.get_by_role("button",name="知道了").click()
-  for lang,heading,search,result in [("zh-TW","12 月 18 日 · 日報補刊","查歌名／藝人","找到"),("en","December 18 · Daily supplement","Search songs or artists","Found"),("ko","12월 18일 · 일보 보충판","곡명 또는 아티스트 검색","검색 결과"),("zh-CN","12 月 18 日 · 日报补刊","查歌名／艺人","命中")]:
+  for lang,heading,search,result in [("zh-TW","12 月 18 日 · 日報","查歌名／藝人","找到"),("en","December 18 · Daily report","Search songs or artists","Found"),("ko","12월 18일 · 일보","곡명 또는 아티스트 검색","검색 결과"),("zh-CN","12 月 18 日 · 日报","查歌名／艺人","命中")]:
    page.locator("#daily-language").select_option(lang)
    expect(page.get_by_role("heading",name=heading,exact=True)).to_be_visible()
    expect(page.get_by_label(search)).to_be_visible()
@@ -70,4 +72,11 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=ROOT)) as s,syn
   assert not errors,errors
   print("PASS",width,"latest entry, stable old editions, new publication jump, languages and normalized labels")
   page.close()
+ # Fallback must work on slow or script-blocked clients as well.
+ plain=browser.new_page(java_script_enabled=False)
+ plain.goto(origin+"/",wait_until="domcontentloaded")
+ dest=json.loads((ROOT/"latest-daily.json").read_text())["path"]
+ expect(plain).to_have_url(origin+"/"+dest)
+ print("PASS: plain HTML entry redirect without JavaScript")
+ plain.close()
  browser.close()

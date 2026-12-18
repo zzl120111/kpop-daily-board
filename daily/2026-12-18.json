@@ -1,9 +1,9 @@
 {
-  "schema": "kpulse-dated-supplement.v1",
+  "schema": "kpulse-daily-edition.v1",
   "report_date": "2026-12-18",
   "assembled_at": "2026-12-19 01:36 KST",
   "timezone": "Asia/Seoul",
-  "release_status": "supplement_only",
+  "release_status": "published_daily",
   "source_count": 8,
   "row_count": 950,
   "news": [
@@ -4883,5 +4883,209 @@
     "没有用 12/19 实时数据倒填。",
     "Melon、Bugs 指定日期的日榜回读仍显示 12/17，不当成 12/18 日榜。",
     "Spotify、YouTube 缺可核对的同日口径，本补刊不填播放量。"
-  ]
+  ],
+  "coverage_status": "available_sources_only",
+  "notes": [
+    "12 月 18 日正常日刊，按平台保留源榜期。",
+    "VIBE 为 12 月 17 日日榜，Circle 为 12 月 6–12 日周榜。",
+    "没有可核对的同日 Spotify、YouTube、18 日结算榜的数据留空。"
+  ],
+  "localizations": {
+    "zh-CN": {
+      "title": "12 月 18 日 · 日报",
+      "date": "统计日 2026-12-18（韩国时间） · 编辑于 2026-12-19",
+      "summary": "8 个榜单 · 950 条榜单记录 · 3 条发行与动态。各平台榜期分列，不混算排名。",
+      "note": [
+        "各平台榜期：",
+        "12/18 留存快照不等于同日结算榜。VIBE 统计 12/17，Circle 两榜统计 12/06–12/12。缺少同日口径的来源不补数。",
+        "未纳入：",
+        "Spotify、YouTube 缺可核对的同日口径，不填播放量。Melon、Bugs 返回的结算榜仍为 12/17。"
+      ],
+      "charts": [
+        "Melon",
+        "Bugs",
+        "FLO",
+        "Genie",
+        "Apple Music 韩国",
+        "VIBE 日榜",
+        "Circle Digital 周榜",
+        "Circle Global K-pop 周榜"
+      ],
+      "periods": [
+        "实时榜存档 · 12/18 档案分区；实际统计时间未公布。",
+        "实时榜存档 · 12/18 档案分区；实际统计时间未公布。",
+        "原榜存档 · 12/18 档案分区；实际统计时间未公布。",
+        "原榜存档 · 12/18 档案分区；实际统计时间未公布。",
+        "最常播放榜存档 · 12/18 档案分区；实际统计时间未公布。",
+        "统计 12/17；韩国时间 12/18 07:00 榜期标记。",
+        "第 50 周 · 统计 12/06–12/12。",
+        "第 50 周 · 统计 12/06–12/12。"
+      ],
+      "news": [
+        [
+          "单曲发行 · 12/18 14:00 KST",
+          "BELIFT LAB 公布了节日版本发行时间；这条不是原版榜位更新。",
+          "BELIFT LAB 发行公告 ↗"
+        ],
+        [
+          "迷你专辑 · 12/18 发行",
+          "结成一周年特别迷你专辑。厂牌列出不同发行版本，选曲版不等同于完整曲目。",
+          "Warner Music Japan 唱片页 ↗"
+        ],
+        [
+          "粉丝内容 · 12/18 10:00 KST",
+          "官方公告列出数字内容上线时间，不计作新歌或音源成绩。",
+          "Weverse 官方公告 ↗"
+        ]
+      ],
+      "foot": "K-PULSE · 12/18 日报 · 榜单采用原始署名及名次。"
+    },
+    "zh-TW": {
+      "title": "12 月 18 日 · 日報",
+      "date": "統計日 2026-12-18（韓國時間） · 編輯於 2026-12-19",
+      "summary": "8 個榜單 · 950 筆榜單紀錄 · 3 則發行與動態。各平臺榜期分列，不混算排名。",
+      "note": [
+        "各平臺榜期：",
+        "12/18 留存快照不等於同日結算榜。VIBE 統計 12/17，Circle 兩榜統計 12/06–12/12。缺少同日口徑的來源不補數。",
+        "未納入：",
+        "Spotify、YouTube 缺少可核對的同日資料，不填播放量。Melon、Bugs 回傳的結算榜仍為 12/17。"
+      ],
+      "charts": [
+        "Melon",
+        "Bugs",
+        "FLO",
+        "Genie",
+        "Apple Music 韓國",
+        "VIBE 日榜",
+        "Circle Digital 週榜",
+        "Circle Global K-pop 週榜"
+      ],
+      "periods": [
+        "即時榜存檔 · 12/18 檔案；實際統計時間未公布。",
+        "即時榜存檔 · 12/18 檔案；實際統計時間未公布。",
+        "原榜存檔 · 12/18 檔案；實際統計時間未公布。",
+        "原榜存檔 · 12/18 檔案；實際統計時間未公布。",
+        "最常播放榜存檔 · 12/18 檔案；實際統計時間未公布。",
+        "統計 12/17；韓國時間 12/18 07:00 榜期標記。",
+        "第 50 週 · 統計 12/06–12/12。",
+        "第 50 週 · 統計 12/06–12/12。"
+      ],
+      "news": [
+        [
+          "單曲發行 · 12/18 14:00 KST",
+          "BELIFT LAB 公布節慶版本發行時間；這不是原版榜位更新。",
+          "BELIFT LAB 發行公告 ↗"
+        ],
+        [
+          "迷你專輯 · 12/18 發行",
+          "成團一周年特別迷你專輯。唱片公司列出不同版本，選曲版不等同完整曲目。",
+          "Warner Music Japan 唱片頁 ↗"
+        ],
+        [
+          "粉絲內容 · 12/18 10:00 KST",
+          "官方列出數位內容上線時間，不計為新歌或音源成績。",
+          "Weverse 官方公告 ↗"
+        ]
+      ],
+      "foot": "K-PULSE · 12/18 日報 · 榜單採用原始署名及名次。"
+    },
+    "en": {
+      "title": "December 18 · Daily report",
+      "date": "Report date: December 18, 2026 (KST) · Edited December 19, 2026",
+      "summary": "8 charts · 950 chart entries · 3 releases or updates. Reporting periods differ; there is no combined ranking.",
+      "note": [
+        "Chart reporting periods:",
+        "The December 18 archive snapshots are not same-day final charts. VIBE covers December 17; both Circle charts cover December 6–12. Unverified same-day values are omitted.",
+        "Not included:",
+        "Same-day Spotify and YouTube play counts could not be verified. Melon and Bugs were still returning the December 17 final charts."
+      ],
+      "charts": [
+        "Melon",
+        "Bugs",
+        "FLO",
+        "Genie",
+        "Apple Music Korea",
+        "VIBE daily chart",
+        "Circle Digital weekly chart",
+        "Circle Global K-pop weekly chart"
+      ],
+      "periods": [
+        "Real-time archive in the Dec 18 folder; exact chart time not recorded.",
+        "Real-time archive in the Dec 18 folder; exact chart time not recorded.",
+        "Provider snapshot in the Dec 18 folder; exact chart time not recorded.",
+        "Provider snapshot in the Dec 18 folder; exact chart time not recorded.",
+        "Most-played chart in the Dec 18 folder; exact chart time not recorded.",
+        "Covers Dec 17; dated Dec 18 at 07:00 KST by the provider.",
+        "Week 50 · Dec 6–12.",
+        "Week 50 · Dec 6–12."
+      ],
+      "news": [
+        [
+          "Single · Dec 18, 14:00 KST",
+          "BELIFT LAB announced the holiday version’s release. This does not report a new chart position for the original.",
+          "BELIFT LAB release notice ↗"
+        ],
+        [
+          "Mini album · Dec 18",
+          "A special mini album for the group’s first anniversary. The label lists different editions; the selected edition is not the complete track list.",
+          "Warner Music Japan discography ↗"
+        ],
+        [
+          "Fan content · Dec 18, 10:00 KST",
+          "The official notice gives the digital content’s launch time. This is not a new track or a chart result.",
+          "Official Weverse notice ↗"
+        ]
+      ],
+      "foot": "K-PULSE · December 18 daily report · Original credits and ranks are preserved."
+    },
+    "ko": {
+      "title": "12월 18일 · 일보",
+      "date": "기준일 2026년 12월 18일(한국 시간) · 편집일 2026년 12월 19일",
+      "summary": "차트 8개 · 순위 기록 950건 · 발매 및 소식 3건. 집계 기간이 달라 하나의 순위로 합산하지 않습니다.",
+      "note": [
+        "차트별 집계 기간:",
+        "12월 18일 보관 스냅샷은 당일 확정 차트가 아닙니다. VIBE는 12월 17일, 써클차트 두 종류는 12월 6~12일 집계입니다. 해당일 수치를 확인할 수 없는 경우 비워 두었습니다.",
+        "미수록:",
+        "Spotify와 YouTube의 해당일 재생 수는 확인되지 않아 표기하지 않았습니다. Melon과 Bugs의 확정 일간 차트는 당시 12월 17일분이었습니다."
+      ],
+      "charts": [
+        "멜론",
+        "벅스",
+        "FLO",
+        "지니",
+        "Apple Music 한국",
+        "VIBE 일간 차트",
+        "써클 디지털 주간 차트",
+        "써클 글로벌 K-pop 주간 차트"
+      ],
+      "periods": [
+        "12월 18일 폴더의 실시간 차트 보관본이며 정확한 집계 시간은 기록되지 않았습니다.",
+        "12월 18일 폴더의 실시간 차트 보관본이며 정확한 집계 시간은 기록되지 않았습니다.",
+        "12월 18일 폴더의 차트 보관본이며 정확한 집계 시간은 기록되지 않았습니다.",
+        "12월 18일 폴더의 차트 보관본이며 정확한 집계 시간은 기록되지 않았습니다.",
+        "12월 18일 폴더의 재생 순위 보관본이며 정확한 집계 시간은 기록되지 않았습니다.",
+        "12월 17일 집계. 차트 표기 시각은 12월 18일 07:00 KST입니다.",
+        "50주차 · 12월 6~12일 집계.",
+        "50주차 · 12월 6~12일 집계."
+      ],
+      "news": [
+        [
+          "싱글 발매 · 12월 18일 14:00 KST",
+          "BELIFT LAB이 홀리데이 버전 발매 시간을 공지했습니다. 원곡의 차트 순위가 갱신됐다는 뜻은 아닙니다.",
+          "BELIFT LAB 발매 공지 ↗"
+        ],
+        [
+          "미니 앨범 · 12월 18일 발매",
+          "결성 1주년 스페셜 미니 앨범입니다. 발매사에 여러 버전이 안내되어 있으며 선곡판은 전체 트랙 목록과 다릅니다.",
+          "Warner Music Japan 음반 정보 ↗"
+        ],
+        [
+          "팬 콘텐츠 · 12월 18일 10:00 KST",
+          "공식 공지에서 디지털 콘텐츠 공개 시간을 확인했습니다. 신곡이나 차트 성적에는 포함하지 않습니다.",
+          "Weverse 공식 공지 ↗"
+        ]
+      ],
+      "foot": "K-PULSE · 12월 18일 일보 · 차트의 원본 표기와 순위를 유지합니다."
+    }
+  }
 }

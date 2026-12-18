@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN" data-kp-page="daily" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="@@DESCRIPTION@@"><title>@@DOCUMENT_TITLE@@</title><link rel="stylesheet" href="../siteassets/kp/kb3f7cfc7a3.css">
+<style>
+html{color-scheme:dark;scroll-padding-top:5rem}*{box-sizing:border-box}
+.edition-page{max-width:1160px;margin:auto;padding:5.25rem clamp(.65rem,2vw,1.3rem) 3rem}
+#daily-navigation{z-index:20}
+#daily-navigation .navin{min-width:0;display:flex;flex-wrap:wrap;gap:.45rem .8rem;align-items:center}
+#daily-navigation .daily-logo{display:inline-flex;align-items:center;gap:.4rem;flex:none}
+#daily-navigation .navin a,#daily-navigation button{white-space:normal}
+.edition-page header.hero{margin-bottom:1rem;min-height:0}
+.edition-page .hstats{margin-top:.7rem}
+.edition-page .glass.panel{padding:clamp(.75rem,2.4vw,1.3rem)}
+.edition-page > section,.edition-status{margin-top:1rem;min-width:0}
+.edition-page h2 em{font:700 .7rem/1.4 var(--mono);color:var(--tx3);letter-spacing:.13em;display:block}
+.edition-page .grid,.edition-page .tops{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));min-width:0}
+.tops{list-style:none;padding:0}.edition-page .tops b,.edition-page .tops small,.edition-page .tops span{display:block;overflow-wrap:anywhere}
+.edition-page a{text-underline-offset:.2em}
+.edition-page :focus-visible{outline:2px solid #c8b0ff;outline-offset:3px}
+.edition-page table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;font-size:.9rem}
+.edition-page th,.edition-page td{text-align:left;border-bottom:1px solid var(--line);padding:.5rem .4rem;overflow-wrap:anywhere}
+.edition-page th:first-child{width:3rem}
+.edition-page th:nth-child(2){width:50%}
+.edition-page summary{cursor:pointer}
+.edition-page details+details{margin-top:.6rem}
+.edition-page details p{padding:.35rem 0 .65rem}
+.edition-page .filters{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin:.65rem 0 .9rem}
+.edition-page input{background:var(--cardBg);color:var(--tx);font:inherit;padding:.45rem .65rem;border:1px solid var(--line);border-radius:.5rem;max-width:100%}
+.edition-status{overflow-wrap:anywhere}.edition-page footer{margin-top:1.2rem}
+@media(max-width:540px){.edition-page{padding-top:8.3rem}#daily-navigation .navin{padding:.4rem}.edition-page th:first-child{width:2.55rem}}
+</style><style>.daily-logo{font-weight:900;letter-spacing:.12em;color:#ffdbb0}.daily-release-dialog{max-width:min(34rem,calc(100% - 1.4rem));max-height:85vh;overflow:auto;background:#20203a;color:#f8f3ff;border:1px solid #a181be;border-radius:1rem;padding:1.2rem}.daily-release-dialog::backdrop{background:#050610b8}.daily-release-dialog button,#daily-release-notes{font:inherit;color:#f8f3ff;background:#34264c;border:1px solid #977eb2;border-radius:.5rem;padding:.45rem .75rem;cursor:pointer}.daily-release-subtitle{color:#ffcfdf}</style><script src="../siteassets/kp/latest-daily-v1.js" defer></script><style>.daily-language-control{display:inline-flex;gap:.38rem;align-items:center;margin:.3rem .25rem}.daily-language-control select{font:inherit;max-width:100%;color:inherit;background:#29223f;border:1px solid #806ba5;border-radius:.4rem;padding:.24rem .45rem}.daily-language-control select:focus-visible{outline:2px solid #ffdbb0;outline-offset:2px}</style><script src="../siteassets/kp/home-identity-v1.js" defer></script><script src="../siteassets/kp/kp-search-v1.js" defer></script><script src="../siteassets/kp/daily-i18n-v1.js" defer></script><style>@view-transition{navigation:none}</style><script id="kp-daily-copy" type="application/json">@@LOCALIZED@@</script></head><body><nav aria-label="日报导航" id="daily-navigation"><div class="navshell"><div class="navin"><a class="daily-logo" href="../hub.html" target="_top" aria-label="K-PULSE，选择日报日期"><svg class="lgm" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="kpG" x1="5" y1="7" x2="35" y2="33" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#ff5c96"/><stop offset=".48" stop-color="#8b5cff"/><stop offset="1" stop-color="#22dcc0"/>
+        </linearGradient>
+      </defs>
+      <rect x="2.4" y="2.4" width="35.2" height="35.2" rx="11.4" fill="none" stroke="url(#kpG)" stroke-width="1.6" opacity=".55"/>
+      <path d="M13.6 10.4v19.2M28.4 10.6 15.7 20l12.9 9.4" fill="none" stroke="url(#kpG)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="30.6" cy="9.4" r="2.15" fill="#ff5c96"/>
+    </svg>
+    <span class="lgw">K<i>·</i>PULSE</span>
+    <span class="lgd">Daily</span></a> · <a data-local-nav href="../?view=dashboard">← 返回数据看板</a> · <a data-local-nav href="@@PREVIOUS@@">上一期正式日报</a> · <a data-local-nav href="@@DATA_FILE@@">原始数据 JSON</a> · <button type="button" id="daily-release-notes" hidden>更新日志</button> · <label class="daily-language-control"><span id="daily-language-label">语言</span> <select id="daily-language"><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="en">English</option><option value="ko">한국어</option></select></label></div></div></nav><main class="wrap edition-page" id="wrapmain">
+<header class="hero glass"><div class="kicker">DAILY CHART · NEWS · @@DATE@@</div><h1>@@HEADLINE@@</h1><p class="sub meta">@@DATE_LINE@@</p><p class="sub">@@SUMMARY@@</p><div class="hstats" aria-hidden="true">@@STATS@@</div></header>
+<aside class="edition-status glass panel">@@PERIOD_NOTE@@</aside>
+<section id="portal" class="glass panel" aria-labelledby="top"><h2 id="top"><em>01 / IN THE CHARTS</em>留存快照榜首</h2><ul class="tops">@@TOPS@@</ul></section>
+<section id="tl" class="glass panel" aria-labelledby="news"><h2 id="news"><em>02 / ON RELEASE</em>当日发行与动态</h2><div class="grid">@@NEWS@@</div></section>
+<section id="charts" class="glass panel" aria-labelledby="ch"><h2 id="ch"><em>03 / VIEW THE RANKS</em>分榜明细</h2><div class="filters"><label for="track-search">查歌名／艺人</label><input type="search" id="track-search" autocomplete="off"><span id="matches" role="status">@@FOUND_INITIAL@@</span></div>@@BOARDS@@</section>
+<aside id="quality" class="edition-status glass panel">@@GAPS@@</aside><footer>@@FOOTER@@</footer></main><script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const input=document.querySelector("#track-search"),out=document.querySelector("#matches");
+ const cards=[...document.querySelectorAll("#charts details")].map(d=>[d,[...d.querySelectorAll("tbody tr")].map(r=>{
+   const title=r.cells[1].textContent,credit=r.cells[2].textContent;
+   const aliases=[credit,...window.KPHomeArtists.aliases(credit)];
+   return [r,[title,...aliases]];
+ })]);
+ const filter=()=>{
+   const q=window.KPSearch.query(input.value),d=window.KPDailyLocale.strings;
+   let total=0;
+   for(const [card,rs] of cards){
+    let n=0;
+    for(const [r,names] of rs){
+     const ok=!q.key||window.KPSearch.score(q,names,[],false)>0;r.hidden=!ok;if(ok)n++;
+    }
+    card.hidden=!n;
+    if(q.key)card.open=Boolean(n);
+    total+=n;
+   }
+   out.textContent=(q.key?d.hit[1]:d.hit[0])+total+d.hit[2];
+ };
+ input.addEventListener("input",e=>{if(!e.isComposing)filter();});
+ input.addEventListener("compositionend",filter);
+ document.addEventListener("kp-language-change",filter);
+ filter();
+});
+</script></body></html>

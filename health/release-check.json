@@ -1,8 +1,8 @@
 {
-  "version": "23.0.5",
-  "counter": 454,
+  "version": "23.0.6",
+  "counter": 455,
   "status": "PASS",
-  "checked_at": "2026-12-19 00:46:55",
+  "checked_at": "2026-12-19 00:52:40",
   "scope": "formal-pages / public artist data, not daily ingestion",
   "checks": [
     {
@@ -14,7 +14,11 @@
       "status": "PASS"
     },
     {
-      "name": "12 月 18 日补刊、可搜榜单与排版",
+      "name": "日刊统一模板渲染",
+      "status": "PASS"
+    },
+    {
+      "name": "12 月 18 日正常日刊、可搜榜单与排版",
       "status": "PASS"
     },
     {

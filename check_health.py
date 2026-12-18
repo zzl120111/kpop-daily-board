@@ -61,6 +61,13 @@ def render(version, cfg, artists, count, stamp, provisional):
         else:
             html=sections(html,"data-kp-library-version",1,"公开艺人资料库 "+library)
         if i==0:
+            route=get(ROOT/"latest-daily.json")["path"]
+            assert re.fullmatch(r"daily/\d{4}-\d{2}-\d{2}\.html",route)
+            entry='<!-- KP:BEGIN_LATEST_ENTRY -->\n<script>if(new URLSearchParams(location.search).get("view")!=="dashboard")location.replace(new URL('+json.dumps(route)+',location.href).href);</script>\n<noscript><meta http-equiv="refresh" content="0;url='+route+'"></noscript>\n<!-- KP:END_LATEST_ENTRY -->'
+            html,n=re.subn(r'<!-- KP:BEGIN_LATEST_ENTRY -->[\s\S]*?<!-- KP:END_LATEST_ENTRY -->',lambda _:entry,html)
+            assert n==1
+            html,m=re.subn(r'(data-kp-latest-link href=")\./daily/\d{4}-\d{2}-\d{2}\.html(")',lambda v:v[1]+"./"+route+v[2],html)
+            assert m==1
             html=sections(html,"data-kp-stamp",1,full+" · 正式版")
             html=sections(html,"data-kp-clog-version",1,full+" · 资料库 "+library)
             old=script_value(html,"clogReleaseNotes")
@@ -95,6 +102,8 @@ def verify(preview=False):
     assert front["schema"]=="kpulse-latest-daily.v1" and re.fullmatch(r"\d{4}-\d{2}-\d{2}",front["date"])
     assert front["path"]=="daily/"+front["date"]+".html" and front["status"] in {"formal","supplement"}
     assert (ROOT/front["path"]).is_file()
+    entry=(ROOT/"index.html").read_text().split("<!-- KP:BEGIN_LATEST_ENTRY -->",1)[1].split("<!-- KP:END_LATEST_ENTRY -->",1)[0]
+    assert entry.count(front["path"])==2
     editions=get(ROOT/"daily/editions.json")
     assert editions["schema"]=="kpulse-daily-editions.v1"
     listed=editions["editions"]
@@ -157,7 +166,8 @@ def main():
     fixtures=["--fixtures",str(a.fixtures)] if a.fixtures else []
     tests=[
         ("正式网页静态检查",["scripts/responsive_audit.py"]),
-        ("12 月 18 日补刊、可搜榜单与排版",["scripts/daily_supplement_smoke.py",*flags]),
+        ("日刊统一模板渲染",["scripts/render_daily_edition.py","daily/2026-12-18.json","--previous","2026-12-17","--out","daily/2026-12-18.html","--check"]),
+        ("12 月 18 日正常日刊、可搜榜单与排版",["scripts/daily_supplement_smoke.py",*flags]),
         ("最新日报、日期归档、四语和繁简分类",["scripts/latest_locale_smoke.py",*flags]),
         ("正式站九屏宽与搜索导航",["scripts/responsive_browser_smoke.py",*flags,*fixtures,"--no-screens"]),
         ("更新日志及版本提醒",["scripts/home_changelog_smoke.py",*flags]),

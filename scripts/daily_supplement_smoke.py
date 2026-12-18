@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise the dated supplement and its main site link."""
+"""Exercise the dated report and its main site link."""
 import argparse,json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
@@ -14,7 +14,7 @@ p=argparse.ArgumentParser()
 p.add_argument("--chromium")
 a=p.parse_args()
 d=json.loads((ROOT/"daily/2026-12-18.json").read_text())
-assert d["release_status"]=="supplement_only" and d["report_date"]=="2026-12-18"
+assert d["release_status"]=="published_daily" and d["report_date"]=="2026-12-18"
 assert sum(len(x["rows"]) for x in d["platforms"])==d["row_count"]==950
 assert all([r["rank"] for r in x["rows"]]==list(range(1,len(x["rows"])+1)) for x in d["platforms"])
 with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=ROOT)) as s,sync_playwright() as p:
@@ -25,9 +25,9 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=ROOT)) as s,syn
         page=browser.new_page(viewport={"width":width,"height":840})
         page.route("**/*",lambda r:r.continue_() if urlparse(r.request.url).netloc==urlparse(base).netloc else r.abort())
         page.goto(base+"/?view=dashboard",wait_until="domcontentloaded")
-        expect(page.get_by_role("link",name="查看补刊")).to_have_attribute("href","./daily/2026-12-18.html")
+        expect(page.get_by_role("link",name="打开最新日报")).to_have_attribute("href","./daily/2026-12-18.html")
         page.goto(base+"/daily/2026-12-18.html",wait_until="domcontentloaded")
-        expect(page.get_by_role("heading",name="12 月 18 日 · 日报补刊")).to_be_visible()
+        expect(page.get_by_role("heading",name="12 月 18 日 · 日报")).to_be_visible()
         expect(page.locator("#matches")).to_contain_text("950")
         expect(page.locator("#vibe")).to_contain_text("统计 12/17")
         expect(page.locator("#circle_chart")).to_contain_text("12/06–12/12")
@@ -38,5 +38,5 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=ROOT)) as s,syn
         page.locator("#track-search").fill("zznotfound999")
         expect(page.locator("#matches")).to_contain_text("命中 0")
         page.close()
-        print("PASS",width,"supplement links, provenance, search and viewport")
+        print("PASS",width,"daily report links, provenance, search and viewport")
     browser.close()
