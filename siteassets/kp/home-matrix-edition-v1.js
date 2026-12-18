@@ -508,9 +508,10 @@ function rowsFor(i){
     out=hit.map(x=>x.r);
     fuzzyHit=hit.some(x=>x.s<45);
   } else fuzzyHit=false;
-  if(bsort==='up') out=out.filter(r=>typeof r.d==='number'&&r.d>0).sort((a,b)=>b.d-a.d);
-  if(bsort==='down') out=out.filter(r=>typeof r.d==='number'&&r.d<0).sort((a,b)=>a.d-b.d);
-  if(bsort==='new') out=out.filter(r=>typeof r.d!=='number'||r.d===null);
+  const snap=S.snapshotComparison?.supported?.includes(S.tabs[i].id),val=r=>snap?r.snapDelta:r.d;
+  if(bsort==='up') out=out.filter(r=>typeof val(r)==='number'&&val(r)>0).sort((a,b)=>val(b)-val(a));
+  if(bsort==='down') out=out.filter(r=>typeof val(r)==='number'&&val(r)<0).sort((a,b)=>val(a)-val(b));
+  if(bsort==='new') out=out.filter(r=>snap?r.snapStatus==='new':S.prevDate&&(typeof r.d!=='number'||r.d===null));
   return out;
 }
 function ranksOf(r){
@@ -587,12 +588,24 @@ function syncLimits(t){
 }
 function renderBoard(i){
   curBoard=i;
+  const canCompare=!!S.prevDate||S.snapshotComparison?.supported?.includes(S.tabs[i].id);
+  document.querySelectorAll('#bsortbar [data-bs]').forEach(el=>{
+    const inactive=el.dataset.bs!=='rank'&&!canCompare;
+    el.hidden=inactive;el.style.display=inactive?'none':'';
+    if(!canCompare&&el.dataset.bs==='rank')el.classList.add('on');
+    if(inactive)el.classList.remove('on');
+  });
+  if(!canCompare)bsort='rank';
   syncLimits(S.tabs[i]);
   const t=S.tabs[i], rows=rowsFor(i), list=rows.slice(0,blimit);
   document.getElementById('boardBox').innerHTML = list.length? list.map((r,k)=>{
     const md=r.rank===1?'🥇':r.rank===2?'🥈':r.rank===3?'🥉':'';
     const d=(r.d===undefined)?null:r.d;
-    const rk=(S.prevDate&&d!==null)
+    const snap=S.snapshotComparison?.supported?.includes(t.id);
+    const rk=snap ? (r.snapStatus==='new'?'<span class="rk new" data-kp-snap="new">新进快照</span>':
+      r.snapStatus==='up'?'<span class="rk up" data-kp-snap="up">▲+'+r.snapDelta+'</span>':
+      r.snapStatus==='down'?'<span class="rk dn" data-kp-snap="down">▼'+r.snapDelta+'</span>':
+      r.snapStatus==='same'?'<span class="rk eq" data-kp-snap="same">持平</span>':'') : (S.prevDate&&d!==null)
       ? (d>0?`<span class="rk up">▲+${d}</span>`:d<0?`<span class="rk dn">▼${d}</span>`:`<span class="rk eq">—</span>`)
       : (S.prevDate?`<span class="rk new">NEW</span>`:'');
     const workCredit=window.KPTrackCredits?.find(r.title,r.artist);

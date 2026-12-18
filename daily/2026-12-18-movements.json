@@ -1,0 +1,2983 @@
+{
+  "schema": "kpulse-archive-comparison.v1",
+  "previous_archive": "2026-12-17",
+  "current_archive": "2026-12-18",
+  "scope": "Archive folders; exact capture times and official reporting periods unverified. This is not a comparison of final daily charts.",
+  "identity_matching": "Same platform URL, collection method and chart depth; original track title and artist credit normalized for case and whitespace, no alias merges.",
+  "platforms": {
+    "melon": {
+      "count": 100,
+      "counts": {
+        "up": 66,
+        "down": 24,
+        "new": 4,
+        "out": 4,
+        "same": 6
+      },
+      "moves": [
+        {
+          "title": "NEON",
+          "artist": "A2O",
+          "before": 5,
+          "after": 4,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "With",
+          "artist": "RESCENE (리센느)",
+          "before": 4,
+          "after": 5,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "생각을 멈추다 보면",
+          "artist": "최유리",
+          "before": 7,
+          "after": 6,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "LOVE ATTACK",
+          "artist": "RESCENE (리센느)",
+          "before": 6,
+          "after": 7,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "퇴사할게여 (Narr. 기안84)",
+          "artist": "소연 (SOYEON)",
+          "before": 13,
+          "after": 8,
+          "delta": 5,
+          "state": "up"
+        },
+        {
+          "title": "백화요란 (Inside Out)",
+          "artist": "RESCENE (리센느)",
+          "before": 8,
+          "after": 9,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "갑자기",
+          "artist": "아이오아이 (I.O.I)",
+          "before": 17,
+          "after": 10,
+          "delta": 7,
+          "state": "up"
+        },
+        {
+          "title": "Love is Blind (Feat. Jung Kook of BTS)",
+          "artist": "코드 쿤스트 (CODE KUNST)",
+          "before": 10,
+          "after": 12,
+          "delta": -2,
+          "state": "down"
+        },
+        {
+          "title": "Drowning",
+          "artist": "WOODZ",
+          "before": 9,
+          "after": 13,
+          "delta": -4,
+          "state": "down"
+        },
+        {
+          "title": "외사랑 (feat. 최유리)",
+          "artist": "진영 (GOT7)",
+          "before": 16,
+          "after": 14,
+          "delta": 2,
+          "state": "up"
+        },
+        {
+          "title": "REDRED",
+          "artist": "CORTIS (코르티스)",
+          "before": 18,
+          "after": 15,
+          "delta": 3,
+          "state": "up"
+        },
+        {
+          "title": "만찬가",
+          "artist": "태연 (TAEYEON)",
+          "before": 19,
+          "after": 16,
+          "delta": 3,
+          "state": "up"
+        },
+        {
+          "title": "BAD",
+          "artist": "ATEEZ(에이티즈)",
+          "before": 20,
+          "after": 17,
+          "delta": 3,
+          "state": "up"
+        },
+        {
+          "title": "Looks Can Kill",
+          "artist": "IVE (아이브)",
+          "before": 21,
+          "after": 18,
+          "delta": 3,
+          "state": "up"
+        },
+        {
+          "title": "기립 (GiiiRIP)",
+          "artist": "BIGBANG (빅뱅)",
+          "before": 12,
+          "after": 19,
+          "delta": -7,
+          "state": "down"
+        },
+        {
+          "title": "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지",
+          "artist": "AKMU (악뮤)",
+          "before": 24,
+          "after": 20,
+          "delta": 4,
+          "state": "up"
+        },
+        {
+          "title": "Pretty Girl",
+          "artist": "RESCENE (리센느)",
+          "before": 14,
+          "after": 21,
+          "delta": -7,
+          "state": "down"
+        },
+        {
+          "title": "너의 모든 순간",
+          "artist": "성시경",
+          "before": 25,
+          "after": 22,
+          "delta": 3,
+          "state": "up"
+        },
+        {
+          "title": "Heavy Serenade",
+          "artist": "NMIXX",
+          "before": 15,
+          "after": 24,
+          "delta": -9,
+          "state": "down"
+        },
+        {
+          "title": "Good Goodbye",
+          "artist": "화사 (HWASA)",
+          "before": 27,
+          "after": 25,
+          "delta": 2,
+          "state": "up"
+        },
+        {
+          "title": "첫 눈",
+          "artist": "EXO",
+          "before": 28,
+          "after": 26,
+          "delta": 2,
+          "state": "up"
+        },
+        {
+          "title": "It′s Me",
+          "artist": "아일릿(ILLIT)",
+          "before": 29,
+          "after": 27,
+          "delta": 2,
+          "state": "up"
+        },
+        {
+          "title": "내게 사랑이 뭐냐고 물어본다면",
+          "artist": "로이킴",
+          "before": 31,
+          "after": 28,
+          "delta": 3,
+          "state": "up"
+        },
+        {
+          "title": "사랑하게 될 거야",
+          "artist": "한로로",
+          "before": 30,
+          "after": 29,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "기쁨, 슬픔, 아름다운 마음",
+          "artist": "AKMU (악뮤)",
+          "before": 35,
+          "after": 30,
+          "delta": 5,
+          "state": "up"
+        },
+        {
+          "title": "봄 내음보다 너를",
+          "artist": "김나영",
+          "before": 34,
+          "after": 31,
+          "delta": 3,
+          "state": "up"
+        },
+        {
+          "title": "어제보다 슬픈 오늘",
+          "artist": "우디 (Woody)",
+          "before": 40,
+          "after": 32,
+          "delta": 8,
+          "state": "up"
+        },
+        {
+          "title": "타임캡슐",
+          "artist": "다비치",
+          "before": 41,
+          "after": 33,
+          "delta": 8,
+          "state": "up"
+        },
+        {
+          "title": "0+0",
+          "artist": "한로로",
+          "before": 37,
+          "after": 34,
+          "delta": 3,
+          "state": "up"
+        },
+        {
+          "title": "Popcorn",
+          "artist": "도경수(D.O.)",
+          "before": 44,
+          "after": 35,
+          "delta": 9,
+          "state": "up"
+        },
+        {
+          "title": "RUDE!",
+          "artist": "Hearts2Hearts (하츠투하츠)",
+          "before": 39,
+          "after": 36,
+          "delta": 3,
+          "state": "up"
+        },
+        {
+          "title": "캐치 캐치",
+          "artist": "YENA (최예나)",
+          "before": 48,
+          "after": 37,
+          "delta": 11,
+          "state": "up"
+        },
+        {
+          "title": "천상연",
+          "artist": "이창섭",
+          "before": 47,
+          "after": 38,
+          "delta": 9,
+          "state": "up"
+        },
+        {
+          "title": "LEMONADE",
+          "artist": "aespa",
+          "before": 50,
+          "after": 39,
+          "delta": 11,
+          "state": "up"
+        },
+        {
+          "title": "모든 날, 모든 순간 (Every day, Every Moment)",
+          "artist": "폴킴",
+          "before": 54,
+          "after": 40,
+          "delta": 14,
+          "state": "up"
+        },
+        {
+          "title": "그대만 있다면 (여름날 우리 X 너드커넥션 (Nerd Connection))",
+          "artist": "너드커넥션 (Nerd Connection)",
+          "before": 52,
+          "after": 41,
+          "delta": 11,
+          "state": "up"
+        },
+        {
+          "title": "눈이 오잖아(Feat.헤이즈)",
+          "artist": "이무진",
+          "before": 53,
+          "after": 43,
+          "delta": 10,
+          "state": "up"
+        },
+        {
+          "title": "모르시나요(PROD.로코베리)",
+          "artist": "조째즈",
+          "before": 59,
+          "after": 44,
+          "delta": 15,
+          "state": "up"
+        },
+        {
+          "title": "HOME SWEET HOME (feat. 태양, 대성)",
+          "artist": "G-DRAGON",
+          "before": 36,
+          "after": 45,
+          "delta": -9,
+          "state": "down"
+        },
+        {
+          "title": "소나기",
+          "artist": "이클립스 (ECLIPSE)",
+          "before": 63,
+          "after": 46,
+          "delta": 17,
+          "state": "up"
+        },
+        {
+          "title": "Runaway",
+          "artist": "RESCENE (리센느)",
+          "before": 22,
+          "after": 47,
+          "delta": -25,
+          "state": "down"
+        },
+        {
+          "title": "소문의 낙원",
+          "artist": "AKMU (악뮤)",
+          "before": 73,
+          "after": 48,
+          "delta": 25,
+          "state": "up"
+        },
+        {
+          "title": "toxic till the end",
+          "artist": "로제 (ROSÉ)",
+          "before": 65,
+          "after": 49,
+          "delta": 16,
+          "state": "up"
+        },
+        {
+          "title": "주저하는 연인들을 위해",
+          "artist": "잔나비",
+          "before": 64,
+          "after": 50,
+          "delta": 14,
+          "state": "up"
+        },
+        {
+          "title": "멸종위기사랑",
+          "artist": "이찬혁",
+          "before": 69,
+          "after": 51,
+          "delta": 18,
+          "state": "up"
+        },
+        {
+          "title": "헤어지자 말해요",
+          "artist": "박재정",
+          "before": 66,
+          "after": 52,
+          "delta": 14,
+          "state": "up"
+        },
+        {
+          "title": "그대 작은 나의 세상이 되어",
+          "artist": "카더가든",
+          "before": 67,
+          "after": 53,
+          "delta": 14,
+          "state": "up"
+        },
+        {
+          "title": "All I Want for Christmas Is You",
+          "artist": "Mariah Carey",
+          "before": 70,
+          "after": 54,
+          "delta": 16,
+          "state": "up"
+        },
+        {
+          "title": "BiiiG",
+          "artist": "BIGBANG (빅뱅)",
+          "before": 45,
+          "after": 55,
+          "delta": -10,
+          "state": "down"
+        },
+        {
+          "title": "청춘만화",
+          "artist": "이무진",
+          "before": 68,
+          "after": 56,
+          "delta": 12,
+          "state": "up"
+        },
+        {
+          "title": "나는 반딧불",
+          "artist": "황가람",
+          "before": 83,
+          "after": 57,
+          "delta": 26,
+          "state": "up"
+        },
+        {
+          "title": "너에게 닿기를",
+          "artist": "10CM",
+          "before": 76,
+          "after": 58,
+          "delta": 18,
+          "state": "up"
+        },
+        {
+          "title": "Love wins all",
+          "artist": "아이유",
+          "before": 74,
+          "after": 59,
+          "delta": 15,
+          "state": "up"
+        },
+        {
+          "title": "404 (New Era)",
+          "artist": "KiiiKiii (키키)",
+          "before": 71,
+          "after": 60,
+          "delta": 11,
+          "state": "up"
+        },
+        {
+          "title": "사랑인가 봐",
+          "artist": "멜로망스",
+          "before": 85,
+          "after": 61,
+          "delta": 24,
+          "state": "up"
+        },
+        {
+          "title": "청혼하지 않을 이유를 못 찾았어",
+          "artist": "이무진",
+          "before": 81,
+          "after": 62,
+          "delta": 19,
+          "state": "up"
+        },
+        {
+          "title": "Whiplash",
+          "artist": "aespa",
+          "before": 79,
+          "after": 63,
+          "delta": 16,
+          "state": "up"
+        },
+        {
+          "title": "노스탈지아",
+          "artist": "BIG Naughty (서동현)",
+          "before": 72,
+          "after": 64,
+          "delta": 8,
+          "state": "up"
+        },
+        {
+          "title": "한 페이지가 될 수 있게",
+          "artist": "DAY6 (데이식스)",
+          "before": 77,
+          "after": 65,
+          "delta": 12,
+          "state": "up"
+        },
+        {
+          "title": "BANG BANG",
+          "artist": "IVE (아이브)",
+          "before": 82,
+          "after": 66,
+          "delta": 16,
+          "state": "up"
+        },
+        {
+          "title": "예뻤어",
+          "artist": "DAY6 (데이식스)",
+          "before": 84,
+          "after": 67,
+          "delta": 17,
+          "state": "up"
+        },
+        {
+          "title": "사랑은 늘 도망가",
+          "artist": "임영웅",
+          "before": 26,
+          "after": 68,
+          "delta": -42,
+          "state": "down"
+        },
+        {
+          "title": "다정히 내 이름을 부르면",
+          "artist": "경서예지",
+          "before": 88,
+          "after": 69,
+          "delta": 19,
+          "state": "up"
+        },
+        {
+          "title": "첫 만남은 계획대로 되지 않아",
+          "artist": "TWS (투어스)",
+          "before": 80,
+          "after": 70,
+          "delta": 10,
+          "state": "up"
+        },
+        {
+          "title": "뛰어(JUMP)",
+          "artist": "BLACKPINK",
+          "before": 92,
+          "after": 71,
+          "delta": 21,
+          "state": "up"
+        },
+        {
+          "title": "Pinball",
+          "artist": "RESCENE (리센느)",
+          "before": 32,
+          "after": 72,
+          "delta": -40,
+          "state": "down"
+        },
+        {
+          "title": "Dear my crazy soulmate",
+          "artist": "아이유",
+          "before": 89,
+          "after": 73,
+          "delta": 16,
+          "state": "up"
+        },
+        {
+          "title": "HAPPY",
+          "artist": "DAY6 (데이식스)",
+          "before": 86,
+          "after": 74,
+          "delta": 12,
+          "state": "up"
+        },
+        {
+          "title": "CRASH",
+          "artist": "ALLDAY PROJECT",
+          "before": 94,
+          "after": 75,
+          "delta": 19,
+          "state": "up"
+        },
+        {
+          "title": "입춘",
+          "artist": "한로로",
+          "before": 87,
+          "after": 76,
+          "delta": 11,
+          "state": "up"
+        },
+        {
+          "title": "Seven (feat. Latto) - Clean Ver.",
+          "artist": "정국",
+          "before": 46,
+          "after": 77,
+          "delta": -31,
+          "state": "down"
+        },
+        {
+          "title": "이 밤을 빌려 말해요",
+          "artist": "PLAVE",
+          "before": 33,
+          "after": 78,
+          "delta": -45,
+          "state": "down"
+        },
+        {
+          "title": "Welcome to the Show",
+          "artist": "DAY6 (데이식스)",
+          "before": 93,
+          "after": 79,
+          "delta": 14,
+          "state": "up"
+        },
+        {
+          "title": "봄날",
+          "artist": "방탄소년단",
+          "before": 51,
+          "after": 80,
+          "delta": -29,
+          "state": "down"
+        },
+        {
+          "title": "Lemon Tang",
+          "artist": "Hearts2Hearts (하츠투하츠)",
+          "before": 90,
+          "after": 81,
+          "delta": 9,
+          "state": "up"
+        },
+        {
+          "title": "like JENNIE",
+          "artist": "제니 (JENNIE)",
+          "before": 95,
+          "after": 82,
+          "delta": 13,
+          "state": "up"
+        },
+        {
+          "title": "Golden",
+          "artist": "HUNTR/X",
+          "before": 98,
+          "after": 83,
+          "delta": 15,
+          "state": "up"
+        },
+        {
+          "title": "APT.",
+          "artist": "로제 (ROSÉ)",
+          "before": 100,
+          "after": 84,
+          "delta": 16,
+          "state": "up"
+        },
+        {
+          "title": "Die With A Smile",
+          "artist": "Lady Gaga",
+          "before": 97,
+          "after": 85,
+          "delta": 12,
+          "state": "up"
+        },
+        {
+          "title": "오늘만 I LOVE YOU",
+          "artist": "BOYNEXTDOOR",
+          "before": 91,
+          "after": 86,
+          "delta": 5,
+          "state": "up"
+        },
+        {
+          "title": "눈사람",
+          "artist": "정승환",
+          "before": 96,
+          "after": 87,
+          "delta": 9,
+          "state": "up"
+        },
+        {
+          "title": "Pop Off Pop Off",
+          "artist": "KiiiKiii (키키)",
+          "before": 99,
+          "after": 88,
+          "delta": 11,
+          "state": "up"
+        },
+        {
+          "title": "Dynamite",
+          "artist": "방탄소년단",
+          "before": 62,
+          "after": 89,
+          "delta": -27,
+          "state": "down"
+        },
+        {
+          "title": "Finest Thing",
+          "artist": "RESCENE (리센느)",
+          "before": 38,
+          "after": 90,
+          "delta": -52,
+          "state": "down"
+        },
+        {
+          "title": "Skibidi",
+          "artist": "소녀시대-효리수 (Girls' Generation-HRS)",
+          "before": null,
+          "after": 91,
+          "delta": null,
+          "state": "new"
+        },
+        {
+          "title": "SWIM",
+          "artist": "방탄소년단",
+          "before": 56,
+          "after": 92,
+          "delta": -36,
+          "state": "down"
+        },
+        {
+          "title": "Must Have Love",
+          "artist": "SG 워너비",
+          "before": null,
+          "after": 93,
+          "delta": null,
+          "state": "new"
+        },
+        {
+          "title": "MEME",
+          "artist": "RESCENE (리센느)",
+          "before": 57,
+          "after": 94,
+          "delta": -37,
+          "state": "down"
+        },
+        {
+          "title": "Angel Bite",
+          "artist": "투모로우바이투게더",
+          "before": 75,
+          "after": 95,
+          "delta": -20,
+          "state": "down"
+        },
+        {
+          "title": "우리들의 블루스",
+          "artist": "임영웅",
+          "before": 43,
+          "after": 96,
+          "delta": -53,
+          "state": "down"
+        },
+        {
+          "title": "여름아 부탁해",
+          "artist": "볼빨간사춘기",
+          "before": null,
+          "after": 97,
+          "delta": null,
+          "state": "new"
+        },
+        {
+          "title": "Dragon",
+          "artist": "RESCENE (리센느)",
+          "before": 55,
+          "after": 98,
+          "delta": -43,
+          "state": "down"
+        },
+        {
+          "title": "크리스마스니까",
+          "artist": "성시경",
+          "before": null,
+          "after": 99,
+          "delta": null,
+          "state": "new"
+        },
+        {
+          "title": "Star Trace",
+          "artist": "PLAVE",
+          "before": 58,
+          "after": 100,
+          "delta": -42,
+          "state": "down"
+        },
+        {
+          "title": "또또",
+          "artist": "임영웅",
+          "before": 49,
+          "after": null,
+          "delta": null,
+          "state": "out"
+        },
+        {
+          "title": "순간을 영원처럼",
+          "artist": "임영웅",
+          "before": 60,
+          "after": null,
+          "delta": null,
+          "state": "out"
+        },
+        {
+          "title": "REBELS",
+          "artist": "이세계아이돌 (ISEGYE IDOL)",
+          "before": 61,
+          "after": null,
+          "delta": null,
+          "state": "out"
+        },
+        {
+          "title": "부디 행복해질 것",
+          "artist": "임영웅",
+          "before": 78,
+          "after": null,
+          "delta": null,
+          "state": "out"
+        }
+      ],
+      "source": "https://www.melon.com/chart/index.htm",
+      "capture_chain": "①桌面版"
+    },
+    "genie": {
+      "count": 50,
+      "counts": {
+        "up": 26,
+        "down": 16,
+        "new": 3,
+        "out": 3,
+        "same": 5
+      },
+      "moves": [
+        {
+          "title": "사랑은 늘 도망가",
+          "artist": "임영웅",
+          "before": 6,
+          "after": 3,
+          "delta": 3,
+          "state": "up"
+        },
+        {
+          "title": "Star Trace",
+          "artist": "PLAVE",
+          "before": 7,
+          "after": 4,
+          "delta": 3,
+          "state": "up"
+        },
+        {
+          "title": "또또",
+          "artist": "임영웅",
+          "before": 9,
+          "after": 5,
+          "delta": 4,
+          "state": "up"
+        },
+        {
+          "title": "우리들의 블루스",
+          "artist": "임영웅",
+          "before": 8,
+          "after": 6,
+          "delta": 2,
+          "state": "up"
+        },
+        {
+          "title": "푸른 하늘에 단비",
+          "artist": "PLAVE",
+          "before": 10,
+          "after": 7,
+          "delta": 3,
+          "state": "up"
+        },
+        {
+          "title": "부디 행복해질 것",
+          "artist": "임영웅",
+          "before": 14,
+          "after": 8,
+          "delta": 6,
+          "state": "up"
+        },
+        {
+          "title": "이 밤을 빌려 말해요",
+          "artist": "PLAVE",
+          "before": 11,
+          "after": 9,
+          "delta": 2,
+          "state": "up"
+        },
+        {
+          "title": "Baila",
+          "artist": "임영웅",
+          "before": 20,
+          "after": 10,
+          "delta": 10,
+          "state": "up"
+        },
+        {
+          "title": "모이세",
+          "artist": "임영웅",
+          "before": 15,
+          "after": 11,
+          "delta": 4,
+          "state": "up"
+        },
+        {
+          "title": "순간을 영원처럼",
+          "artist": "임영웅",
+          "before": 13,
+          "after": 12,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "Lowkey",
+          "artist": "PLAVE & RIIZE",
+          "before": 12,
+          "after": 13,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "사랑은 늘 도망가 RE",
+          "artist": "임영웅",
+          "before": 18,
+          "after": 14,
+          "delta": 4,
+          "state": "up"
+        },
+        {
+          "title": "The Answer Is Yes",
+          "artist": "PLAVE",
+          "before": 19,
+          "after": 15,
+          "delta": 4,
+          "state": "up"
+        },
+        {
+          "title": "미워요 RE",
+          "artist": "임영웅",
+          "before": 25,
+          "after": 16,
+          "delta": 9,
+          "state": "up"
+        },
+        {
+          "title": "A Bientot RE",
+          "artist": "임영웅",
+          "before": 21,
+          "after": 18,
+          "delta": 3,
+          "state": "up"
+        },
+        {
+          "title": "꾼",
+          "artist": "PLAVE",
+          "before": 23,
+          "after": 19,
+          "delta": 4,
+          "state": "up"
+        },
+        {
+          "title": "New York",
+          "artist": "임영웅",
+          "before": 24,
+          "after": 20,
+          "delta": 4,
+          "state": "up"
+        },
+        {
+          "title": "살아온 우리에게",
+          "artist": "임영웅",
+          "before": 22,
+          "after": 21,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "Rewind",
+          "artist": "PLAVE",
+          "before": 28,
+          "after": 22,
+          "delta": 6,
+          "state": "up"
+        },
+        {
+          "title": "그댈 위한 멜로디",
+          "artist": "임영웅",
+          "before": 27,
+          "after": 23,
+          "delta": 4,
+          "state": "up"
+        },
+        {
+          "title": "나는야 HERO",
+          "artist": "임영웅",
+          "before": 30,
+          "after": 24,
+          "delta": 6,
+          "state": "up"
+        },
+        {
+          "title": "Star Trace (Future House Remix by jeonghyeon)",
+          "artist": "PLAVE",
+          "before": 33,
+          "after": 25,
+          "delta": 8,
+          "state": "up"
+        },
+        {
+          "title": "Star Trace (Afro Remix by IMLAY)",
+          "artist": "PLAVE",
+          "before": 32,
+          "after": 26,
+          "delta": 6,
+          "state": "up"
+        },
+        {
+          "title": "체포하겠어",
+          "artist": "아일릿(ILLIT)",
+          "before": 3,
+          "after": 27,
+          "delta": -24,
+          "state": "down"
+        },
+        {
+          "title": "생각을 멈추다 보면",
+          "artist": "최유리",
+          "before": 5,
+          "after": 28,
+          "delta": -23,
+          "state": "down"
+        },
+        {
+          "title": "NEON",
+          "artist": "A2O & A2O LITE",
+          "before": 4,
+          "after": 29,
+          "delta": -25,
+          "state": "down"
+        },
+        {
+          "title": "마음의 숲",
+          "artist": "조선힙합",
+          "before": 16,
+          "after": 30,
+          "delta": -14,
+          "state": "down"
+        },
+        {
+          "title": "With",
+          "artist": "RESCENE (리센느)",
+          "before": 26,
+          "after": 31,
+          "delta": -5,
+          "state": "down"
+        },
+        {
+          "title": "퇴사할게여 (Narr. 기안84)",
+          "artist": "소연 (SOYEON)",
+          "before": 29,
+          "after": 32,
+          "delta": -3,
+          "state": "down"
+        },
+        {
+          "title": "LOVE ATTACK",
+          "artist": "RESCENE (리센느)",
+          "before": 31,
+          "after": 33,
+          "delta": -2,
+          "state": "down"
+        },
+        {
+          "title": "갑자기",
+          "artist": "아이오아이 (I.O.I)",
+          "before": 35,
+          "after": 34,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "Drowning",
+          "artist": "WOODZ",
+          "before": 34,
+          "after": 35,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "만찬가",
+          "artist": "태연 (TAEYEON)",
+          "before": 38,
+          "after": 37,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "REDRED",
+          "artist": "CORTIS (코르티스)",
+          "before": 37,
+          "after": 38,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "Love is Blind (Feat. Jung Kook of BTS)",
+          "artist": "코드 쿤스트 (CODE KUNST) & 정국",
+          "before": 40,
+          "after": 39,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "사랑하게 될 거야",
+          "artist": "한로로",
+          "before": 39,
+          "after": 40,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "It's Me",
+          "artist": "아일릿(ILLIT)",
+          "before": 42,
+          "after": 41,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "Looks Can Kill",
+          "artist": "IVE (아이브)",
+          "before": 41,
+          "after": 42,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "봄 내음보다 너를",
+          "artist": "김나영",
+          "before": null,
+          "after": 43,
+          "delta": null,
+          "state": "new"
+        },
+        {
+          "title": "내게 사랑이 뭐냐고 물어본다면",
+          "artist": "로이킴",
+          "before": 43,
+          "after": 44,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "Good Goodbye",
+          "artist": "화사 (HWASA)",
+          "before": 44,
+          "after": 46,
+          "delta": -2,
+          "state": "down"
+        },
+        {
+          "title": "너의 모든 순간",
+          "artist": "성시경",
+          "before": null,
+          "after": 47,
+          "delta": null,
+          "state": "new"
+        },
+        {
+          "title": "쏜살",
+          "artist": "김호중",
+          "before": null,
+          "after": 48,
+          "delta": null,
+          "state": "new"
+        },
+        {
+          "title": "0＋0",
+          "artist": "한로로",
+          "before": 48,
+          "after": 49,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "Pretty Girl",
+          "artist": "RESCENE (리센느)",
+          "before": 49,
+          "after": 50,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "소문의 낙원",
+          "artist": "AKMU (악뮤)",
+          "before": 46,
+          "after": null,
+          "delta": null,
+          "state": "out"
+        },
+        {
+          "title": "Deja Vu",
+          "artist": "RESCENE (리센느)",
+          "before": 47,
+          "after": null,
+          "delta": null,
+          "state": "out"
+        },
+        {
+          "title": "Popcorn",
+          "artist": "도경수 (D.O.)",
+          "before": 50,
+          "after": null,
+          "delta": null,
+          "state": "out"
+        }
+      ],
+      "source": "https://www.genie.co.kr/chart/top200",
+      "capture_chain": "①桌面版"
+    },
+    "bugs": {
+      "count": 100,
+      "counts": {
+        "up": 45,
+        "down": 48,
+        "new": 1,
+        "out": 1,
+        "same": 6
+      },
+      "moves": [
+        {
+          "title": "체포하겠어",
+          "artist": "아일릿(ILLIT)",
+          "before": 4,
+          "after": 3,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "NEON",
+          "artist": "A2O, A2O LITE",
+          "before": 5,
+          "after": 4,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "Love is Blind (Feat. Jung Kook of BTS)",
+          "artist": "코드 쿤스트, 정국",
+          "before": 7,
+          "after": 5,
+          "delta": 2,
+          "state": "up"
+        },
+        {
+          "title": "This is our Christmas",
+          "artist": "포레스텔라(Forestella)",
+          "before": 3,
+          "after": 6,
+          "delta": -3,
+          "state": "down"
+        },
+        {
+          "title": "외사랑 (feat. 최유리)",
+          "artist": "진영 (GOT7)",
+          "before": 11,
+          "after": 7,
+          "delta": 4,
+          "state": "up"
+        },
+        {
+          "title": "생각을 멈추다 보면",
+          "artist": "최유리",
+          "before": 10,
+          "after": 9,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "BAD",
+          "artist": "ATEEZ(에이티즈)",
+          "before": 9,
+          "after": 10,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "LOVE ATTACK",
+          "artist": "RESCENE (리센느)",
+          "before": 6,
+          "after": 11,
+          "delta": -5,
+          "state": "down"
+        },
+        {
+          "title": "Heavy Serenade",
+          "artist": "NMIXX",
+          "before": 18,
+          "after": 12,
+          "delta": 6,
+          "state": "up"
+        },
+        {
+          "title": "삐그덕 (Feat. 아이유)",
+          "artist": "Crush",
+          "before": 15,
+          "after": 13,
+          "delta": 2,
+          "state": "up"
+        },
+        {
+          "title": "만찬가",
+          "artist": "태연 (TAEYEON)",
+          "before": 19,
+          "after": 14,
+          "delta": 5,
+          "state": "up"
+        },
+        {
+          "title": "퇴사할게여 (Narr. 기안84)",
+          "artist": "소연 (SOYEON)",
+          "before": 13,
+          "after": 15,
+          "delta": -2,
+          "state": "down"
+        },
+        {
+          "title": "갑자기",
+          "artist": "아이오아이(I.O.I)",
+          "before": 17,
+          "after": 16,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "백화요란 (Inside Out)",
+          "artist": "RESCENE (리센느)",
+          "before": 14,
+          "after": 17,
+          "delta": -3,
+          "state": "down"
+        },
+        {
+          "title": "미장센",
+          "artist": "에픽하이 (EPIK HIGH), 다비치",
+          "before": 12,
+          "after": 18,
+          "delta": -6,
+          "state": "down"
+        },
+        {
+          "title": "Looks Can Kill",
+          "artist": "IVE (아이브)",
+          "before": 16,
+          "after": 19,
+          "delta": -3,
+          "state": "down"
+        },
+        {
+          "title": "It′s Me",
+          "artist": "아일릿(ILLIT)",
+          "before": 21,
+          "after": 20,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "기립 (GiiiRIP)",
+          "artist": "BIGBANG (빅뱅)",
+          "before": 20,
+          "after": 21,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "Good Goodbye",
+          "artist": "화사 (HWASA)",
+          "before": 31,
+          "after": 22,
+          "delta": 9,
+          "state": "up"
+        },
+        {
+          "title": "All I Want for Christmas Is You",
+          "artist": "Mariah Carey(머라이어 캐리)",
+          "before": 27,
+          "after": 24,
+          "delta": 3,
+          "state": "up"
+        },
+        {
+          "title": "사랑하게 될 거야",
+          "artist": "한로로",
+          "before": 42,
+          "after": 26,
+          "delta": 16,
+          "state": "up"
+        },
+        {
+          "title": "Deja Vu",
+          "artist": "RESCENE (리센느)",
+          "before": 37,
+          "after": 27,
+          "delta": 10,
+          "state": "up"
+        },
+        {
+          "title": "Drip",
+          "artist": "ATEEZ(에이티즈)",
+          "before": 41,
+          "after": 28,
+          "delta": 13,
+          "state": "up"
+        },
+        {
+          "title": "사쿠란보",
+          "artist": "YENA (최예나)",
+          "before": 24,
+          "after": 29,
+          "delta": -5,
+          "state": "down"
+        },
+        {
+          "title": "toxic till the end",
+          "artist": "로제(ROSÉ)",
+          "before": 38,
+          "after": 30,
+          "delta": 8,
+          "state": "up"
+        },
+        {
+          "title": "내게 사랑이 뭐냐고 물어본다면",
+          "artist": "로이킴",
+          "before": 28,
+          "after": 31,
+          "delta": -3,
+          "state": "down"
+        },
+        {
+          "title": "모든 날, 모든 순간 (Every day, Every Moment)",
+          "artist": "폴킴(Paul Kim)",
+          "before": 35,
+          "after": 32,
+          "delta": 3,
+          "state": "up"
+        },
+        {
+          "title": "Unspecial",
+          "artist": "태연 (TAEYEON)",
+          "before": 22,
+          "after": 33,
+          "delta": -11,
+          "state": "down"
+        },
+        {
+          "title": "Whiplash",
+          "artist": "aespa",
+          "before": 53,
+          "after": 34,
+          "delta": 19,
+          "state": "up"
+        },
+        {
+          "title": "기쁨, 슬픔, 아름다운 마음",
+          "artist": "AKMU(악뮤)",
+          "before": 33,
+          "after": 35,
+          "delta": -2,
+          "state": "down"
+        },
+        {
+          "title": "0+0",
+          "artist": "한로로",
+          "before": 64,
+          "after": 36,
+          "delta": 28,
+          "state": "up"
+        },
+        {
+          "title": "Santa Tell Me",
+          "artist": "Ariana Grande(아리아나 그란데)",
+          "before": 26,
+          "after": 37,
+          "delta": -11,
+          "state": "down"
+        },
+        {
+          "title": "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지",
+          "artist": "AKMU(악뮤)",
+          "before": 39,
+          "after": 38,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "404 (New Era)",
+          "artist": "KiiiKiii (키키)",
+          "before": 67,
+          "after": 39,
+          "delta": 28,
+          "state": "up"
+        },
+        {
+          "title": "LEMONADE",
+          "artist": "aespa",
+          "before": 30,
+          "after": 40,
+          "delta": -10,
+          "state": "down"
+        },
+        {
+          "title": "RUDE!",
+          "artist": "Hearts2Hearts (하츠투하츠)",
+          "before": 32,
+          "after": 41,
+          "delta": -9,
+          "state": "down"
+        },
+        {
+          "title": "Popcorn",
+          "artist": "도경수(D.O.)",
+          "before": 78,
+          "after": 42,
+          "delta": 36,
+          "state": "up"
+        },
+        {
+          "title": "멸종위기사랑",
+          "artist": "이찬혁",
+          "before": 36,
+          "after": 43,
+          "delta": -7,
+          "state": "down"
+        },
+        {
+          "title": "Prankstar (Feat. DPR IAN)",
+          "artist": "코드 쿤스트, DPR IAN",
+          "before": 49,
+          "after": 44,
+          "delta": 5,
+          "state": "up"
+        },
+        {
+          "title": "첫 눈",
+          "artist": "EXO",
+          "before": 73,
+          "after": 45,
+          "delta": 28,
+          "state": "up"
+        },
+        {
+          "title": "봄 내음보다 너를",
+          "artist": "김나영",
+          "before": 29,
+          "after": 46,
+          "delta": -17,
+          "state": "down"
+        },
+        {
+          "title": "캐치 캐치",
+          "artist": "YENA (최예나)",
+          "before": 55,
+          "after": 47,
+          "delta": 8,
+          "state": "up"
+        },
+        {
+          "title": "그대만 있다면 (여름날 우리 X 너드커넥션 (Nerd Connection))",
+          "artist": "너드커넥션(Nerd Connection)",
+          "before": 45,
+          "after": 48,
+          "delta": -3,
+          "state": "down"
+        },
+        {
+          "title": "Hype Boy",
+          "artist": "NewJeans",
+          "before": 59,
+          "after": 49,
+          "delta": 10,
+          "state": "up"
+        },
+        {
+          "title": "CRASH",
+          "artist": "ALLDAY PROJECT",
+          "before": 43,
+          "after": 50,
+          "delta": -7,
+          "state": "down"
+        },
+        {
+          "title": "Dear my crazy soulmate",
+          "artist": "아이유(IU)",
+          "before": 58,
+          "after": 51,
+          "delta": 7,
+          "state": "up"
+        },
+        {
+          "title": "소나기",
+          "artist": "이클립스 (ECLIPSE)",
+          "before": 65,
+          "after": 52,
+          "delta": 13,
+          "state": "up"
+        },
+        {
+          "title": "Blue Valentine",
+          "artist": "NMIXX",
+          "before": 44,
+          "after": 53,
+          "delta": -9,
+          "state": "down"
+        },
+        {
+          "title": "Snowman",
+          "artist": "Sia(시아)",
+          "before": 77,
+          "after": 54,
+          "delta": 23,
+          "state": "up"
+        },
+        {
+          "title": "입춘",
+          "artist": "한로로",
+          "before": 86,
+          "after": 55,
+          "delta": 31,
+          "state": "up"
+        },
+        {
+          "title": "소문의 낙원",
+          "artist": "AKMU(악뮤)",
+          "before": 62,
+          "after": 56,
+          "delta": 6,
+          "state": "up"
+        },
+        {
+          "title": "나는 반딧불",
+          "artist": "황가람",
+          "before": 89,
+          "after": 57,
+          "delta": 32,
+          "state": "up"
+        },
+        {
+          "title": "I AM",
+          "artist": "IVE (아이브)",
+          "before": 81,
+          "after": 58,
+          "delta": 23,
+          "state": "up"
+        },
+        {
+          "title": "사랑은 봄비처럼... 이별은 겨울비처럼",
+          "artist": "임현정",
+          "before": 34,
+          "after": 59,
+          "delta": -25,
+          "state": "down"
+        },
+        {
+          "title": "Guitarist",
+          "artist": "도경수(D.O.)",
+          "before": 54,
+          "after": 60,
+          "delta": -6,
+          "state": "down"
+        },
+        {
+          "title": "Pretty Girl",
+          "artist": "RESCENE (리센느)",
+          "before": 40,
+          "after": 61,
+          "delta": -21,
+          "state": "down"
+        },
+        {
+          "title": "타임캡슐",
+          "artist": "다비치",
+          "before": 69,
+          "after": 62,
+          "delta": 7,
+          "state": "up"
+        },
+        {
+          "title": "HAPPY",
+          "artist": "DAY6 (데이식스)",
+          "before": 51,
+          "after": 63,
+          "delta": -12,
+          "state": "down"
+        },
+        {
+          "title": "천상연",
+          "artist": "이창섭",
+          "before": 48,
+          "after": 64,
+          "delta": -16,
+          "state": "down"
+        },
+        {
+          "title": "에피소드",
+          "artist": "이무진",
+          "before": 63,
+          "after": 65,
+          "delta": -2,
+          "state": "down"
+        },
+        {
+          "title": "Pinball",
+          "artist": "RESCENE (리센느)",
+          "before": 72,
+          "after": 67,
+          "delta": 5,
+          "state": "up"
+        },
+        {
+          "title": "뛰어(JUMP)",
+          "artist": "BLACKPINK",
+          "before": 50,
+          "after": 68,
+          "delta": -18,
+          "state": "down"
+        },
+        {
+          "title": "Ditto",
+          "artist": "NewJeans",
+          "before": 46,
+          "after": 69,
+          "delta": -23,
+          "state": "down"
+        },
+        {
+          "title": "예뻤어",
+          "artist": "DAY6 (데이식스)",
+          "before": 94,
+          "after": 70,
+          "delta": 24,
+          "state": "up"
+        },
+        {
+          "title": "FAMOUS",
+          "artist": "ALLDAY PROJECT",
+          "before": 56,
+          "after": 71,
+          "delta": -15,
+          "state": "down"
+        },
+        {
+          "title": "like JENNIE",
+          "artist": "제니 (JENNIE)",
+          "before": 47,
+          "after": 72,
+          "delta": -25,
+          "state": "down"
+        },
+        {
+          "title": "달리 표현할 수 없어요",
+          "artist": "로이킴",
+          "before": 88,
+          "after": 73,
+          "delta": 15,
+          "state": "up"
+        },
+        {
+          "title": "모르시나요(PROD.로코베리)",
+          "artist": "조째즈",
+          "before": 71,
+          "after": 74,
+          "delta": -3,
+          "state": "down"
+        },
+        {
+          "title": "그대 작은 나의 세상이 되어",
+          "artist": "카더가든",
+          "before": 60,
+          "after": 75,
+          "delta": -15,
+          "state": "down"
+        },
+        {
+          "title": "첫 만남은 계획대로 되지 않아",
+          "artist": "TWS (투어스)",
+          "before": 68,
+          "after": 76,
+          "delta": -8,
+          "state": "down"
+        },
+        {
+          "title": "이 별로부터",
+          "artist": "아이유(IU)",
+          "before": 82,
+          "after": 77,
+          "delta": 5,
+          "state": "up"
+        },
+        {
+          "title": "너에게 닿기를",
+          "artist": "10CM",
+          "before": 52,
+          "after": 78,
+          "delta": -26,
+          "state": "down"
+        },
+        {
+          "title": "Magnetic",
+          "artist": "아일릿(ILLIT)",
+          "before": 84,
+          "after": 79,
+          "delta": 5,
+          "state": "up"
+        },
+        {
+          "title": "한 페이지가 될 수 있게",
+          "artist": "DAY6 (데이식스)",
+          "before": 57,
+          "after": 80,
+          "delta": -23,
+          "state": "down"
+        },
+        {
+          "title": "Less than a Lover",
+          "artist": "제니 (JENNIE)",
+          "before": 95,
+          "after": 81,
+          "delta": 14,
+          "state": "up"
+        },
+        {
+          "title": "Golden",
+          "artist": "HUNTR/X, EJAE, AUDREY NUNA, REI AMI, KPop Demon Hunters Cast",
+          "before": 61,
+          "after": 82,
+          "delta": -21,
+          "state": "down"
+        },
+        {
+          "title": "Skibidi",
+          "artist": "소녀시대-효리수 (Girls' Generation-HRS)",
+          "before": 79,
+          "after": 83,
+          "delta": -4,
+          "state": "down"
+        },
+        {
+          "title": "Supernova",
+          "artist": "aespa",
+          "before": 93,
+          "after": 84,
+          "delta": 9,
+          "state": "up"
+        },
+        {
+          "title": "Angel Bite",
+          "artist": "투모로우바이투게더",
+          "before": 74,
+          "after": 85,
+          "delta": -11,
+          "state": "down"
+        },
+        {
+          "title": "BiiiG",
+          "artist": "BIGBANG (빅뱅)",
+          "before": 96,
+          "after": 86,
+          "delta": 10,
+          "state": "up"
+        },
+        {
+          "title": "BANG BANG",
+          "artist": "IVE (아이브)",
+          "before": 91,
+          "after": 87,
+          "delta": 4,
+          "state": "up"
+        },
+        {
+          "title": "Pop Off Pop Off",
+          "artist": "KiiiKiii (키키)",
+          "before": 75,
+          "after": 88,
+          "delta": -13,
+          "state": "down"
+        },
+        {
+          "title": "청춘만화",
+          "artist": "이무진",
+          "before": 76,
+          "after": 89,
+          "delta": -13,
+          "state": "down"
+        },
+        {
+          "title": "REBEL HEART",
+          "artist": "IVE (아이브)",
+          "before": 70,
+          "after": 90,
+          "delta": -20,
+          "state": "down"
+        },
+        {
+          "title": "널",
+          "artist": "이소라",
+          "before": 98,
+          "after": 91,
+          "delta": 7,
+          "state": "up"
+        },
+        {
+          "title": "Runaway",
+          "artist": "RESCENE (리센느)",
+          "before": 80,
+          "after": 92,
+          "delta": -12,
+          "state": "down"
+        },
+        {
+          "title": "XOXO (feat. Tabber, Rad Museum)",
+          "artist": "DEAN(딘)",
+          "before": 92,
+          "after": 93,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "Lemon Tang",
+          "artist": "Hearts2Hearts (하츠투하츠)",
+          "before": 90,
+          "after": 94,
+          "delta": -4,
+          "state": "down"
+        },
+        {
+          "title": "NOT CUTE ANYMORE",
+          "artist": "아일릿(ILLIT)",
+          "before": 83,
+          "after": 95,
+          "delta": -12,
+          "state": "down"
+        },
+        {
+          "title": "APT.",
+          "artist": "로제(ROSÉ), Bruno Mars(브루노 마스)",
+          "before": 99,
+          "after": 96,
+          "delta": 3,
+          "state": "up"
+        },
+        {
+          "title": "Die With A Smile",
+          "artist": "Lady Gaga(레이디 가가), Bruno Mars(브루노 마스)",
+          "before": null,
+          "after": 97,
+          "delta": null,
+          "state": "new"
+        },
+        {
+          "title": "고민중독",
+          "artist": "QWER",
+          "before": 97,
+          "after": 98,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "사랑인가 봐",
+          "artist": "멜로망스(MeloMance)",
+          "before": 87,
+          "after": 99,
+          "delta": -12,
+          "state": "down"
+        },
+        {
+          "title": "Welcome to the Show",
+          "artist": "DAY6 (데이식스)",
+          "before": 85,
+          "after": 100,
+          "delta": -15,
+          "state": "down"
+        },
+        {
+          "title": "당신이 좋아",
+          "artist": "찐이",
+          "before": 100,
+          "after": null,
+          "delta": null,
+          "state": "out"
+        }
+      ],
+      "source": "https://m.bugs.co.kr/chart/track/realtime/total",
+      "capture_chain": "①移动渲染页"
+    },
+    "flo": {
+      "count": 100,
+      "counts": {
+        "up": 41,
+        "down": 41,
+        "new": 0,
+        "out": 0,
+        "same": 18
+      },
+      "moves": [
+        {
+          "title": "Star Trace",
+          "artist": "PLAVE",
+          "before": 6,
+          "after": 4,
+          "delta": 2,
+          "state": "up"
+        },
+        {
+          "title": "NEON",
+          "artist": "A2O LITE",
+          "before": 4,
+          "after": 5,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "체포하겠어",
+          "artist": "아일릿(ILLIT)",
+          "before": 5,
+          "after": 6,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "The Answer Is Yes",
+          "artist": "PLAVE",
+          "before": 9,
+          "after": 8,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "Lowkey",
+          "artist": "PLAVE",
+          "before": 8,
+          "after": 9,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "꾼",
+          "artist": "PLAVE",
+          "before": 12,
+          "after": 11,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "Star Trace (Future House Remix by jeonghyeon)",
+          "artist": "PLAVE",
+          "before": 15,
+          "after": 12,
+          "delta": 3,
+          "state": "up"
+        },
+        {
+          "title": "Star Trace (Afro Remix by IMLAY)",
+          "artist": "PLAVE",
+          "before": 17,
+          "after": 13,
+          "delta": 4,
+          "state": "up"
+        },
+        {
+          "title": "With",
+          "artist": "RESCENE (리센느)",
+          "before": 11,
+          "after": 14,
+          "delta": -3,
+          "state": "down"
+        },
+        {
+          "title": "LOVE ATTACK",
+          "artist": "RESCENE (리센느)",
+          "before": 13,
+          "after": 15,
+          "delta": -2,
+          "state": "down"
+        },
+        {
+          "title": "사랑은 늘 도망가",
+          "artist": "임영웅",
+          "before": 21,
+          "after": 16,
+          "delta": 5,
+          "state": "up"
+        },
+        {
+          "title": "생각을 멈추다 보면",
+          "artist": "최유리",
+          "before": 14,
+          "after": 17,
+          "delta": -3,
+          "state": "down"
+        },
+        {
+          "title": "퇴사할게여 (Narr. 기안84)",
+          "artist": "소연 (SOYEON)",
+          "before": 16,
+          "after": 18,
+          "delta": -2,
+          "state": "down"
+        },
+        {
+          "title": "BAD",
+          "artist": "ATEEZ(에이티즈)",
+          "before": 18,
+          "after": 19,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "우리들의 블루스",
+          "artist": "임영웅",
+          "before": 23,
+          "after": 20,
+          "delta": 3,
+          "state": "up"
+        },
+        {
+          "title": "REDRED",
+          "artist": "CORTIS (코르티스)",
+          "before": 19,
+          "after": 21,
+          "delta": -2,
+          "state": "down"
+        },
+        {
+          "title": "갑자기",
+          "artist": "아이오아이 (I.O.I)",
+          "before": 20,
+          "after": 22,
+          "delta": -2,
+          "state": "down"
+        },
+        {
+          "title": "또또",
+          "artist": "임영웅",
+          "before": 29,
+          "after": 23,
+          "delta": 6,
+          "state": "up"
+        },
+        {
+          "title": "순간을 영원처럼",
+          "artist": "임영웅",
+          "before": 31,
+          "after": 24,
+          "delta": 7,
+          "state": "up"
+        },
+        {
+          "title": "외사랑 (feat. 최유리)",
+          "artist": "진영",
+          "before": 22,
+          "after": 25,
+          "delta": -3,
+          "state": "down"
+        },
+        {
+          "title": "부디 행복해질 것",
+          "artist": "임영웅",
+          "before": 34,
+          "after": 26,
+          "delta": 8,
+          "state": "up"
+        },
+        {
+          "title": "Baila",
+          "artist": "임영웅",
+          "before": 35,
+          "after": 27,
+          "delta": 8,
+          "state": "up"
+        },
+        {
+          "title": "모래 알갱이 RE",
+          "artist": "임영웅",
+          "before": 38,
+          "after": 28,
+          "delta": 10,
+          "state": "up"
+        },
+        {
+          "title": "그댈 위한 멜로디",
+          "artist": "임영웅",
+          "before": 37,
+          "after": 29,
+          "delta": 8,
+          "state": "up"
+        },
+        {
+          "title": "모이세",
+          "artist": "임영웅",
+          "before": 40,
+          "after": 30,
+          "delta": 10,
+          "state": "up"
+        },
+        {
+          "title": "살아온 우리에게",
+          "artist": "임영웅",
+          "before": 41,
+          "after": 31,
+          "delta": 10,
+          "state": "up"
+        },
+        {
+          "title": "A Bientot RE",
+          "artist": "임영웅",
+          "before": 43,
+          "after": 32,
+          "delta": 11,
+          "state": "up"
+        },
+        {
+          "title": "미워요 RE",
+          "artist": "임영웅",
+          "before": 44,
+          "after": 33,
+          "delta": 11,
+          "state": "up"
+        },
+        {
+          "title": "사랑은 늘 도망가 RE",
+          "artist": "임영웅",
+          "before": 42,
+          "after": 34,
+          "delta": 8,
+          "state": "up"
+        },
+        {
+          "title": "New York",
+          "artist": "임영웅",
+          "before": 45,
+          "after": 35,
+          "delta": 10,
+          "state": "up"
+        },
+        {
+          "title": "나는야 HERO",
+          "artist": "임영웅",
+          "before": 46,
+          "after": 36,
+          "delta": 10,
+          "state": "up"
+        },
+        {
+          "title": "Heavy Serenade",
+          "artist": "NMIXX",
+          "before": 24,
+          "after": 37,
+          "delta": -13,
+          "state": "down"
+        },
+        {
+          "title": "It′s Me",
+          "artist": "아일릿(ILLIT)",
+          "before": 25,
+          "after": 38,
+          "delta": -13,
+          "state": "down"
+        },
+        {
+          "title": "Drowning",
+          "artist": "WOODZ",
+          "before": 27,
+          "after": 39,
+          "delta": -12,
+          "state": "down"
+        },
+        {
+          "title": "Looks Can Kill",
+          "artist": "IVE (아이브)",
+          "before": 26,
+          "after": 40,
+          "delta": -14,
+          "state": "down"
+        },
+        {
+          "title": "Love is Blind (Feat. Jung Kook of BTS)",
+          "artist": "코드 쿤스트 (CODE KUNST)",
+          "before": 28,
+          "after": 41,
+          "delta": -13,
+          "state": "down"
+        },
+        {
+          "title": "만찬가",
+          "artist": "태연 (TAEYEON)",
+          "before": 30,
+          "after": 42,
+          "delta": -12,
+          "state": "down"
+        },
+        {
+          "title": "Good Goodbye",
+          "artist": "화사 (HWASA)",
+          "before": 32,
+          "after": 43,
+          "delta": -11,
+          "state": "down"
+        },
+        {
+          "title": "내게 사랑이 뭐냐고 물어본다면",
+          "artist": "로이킴",
+          "before": 33,
+          "after": 44,
+          "delta": -11,
+          "state": "down"
+        },
+        {
+          "title": "백화요란 (Inside Out)",
+          "artist": "RESCENE (리센느)",
+          "before": 36,
+          "after": 45,
+          "delta": -9,
+          "state": "down"
+        },
+        {
+          "title": "Deja Vu",
+          "artist": "RESCENE (리센느)",
+          "before": 39,
+          "after": 46,
+          "delta": -7,
+          "state": "down"
+        },
+        {
+          "title": "빛이 나는 사람",
+          "artist": "김호중",
+          "before": 56,
+          "after": 47,
+          "delta": 9,
+          "state": "up"
+        },
+        {
+          "title": "함께 가 줄래",
+          "artist": "김호중",
+          "before": 57,
+          "after": 48,
+          "delta": 9,
+          "state": "up"
+        },
+        {
+          "title": "그대... 떠나도",
+          "artist": "김호중",
+          "before": 59,
+          "after": 49,
+          "delta": 10,
+          "state": "up"
+        },
+        {
+          "title": "쏜살",
+          "artist": "김호중",
+          "before": 58,
+          "after": 50,
+          "delta": 8,
+          "state": "up"
+        },
+        {
+          "title": "봄날에",
+          "artist": "김호중",
+          "before": 60,
+          "after": 51,
+          "delta": 9,
+          "state": "up"
+        },
+        {
+          "title": "바람이 부는 날엔",
+          "artist": "김호중",
+          "before": 61,
+          "after": 52,
+          "delta": 9,
+          "state": "up"
+        },
+        {
+          "title": "별 헤는 밤",
+          "artist": "김호중",
+          "before": 63,
+          "after": 53,
+          "delta": 10,
+          "state": "up"
+        },
+        {
+          "title": "Popcorn",
+          "artist": "도경수(D.O.)",
+          "before": 47,
+          "after": 54,
+          "delta": -7,
+          "state": "down"
+        },
+        {
+          "title": "봄 내음보다 너를",
+          "artist": "김나영",
+          "before": 49,
+          "after": 55,
+          "delta": -6,
+          "state": "down"
+        },
+        {
+          "title": "Santa Tell Me",
+          "artist": "Ariana Grande",
+          "before": 48,
+          "after": 56,
+          "delta": -8,
+          "state": "down"
+        },
+        {
+          "title": "Pretty Girl",
+          "artist": "RESCENE (리센느)",
+          "before": 50,
+          "after": 57,
+          "delta": -7,
+          "state": "down"
+        },
+        {
+          "title": "기쁨, 슬픔, 아름다운 마음",
+          "artist": "AKMU (악뮤)",
+          "before": 51,
+          "after": 58,
+          "delta": -7,
+          "state": "down"
+        },
+        {
+          "title": "사랑하게 될 거야",
+          "artist": "한로로",
+          "before": 53,
+          "after": 59,
+          "delta": -6,
+          "state": "down"
+        },
+        {
+          "title": "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지",
+          "artist": "AKMU (악뮤)",
+          "before": 54,
+          "after": 60,
+          "delta": -6,
+          "state": "down"
+        },
+        {
+          "title": "All I Want for Christmas Is You",
+          "artist": "Mariah Carey",
+          "before": 52,
+          "after": 61,
+          "delta": -9,
+          "state": "down"
+        },
+        {
+          "title": "그대만 있다면 (여름날 우리 X 너드커넥션 (Nerd Connection))",
+          "artist": "너드커넥션 (Nerd Connection)",
+          "before": 55,
+          "after": 62,
+          "delta": -7,
+          "state": "down"
+        },
+        {
+          "title": "타임캡슐",
+          "artist": "다비치",
+          "before": 62,
+          "after": 63,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "RUDE!",
+          "artist": "Hearts2Hearts (하츠투하츠)",
+          "before": 68,
+          "after": 67,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "삐그덕 (Feat. 아이유)",
+          "artist": "Crush",
+          "before": 69,
+          "after": 68,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "Flower",
+          "artist": "오반(OVAN)",
+          "before": 70,
+          "after": 69,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "소나기",
+          "artist": "이클립스 (ECLIPSE)",
+          "before": 72,
+          "after": 70,
+          "delta": 2,
+          "state": "up"
+        },
+        {
+          "title": "기립 (GiiiRIP)",
+          "artist": "BIGBANG (빅뱅)",
+          "before": 67,
+          "after": 71,
+          "delta": -4,
+          "state": "down"
+        },
+        {
+          "title": "첫 눈",
+          "artist": "EXO",
+          "before": 75,
+          "after": 72,
+          "delta": 3,
+          "state": "up"
+        },
+        {
+          "title": "Blue Valentine",
+          "artist": "NMIXX",
+          "before": 74,
+          "after": 73,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "눈이 오잖아(Feat.헤이즈)",
+          "artist": "이무진",
+          "before": 76,
+          "after": 74,
+          "delta": 2,
+          "state": "up"
+        },
+        {
+          "title": "Make It To Christmas",
+          "artist": "Alessia Cara",
+          "before": 73,
+          "after": 75,
+          "delta": -2,
+          "state": "down"
+        },
+        {
+          "title": "마음의 숲",
+          "artist": "조선힙합",
+          "before": 71,
+          "after": 76,
+          "delta": -5,
+          "state": "down"
+        },
+        {
+          "title": "0+0",
+          "artist": "한로로",
+          "before": 81,
+          "after": 80,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "다정히 내 이름을 부르면",
+          "artist": "경서예지",
+          "before": 80,
+          "after": 81,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "BANG BANG",
+          "artist": "IVE (아이브)",
+          "before": 84,
+          "after": 83,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "404 (New Era)",
+          "artist": "KiiiKiii (키키)",
+          "before": 86,
+          "after": 84,
+          "delta": 2,
+          "state": "up"
+        },
+        {
+          "title": "멸종위기사랑",
+          "artist": "이찬혁",
+          "before": 83,
+          "after": 85,
+          "delta": -2,
+          "state": "down"
+        },
+        {
+          "title": "Snowman",
+          "artist": "Sia",
+          "before": 87,
+          "after": 86,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "소문의 낙원",
+          "artist": "AKMU (악뮤)",
+          "before": 85,
+          "after": 87,
+          "delta": -2,
+          "state": "down"
+        },
+        {
+          "title": "가까운 듯 먼 그대여",
+          "artist": "카더가든",
+          "before": 93,
+          "after": 89,
+          "delta": 4,
+          "state": "up"
+        },
+        {
+          "title": "떠나가요, 떠나지마요 : 시대를 초월한 마음",
+          "artist": "순순희(기태)",
+          "before": 92,
+          "after": 90,
+          "delta": 2,
+          "state": "up"
+        },
+        {
+          "title": "Whiplash",
+          "artist": "aespa",
+          "before": 89,
+          "after": 91,
+          "delta": -2,
+          "state": "down"
+        },
+        {
+          "title": "사쿠란보",
+          "artist": "YENA (최예나)",
+          "before": 91,
+          "after": 92,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "CRASH",
+          "artist": "ALLDAY PROJECT",
+          "before": 90,
+          "after": 93,
+          "delta": -3,
+          "state": "down"
+        },
+        {
+          "title": "toxic till the end",
+          "artist": "로제 (ROSÉ)",
+          "before": 96,
+          "after": 95,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "like JENNIE",
+          "artist": "제니 (JENNIE)",
+          "before": 95,
+          "after": 96,
+          "delta": -1,
+          "state": "down"
+        }
+      ],
+      "source": "https://www.music-flo.com/api/display/v1/browser/chart/1/track/list?size=100",
+      "capture_chain": "①官方 API"
+    },
+    "apple_kr": {
+      "count": 100,
+      "counts": {
+        "up": 19,
+        "down": 21,
+        "new": 0,
+        "out": 0,
+        "same": 60
+      },
+      "moves": [
+        {
+          "title": "꿈꾸던 어른이 되었나요?",
+          "artist": "머무르",
+          "before": 8,
+          "after": 7,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "With",
+          "artist": "리센느",
+          "before": 7,
+          "after": 8,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "Ling Ling",
+          "artist": "검정치마",
+          "before": 17,
+          "after": 16,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "하지하지마",
+          "artist": "GOT7",
+          "before": 18,
+          "after": 17,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "It's Me",
+          "artist": "아일릿",
+          "before": 16,
+          "after": 18,
+          "delta": -2,
+          "state": "down"
+        },
+        {
+          "title": "사랑은 왜 해",
+          "artist": "최정철",
+          "before": 21,
+          "after": 20,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "OK OK OK (feat. ZICO)",
+          "artist": "식케이 & 릴 모쉬핏",
+          "before": 20,
+          "after": 21,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "BAD",
+          "artist": "에이티즈",
+          "before": 29,
+          "after": 27,
+          "delta": 2,
+          "state": "up"
+        },
+        {
+          "title": "생각을 멈추다 보면",
+          "artist": "최유리",
+          "before": 27,
+          "after": 29,
+          "delta": -2,
+          "state": "down"
+        },
+        {
+          "title": "한시 오분 (1:05)",
+          "artist": "검정치마",
+          "before": 32,
+          "after": 30,
+          "delta": 2,
+          "state": "up"
+        },
+        {
+          "title": "Magnetic",
+          "artist": "아일릿",
+          "before": 30,
+          "after": 31,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "Rose (feat. Skinny Brown & Homeboy)",
+          "artist": "양홍원",
+          "before": 31,
+          "after": 32,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "거리에서 (feat. ASH ISLAND)",
+          "artist": "릴러말즈",
+          "before": 41,
+          "after": 39,
+          "delta": 2,
+          "state": "up"
+        },
+        {
+          "title": "사랑하게 될 거야",
+          "artist": "한로로",
+          "before": 39,
+          "after": 40,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "0+0",
+          "artist": "한로로",
+          "before": 40,
+          "after": 41,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "Antifreeze",
+          "artist": "검정치마",
+          "before": 44,
+          "after": 42,
+          "delta": 2,
+          "state": "up"
+        },
+        {
+          "title": "Deja Vu",
+          "artist": "리센느",
+          "before": 42,
+          "after": 44,
+          "delta": -2,
+          "state": "down"
+        },
+        {
+          "title": "눈이 오잖아(feat. 헤이즈)",
+          "artist": "이무진",
+          "before": 49,
+          "after": 48,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "Kaylee",
+          "artist": "코드 쿤스트 & DIMO REX",
+          "before": 48,
+          "after": 49,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "빌려온 고양이 (Do the Dance)",
+          "artist": "아일릿",
+          "before": 59,
+          "after": 57,
+          "delta": 2,
+          "state": "up"
+        },
+        {
+          "title": "toxic till the end",
+          "artist": "로제",
+          "before": 57,
+          "after": 58,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "Heroine",
+          "artist": "백 넘버",
+          "before": 60,
+          "after": 59,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "Underneath the Tree",
+          "artist": "Kelly Clarkson",
+          "before": 58,
+          "after": 60,
+          "delta": -2,
+          "state": "down"
+        },
+        {
+          "title": "사계",
+          "artist": "양홍원",
+          "before": 69,
+          "after": 67,
+          "delta": 2,
+          "state": "up"
+        },
+        {
+          "title": "Nicole Kidman",
+          "artist": "ADÉLA",
+          "before": 67,
+          "after": 68,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "Eyes",
+          "artist": "코드 쿤스트 & Crush",
+          "before": 68,
+          "after": 69,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "It's You (feat. NO:EL)",
+          "artist": "한요한",
+          "before": 72,
+          "after": 71,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "KISS KISS KISS (Prod. by Hukky Shibaseki) [feat. SUNWOO]",
+          "artist": "나우아임영 & Royal 44",
+          "before": 74,
+          "after": 72,
+          "delta": 2,
+          "state": "up"
+        },
+        {
+          "title": "The Chase",
+          "artist": "Hearts2Hearts",
+          "before": 71,
+          "after": 73,
+          "delta": -2,
+          "state": "down"
+        },
+        {
+          "title": "A",
+          "artist": "GOT7",
+          "before": 76,
+          "after": 74,
+          "delta": 2,
+          "state": "up"
+        },
+        {
+          "title": "It's Beginning To Look a Lot Like Christmas",
+          "artist": "Michael Bublé",
+          "before": 73,
+          "after": 75,
+          "delta": -2,
+          "state": "down"
+        },
+        {
+          "title": "눈사람",
+          "artist": "정승환",
+          "before": 75,
+          "after": 76,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "ICONIC HEART (Korean Version)",
+          "artist": "Hearts2Hearts",
+          "before": 79,
+          "after": 78,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "yours",
+          "artist": "데이먼스 이어",
+          "before": 78,
+          "after": 79,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "그녀가 웃잖아",
+          "artist": "김형중",
+          "before": 81,
+          "after": 80,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "Trip (feat. Hannah)",
+          "artist": "릴러말즈",
+          "before": 80,
+          "after": 81,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "Sunflower (Spider-Man: Into the Spider-Verse)",
+          "artist": "Post Malone & Swae Lee",
+          "before": 91,
+          "after": 90,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "Jingle Bell Rock",
+          "artist": "Bobby Helms",
+          "before": 90,
+          "after": 91,
+          "delta": -1,
+          "state": "down"
+        },
+        {
+          "title": "좋은 밤 좋은 꿈",
+          "artist": "Nerd Connection",
+          "before": 98,
+          "after": 97,
+          "delta": 1,
+          "state": "up"
+        },
+        {
+          "title": "Pinball",
+          "artist": "리센느",
+          "before": 97,
+          "after": 98,
+          "delta": -1,
+          "state": "down"
+        }
+      ],
+      "source": "https://rss.applemarketingtools.com/api/v2/kr/music/most-played/100/songs.json",
+      "capture_chain": "①官方 RSS kr"
+    }
+  }
+}
