@@ -19,6 +19,11 @@
       "path": "social/data/entities/solo-01.json",
       "entity_type": "solo",
       "count": 10
+    },
+    {
+      "path": "social/data/entities/groups-03.json",
+      "entity_type": "group",
+      "count": 1
     }
   ],
   "platforms": {
