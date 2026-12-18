@@ -47,9 +47,9 @@
  const one=(q,v)=>{const e=document.querySelector(q);if(e&&v!=null)e.textContent=v;};
  const list=(q,a)=>document.querySelectorAll(q).forEach((e,i)=>{if(a[i]!=null)e.textContent=a[i];});
  const lead=(e,v)=>{if(!e)return;const t=[...e.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(t)t.textContent=' '+v+' ';};
- function set(lang){
+ function set(lang,persist=false){
   if(!Object.hasOwn(B,lang))return;locale=lang;
-  try{localStorage.setItem(key,lang);}catch(_){}
+  if(persist)try{localStorage.setItem(key,lang);}catch(_){}
   document.documentElement.lang=lang;
   const d=B[lang], hub=document.documentElement.dataset.kpPage==='archive';
   one('#daily-language-label',d.lang);
@@ -77,7 +77,7 @@
   document.dispatchEvent(new CustomEvent('kp-language-change'));
  }
  window.KPDailyLocale=Object.freeze({get lang(){return locale;},get strings(){return B[locale];},set});
- const init=()=>{document.getElementById('daily-language')?.addEventListener('change',e=>set(e.currentTarget.value));set(locale);};
+ const init=()=>{document.getElementById('daily-language')?.addEventListener('change',e=>set(e.currentTarget.value,true));set(locale);};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
  window.addEventListener('storage',e=>{if(!document.documentElement.dataset.kpLocale&&e.key===key&&Object.hasOwn(B,e.newValue)&&locale!==e.newValue)set(e.newValue);});
 })();

@@ -25,7 +25,16 @@
     return s.replace(/\s+,/g,',').trim();};
 const S = window.KPReport.S;
 window.S=S;
-const KPI = [{"chart": "Melon", "sub": "TOP100 日榜", "title": "꿈꾸던 어른이 되었나요?", "artist": "머무르", "color": "#00cd3c"}, {"chart": "Genie", "sub": "实时榜", "title": "꿈꾸던 어른이 되었나요?", "artist": "머무르", "color": "#2d6cff"}, {"chart": "Bugs", "sub": "实时榜", "title": "꿈꾸던 어른이 되었나요?", "artist": "머무르", "color": "#ff5a1f"}, {"chart": "FLO", "sub": "实时榜", "title": "꿈꾸던 어른이 되었나요?", "artist": "머무르", "color": "#5b3fd6"}, {"chart": "VIBE", "sub": "实时榜", "title": "꿈꾸던 어른이 되었나요?", "artist": "머무르", "color": "#ff2d55"}, {"chart": "Spotify KR", "sub": "每日榜", "title": "Love Options", "artist": "BESTie", "color": "#1db954"}, {"chart": "Apple Music KR", "sub": "Top100", "title": "Love Options", "artist": "베스티", "color": "#fa2d48"}, {"chart": "Circle", "sub": "第 49 周 数字榜", "title": "꿈꾸던 어른이 되었나요?", "artist": "머무르", "color": "#00e0b8"}];
+// Derive leader cards from this edition, never from a previous rendered page.
+const leader=(chart,sub,color,rows)=>{
+  const row=rows?.find(x=>Number(x.rank)===1);
+  return {chart,sub,color,title:row?.title??null,artist:row?.artist??null};
+};
+const KPI = S.tabs.map(t=>leader(t.name,t.sub,t.color,t.rows));
+const firstCircle=S.status?.find(x=>x.k==='circle_chart'||x.key==='circle_chart'||x.id==='circle_chart');
+const currentPeriod=document.querySelector("#circle[data-chart-period]")?.dataset.chartPeriod||firstCircle?.period||firstCircle?.chain||"";
+if(S.circle?.length)KPI.push(leader("Circle Digital",currentPeriod,"#6f78ff",S.circle));
+if(S.circleGl?.length)KPI.push(leader("Circle Global K-pop",currentPeriod,"#875bfe",S.circleGl));
 const CIRC_MAX = 0;
 const CH = S.tabs.map(t=>({id:t.id,name:t.name,color:t.color}));
 /* Preserve the source's credited artists. The official NEON video has its
@@ -189,9 +198,9 @@ function sgLink(label,title,artist,cls){
 document.getElementById('kpiGrid').innerHTML = KPI.map(k=>`
   <div class="kpi glass iter klink" style="--c:${k.color}" data-kb="${esc(k.chart)}" data-sub="${esc(k.sub)}" role="button" tabindex="0" aria-label="查看 ${esc(k.chart)} 榜单">
     <div class="ch"><b>${k.chart}</b><span>${k.sub}</span></div>
-    <div class="tt">${sgLink(k.title,k.title,k.artist)}</div>
-    <div class="ar">${arLink(k.artist)}</div>
-    <div class="big">1</div>
+    <div class="tt">${k.title?sgLink(k.title,k.title,k.artist):"—"}</div>
+    <div class="ar">${k.artist?arLink(k.artist):"本期未核实"}</div>
+    <div class="big">${k.title?1:"—"}</div>
     <div class="kgo">查看榜单 →</div>
   </div>`).join('');
 

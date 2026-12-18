@@ -1,13 +1,43 @@
 {
-  "title": "簡體中文預設，語言設定同步到日刊和新視窗",
+  "title": "18 日榜首、新闻入口与四语文案修复",
   "published_scope": "formal-pages",
   "daily_snapshot": {
     "date": "2026-12-18",
     "version": "26.12.18(1)"
   },
   "notes": [
-    "新使用者預設簡體中文。日期目錄、日刊與各視窗共用已選的介面語言；點另開視窗會連同語言一併帶過去。",
-    "保留原版日刊欄目和 18 日資料。簡繁男團／女團共用分類，代際讀取共享資料庫；藝名、作品和榜單署名原樣保留。",
-    "跨語搜尋不切換目前的介面語言。"
-  ]
+    "一位速览改用当前期真实榜位，Spotify 未核实不再显示旧榜首；将 450 条档案位置和 500 条其他榜期位置分开标注，首页可直达 18 日的三条发行与动态。",
+    "榜单说明和读数、新闻摘要、统计面板与常用操作加入整句翻译，不再只替换零散字词。",
+    "日期目录另开日刊时保留日期和所选语言；嵌入预览不再覆盖语言偏好。",
+    "简体中文仍是默认，原版布局、歌名、艺人及榜单原始署名不变。"
+  ],
+  "localized_notes": {
+    "zh-TW": {
+      "title": "日刊四語文案補齊",
+      "items": [
+        "榜首依本期榜位顯示；未核實的 Spotify 不沿用舊榜首，並將 450 筆 18 日存檔與其他榜期的 500 筆分開標示。",
+        "補齊榜單說明與讀數、新聞摘要、統計面板與常用操作的完整翻譯。",
+        "日期目錄另開日刊時保留日期與所選語言；嵌入預覽不再覆寫語言偏好。",
+        "預設仍是簡體中文，原版版面、曲名、藝人及榜單原始署名維持不變。"
+      ]
+    },
+    "en": {
+      "title": "More complete daily report translations",
+      "items": [
+        "Leader cards now use this edition’s data. Spotify has no verified leader. The 450 archived ranks and the 500 ranks from other chart periods are labeled separately.",
+        "Added full translations for chart notes and figures, news summaries, statistics, and common controls.",
+        "Opening a report from the archive preserves its date and language. The embedded preview no longer resets language preferences.",
+        "Simplified Chinese remains the default. The original layout, track titles, artist names, and chart credits are unchanged."
+      ]
+    },
+    "ko": {
+      "title": "일보 4개 언어 번역 보완",
+      "items": [
+        "차트 1위 카드는 이번 일보의 자료만 사용합니다. Spotify 1위는 미확인입니다. 18일 보관 순위 450건과 다른 집계 기간의 순위 500건은 구분했습니다.",
+        "차트 설명과 수치, 뉴스 요약, 통계, 자주 쓰는 조작 문구를 문장 단위로 번역했습니다.",
+        "보관함에서 새 탭을 열어도 날짜와 선택한 언어가 유지됩니다. 미리보기는 언어 설정을 바꾸지 않습니다.",
+        "기본 언어는 중국어 간체입니다. 레이아웃·곡명·아티스트명·원본 차트 크레딧은 유지했습니다."
+      ]
+    }
+  }
 }

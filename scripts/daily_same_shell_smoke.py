@@ -16,7 +16,8 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=ROOT)) as serve
  base=f"http://127.0.0.1:{server.server_port}/"
  browser=pw.chromium.launch(executable_path=a.chromium)
  for width in (320,1280):
-  page=browser.new_page(viewport={"width":width,"height":860})
+  context=browser.new_context(viewport={"width":width,"height":860})
+  page=context.new_page()
   page.route("**/*",lambda r:r.continue_() if urlparse(r.request.url).netloc==urlparse(base).netloc else r.abort())
   errors=[]
   page.on("pageerror",lambda e:errors.append(e.stack))
@@ -26,6 +27,10 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=ROOT)) as serve
   expect(page.locator(".kp-version-strip").first).to_contain_text("2026-12-18")
   expect(page.locator("#tabbar button")).to_have_count(7)
   expect(page.locator("#news article.news")).to_have_count(3)
+  expect(page.locator('#kpiGrid [data-kb="Spotify KR"] .big')).to_have_text("—")
+  expect(page.locator('#kpiGrid [data-kb="Apple Music KR"] .tt')).to_have_text("Love Options")
+  expect(page.locator("#circle .src").first).to_contain_text("12/06–12/12")
+  expect(page.locator('#official-evidence a[href="#news"]')).to_have_count(1)
   assert page.evaluate("""() => {
     const b=S.tabs.find(x=>x.id==='melon');return S.date==='2026-12-18'&&b.rows.length===100&&b.rows[0].artist==='머무르'&&b.rows[0].rank===1&&
       S.tabs.find(x=>x.id==='spotify_kr').rows.length===0&&S.yt.length===0&&
@@ -50,22 +55,43 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=ROOT)) as serve
   expect(page.locator("html")).to_have_attribute("data-report-date","2026-12-18")
   expect(page.locator("#tabbar button")).to_have_count(7)
   expect(page.locator("#news article.news")).to_have_count(3)
+  expect(page.locator('#kpiGrid [data-kb="Spotify KR"] .big')).to_have_text("—")
+  expect(page.locator('#kpiGrid [data-kb="Apple Music KR"] .tt')).to_have_text("Love Options")
+  expect(page.locator("#circle .src").first).to_contain_text("12/06–12/12")
+  expect(page.locator('#official-evidence a[href="#news"]')).to_have_count(1)
   expect(page.locator("html")).to_have_attribute("lang","zh-TW")
   page.goto(base+"hub.html",wait_until="domcontentloaded")
   page.locator("#daily-language").select_option("en")
   expect(page.locator("#open")).to_have_attribute("href","daily/2026-12-18.html?lang=en")
+  # A different URL's explicitly selected display language must not overwrite saved settings.
+  foreign=page.context.new_page()
+  foreign.goto(base+"daily/2026-12-17.html?lang=ko",wait_until="domcontentloaded")
+  expect(foreign.locator("html")).to_have_attribute("lang","ko")
+  assert foreign.evaluate("localStorage.getItem('kpulse.ui-language.v1')")=="en"
+  expect(page.locator("#open")).to_have_attribute("href","daily/2026-12-18.html?lang=en")
+  foreign.close()
   with page.expect_popup() as popup:
    page.locator("#open").click()
   new=popup.value
   new.wait_for_load_state("domcontentloaded")
   expect(new.locator("html")).to_have_attribute("lang","en")
   expect(new.locator("#boards .head h2")).to_contain_text("Complete Chart Rankings")
+  expect(new.locator("#official-evidence h2")).to_have_text("Verified chart evidence")
+  expect(new.locator("#news article p").first).to_contain_text("holiday version")
+  expect(new.locator("#quality")).to_contain_text("Genre")
+  expect(new.locator("#focus th").first).to_have_text("Platform")
   expect(new.locator("html")).to_have_attribute("data-report-date","2026-12-18")
   new.locator("#kp-edition-language").evaluate("(e)=>{e.value='ko';e.dispatchEvent(new Event('change',{bubbles:true}));}")
   expect(new.locator("#boards .head h2")).to_contain_text("차트별 전체 순위")
   expect(new.locator("html")).to_have_attribute("lang","ko")
+  expect(new.locator("#official-evidence h2")).to_have_text("공식 차트 검증")
+  expect(new.locator("#news article p").first).to_contain_text("발매 시각")
+  expect(new.locator("#quality")).to_contain_text("장르")
+  expect(new.locator("#focus th").first).to_have_text("플랫폼")
+  new.reload(wait_until="domcontentloaded")
+  expect(new.locator("html")).to_have_attribute("lang","ko")
   assert new.evaluate("S.tabs[0].rows[0].artist")=='머무르'
   new.close()
   print("PASS",width,"original layout, same date in a new window, and language carried through")
-  page.close()
+  context.close()
  browser.close()
