@@ -5,6 +5,8 @@ on:
     paths:
       - "index.html"
       - "styles.css"
+      - "siteassets/kp/kpulse-ia.css"
+      - "siteassets/kp/kpulse-ia.js"
       - "scripts/responsive_audit.py"
       - ".github/workflows/responsive-quality.yml"
   push:
