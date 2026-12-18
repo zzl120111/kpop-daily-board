@@ -1,0 +1,651 @@
+{
+  "schema": "kpulse-sourced-member-identities.v1",
+  "checked_at": "2026-12-19",
+  "sources": {
+    "ive": {
+      "publisher": "Starship Entertainment",
+      "url": "https://www.starship-ent.com/board/newrelease/466"
+    },
+    "izone": {
+      "publisher": "COLOR*IZ · Melon",
+      "url": "https://www.melon.com/album/detail.htm?albumId=10217163"
+    },
+    "and": {
+      "publisher": "AND2BLE Official",
+      "url": "https://and2ble-official.jp/s/n219o/page/profile"
+    },
+    "zb1-roster": {
+      "publisher": "KBS World",
+      "url": "https://world.kbs.co.kr/service/contents_view.htm?board_seq=441490&lang=e"
+    },
+    "zb1-transition": {
+      "publisher": "ASCEND · Apple Music",
+      "url": "https://music.apple.com/us/album/ascend/1895352038"
+    },
+    "itzy": {
+      "publisher": "JYP Publishing",
+      "url": "https://www.jyppub.com/ko/artists/88"
+    },
+    "aoa": {
+      "publisher": "Universal Music Japan · AOA",
+      "url": "https://www.universal-music.co.jp/aoa/biography/"
+    },
+    "aoa-agency": {
+      "publisher": "FNC Entertainment",
+      "url": "https://lulb.fncent.com/?bid=notice&cat=&m=bbs&uid=46914"
+    },
+    "malaysia-yuna": {
+      "publisher": "Universal Music Japan · Yuna",
+      "url": "https://www.universal-music.co.jp/yuna/biography/"
+    },
+    "b1a4": {
+      "publisher": "Universal Music Japan · B1A4",
+      "url": "https://www.universal-music.co.jp/b1a4/biography/"
+    },
+    "got7": {
+      "publisher": "Sony Music Japan · GOT7",
+      "url": "https://www.sonymusic.co.jp/artist/got7/profile/"
+    },
+    "got7-melon": {
+      "publisher": "Melon · Jinyoung",
+      "url": "https://www.melon.com/artist/timeline.htm?artistId=640634"
+    },
+    "jyp": {
+      "publisher": "JYP Entertainment · J.Y. Park",
+      "url": "https://jyp.jype.com/profile"
+    },
+    "twice": {
+      "publisher": "JYP Entertainment · TWICE",
+      "url": "https://twice.jype.com/profile"
+    },
+    "twice-lil": {
+      "publisher": "JYP Publishing · LIL FANTASY vol.1",
+      "url": "https://www.jyppub.com/ko/songs/he1ay9r8/33"
+    },
+    "fromis9": {
+      "publisher": "fromis_9 Official",
+      "url": "https://www.fromis9.jp/profile"
+    },
+    "tws": {
+      "publisher": "PLEDIS Entertainment",
+      "url": "https://www.pledis.co.kr/artist/detail/TWS/profile/"
+    },
+    "youngjae": {
+      "publisher": "COLORS from Ars · Apple Music",
+      "url": "https://music.apple.com/us/album/colors-from-ars/1588023162"
+    },
+    "nmixx": {
+      "publisher": "JYP Entertainment · NMIXX",
+      "url": "https://nmixx.jype.com/profile"
+    },
+    "h2h": {
+      "publisher": "SMTOWN GLOBAL · Hearts2Hearts",
+      "url": "https://global.shop.smtown.com/collections/hearts2hearts"
+    },
+    "bp": {
+      "publisher": "YG Entertainment · BLACKPINK",
+      "url": "https://ygfamily.com/ko/artists/blackpink/profile"
+    },
+    "rose-interview": {
+      "publisher": "Rolling Stone · BLACKPINK interview",
+      "url": "https://au.rollingstone.com/music/music-features/how-blackpink-went-from-strangers-to-sisters-to-pop-supernovas-40641/"
+    },
+    "said-done-apple": {
+      "publisher": "Said & Done · Apple Music",
+      "url": "https://music.apple.com/us/song/6766741789"
+    },
+    "said-done-bugs": {
+      "publisher": "Bugs! · Jinyoung (GOT7)",
+      "url": "https://music.bugs.co.kr/artist/80122040"
+    },
+    "zh-fan-example": {
+      "publisher": "中文 K-pop 粉丝用例 · Bilibili",
+      "url": "https://www.bilibili.com/video/BV1w84y1978F/"
+    },
+    "aespa-jp": {
+      "publisher": "aespa Official Japan",
+      "url": "https://aespa-official.jp/news/my-j/"
+    },
+    "ive-jp": {
+      "publisher": "IVE Japan Official",
+      "url": "https://ive-official.jp/mob/pageShw.php?aff=ROBO004&cd=profile&ima=0653&site=DIVE"
+    },
+    "idle-jp": {
+      "publisher": "i-dle Japan Official",
+      "url": "https://i-dle.cubeent.co.jp/profile/"
+    },
+    "idle-old": {
+      "publisher": "Cube Entertainment · Japanese release archive",
+      "url": "https://i-dle.cubeent.co.jp/news/1394/"
+    },
+    "kep1er": {
+      "publisher": "Kep1er Japan Official · YUJIN",
+      "url": "https://kep1er.jp/profile/yujin/"
+    },
+    "clc-interview": {
+      "publisher": "Teen Vogue · interview with Yujin",
+      "url": "https://www.teenvogue.com/story/kep1er-on-first-impact-girls-planet-999-whats-next-interview"
+    }
+  },
+  "people": [
+    {
+      "id": "ive-anyujin",
+      "stage": "ANYUJIN",
+      "native": "안유진",
+      "aliases": [
+        "An Yujin",
+        "Ahn Yujin",
+        "安俞真",
+        "Yujin",
+        "유진"
+      ],
+      "memberships": [
+        {
+          "group": "IVE",
+          "status": "listed",
+          "evidence": [
+            "ive"
+          ],
+          "evidence_date": "2021-12-01"
+        },
+        {
+          "group": "IZ*ONE",
+          "status": "former",
+          "evidence": [
+            "izone"
+          ],
+          "evidence_date": "2018-10-29"
+        }
+      ]
+    },
+    {
+      "id": "ive-jangwonyoung",
+      "stage": "JANGWONYOUNG",
+      "native": "장원영",
+      "aliases": [
+        "Jang Wonyoung",
+        "张员瑛",
+        "張員瑛"
+      ],
+      "memberships": [
+        {
+          "group": "IVE",
+          "status": "listed",
+          "evidence": [
+            "ive"
+          ],
+          "evidence_date": "2021-12-01"
+        },
+        {
+          "group": "IZ*ONE",
+          "status": "former",
+          "evidence": [
+            "izone"
+          ],
+          "evidence_date": "2018-10-29"
+        }
+      ]
+    },
+    {
+      "id": "and2ble-zhang-hao",
+      "stage": "ZHANG HAO",
+      "native": "장하오",
+      "aliases": [
+        "章昊"
+      ],
+      "memberships": [
+        {
+          "group": "AND2BLE",
+          "status": "listed",
+          "evidence": [
+            "and"
+          ]
+        },
+        {
+          "group": "ZEROBASEONE",
+          "status": "former",
+          "evidence": [
+            "zb1-roster",
+            "zb1-transition"
+          ],
+          "evidence_date": "2023-07-10"
+        }
+      ]
+    },
+    {
+      "id": "and2ble-ricky",
+      "stage": "RICKY",
+      "native": "리키",
+      "aliases": [],
+      "memberships": [
+        {
+          "group": "AND2BLE",
+          "status": "listed",
+          "evidence": [
+            "and"
+          ]
+        },
+        {
+          "group": "ZEROBASEONE",
+          "status": "former",
+          "evidence": [
+            "zb1-roster",
+            "zb1-transition"
+          ],
+          "evidence_date": "2023-07-10"
+        }
+      ]
+    },
+    {
+      "id": "and2ble-kim-gyuvin",
+      "stage": "KIM GYUVIN",
+      "native": "김규빈",
+      "aliases": [
+        "金奎彬"
+      ],
+      "memberships": [
+        {
+          "group": "AND2BLE",
+          "status": "listed",
+          "evidence": [
+            "and"
+          ]
+        },
+        {
+          "group": "ZEROBASEONE",
+          "status": "former",
+          "evidence": [
+            "zb1-roster",
+            "zb1-transition"
+          ],
+          "evidence_date": "2023-07-10"
+        }
+      ]
+    },
+    {
+      "id": "and2ble-han-yujin",
+      "stage": "HAN YUJIN",
+      "native": "한유진",
+      "aliases": [
+        "韩维辰",
+        "韓維辰",
+        "Yujin",
+        "유진"
+      ],
+      "memberships": [
+        {
+          "group": "AND2BLE",
+          "status": "listed",
+          "evidence": [
+            "and"
+          ]
+        },
+        {
+          "group": "ZEROBASEONE",
+          "status": "former",
+          "evidence": [
+            "zb1-roster",
+            "zb1-transition"
+          ],
+          "evidence_date": "2023-07-10"
+        }
+      ]
+    },
+    {
+      "id": "itzy-yuna",
+      "stage": "YUNA",
+      "native": "유나",
+      "aliases": [
+        "SHIN YUNA",
+        "신유나"
+      ],
+      "memberships": [
+        {
+          "group": "ITZY",
+          "status": "listed",
+          "evidence": [
+            "itzy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aoa-yuna",
+      "stage": "YUNA",
+      "native": "유나",
+      "aliases": [
+        "SEO YUNA",
+        "서유나"
+      ],
+      "memberships": [
+        {
+          "group": "AOA",
+          "status": "historical",
+          "evidence": [
+            "aoa",
+            "aoa-agency"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "malaysia-yuna",
+      "stage": "Yuna",
+      "native": "",
+      "aliases": [
+        "YUNA Malaysia"
+      ],
+      "memberships": [],
+      "solo_evidence": "malaysia-yuna"
+    },
+    {
+      "id": "got7-jinyoung",
+      "stage": "Jinyoung",
+      "native": "진영",
+      "aliases": [
+        "PARK JINYOUNG",
+        "박진영"
+      ],
+      "memberships": [
+        {
+          "group": "GOT7",
+          "status": "listed",
+          "evidence": [
+            "got7",
+            "got7-melon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1a4-jinyoung",
+      "stage": "Jinyoung",
+      "native": "진영",
+      "aliases": [],
+      "memberships": [
+        {
+          "group": "B1A4",
+          "status": "historical",
+          "evidence": [
+            "b1a4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jy-park",
+      "stage": "J.Y. Park",
+      "native": "박진영",
+      "aliases": [
+        "Jinyoung Park",
+        "Park Jinyoung",
+        "JY Park"
+      ],
+      "memberships": [],
+      "solo_evidence": "jyp"
+    },
+    {
+      "id": "twice-chaeyoung",
+      "stage": "CHAEYOUNG",
+      "native": "채영",
+      "aliases": [],
+      "memberships": [
+        {
+          "group": "TWICE",
+          "status": "listed",
+          "evidence": [
+            "twice",
+            "twice-lil"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fromis9-chaeyoung",
+      "stage": "LEE CHAE YOUNG",
+      "native": "이채영",
+      "aliases": [
+        "Chaeyoung",
+        "채영",
+        "Lee Chaeyoung"
+      ],
+      "memberships": [
+        {
+          "group": "fromis_9",
+          "status": "listed",
+          "evidence": [
+            "fromis9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tws-youngjae",
+      "stage": "YOUNGJAE",
+      "native": "영재",
+      "aliases": [],
+      "memberships": [
+        {
+          "group": "TWS",
+          "status": "listed",
+          "evidence": [
+            "tws"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "got7-youngjae",
+      "stage": "YOUNGJAE",
+      "native": "영재",
+      "aliases": [],
+      "memberships": [
+        {
+          "group": "GOT7",
+          "status": "listed",
+          "evidence": [
+            "got7",
+            "youngjae"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nmixx-jiwoo",
+      "stage": "JIWOO",
+      "native": "지우",
+      "aliases": [],
+      "memberships": [
+        {
+          "group": "NMIXX",
+          "status": "listed",
+          "evidence": [
+            "nmixx"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hearts2hearts-jiwoo",
+      "stage": "JIWOO",
+      "native": "지우",
+      "aliases": [],
+      "memberships": [
+        {
+          "group": "Hearts2Hearts",
+          "status": "listed",
+          "evidence": [
+            "h2h"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blackpink-rose",
+      "stage": "ROSÉ",
+      "native": "로제",
+      "aliases": [
+        "Roseanne Chaeyoung Park",
+        "Park Chaeyoung",
+        "박채영",
+        "Chaeyoung",
+        "채영"
+      ],
+      "memberships": [
+        {
+          "group": "BLACKPINK",
+          "status": "listed",
+          "evidence": [
+            "bp",
+            "rose-interview"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kep1er-choi-yujin",
+      "stage": "YUJIN",
+      "native": "최유진",
+      "aliases": [
+        "유진",
+        "CHOI YUJIN"
+      ],
+      "memberships": [
+        {
+          "group": "Kep1er",
+          "status": "listed",
+          "evidence": [
+            "kep1er"
+          ]
+        },
+        {
+          "group": "CLC",
+          "status": "historical",
+          "evidence": [
+            "clc-interview"
+          ]
+        }
+      ]
+    }
+  ],
+  "recordings": [
+    {
+      "person_id": "got7-jinyoung",
+      "album": "Said & Done",
+      "published": "2026-05-13",
+      "exact_titles": [
+        "One-sided love (feat. Choi Yu Ree)",
+        "One-sided love",
+        "외사랑 (feat. 최유리)",
+        "외사랑"
+      ],
+      "exact_credits": [
+        "Jinyoung",
+        "진영 (GOT7)",
+        "진영"
+      ],
+      "evidence": [
+        "said-done-apple",
+        "said-done-bugs"
+      ]
+    }
+  ],
+  "group_aliases": [
+    {
+      "name": "LE SSERAFIM",
+      "aliases": [
+        {
+          "name": "炽",
+          "kind": "fan",
+          "language": "zh",
+          "source": "zh-fan-example"
+        },
+        {
+          "name": "熾",
+          "kind": "fan",
+          "language": "zh",
+          "source": "zh-fan-example"
+        }
+      ]
+    },
+    {
+      "name": "aespa",
+      "aliases": [
+        {
+          "name": "吒",
+          "kind": "fan",
+          "language": "zh",
+          "source": "zh-fan-example"
+        },
+        {
+          "name": "エスパ",
+          "kind": "regional",
+          "region": "JP",
+          "source": "aespa-jp"
+        }
+      ]
+    },
+    {
+      "name": "IVE",
+      "aliases": [
+        {
+          "name": "芙",
+          "kind": "fan",
+          "language": "zh",
+          "source": "zh-fan-example"
+        },
+        {
+          "name": "アイヴ",
+          "kind": "regional",
+          "region": "JP",
+          "source": "ive-jp"
+        },
+        {
+          "name": "아이브",
+          "kind": "regional",
+          "region": "KR",
+          "source": "ive-jp"
+        }
+      ]
+    },
+    {
+      "name": "i-dle",
+      "aliases": [
+        {
+          "name": "娃",
+          "kind": "fan",
+          "language": "zh",
+          "source": "zh-fan-example"
+        },
+        {
+          "name": "アイドゥル",
+          "kind": "regional",
+          "region": "JP",
+          "source": "idle-jp"
+        },
+        {
+          "name": "(G)I-DLE",
+          "kind": "official",
+          "source": "idle-old"
+        }
+      ]
+    },
+    {
+      "name": "NewJeans",
+      "aliases": [
+        {
+          "name": "鲸",
+          "kind": "fan",
+          "language": "zh",
+          "source": "zh-fan-example"
+        },
+        {
+          "name": "鯨",
+          "kind": "fan",
+          "language": "zh",
+          "source": "zh-fan-example"
+        }
+      ]
+    }
+  ]
+}

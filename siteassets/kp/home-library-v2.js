@@ -122,7 +122,9 @@
   /* 统一模糊索引：所有搜索框共用，含简介、公司、成员、状态 */
   window.__dbFuzzy=(q,lim)=>{
     q=String(q||'').trim(); if(!q) return [];
-    const out=[], query=window.KPSearch.query(q), S=window.KPSearch.score;
+    const out=[], query=window.KPSearch.query(q), S=window.KPSearch.score,I=window.KPArtistIdentity;
+    const regional=I?.matchGroups(query)||[];
+    if(query.scope!=='member')for(const g of regional)out.push({name:g.name,key:artistKey(g.name),type:'团体',status:'',why:g.entry.kind==='fan'?'粉丝简称':'已核实别名',score:g.entry.kind==='fan'?88:100});
     if(query.scope!=='member')groups().forEach(g=>{
       const names=localNames(g);
       const info=[g.co,g.mem,g.type,g.status,g.style,g.sub];
@@ -130,25 +132,30 @@
       const sc=Math.max(S(query,names,info),fan?43:0);
       if(sc)out.push({name:g.name,key:g.key,type:window.KPArtistLabels.type(g.type),status:g.status||'',why:fan?'粉丝昵称':sc>=60?'名称':sc>=45?'资料':'近似名称',score:sc});
     });
-    const registered=query.scope==='artist'?[]:window.KPMemberFacts?.all?.()||[];
-    const hitByGroup=new Map();
+    const official=window.KPMemberFacts?.all?.()||[];
+    const extended=(I?.all()||[]).filter(p=>!window.KPMemberFacts?.get(p.id)).map(p=>({...p,group:p.memberships[0]?.group||'',choice:p}));
+    const registered=query.scope==='artist'?[]:[...official,...extended];
+    const hitByGroup=new Map(), exactReview=new Set(I?.choices(query.text).map(p=>p.id)||[]);
     const aliasIdentity=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
     for(const m of registered){
-      const aliases=window.KPSearch.memberAliases(m,window.KPDisplayNames?.aliases(m.id));
+      const reviewed=m.choice||I?.get(m.id);
+      const aliases=[...window.KPSearch.memberAliases(m,window.KPDisplayNames?.aliases(m.id)),...(reviewed?.aliases||[])];
       const exact=aliases.map(aliasIdentity);
       const family=artistKey(m.group), map=hitByGroup.get(family)||new Map();
       for(const k of exact){if(!k)continue;map.set(k,new Set([...(map.get(k)||[]),m.id]));}
       hitByGroup.set(family,map);
-      const sc=S(query,aliases,[m.group,...(window.KPHomeArtists?.aliases(m.group)||[])]);
+      const groups=[m.group,...(reviewed?.memberships.map(x=>x.group)||[])].filter(Boolean);
+      const sc=S(query,aliases,groups.flatMap(g=>[g,...(window.KPHomeArtists?.aliases(g)||[])]));
       if(sc)out.push({name:window.KPDisplayNames?.get(m.id,document.documentElement.lang)?.name||m.stage,key:family,mid:m.id,type:'成员',status:m.group,why:sc<45?'近似名称':'成员名',score:sc});
     }
     if(query.scope!=='artist')members().forEach(m=>{
       const aliases=localNames(m), group=artistKey(m.g||''), map=hitByGroup.get(group);
+      if(I?.byGroup(aliases,m.g||''))return;
       if(map){const ids=new Set(aliases.flatMap(a=>[...(map.get(aliasIdentity(a))||[])]));if(ids.size===1)return;}
       const sc=S(query,aliases,[m.g,...(window.KPHomeArtists?.aliases(m.g||'')||[])]);
       if(sc)out.push({name:m.name,key:group,mid:String(m.id),type:'成员',status:m.g||'',why:sc<45?'近似名称':sc<60?'所属团体':'成员名',score:sc});
     });
-    return out.sort((a,b)=>b.score-a.score).slice(0,lim||12);
+    return out.sort((a,b)=>b.score-a.score||Number(exactReview.has(b.mid))-Number(exactReview.has(a.mid))).slice(0,lim||12);
   };
 
   const memOfGroup=x=>{ const ks=new Set(gKeys(x)); return members().filter(m=>ks.has(artistKey(m.g))||[...ks].some(k=>String(m.id).endsWith('@'+k))); };
@@ -159,7 +166,8 @@
   const localNames=x=>[x.name,x.en,x.zh,x.cn,...(x.keys||[]),...(x.id?[]:(window.KPHomeArtists?.aliases(x.name)||[]))];
   const libraryScore=(x,kw)=>{
     const part=window.KPSearch.query(kw), fan=!x.id&&artistKey(x.name)===artistKey('ENHYPEN')&&/^(符|小符|符人)$/u.test(part.key);
-    return Math.max(window.KPSearch.score(part,localNames(x),[_nm(x)]),fan?43:0);
+    const sourced=(!x.id&&window.KPArtistIdentity?.matchGroups(part).find(g=>artistKey(g.name)===artistKey(x.name)));
+    return Math.max(window.KPSearch.score(part,localNames(x),[_nm(x)]),fan?43:0,sourced?(sourced.entry.kind==='fan'?88:100):0);
   };
   const _hit=(x,kw)=>!kw||libraryScore(x,kw)>0;
   const lib=document.getElementById('lib');

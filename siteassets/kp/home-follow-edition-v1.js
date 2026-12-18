@@ -194,8 +194,9 @@
     let art=[], song=[], news=[];
     const parsed=window.KPSearch.query(q), allow=type=>!parsed.scope||parsed.scope===type;
     scopedQuery=Boolean(q);
+    const ident=window.KPArtistIdentity;
     if(q){
-      if(allow('artist'))art=[...ARTS.values()].map(a=>({a,s:Math.max(window.KPSearch.score(parsed,artistAliases(a.name)),a.key===artistKey('ENHYPEN')&&/^(符|小符|符人)$/u.test(parsed.key)?43:0)})).filter(x=>x.s>0)
+      if(allow('artist'))art=[...ARTS.values()].filter(a=>(ident?.choices(a.name).length||0)<2).map(a=>({a,s:Math.max(window.KPSearch.score(parsed,artistAliases(a.name)),(ident?.matchGroups(parsed).find(g=>artistKey(g.name)===a.key)?.entry.kind==='fan'?88:(ident?.matchGroups(parsed).some(g=>artistKey(g.name)===a.key)?100:0)),a.key===artistKey('ENHYPEN')&&/^(符|小符|符人)$/u.test(parsed.key)?43:0)})).filter(x=>x.s>0)
         .sort((x,y)=>y.s-x.s||x.a.best-y.a.best).slice(0,6).map(x=>({...x.a,searchScore:x.s}));
       const seen=new Set();
       if(allow('song'))song=SONGS.map(x=>({x,s:rowScore({title:x.t,artist:x.a},parsed)})).filter(o=>o.s>0&&!seen.has(o.x.t+o.x.a)&&seen.add(o.x.t+o.x.a))
@@ -234,7 +235,7 @@
       const followed=readF().map(n=>artistKey(n));
       let h='';
       if(art.length){ h+='<div class="sgrp">艺人</div>'+art.map(a=>
-        `<div class="srow" data-score="${a.searchScore}" data-artist="${esc(a.route||a.name)}"><span class="si">A</span><span class="st"><b>${hl(a.name,parsed.text)}</b><i>${a.key===artistKey('ENHYPEN')&&/^(符|小符|符人)$/u.test(parsed.key)?'粉丝昵称 · ':a.searchScore<45?'近似名称 · ':''}${a.charts.size} 个榜单 · ${a.songs} 首在榜</i></span><span class="sr">#${a.best}</span><span class="star ${followed.includes(a.key)?'on':''}" data-star="${esc(a.name)}">★</span></div>`).join(''); }
+        `<div class="srow" data-score="${a.searchScore}" data-artist="${esc(a.route||a.name)}"><span class="si">A</span><span class="st"><b>${hl(a.name,parsed.text)}</b><i>${((a.key===artistKey('ENHYPEN')&&/^(符|小符|符人)$/u.test(parsed.key))||(ident?.matchGroups(parsed).find(g=>artistKey(g.name)===a.key)?.entry.kind==='fan'))?'粉丝简称 · ':a.searchScore<45?'近似名称 · ':''}${a.charts.size} 个榜单 · ${a.songs} 首在榜</i></span><span class="sr">#${a.best}</span><span class="star ${followed.includes(a.key)?'on':''}" data-star="${esc(a.name)}">★</span></div>`).join(''); }
       const dbArt=[], seenMembers=new Set(), seenArtists=new Set(art.map(a=>a.key));
       _dbAll.forEach(x=>{
         if(x.mid){
@@ -290,7 +291,7 @@
   function pick(r){
     if(!r) return;
     if(r.matches('a[href]')){location.assign(r.href);return;}
-    if(r.dataset.member){ hide(); if(window.KPMemberFacts?.get(r.dataset.member))window.__openMemberRoute?.(r.dataset.member);else window.__openMember?.(r.dataset.member);return; }
+    if(r.dataset.member){ hide(); if(window.KPMemberFacts?.get(r.dataset.member)||window.KPArtistIdentity?.get(r.dataset.member))window.__openMemberRoute?.(r.dataset.member);else window.__openMember?.(r.dataset.member);return; }
     if(r.dataset.artist){ hide(); window.__openHomeArtist?.(r.dataset.artist); return; }
     if(r.dataset.song2){ hide(); window.__openSong(r.dataset.song2, r.dataset.sa); return; }
     if(r.dataset.news){ const gi=Number(r.dataset.news);hide();
