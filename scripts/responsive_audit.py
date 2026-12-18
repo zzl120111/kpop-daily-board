@@ -97,6 +97,12 @@ def main() -> int:
         errors.append("missing horizontal overflow handling in stylesheet")
     if ":focus-visible" not in css:
         errors.append("missing visible keyboard focus styles")
+    if not re.search(r"@media\\s*\\(\\s*max-width\\s*:\\s*760px\\)[\\s\\S]{0,500}\\.cgrid,\\.metagrid\\{grid-template-columns:minmax\\(0,1fr\\)\\}", css):
+        errors.append("Circle and metadata grids need a narrow-screen single-column rule")
+    if not re.search(r"@media\\s*\\(\\s*prefers-reduced-motion\\s*:\\s*reduce\\s*\\)", css):
+        errors.append("missing reduced-motion accessibility handling")
+    if not re.search(r"@media\\s*\\(\\s*pointer\\s*:\\s*coarse\\s*\\)", css):
+        errors.append("missing coarse-pointer touch target adjustments")
 
     nowrap = len(re.findall(r"white-space\s*:\s*nowrap", css, re.I))
     fixed_min = len(re.findall(r"min-width\s*:\s*\d+(?:px|rem)", css, re.I))
