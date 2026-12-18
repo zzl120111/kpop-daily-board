@@ -59,9 +59,11 @@
 
     K.latestDay().then(function (date) {
       return K.loadDay(date).then(function (day) {
-        var rows = K.payloadRows(day, "melon") || [];
+        var available = K.dayPlatforms(day);
+        var platform = available.includes("melon") ? "melon" : available[0];
+        var rows = K.payloadRows(day, platform) || [];
         pulseBox.innerHTML =
-          title("portal.pulse") + " · " + date +
+          title("portal.pulse") + " · " + K.esc(date) + " · " + K.esc(K.PLATFORM_LABEL[platform] || platform) +
           '<div class="pulse">' + rows.slice(0, 5).map(function (r) {
             return '<a class="pulse-item" href="#/music"><div class="rk">#' + r.rank + "</div>" +
               '<div class="t">' + K.esc(r.title) + '</div><div class="a">' + K.esc(r.artist) + "</div></a>";
@@ -80,6 +82,8 @@
     var tab = r.sub === "daily" ? "daily" : r.sub === "career" ? "career" : "chart";
     var state = {
       platform: K.store.get("kp_platform", "melon"),
+      available: null,
+      request: 0,
       grouped: K.store.get("kp_grouped", true),
       entity: K.store.get("kp_career", "")
     };
@@ -103,8 +107,8 @@
     else career();
 
     function chart() {
-      var plats = (K.kb().plats && K.kb().plats.length) ? K.kb().plats
-        : ["melon", "genie", "bugs", "flo", "vibe", "apple_kr", "spotify_kr", "spotify_global", "circle_kr", "circle_global", "youtube_rank"];
+      var request = ++state.request;
+      var plats = state.available || K.kb().plats || [];
 
       body.innerHTML =
         '<div class="row wrap" id="platChips" style="margin-bottom:12px">' + plats.map(function (p) {
@@ -135,9 +139,19 @@
 
       Promise.all([K.latestDay(), K.loadKB().catch(function () {})]).then(function (a) {
         var date = a[0];
-        return K.loadDay(date).then(function (day) { paint(date, day); });
+        return K.loadDay(date).then(function (day) {
+          if (request !== state.request || !body.isConnected) return;
+          var available = K.dayPlatforms(day);
+          if (!state.available) {
+            state.available = available;
+            if (!available.includes(state.platform)) state.platform = available[0];
+            chart();
+            return;
+          }
+          paint(date, day);
+        });
       }).catch(function () {
-        $("#rankList", body).innerHTML = empty("music.chartFail");
+        if (request === state.request && body.isConnected) $("#rankList", body).innerHTML = empty("music.chartFail");
       });
 
       function paint(date, day) {
