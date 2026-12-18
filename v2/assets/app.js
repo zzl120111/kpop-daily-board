@@ -1,7 +1,7 @@
 const DATA_BASE="https://raw.githubusercontent.com/zzl120111/kpop-daily-data/main";
 const $=s=>document.querySelector(s);
-const state={manifest:null,policy:null,db:null,view:"overview",groups:[],groupFilter:"all",query:"",registries:null,obsManifest:null,observations:[],chartLoaded:false,chartPlatform:"",chartMetric:"rank",chartEntity:""};
-const titles={overview:"数据总览",charts:"榜单与趋势",groups:"团体数据库",songs:"歌曲与发行",social:"社交数据",news:"新闻与事件",quality:"数据质量"};
+const state={manifest:null,policy:null,db:null,view:"overview",groups:[],entities:[],selectedEntity:null,entityKindFilter:"all",groupFilter:"all",query:"",registries:null,obsManifest:null,observations:[],chartLoaded:false,chartPlatform:"",chartMetric:"rank",chartEntity:""};
+const titles={overview:"数据总览",charts:"榜单与趋势",groups:"艺人百科",songs:"歌曲与发行",social:"社交数据",news:"新闻与事件",quality:"数据质量"};
 const fmt=n=>new Intl.NumberFormat("zh-CN").format(n||0);
 const metricLabel=m=>({rank:"排名",views:"每日播放量",cumulative_streams:"累计播放量",streams:"播放量",chart_score:"榜单指数",likes:"点赞",comments:"评论",followers:"粉丝数",popularity:"平台热度指数"}[m]||m);
 const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -69,106 +69,6 @@ function overview(){
  '<article class="card"><div class="panel-title">社交数据</div><p class="panel-sub">账号目录、平台月度快照、来源与采集状态。</p><span class="tag '+(social.metrics?.length?"ok":"warn")+'">'+fmt(social.metrics?.length||0)+' 条历史指标</span></article>'+
  '<article class="card"><div class="panel-title">新闻与事件</div><p class="panel-sub">RSS 发现归档；待原始来源核验。</p><span class="tag '+(social.news?.length?"ok":"warn")+'">'+fmt(social.news?.length||0)+' 条新闻线索</span></article></div>';
 }
-function groupsView(){const filtered=state.groups.filter(g=>(state.groupFilter==="all"||(state.groupFilter==="unknown"?g.generation.n===null:String(g.generation.n)===state.groupFilter))&&(!state.query||[g.name,g.key,g.company,g.type].join(" ").toLowerCase().includes(state.query.toLowerCase())));return section("团体数据库","从现有百科资料提取候选，不把个人歌手或厂牌容器自动分类为团体。")+'<div class="toolbar"><input class="search" id="group-search" placeholder="搜索团体、别名、公司…" value="'+escapeHtml(state.query)+'"><select class="select" id="generation-filter"><option value="all">全部代际</option>'+(state.policy?.generations||[]).map(g=>'<option value="'+g.number+'" '+(state.groupFilter===String(g.number)?"selected":"")+'>'+g.label_zh+'</option>').join("")+'<option value="unknown" '+(state.groupFilter==="unknown"?"selected":"")+'>待核实</option></select><span class="tag">'+fmt(filtered.length)+' 条候选</span></div><div class="table-wrap"><table><thead><tr><th>团体</th><th>代际</th><th>出道日期（原始值）</th><th>所属公司</th><th>资料来源表</th></tr></thead><tbody>'+filtered.slice(0,500).map(g=>'<tr><td><b>'+escapeHtml(g.name)+'</b><div class="panel-sub">'+escapeHtml(g.type)+'</div></td><td><span class="tag '+g.generation.status+'">'+escapeHtml(g.generation.label)+'</span></td><td>'+escapeHtml(g.debut)+'</td><td>'+escapeHtml(g.company)+'</td><td><span class="tag">'+g.table+'</span></td></tr>').join("")+'</tbody></table></div>'+(filtered.length>500?'<p class="panel-sub">当前最多显示 500 条，请使用搜索筛选。</p>':"")+(filtered.length===0?'<div class="empty">没有匹配记录。</div>':"");}
-
-function chartsView(){
-  const files=state.obsManifest?.files||[];
-  if(!files.length)return section("榜单与趋势","统一观测数据的排名、播放量和社交指标时间序列。")+'<div class="empty"><b>尚无已入库的标准化观测记录</b>数据管道和平台注册表已建立。待采集器写入真实数据后，这里会自动生成各平台独立曲线；不会用模拟数据填充。</div><div class="grid three-col"><article class="card"><div class="panel-title">排名曲线</div><div class="panel-sub">按平台、歌曲和日期查看名次变化。</div></article><article class="card"><div class="panel-title">播放量曲线</div><div class="panel-sub">Spotify、YouTube 等平台独立统计，不跨平台相加。</div></article><article class="card"><div class="panel-title">来源追溯</div><div class="panel-sub">每个观测值保留来源、采集时间和可信度。</div></article></div>';
-  const platforms=[...new Set(files.map(x=>x.platform_id))];
-  const selected=state.chartPlatform||platforms[0]||"";
-  const metrics=[...new Set(files.filter(x=>x.platform_id===selected).flatMap(x=>x.metrics||[]))];
-  return section("榜单与趋势","排名与播放量按平台分开呈现。所有数值均来自 observations 数据库。")+
-  '<div class="toolbar"><select class="select" id="chart-platform">'+platforms.map(x=>'<option value="'+escapeHtml(x)+'" '+(x===selected?"selected":"")+'>'+escapeHtml(x)+'</option>').join("")+'</select><select class="select" id="chart-metric">'+metrics.map(x=>'<option value="'+escapeHtml(x)+'" '+(x===state.chartMetric?"selected":"")+'>'+escapeHtml(x)+'</option>').join("")+'</select><select class="select" id="chart-entity"><option value="">选择实体</option></select><span class="tag">近90天</span></div>'+
-  '<article class="card" id="chart-stage"><div class="empty"><b>正在读取观测数据</b>从数据中心加载时间序列。</div></article>'+
-  '<div class="section-head"><div><h2>观测明细</h2><p>显示图表对应的原始记录，不进行跨平台汇总。</p></div></div><div id="chart-table"></div>';
-}
-async function loadChartData(){
-  if(state.chartLoaded)return;
-  const files=(state.obsManifest?.files||[]).filter(f=>f.max_date>=new Date(Date.now()-90*86400000).toISOString().slice(0,10));
-  if(!files.length){state.chartLoaded=true;return;}
-  try{
-    const parts=await Promise.all(files.map(async f=>{
-      const res=await fetch(DATA_BASE+"/observations/"+f.path,{cache:"no-store"});
-      if(!res.ok)throw new Error("读取观测分区失败："+f.path+" HTTP "+res.status);
-      return (await res.text()).split(/\r?\n/).filter(Boolean).map(x=>JSON.parse(x));
-    }));
-    state.observations=parts.flat();state.chartLoaded=true;
-    const platform=$("#chart-platform")?.value||state.chartPlatform||files[0].platform_id;
-    state.chartPlatform=platform;
-    bindChartControls();
-    renderChartPanel();
-    if(state.view==="songs")render();
-  }catch(e){state.chartLoaded=true;const chartTarget=$("#chart-stage");if(chartTarget)chartTarget.innerHTML='<div class="error">'+escapeHtml(e.message)+'</div>';}
-}
-function bindChartControls(){
-  const p=$("#chart-platform"),m=$("#chart-metric"),e=$("#chart-entity");
-  if(!p||!m||!e)return;
-  const platforms=[...new Set(state.observations.map(x=>x.platform_id))].sort();
-  p.innerHTML=platforms.map(x=>'<option value="'+escapeHtml(x)+'">'+escapeHtml(x)+'</option>').join("");
-  p.value=platforms.includes(state.chartPlatform)?state.chartPlatform:(platforms[0]||"");
-  state.chartPlatform=p.value;
-  const metricsFor=platform=>[...new Set(state.observations.filter(x=>x.platform_id===platform).map(x=>x.metric))];
-  const entitiesFor=(platform,metric)=>[...new Set(state.observations.filter(x=>x.platform_id===platform&&x.metric===metric).map(x=>x.entity_name||x.entity_id))];
-  function refreshMetrics(){
-    const metrics=metricsFor(p.value);m.innerHTML=metrics.map(x=>'<option value="'+escapeHtml(x)+'">'+escapeHtml(metricLabel(x))+'</option>').join("");
-    if(metrics.includes(state.chartMetric))m.value=state.chartMetric;else state.chartMetric=metrics[0]||"rank";
-    refreshEntities();
-  }
-  function refreshEntities(){
-    const entities=entitiesFor(p.value,m.value);e.innerHTML='<option value="">选择实体</option>'+entities.map(x=>'<option value="'+escapeHtml(x)+'">'+escapeHtml(x)+'</option>').join("");
-    if(entities.includes(state.chartEntity))e.value=state.chartEntity;else state.chartEntity=entities[0]||"";
-    renderChartPanel();
-  }
-  p.onchange=()=>{state.chartPlatform=p.value;refreshMetrics();};
-  m.onchange=()=>{state.chartMetric=m.value;refreshEntities();};
-  e.onchange=()=>{state.chartEntity=e.value;renderChartPanel();};
-  p.dataset.bound="1";refreshMetrics();
-}
-function renderChartPanel(){
-  const root=$("#chart-stage"),table=$("#chart-table"),p=$("#chart-platform")?.value||state.chartPlatform,m=$("#chart-metric")?.value||state.chartMetric,e=$("#chart-entity")?.value||state.chartEntity;
-  if(!root)return;
-  const rows=state.observations.filter(x=>x.platform_id===p&&x.metric===m&&(!e||(x.entity_name||x.entity_id)===e)&&typeof x.value==="number").sort((a,b)=>a.event_date.localeCompare(b.event_date));
-  if(!rows.length){root.innerHTML='<div class="empty"><b>该筛选条件暂无数值记录</b>可能只有缺失状态记录，或当前实体尚未积累时间序列。</div>';if(table)table.innerHTML="";return;}
-  const daily=new Map();for(const r of rows){const old=daily.get(r.event_date);if(!old||String(r.collected_at||"")>=String(old.collected_at||""))daily.set(r.event_date,r);}
-  const pts=[...daily.values()].sort((a,b)=>a.event_date.localeCompare(b.event_date));
-  const W=900,H=280,L=58,R=20,T=18,B=42,plotW=W-L-R,plotH=H-T-B;
-  const vals=pts.map(x=>Number(x.value)),min=Math.min(...vals),max=Math.max(...vals),span=max-min||1;
-  const isRank=m==="rank";
-  const xy=pts.map((x,i)=>({x:L+(pts.length===1?plotW/2:i/(pts.length-1)*plotW),y:T+(isRank?(Number(x.value)-min)/span:(max-Number(x.value))/span)*plotH,r:x}));
-  const line=xy.map(p=>p.x.toFixed(1)+","+p.y.toFixed(1)).join(" ");
-  const grid=[0,1,2,3,4].map(i=>{const y=T+i*plotH/4;const v=isRank?min+i*span/4:max-i*span/4;return '<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#34435c" stroke-dasharray="3 5"/><text x="'+(L-9)+'" y="'+(y+4)+'" text-anchor="end" fill="#91a0b8" font-size="10">'+fmt(v)+'</text>';}).join("");
-  const circles=xy.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="4" fill="#65d8d0" stroke="#0e1728" stroke-width="2"><title>'+escapeHtml(p.r.event_date)+' · '+fmt(p.r.value)+' · '+escapeHtml(p.r.status)+'</title></circle>').join("");
-  const ticks=[pts[0],pts[Math.floor((pts.length-1)/2)],pts[pts.length-1]].filter((x,i,a)=>a.findIndex(y=>y.event_date===x.event_date)===i);
-  const labels=ticks.map(x=>{const p=xy.find(z=>z.r.event_date===x.event_date);return '<text x="'+p.x+'" y="'+(H-13)+'" text-anchor="middle" fill="#91a0b8" font-size="10">'+escapeHtml(x.event_date.slice(5))+'</text>';}).join("");
-  root.innerHTML='<div class="chart-head"><div><b>'+escapeHtml((pts.find(x=>x.entity_name)?.entity_name)||e||p)+'</b><div class="panel-sub">'+escapeHtml(p)+' · '+escapeHtml(metricLabel(m))+' · '+escapeHtml(pts.find(x=>x.unit)?.unit||'')+' · '+pts.length+' 个日期点</div></div><span class="tag ok">真实观测</span></div><svg class="chart-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+escapeHtml(p)+' '+escapeHtml(m)+' history chart">'+grid+'<polyline points="'+line+'" fill="none" stroke="#9b8cff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+circles+labels+'</svg><div class="chart-legend"><span>最新值：<b>'+fmt(pts.at(-1).value)+'</b></span><span>最小值：'+fmt(min)+'</span><span>最大值：'+fmt(max)+'</span></div>';
-  if(table)table.innerHTML='<div class="table-wrap"><table><thead><tr><th>日期</th><th>平台</th><th>指标</th><th>单位/口径</th><th>数值</th><th>状态</th><th>采集时间</th><th>来源</th></tr></thead><tbody>'+pts.slice().reverse().slice(0,100).map(x=>'<tr><td>'+escapeHtml(x.event_date)+'</td><td>'+escapeHtml(x.platform_id)+'</td><td>'+escapeHtml(metricLabel(x.metric))+'</td><td>'+escapeHtml(x.unit||'—')+'</td><td>'+fmt(x.value)+'</td><td><span class="tag '+(x.status==="verified"?"ok":"warn")+'">'+escapeHtml(x.status)+'</span></td><td>'+escapeHtml(x.collected_at)+'</td><td>'+(x.source_url&&(x.source_url.startsWith("http://")||x.source_url.startsWith("https://"))?'<a href="'+escapeHtml(x.source_url)+'" target="_blank" rel="noopener">来源</a>':escapeHtml(x.source||"未记录"))+'</td></tr>').join("")+'</tbody></table></div>';
-}
-
-function placeholder(name,desc){return section(name,desc)+'<div class="empty"><b>该模块尚未接入真实数据</b>重构过程中不会使用静态示例、随机数字或虚构曲线冒充平台数据。下一步将建立独立数据表和采集接口。</div>';}
-
-const SOCIAL_ROOT_URL="https://raw.githubusercontent.com/zzl120111/kpop-daily-board/main";
-async function loadSocialData(){
- if(state.socialLoaded||state.socialLoading)return;
- state.socialLoading=true;
- try{
-  const manifest=await getJson(SOCIAL_ROOT_URL+"/social/data/manifest.json");
-  const tasks=[];
-  for(const [platform,cfg] of Object.entries(manifest.platforms||{})){
-   if(cfg.accountPath)tasks.push(getJson(SOCIAL_ROOT_URL+"/"+cfg.accountPath).then(x=>({kind:"accounts",records:x.records||[]})));
-   for(const part of (cfg.metrics||[]))tasks.push(getJson(SOCIAL_ROOT_URL+"/"+part.path).then(x=>({kind:"metrics",records:x.records||[]})));
-   if(cfg.connectorPath)tasks.push(getJson(SOCIAL_ROOT_URL+"/"+cfg.connectorPath).then(x=>({kind:"connectors",records:[x]})));
-  }
-  for(const ent of (manifest.entities||[]))tasks.push(getJson(SOCIAL_ROOT_URL+"/"+ent.path).then(x=>({kind:"entities",records:x.records||[]})));
-  if(manifest.news?.latest_path)tasks.push(getJson(SOCIAL_ROOT_URL+"/"+manifest.news.latest_path).then(x=>({kind:"news",records:x.records||[]})));
-  const settled=await Promise.allSettled(tasks);
-  const data={manifest,accounts:[],metrics:[],connectors:[],entities:[],news:[],errors:[]};
-  for(const item of settled){if(item.status!=="fulfilled"){data.errors.push(String(item.reason));continue;}const x=item.value;data[x.kind].push(...x.records);}
-  data.metrics.sort((a,b)=>String(b.observed_at||"").localeCompare(String(a.observed_at||"")));
-  data.news.sort((a,b)=>Date.parse(b.published_at||0)-Date.parse(a.published_at||0));
-  state.socialData=data;state.socialLoaded=true;
- }catch(e){state.socialData={errors:[String(e)],accounts:[],metrics:[],connectors:[],entities:[],news:[]};state.socialLoaded=true;}
- finally{state.socialLoading=false;render();}
-}
 function songsView(){
  const rows=state.observations||[];
  if(!state.chartLoaded)return section("歌曲与音源数据","读取 observations 历史分区；各平台排名、播放量与指数独立保存。")+'<div class="empty"><b>正在恢复歌曲历史数据</b>正在读取数据仓库中的历史观测分区。</div>';
@@ -206,17 +106,64 @@ function newsView(){
  '<div class="data-list">'+rows.slice(0,300).map(x=>'<article class="card" style="margin:10px 0"><div class="panel-sub">'+escapeHtml(x.entity_name||"未关联艺人")+' · '+escapeHtml(x.source||"未知来源")+' · '+escapeHtml(x.published_at||"时间未记录")+'</div><div class="panel-title">'+(x.url?'<a href="'+escapeHtml(x.url)+'" target="_blank" rel="noopener">'+escapeHtml(x.title||"无标题")+'</a>':escapeHtml(x.title||"无标题"))+'</div><p class="panel-sub">发现方式：RSS；状态：待原始来源核验</p></article>').join("")+'</div>';
 }
 
+
+function entityKind(r){const t=String(r?.type||"").toLowerCase();if(/个人歌手|个人艺人|个人|solo|singer|rapper|艺人/.test(t))return "solo";if(/厂牌|多团体|multi.group|label/.test(t))return "organization";if(/乐队|band/.test(t))return "band";if(/团体|组合|男团|女团|混声|企划|二人组|group|duo/.test(t))return "group";return String(r?.mem||r?.members||"").split(/[、·,，;；\s]+/).filter(Boolean).length>=2?"group":"artist";}
+function entityDebut(r){return String(r?.official_debut_date||r?.deb||r?.debut||r?.date||"").trim();}
+function entityGeneration(e){if(!["group","band"].includes(e.kind))return {label:"不适用",number:null,status:"not_applicable"};const m=(e.debut||"").match(/(?:19|20)\d{2}/);if(!m)return {label:"待核实",number:null,status:"unverified"};const y=+m[0];if(y>=2018&&y<=2022)return {label:"五代",number:5,status:/^\d{4}$/.test(e.debut)?"year_precision":"assigned"};if(y>=2023)return {label:"六代",number:6,status:/^\d{4}$/.test(e.debut)?"year_precision":"assigned"};return {label:"五代以前",number:null,status:"pre_fifth"};}
+function buildEncyclopedia(db){
+ const map=new Map(),seen=new Set(),registry=Array.isArray(db?.entity_registry?.records)?db.entity_registry.records:[],links=Array.isArray(db?.entity_registry?.links)?db.entity_registry.links:[],linkMap=new Map();
+ for(const l of links)if(l.bk&&l.prof){linkMap.set("bk:"+l.bk,l.entity_id);linkMap.set("prof:"+l.prof,l.entity_id);}
+ function add(id,t,k,r,meta={}){if(!r||typeof r!=="object")return;id=String(id||"kp:"+t+":"+k);if(!map.has(id))map.set(id,{id,name:meta.name||r.zh||r.name||r.en||k,aliases:new Set(),records:[],tables:new Set(),debut:meta.debut||entityDebut(r),type:meta.type||r.type||"",company:"",members:"",site:"",kind:"artist"});const e=map.get(id);e.records.push({table:t,key:k,rec:r});e.tables.add(t);for(const a of [k,r.zh,r.name,r.en,r.aka,...(Array.isArray(r.keys)?r.keys:[]),...(Array.isArray(meta.aliases)?meta.aliases:[])])if(a)e.aliases.add(String(a));if(!e.debut)e.debut=entityDebut(r);if(!e.type)e.type=r.type||meta.type||"";if(!e.company)e.company=r.co||r.company||r.label||"";if(!e.members)e.members=r.mem||r.members||"";if(!e.site)e.site=r.site||r.website||r.url||"";if(!e.name||e.name===k)e.name=meta.name||r.zh||r.name||r.en||k;seen.add(t+":"+k);}
+ for(const r of registry){const t=String(r.source_table||""),k=String(r.source_key||""),rec=db?.[t]?.[k];if(rec)add(r.entity_id,t,k,rec,r);else if(r.entity_id)add(r.entity_id,t||"registry",k||r.name,r,r);}
+ for(const t of ["bk","prof"]){const table=db?.[t];if(table&&typeof table==="object")for(const [k,r] of Object.entries(table))if(!seen.has(t+":"+k))add(linkMap.get(t+":"+k),t,k,r);}
+ for(const e of map.values()){e.aliases=[...e.aliases];e.kind=entityKind({type:e.type,mem:e.members});e.generation=entityGeneration(e);e.searchText=[e.name,e.type,e.company,e.debut,...e.aliases].join(" ").toLowerCase();e.bio=findBio(db,e);e.membersList=findMembers(db,e);e.songs=findSongs(db,e);e.conflicts=entityConflicts(e);e.image=entityImage(e);}
+ return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name));}
+function findBio(db,e){const keys=new Set([e.name,...e.aliases].map(x=>String(x).toLowerCase())),rows=db?.bio;if(Array.isArray(rows))return rows.filter(x=>keys.has(String(x?.name||x?.artist||x?.key||"").toLowerCase()));if(rows&&typeof rows==="object")return Object.entries(rows).filter(([k,v])=>keys.has(k.toLowerCase())||keys.has(String(v?.name||v?.artist||"").toLowerCase())).map(([key,v])=>({key,...(v&&typeof v==="object"?v:{text:v})}));return [];}
+function findMembers(db,e){const names=String(e.members||"").split(/[、·,，;；\s]+/).filter(Boolean),tab=db?.memx||{};return names.map(name=>{const k=Object.keys(tab).find(k=>k.toLowerCase()===name.toLowerCase()||String(tab[k]?.name||tab[k]?.zh||"").toLowerCase()===name.toLowerCase());return {name,detail:k?tab[k]:null};});}
+function findSongs(db,e){const src=db?.songs,rows=Array.isArray(src)?src:Object.entries(src||{}).map(([key,v])=>({key,...(v&&typeof v==="object"?v:{title:v})})),ids=[e.id,e.name,...e.aliases].map(x=>String(x).toLowerCase());return rows.filter(r=>{const v=[r.group_id,r.group,r.artist,r.artist_name,r.entity_id,...(Array.isArray(r.artists)?r.artists:[])].map(x=>typeof x==="object"?x.name||x.entity_id||"":x).join("|").toLowerCase();return ids.some(id=>id&&v.includes(id));}).slice(0,100);}
+function entityConflicts(e){const out=[];for(const field of ["deb","type","co","mem","style","site","name","zh","en"]){const vals=e.records.map(x=>({table:x.table,key:x.key,value:x.rec[field]})).filter(x=>x.value!=null&&String(x.value).trim());if(new Set(vals.map(x=>String(x.value))).size>1)out.push({field,values:vals});}return out;}
+function entityImage(e){for(const x of e.records){const v=x.rec.img||x.rec.image||x.rec.photo||x.rec.pic||x.rec.avatar||x.rec.cover;if(typeof v==="string"&&(v.startsWith("https://")||v.startsWith("http://")))return v;}return "";}
+function entityField(e,fs){for(const x of e.records)for(const f of fs)if(x.rec[f]!=null&&String(x.rec[f]).trim())return String(x.rec[f]);return "";}
+function kindLabel(k){return ({group:"团体",band:"乐队",solo:"个人艺人",artist:"艺人",organization:"企划 / 厂牌"})[k]||"艺人";}
+function groupsView(){
+ const all=state.entities||[],q=state.query.toLowerCase().trim(),kind=state.entityKindFilter||"all",gf=state.groupFilter||"all",sel=state.selectedEntity?all.find(x=>x.id===state.selectedEntity):null;
+ const list=all.filter(e=>(kind==="all"||(kind==="groups"&&["group","band"].includes(e.kind))||(kind==="solo"&&["solo","artist"].includes(e.kind))||(kind==="org"&&e.kind==="organization"))&&(gf==="all"||(gf==="unknown"&&e.generation.status==="unverified")||String(e.generation.number)===gf)&&(!q||e.searchText.includes(q)));
+ const groups=all.filter(e=>["group","band"].includes(e.kind)),fifth=groups.filter(e=>e.generation.number===5).length,sixth=groups.filter(e=>e.generation.number===6).length;
+ const head=section("K-POP 艺人百科","统一检索团体、个人、乐队与企划实体；使用稳定实体 ID，保留跨表冲突和别名来源。");
+ const stats='<div class="grid stats">'+card("百科实体",fmt(all.length),"实体索引与原始表")+card("团体 / 乐队",fmt(groups.length),"不把个人艺人计入代际")+card("五代团体",fmt(fifth),"2018–2022 正式出道")+card("六代团体",fmt(sixth),"2023 年起正式出道")+'</div>';
+ if(sel)return head+stats+'<div class="entity-back"><button class="btn secondary" id="entity-back">← 返回列表</button><span class="panel-sub">'+escapeHtml(sel.id)+'</span></div>'+entityDetailView(sel);
+ const toolbar='<div class="ency-toolbar"><input class="search" id="entity-search" placeholder="搜索团体、艺人、韩文名、英文名或别名…" value="'+escapeHtml(state.query)+'"><select class="select" id="entity-kind"><option value="all">全部实体</option><option value="groups">团体 / 乐队</option><option value="solo">个人艺人</option><option value="org">企划 / 厂牌</option></select><select class="select" id="generation-filter"><option value="all">全部代际</option><option value="5">五代</option><option value="6">六代</option><option value="unknown">待核实</option></select><span class="tag">'+fmt(list.length)+' 条结果</span></div>';
+ const cards=list.slice(0,600).map(e=>'<button class="entity-card" data-entity-id="'+escapeHtml(e.id)+'">'+(e.image?'<img class="entity-avatar" src="'+escapeHtml(e.image)+'" alt="" loading="lazy">':'<span class="entity-avatar entity-avatar-fallback">'+escapeHtml(e.name.slice(0,1))+'</span>')+'<span class="entity-card-main"><b>'+escapeHtml(e.name)+'</b><small>'+escapeHtml(e.type||kindLabel(e.kind))+' · '+escapeHtml(e.company||"公司未记录")+'</small><small>出道：'+escapeHtml(e.debut||"待核实")+'</small></span><span class="tag">'+escapeHtml(e.generation.label)+'</span></button>').join("");
+ return head+stats+toolbar+'<div class="entity-grid">'+(cards||'<div class="empty">没有匹配记录。</div>')+'</div>'+(list.length>600?'<p class="panel-sub">显示前 600 项，请缩小搜索范围。</p>':"");}
+function entityDetailView(e){
+ const meta=[["所属公司",e.company],["出道日期",e.debut],["实体类型",e.type||kindLabel(e.kind)],["官方主页",e.site],["原始数据表",[...e.tables].join(" / ")],["别名数量",e.aliases.length]].map(([k,v])=>'<div class="entity-meta-item"><span>'+escapeHtml(k)+'</span><b>'+escapeHtml(v||"未记录")+'</b></div>').join("");
+ const desc=entityField(e,["intro","description","bio","summary","profile","about","desc"]),bio=e.bio.map(x=>{const v=x.text||x.bio||x.content||x.description||x.intro||x.summary||"";return v?'<p>'+escapeHtml(v)+'</p>':"";}).join("");
+ const members=e.membersList.length?e.membersList.map(m=>'<article class="member-card"><b>'+escapeHtml(m.name)+'</b><span class="panel-sub">'+escapeHtml(m.detail?.birth||m.detail?.birth_date||m.detail?.dob||"生日未记录")+'</span><span class="panel-sub">'+escapeHtml(m.detail?.nationality||m.detail?.country||"国籍未记录")+'</span></article>').join(""):'<div class="empty">未能从当前数据库可靠解析成员关系。</div>';
+ const songs=e.songs.length?'<div class="table-wrap"><table><thead><tr><th>作品</th><th>发行日期</th><th>类型</th></tr></thead><tbody>'+e.songs.map(x=>'<tr><td>'+escapeHtml(x.title||x.name||x.canonical_title||x.key||"未命名")+'</td><td>'+escapeHtml(x.release_date||x.date||"未记录")+'</td><td>'+escapeHtml(x.type||x.kind||"未标注")+'</td></tr>').join("")+'</tbody></table></div>':'<div class="empty">当前百科包没有足够的明确作品关联记录。</div>';
+ const aliases=e.aliases.map(x=>'<span class="tag">'+escapeHtml(x)+'</span>').join(" ");
+ const conflicts=e.conflicts.length?'<div class="table-wrap"><table><thead><tr><th>字段</th><th>原始表</th><th>保留值</th></tr></thead><tbody>'+e.conflicts.flatMap(c=>c.values.map(v=>'<tr><td>'+escapeHtml(c.field)+'</td><td>'+escapeHtml(v.table+":"+v.key)+'</td><td>'+escapeHtml(v.value)+'</td></tr>')).join("")+'</tbody></table></div>':'<span class="tag ok">未发现跨表字段冲突</span>';
+ const hero=e.image?'<img class="entity-hero-image" src="'+escapeHtml(e.image)+'" alt="">':'<div class="entity-hero-image entity-avatar-fallback">'+escapeHtml(e.name.slice(0,1))+'</div>';
+ return '<div class="entity-hero">'+hero+'<div><div class="eyebrow">ARTIST PROFILE</div><h2>'+escapeHtml(e.name)+'</h2><p>'+escapeHtml(e.type||kindLabel(e.kind))+' · '+escapeHtml(e.generation.label)+'</p><div class="entity-aliases">'+aliases+'</div></div></div><div class="entity-meta-grid">'+meta+'</div>'+
+ '<div class="grid two-col"><article class="card"><div class="panel-title">艺人简介</div>'+(desc?'<p>'+escapeHtml(desc)+'</p>':bio||'<p class="panel-sub">暂无简介文本。</p>')+'</article><article class="card"><div class="panel-title">身份判定</div><p class="panel-sub">代际只按团体正式出道日期计算，不使用歌曲年份或媒体标签。日期状态：'+escapeHtml(e.generation.status)+'</p></article></div>'+
+ '<div class="section-head"><div><h2>成员资料</h2><p>仅展示数据库中可匹配的成员。</p></div></div><div class="member-grid">'+members+'</div>'+
+ '<div class="section-head"><div><h2>音乐作品</h2><p>按明确实体关联提取。</p></div></div>'+songs+
+ '<div class="section-head"><div><h2>别名与身份映射</h2></div></div><div class="entity-aliases">'+aliases+'</div>'+
+ '<div class="section-head"><div><h2>跨表冲突审计</h2><p>冲突值并列保留，不静默覆盖。</p></div></div>'+conflicts;
+}
+function lockedEncyclopedia(){return section("K-POP 艺人百科","重建后的实体百科将在当前浏览器本地解密原始加密包。")+'<div class="grid stats">'+card("数据库状态","加密包已登记","等待本地解锁")+card("核心数据表","bk / prof / bio","并关联成员与别名表")+card("身份体系","稳定实体 ID","不因名称相似而强行合并")+card("公开数据","暂不可用","不依赖公开明文副本")+'</div><div class="empty"><b>艺人百科等待本地解密</b>点击右上角「解锁艺人百科」。口令只在当前浏览器使用，不会上传。</div>';}
+
 function quality(){const q=state.artistManifest?.data_quality||{};const conflicts=q.cross_table_conflicts||[];const missing=q.missing_group_debut_dates||{};return section("数据质量审计","读取现有数据中心 manifest 中已记录的审计结果。")+'<div class="grid stats">'+card("跨表字段冲突",fmt(conflicts.length),"现有 manifest 记录的冲突条数","stat-accent")+card("别名碰撞",fmt(q.duplicate_alias_collision_count||0),"仅作为审计候选，不自动合并")+card("BK 缺失出道日期",fmt(missing.bk?.length||0),"需要逐项核验")+card("PROF 缺失出道日期",fmt(missing.prof?.length||0),"需要逐项核验")+'</div><div class="grid two-col" style="margin-top:14px"><article class="card"><div class="panel-title">代际旧数据统计</div><div class="data-list">'+Object.entries(q.generation_counts||{}).map(([k,v])=>'<div class="data-item"><span>'+k+' · 团体数</span><b>'+fmt(v.groups)+'</b></div><div class="data-item"><span>'+k+' · 旧五代标签</span><b>'+fmt(v.fifth)+'</b></div><div class="data-item"><span>'+k+' · 旧六代标签</span><b>'+fmt(v.sixth)+'</b></div>').join("")+'</div></article><article class="card"><div class="panel-title">审计结论</div><p class="callout">旧库仍使用「五代=2018–2022、六代=2023+」字段。新架构会将其保留为 legacy 标签，并按新的连续代际政策重新计算；不能直接覆盖旧字段。</p><p class="panel-sub">审计时间：'+escapeHtml(q.checked_at||"未记录")+'</p></article></div><div class="section-head"><div><h2>跨表冲突样例</h2><p>来源值冲突必须保留，不自动选择一方覆盖。</p></div></div><div class="table-wrap"><table><thead><tr><th>BK 记录</th><th>字段</th><th>BK 值</th><th>PROF 值 / 原因</th></tr></thead><tbody>'+conflicts.slice(0,80).map(x=>'<tr><td>'+escapeHtml(x.bk)+'</td><td>'+escapeHtml(x.field||"别名")+'</td><td>'+escapeHtml(x.bk_value||"—")+'</td><td>'+escapeHtml(x.profile_value||x.reason||"—")+'</td></tr>').join("")+'</tbody></table></div>';}
 function render(){
- const v=state.view;$("#page-title").textContent=titles[v];
- document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===v));
- const root=$("#view");
- root.innerHTML=v==="overview"?overview():v==="charts"?chartsView():v==="songs"?songsView():v==="social"?socialView():v==="news"?newsView():v==="groups"?(state.db?groupsView():'<div class="empty"><b>艺人资料库尚未发布</b>已读取加密数据库索引，但公开展示副本尚未生成。</div>'):v==="quality"?quality():overview();
- if(v==="charts"||v==="songs")loadChartData();
- if(v==="social"||v==="news")loadSocialData();
- const search=$("#group-search");if(search)search.addEventListener("input",e=>{state.query=e.target.value;const pos=e.target.selectionStart;render();const next=$("#group-search");next.focus();next.setSelectionRange(pos,pos);});
+ const v=state.view;$("#page-title").textContent=titles[v];document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===v));
+ const root=$("#view");root.innerHTML=v==="overview"?overview():v==="charts"?chartsView():v==="groups"?(state.db?groupsView():lockedEncyclopedia()):v==="songs"?songsView():v==="social"?socialView():v==="news"?newsView():v==="quality"?quality():overview();
+ if(v==="charts"||v==="songs")loadChartData();if(v==="social"||v==="news")loadSocialData();
+ const search=$("#entity-search");if(search)search.addEventListener("input",e=>{state.query=e.target.value;const p=e.target.selectionStart;render();const n=$("#entity-search");n.focus();n.setSelectionRange(p,p);});
  const filter=$("#generation-filter");if(filter)filter.addEventListener("change",e=>{state.groupFilter=e.target.value;render();});
+ const kind=$("#entity-kind");if(kind)kind.addEventListener("change",e=>{state.entityKindFilter=e.target.value;render();});
+ const back=$("#entity-back");if(back)back.addEventListener("click",()=>{state.selectedEntity=null;render();});
+ document.querySelectorAll("[data-entity-id]").forEach(el=>el.addEventListener("click",()=>{state.selectedEntity=el.dataset.entityId;render();}));
 }
+
 document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>{state.view=b.dataset.view;state.query="";$("#sidebar").classList.remove("open");render();}));
 $("#refresh").addEventListener("click",refresh);$("#mobile-menu").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
 $("#today").textContent=new Intl.DateTimeFormat("zh-CN",{year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());refresh();
