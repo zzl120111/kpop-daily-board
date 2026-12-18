@@ -39,7 +39,59 @@ def fetch_data_index() -> dict:
     obj = json.loads(payload.decode("utf-8"))
     if not isinstance(obj, dict) or not isinstance(obj.get("days"), list):
         raise ValueError("index.json 缺少 days 数组")
+    if obj.get("alg") != "AES-256-GCM":
+        raise ValueError(f"不支持的数据包算法：{obj.get('alg')!r}")
+    if obj.get("kdf") != "PBKDF2-SHA256" or obj.get("iter") != 200000:
+        raise ValueError("KDF 元数据与当前 KPD1 兼容配置不符")
+    if obj.get("magic") != "KPD1":
+        raise ValueError(f"不支持的数据包 magic：{obj.get('magic')!r}")
+    salt = obj.get("salt", "")
+    if not isinstance(salt, str) or len(salt) != 32 or any(c not in "0123456789abcdefABCDEF" for c in salt):
+        raise ValueError("index.json 的 salt 格式无效")
+    seen = set()
+    for item in obj["days"]:
+        if not isinstance(item, dict):
+            raise ValueError("days 中存在非对象条目")
+        date = item.get("date")
+        size = item.get("bytes")
+        if not isinstance(date, str) or len(date) != 10 or date[4:5] != "-" or date[7:8] != "-":
+            raise ValueError(f"无效日期条目：{date!r}")
+        if date in seen:
+            raise ValueError(f"重复日期条目：{date}")
+        seen.add(date)
+        if not isinstance(size, int) or size < 28:
+            raise ValueError(f"{date} 的密文大小无效：{size!r}")
     return obj
+
+
+def verify_latest_encrypted_object(manifest: dict) -> None:
+    days = manifest["days"]
+    if not days:
+        add("FAIL", "加密数据对象", "index.json 的 days 列表为空。")
+        return
+    latest = max(days, key=lambda item: item["date"])
+    date = latest["date"]
+    expected_bytes = latest["bytes"]
+    raw_base = str(manifest.get("raw_base", "")).rstrip("/")
+    if not raw_base.startswith("https://raw.githubusercontent.com/"):
+        add("FAIL", "加密数据对象", "raw_base 不是可信的 GitHub raw HTTPS 地址。")
+        return
+    url = f"{raw_base}/{date}.enc"
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "K-PULSE-Nightly-Audit", "Range": "bytes=0-3"},
+        )
+        with urllib.request.urlopen(req, timeout=20) as response:
+            magic = response.read(4)
+            size_header = response.headers.get("Content-Length")
+            if magic != b"KPD1":
+                raise ValueError(f"magic 不匹配：{magic!r}")
+            if size_header and int(size_header) != expected_bytes:
+                raise ValueError(f"密文大小不匹配：manifest={expected_bytes}, object={size_header}")
+        add("OK", "加密数据对象", f"{date}.enc 可访问，KPD1 头正确，清单登记 {expected_bytes:,} bytes。")
+    except Exception as exc:
+        add("FAIL", "加密数据对象", f"{date}.enc 无法通过对象校验：{exc}")
 
 
 def load_open_issues() -> None:
@@ -81,10 +133,8 @@ def main() -> int:
             add("WARN", "原始数据包日期", f"最新数据日期为 {latest}，目标日期为 {TODAY}。")
         else:
             add("FAIL", "原始数据包日期", "index.json 的 days 列表为空。")
-        if manifest.get("alg") != "AES-256-GCM":
-            add("WARN", "数据包加密元数据", f"预期 AES-256-GCM，实际为 {manifest.get('alg')!r}。")
-        else:
-            add("OK", "数据包加密元数据", "manifest 声明 AES-256-GCM。")
+        add("OK", "数据包加密元数据", "AES-256-GCM / PBKDF2-SHA256 / 200000 次迭代 / KPD1 元数据通过。")
+        verify_latest_encrypted_object(manifest)
     except Exception as exc:
         add("FAIL", "原始数据仓库", f"无法读取或解析数据仓库 index.json：{exc}")
 
