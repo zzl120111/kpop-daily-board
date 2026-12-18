@@ -1,0 +1,53 @@
+name: K-PULSE DAILY stage 1 intake
+on:
+  pull_request:
+    paths:
+      - "kpipe.py"
+      - "check_health.py"
+      - "data/config/daily-sources.json"
+      - "tests/test_daily_intake.py"
+      - "tests/test_archive_coverage.py"
+      - "tools/audit_archive_coverage.py"
+      - ".github/workflows/daily-stage1-intake.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: zzl120111/kpop-daily-data
+          ref: 1a1d8dbf87ff291b53e0eb8117b64e078c663d39
+          path: .public-data-checkout
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile and test intake
+        run: |
+          python -m py_compile kpipe.py check_health.py tools/audit_archive_coverage.py
+          python -m unittest discover -s tests -p test_daily_intake.py
+          python -m unittest discover -s tests -p test_archive_coverage.py
+      - name: Validate real archived days and ensure release remains blocked
+        run: |
+          out="$RUNNER_TEMP/daily-intake"
+          mkdir -p "$out"
+          for day in 2026-12-17 2026-12-18; do
+            python kpipe.py --date "$day" --data-root .public-data-checkout --out "$out" > "$out/intake-$day.json"
+            python check_health.py --gate stage1 --snapshot "$out/$day" > "$out/health-$day.json"
+          done
+          if python check_health.py --gate release --snapshot "$out/2026-12-18" > "$out/release-gate.json"; then
+            echo "Release gate unexpectedly allowed an intake-only candidate"
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: k-pulse-daily-stage1-verification
+          path: ${{ runner.temp }}/daily-intake/*json
+          if-no-files-found: error

@@ -1,0 +1,22 @@
+{
+  "platforms": [
+    {"id": "melon", "label": "Melon"},
+    {"id": "genie", "label": "Genie"},
+    {"id": "bugs", "label": "Bugs"},
+    {"id": "flo", "label": "FLO"},
+    {"id": "vibe", "label": "VIBE"},
+    {"id": "apple_music_kr", "label": "Apple Music Korea"},
+    {"id": "apple_music", "label": "Apple Music (other storefront)"},
+    {"id": "spotify_kr", "label": "Spotify Korea"},
+    {"id": "spotify_global", "label": "Spotify Global"},
+    {"id": "circle_chart", "label": "Circle Digital (weekly)", "period": "weekly"},
+    {"id": "circle_global", "label": "Circle Global (weekly)", "period": "weekly"},
+    {"id": "youtube_asia", "label": "YouTube Asia"}
+  ],
+  "archive": "observations/archive/{date}.jsonl",
+  "monthly": "observations/{year}/{month}/{platform}.jsonl",
+  "data_mirrors": [
+    "https://raw.githubusercontent.com/zzl120111/kpop-daily-data/main/",
+    "https://cdn.jsdelivr.net/gh/zzl120111/kpop-daily-data@main/"
+  ]
+}

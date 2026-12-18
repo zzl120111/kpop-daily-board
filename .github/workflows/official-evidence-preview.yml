@@ -1,0 +1,49 @@
+name: K-PULSE first-party evidence preview
+on:
+  pull_request:
+    paths:
+      - "kpipe.py"
+      - "check_health.py"
+      - "tests/test_daily_official_intake.py"
+      - ".github/workflows/official-evidence-preview.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: zzl120111/kpop-daily-data
+          ref: dba90fe67764f245670c7741dafafb7b22ac7d6d
+          path: .first-party-data
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install -r .first-party-data/tools/collectors/requirements-fresh-daily.txt
+          python -m unittest discover -s tests -p test_daily_official_intake.py
+      - name: Verify real official-source preview; do not deploy
+        run: |
+          out="$RUNNER_TEMP/official-evidence"
+          mkdir -p "$out"
+          python .first-party-data/tools/collectors/fresh_daily_sources.py --out "$out/source.json"
+          day="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["capture_date"])' "$out/source.json")"
+          python kpipe.py --date "$day" --data-root .first-party-data --official-snapshot "$out/source.json" --out "$out/snapshot" > "$out/intake.json"
+          python check_health.py --gate stage1 --snapshot "$out/snapshot/$day" > "$out/intake-gate.json"
+          if python check_health.py --gate release --snapshot "$out/snapshot/$day" > "$out/release-gate.json"; then
+            echo "A preview unexpectedly passed the release gate"
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: k-pulse-official-evidence-preview
+          path: ${{ runner.temp }}/official-evidence/*.json
+          if-no-files-found: warn
