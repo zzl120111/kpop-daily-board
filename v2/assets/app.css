@@ -10,3 +10,12 @@
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media(pointer:coarse){.nav-item,.btn,.mobile-menu{min-height:44px;min-width:44px}}
+
+/* Chart controls must shrink to the viewport; song names can be long. */
+.toolbar{min-width:0;max-width:100%}
+.toolbar .select{min-width:0;max-width:100%;box-sizing:border-box}
+.chart-head>div{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:700px){
+  .toolbar .select{width:100%;flex:1 1 100%}
+  .chart-head{align-items:flex-start}
+}
