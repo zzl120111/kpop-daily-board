@@ -119,7 +119,7 @@ def main():
     mt=os.getenv("META_ACCESS_TOKEN"); mi=os.getenv("META_IG_USER_ID")
     me=os.getenv("META_IG_ENTITY_ID")
     if mt and mi and me and any(x["entity_id"]==me for x in accounts): get_instagram(mt,mi,me,int(targets["instagram_media_limit"]),metrics,comments,errors); readiness.append("Instagram Graph API attempted for the authorized professional account only")
-    else: readiness.append("Instagram skipped: META_ACCESS_TOKEN / META_IG_USER_ID / META_IG_ENTITY_ID (canonical Stage entity) not configured")
+    else: readiness.append("Instagram skipped: META_ACCESS_TOKEN / META_IG_USER_ID / META_IG_ENTITY_ID (canonical Production entity) not configured")
     yt=os.getenv("YOUTUBE_API_KEY")
     if yt: get_youtube(yt,targets.get("youtube_video_ids",[]),targets.get("youtube_video_map",{}),metrics,comments,errors); readiness.append("YouTube public comments API attempted")
     else: readiness.append("YouTube skipped: YOUTUBE_API_KEY not configured")
