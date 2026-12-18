@@ -12,10 +12,24 @@
   const readB=()=>{try{return JSON.parse(localStorage.getItem(BKEY)||'[]')}catch(e){return[]}};
   const writeB=a=>{try{localStorage.setItem(BKEY,JSON.stringify(a))}catch(e){}};
   const inBlack=n=>readB().some(x=>artistKey(x)===artistKey(n));
+  /* ---- 手动取消覆盖：用户单独移除某艺人后，团体联动不再把它拉回 ---- */
+  const FOF='kpulse.followOverride', BOK='kpulse.blackOverride';
+  const readO=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}};
+  const writeO=(k,a)=>{try{localStorage.setItem(k,JSON.stringify(a))}catch(e){}};
+  const _gmembers=name=>{ const gk=artistKey(name); const L=(window.__LIB&&window.__LIB.MEML)||[]; return L.filter(m=>m.gkey===gk); };
+  const _isGroup=name=>_gmembers(name).length>0;
   function toggleBlack(n){
     const list=readB(), k=artistKey(n), i=list.findIndex(x=>artistKey(x)===k);
-    if(i>=0) list.splice(i,1); else list.push(n);
-    writeB(list); if(window.__refreshSchedule) window.__refreshSchedule(); return i<0;
+    if(i>=0){ list.splice(i,1); writeB(list); if(window.__refreshSchedule) window.__refreshSchedule(); return false; }
+    list.push(n);
+    /* 主动拉黑：清除该艺人的手动取消覆盖；团体则同步拉黑成员（跳过覆盖项） */
+    const ov=readO(BOK); const oi=ov.indexOf(k); if(oi>=0){ ov.splice(oi,1); writeO(BOK,ov); }
+    if(_isGroup(n)){
+      const skip=new Set(readO(BOK).map(artistKey));
+      _gmembers(n).forEach(m=>{ const mk=artistKey(m.id); if(skip.has(mk)) return;
+        if(!list.some(x=>artistKey(x)===mk)) list.push(m.id); });
+    }
+    writeB(list); if(window.__refreshSchedule) window.__refreshSchedule(); return true;
   }
   /* ---- 提醒已读（本地） ---- */
   const NKEY='kpulse.notice.seen';
@@ -40,6 +54,15 @@
 
   /* ---- 我的关注 ---- */
   const bar=document.getElementById('mineBar');
+  /* 显示名归一：成员命中资料库则取统一外文官方名，团体/未命中保留原名 */
+  function _dispFor(n){
+    const k=artistKey(n), mb=window.__MEMBK||{};
+    for(const id in mb){ const v=mb[id]||{};
+      if(artistKey(v.name)===k||artistKey(v.title)===k) return (window.dispMemName?window.dispMemName(null,v):v.name); }
+    const L=(window.__LIB&&window.__LIB.MEML)||[];
+    for(const m of L){ if(artistKey(m.id)===k||artistKey(m.zh)===k||artistKey(m.en)===k) return (window.dispMemName?window.dispMemName(m):(m.cn||m.zh||m.en)); }
+    return n;
+  }
   function renderMine(){
     const list=readF();
     if(!list.length){ const _t=(matchMedia('(hover:none)').matches||innerWidth<=720)?'点右下角「搜索」找人，点结果右侧 ☆ 关注':'按 ⌘K / Ctrl+K 搜索后点 ☆ 添加';
@@ -49,7 +72,7 @@
       const best=a?a.best:null, ch=a?a.charts.size:0;
       return `<div class="mcard" data-artist="${esc(n)}">
         <span class="mx" data-unfollow="${esc(n)}" title="取消关注">✕</span>
-        <b>${esc(n)}</b><i>${a?ch+' 个榜单在榜':'今日未在榜'}</i>
+        <b>${esc(_dispFor(n))}</b><i>${a?ch+' 个榜单在榜':'今日未在榜'}</i>
         <div class="mr">${best?('#'+best):'—'}<small>${best?'今日最佳':'—'}</small></div>
       </div>`;
     }).join('');
@@ -60,7 +83,7 @@
     const list=readB();
     if(!list.length){ box.innerHTML=''; return; }
     box.innerHTML='<span class="bklabel">不感兴趣（已屏蔽专题首页与提醒）：</span>'+list.map(n=>
-      `<span class="bkchip">${esc(n)}<span class="bx" data-unblack="${esc(n)}" title="移出黑名单">✕</span></span>`).join('');
+      `<span class="bkchip">${esc(_dispFor(n))}<span class="bx" data-unblack="${esc(n)}" title="移出黑名单">✕</span></span>`).join('');
   }
   window.__followAPI={
     list:()=>readF(),
@@ -70,22 +93,36 @@
     hasBlack:inBlack,
     toggleBlack:n=>{const on=toggleBlack(n); window.__syncFav&&window.__syncFav(); return on;}
   };
-  function toggleFollow(name){
-    const list=readF(), k=artistKey(name);
-    const i=list.findIndex(x=>artistKey(x)===k);
-    if(i>=0) list.splice(i,1); else list.push(name);
-    writeF(list); renderMine();
-    if(window.__refreshSchedule) window.__refreshSchedule();
+  function _syncStars(list){
     document.querySelectorAll('#sf .srow').forEach(r=>{
       if(r.dataset.artist) r.querySelector('.star')?.classList.toggle('on', list.some(x=>artistKey(x)===artistKey(r.dataset.artist)));
     });
-    return i<0;
+  }
+  function toggleFollow(name){
+    const list=readF(), k=artistKey(name);
+    const i=list.findIndex(x=>artistKey(x)===k);
+    if(i>=0){ list.splice(i,1); writeF(list); renderMine();
+      if(window.__refreshSchedule) window.__refreshSchedule(); _syncStars(list); return false; }
+    list.push(name);
+    /* 主动关注：清除该艺人的手动取消覆盖；团体则同步关注成员（跳过被手动取消的成员） */
+    const fo=readO(FOF); const fi=fo.indexOf(k); if(fi>=0){ fo.splice(fi,1); writeO(FOF,fo); }
+    if(_isGroup(name)){
+      const skip=new Set(readO(FOF).map(artistKey));
+      _gmembers(name).forEach(m=>{ const mk=artistKey(m.id); if(skip.has(mk)) return;
+        if(!list.some(x=>artistKey(x)===mk)) list.push(m.id); });
+    }
+    writeF(list); renderMine();
+    if(window.__refreshSchedule) window.__refreshSchedule(); _syncStars(list); return true;
   }
   document.addEventListener('click',e=>{
     const un=e.target.closest('[data-unfollow]');
-    if(un){ e.stopPropagation(); toggleFollow(un.dataset.unfollow); return; }
+    if(un){ e.stopPropagation(); const nm=un.dataset.unfollow; const on=toggleFollow(nm);
+      if(!on && !_isGroup(nm)){ const fo=readO(FOF); const k=artistKey(nm); if(!fo.includes(k)){ fo.push(k); writeO(FOF,fo); } }
+      return; }
     const ub=e.target.closest('[data-unblack]');
-    if(ub){ e.stopPropagation(); toggleBlack(ub.dataset.unblack); renderBlack(); return; }
+    if(ub){ e.stopPropagation(); const nm=ub.dataset.unblack; const on=toggleBlack(nm);
+      if(!on && !_isGroup(nm)){ const bo=readO(BOK); const k=artistKey(nm); if(!bo.includes(k)){ bo.push(k); writeO(BOK,bo); } }
+      renderBlack(); return; }
     const card=e.target.closest('#mineBar .mcard');
     if(card){ window.openArtist(card.dataset.artist); }
   });

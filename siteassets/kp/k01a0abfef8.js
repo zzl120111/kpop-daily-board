@@ -30,7 +30,7 @@
     cur.status=p.status||cur.status||'';
     BASE.g.set(key,cur);
   });
-  MEML.forEach(m=>{ if(!BASE.m.has(m.id)) BASE.m.set(m.id,{id:m.id,name:m.cn||m.zh||m.en,en:m.en||'',zh:m.zh||'',g:m.group||'',src:'百科'}); });
+  MEML.forEach(m=>{ if(!BASE.m.has(m.id)) BASE.m.set(m.id,{id:m.id,name:(window.dispMemName?window.dispMemName(m):(m.cn||m.zh||m.en)),en:m.en||'',zh:m.zh||'',g:m.group||'',src:'百科'}); });
 
   const TYPEHINT={uniq:'男团','15&':'混声',bestie:'女团',wham:'乐队','back number':'乐队','official hige dandism':'乐队','epik high':'男团','dynamicduo':'男团',akmu:'混声',melomance:'混声',davichi:'女团'};
   (function stubGroups(){
@@ -109,7 +109,7 @@
     members().forEach(m=>{
       const body=[m.name,m.en,m.zh,m.g].join(' ').normalize('NFKC').toLowerCase().replace(/\s+/g,'');
       if(NQ&&body.includes(NQ))
-        out.push({name:(m.zh||m.name||m.en),key:artistKey(m.g||m.name),mid:String(m.id),type:'成员',status:m.g||'',why:'成员 '+(m.name||m.en),score:2.4});
+        out.push({name:m.name,key:artistKey(m.g||m.name),mid:String(m.id),type:'成员',status:m.g||'',why:'成员 '+(m.name||m.en),score:2.4});
     });
     return out.sort((a,b)=>b.score-a.score).slice(0,lim||12);
   };
