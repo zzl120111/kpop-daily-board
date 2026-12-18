@@ -1605,6 +1605,7 @@
  Object.assign(curatedUI,{"已核实时间线":["Verified timeline","검증된 타임라인","已查核時間軸"],"个人单曲发行":["Solo single release","솔로 싱글 발매","個人單曲發行"],"团体出道作品":["Group debut release","그룹 데뷔 음반","團體出道作品"],"出道发行名单":["Debut-release lineup","데뷔 음반 참여 멤버","出道發行名單"],"合作单曲发行，不作为团体出道":["Collaborative single release, not a group debut","협업 싱글 발매(그룹 데뷔 아님)","合作單曲發行，不計為團體出道"],"打开对应艺人页":["Open the artist page","아티스트 페이지 열기","開啟藝人頁"],"同名资料核查":["Shared-name review","동명이인 기록 검토","同名資料查核"],"旧同名记录待逐条核验；不会仅凭名字相同合并档案。":["Older records need individual review. Matching names do not merge profiles.","이전 기록은 개별 검토가 필요합니다. 이름만 같다고 해서 프로필을 통합하지 않습니다.","舊同名紀錄仍待逐筆查核；不會僅因名稱相同就合併檔案。"],"不自动合并":["No automatic merges","자동 병합 없음","不自動合併"]});
  Object.assign(curatedUI,{"生日 · 回归 · 出道纪念":["Birthdays · Comebacks · Debut anniversaries","생일 · 컴백 · 데뷔 기념일","生日・回歸・出道紀念"],"回到今天":["Back to today","오늘로 돌아가기","回到今天"],"还没有关注任何艺人 · 按 ⌘K / Ctrl+K 搜索后点 ☆ 添加":["No artists followed yet. Press ⌘K / Ctrl+K, then select ☆ beside an artist.","아직 팔로우한 아티스트가 없습니다. ⌘K / Ctrl+K로 검색한 뒤 ☆를 누르세요.","還沒有追蹤任何藝人。按 ⌘K / Ctrl+K 搜尋，再點選星號。"],"单曲发行":["Single release","싱글 발매","單曲發行"],"迷你专辑":["Mini album","미니 앨범","迷你專輯"],"粉丝内容":["Fan content","팬 콘텐츠","粉絲內容"],"先行曲":["Pre-release single","선공개곡","先行曲"],"音乐节":["Music festival","음악 축제","音樂節"],"演唱会":["Concert","콘서트","演唱會"],"历史统计截至前次快照；本期没有合并不可比的平台周期。":["Historical figures run through the previous snapshot. This issue does not combine incompatible chart periods.","과거 통계는 직전 스냅샷까지입니다. 이 호는 비교할 수 없는 집계 기간을 합치지 않습니다.","歷史統計截至上一次快照。本期不合併統計期間不同、無法比較的榜單。"],"全部艺人…":["All artists…","모든 아티스트…","所有藝人…"],"综合分 = 各榜位次均值（未上榜按 101 计）":["Composite score: mean chart rank, with unranked entries assigned 101.","종합 점수: 차트 순위 평균이며, 미진입은 101위로 계산합니다.","綜合分數為各榜名次的平均，未上榜以第 101 名計算。"],"艺人 / 最高位曲目":["Artist / highest-ranked track","아티스트 / 최고 순위 곡","藝人／排名最高的歌曲"],"按最新单日播放排序":["Ranked by the latest archived daily views","최신 보관 일일 조회수순","依存檔中最新單日觀看次數排序"],"热度指标尚未核实，不把历史分数当本期结果。":["Activity metrics are unverified for this issue. Historical scores are not current results.","이번 호의 인기도 지표는 확인되지 않았으며, 과거 점수로 대신하지 않습니다.","本期熱度指標尚未查證，不以歷史分數代替。"],"艺人资料库核验 · 查看已核验艺人、成员与作品":["Artist catalog audit · verified artists, members and releases","아티스트 자료실 점검 · 확인된 아티스트·멤버·작품 보기","藝人資料庫查核・查看已查證的藝人、成員和作品"],"公开艺人资料暂时无法读取，原刊榜单不受影响。":["The public artist catalog is temporarily unavailable. The published charts are unaffected.","공개 아티스트 자료실을 불러올 수 없습니다. 발행된 차트는 그대로 제공됩니다.","暫時無法載入公開藝人資料庫，不影響原刊榜單。"],"查看逐笔来源与修订":["View sources and corrections","기록별 출처와 수정 내역 보기","查看各筆來源與修訂"],"历史长线数据不冒充当日音源记录。":["Long-term history is not presented as daily chart data.","장기 기록은 당일 차트 기록과 구분합니다.","長期存檔與當日音源紀錄分開呈現。"],"可查艺人资料；同日跨团音源对比尚未核实。":["Artist profiles are available. Same-day chart comparisons between groups are not verified.","아티스트 프로필을 볼 수 있습니다. 같은 날 그룹 간 차트 비교는 확인되지 않았습니다.","可查閱藝人資料。同一天的團體音源比較尚未查證。"],"旧同名记录待逐条核验；不会仅凭名字相同合并档案。":["Legacy name matches are pending verification. A matching name alone does not merge profiles.","이전 동명이인 기록은 확인 중이며, 이름만 같다고 프로필을 합치지 않습니다.","舊有同名紀錄仍待逐筆查核，不會只因同名而合併檔案。"],"不自动合并":["No automatic merges","자동 병합 안 함","不自動合併"],"打开对应艺人页":["Open artist profile","아티스트 프로필 열기","開啟對應藝人頁"],"编辑意见":["Editorial note","편집자 메모","編輯說明"]});
  Object.assign(curatedUI,{"精确匹配": ["Exact matches", "정확히 일치하는 결과", "完全相符"], "近似名称": ["Approximate name", "유사한 이름", "近似名稱"], "有多条精确匹配，请点选或用方向键选择": ["Several exact matches. Select one or use the arrow keys.", "일치하는 항목이 여러 개입니다. 직접 선택하거나 방향키를 사용하세요.", "有多個完全相符的結果，請點選或使用方向鍵。"], "没有匹配结果 · 试试艺人英文名或韩文名": ["No matches. Try the artist’s English or Korean name.", "검색 결과가 없습니다. 영문 또는 한국어 이름으로 검색해 보세요.", "沒有相符結果，試試用英文或韓文藝名搜尋。"]});
+ Object.assign(curatedUI,{"资料库":["Artist catalog","아티스트 자료실","藝人資料庫"],"全量":["Full catalog","전체","全部"],"搜索":["Search","검색","搜尋"],"关注":["Follow","팔로우","追蹤"],"已关注":["Following","팔로우 중","已追蹤"],"不感兴趣":["Not interested","관심 없음","不感興趣"],"今日最佳":["Best in this issue","이번 호 최고 순위","本期最佳"],"今日未在榜":["No entry in available charts","수록 차트에서 확인되지 않음","未在本期已收錄榜單中出現"],"今日榜单成绩":["Chart results in this issue","이번 호 차트 성적","本期榜單成績"],"成员个人档案":["Member profiles","멤버 프로필","成員檔案"],"代际定位":["Generation classification","세대 분류","世代分類"],"七榜位次总表":["Platform chart ranks","플랫폼별 차트 순위","各平台榜單排名"],"在榜作品明细":["Charting tracks","차트 진입곡","在榜作品明細"],"成员年龄结构":["Member ages","멤버 연령 구성","成員年齡分布"],"相关新闻（页内直达）":["Related news in this issue","이번 호 관련 뉴스","本期相關新聞"],"完整度":["Completeness","자료 완성도","資料完整度"],"来源未标":["Source not specified","출처 미표기","未標示來源"],"可信度未标":["Confidence not assigned","신뢰도 미평가","未評定可信度"],"暂无可靠公开来源":["No reliable public source found","신뢰할 수 있는 공개 출처 미확인","尚未找到可靠的公開來源"],"来源未标 · 可信度未标":["Source not specified · Confidence not assigned","출처 미표기 · 신뢰도 미평가","未標示來源・未評定可信度"],"已核实出道日":["Verified debut date","확인된 데뷔일","已查核的出道日"],"已核实年份":["Verified year","확인된 연도","已查核的年份"],"核验资料与作品":["Verified facts and releases","검증된 자료와 작품","已查核的資料與作品"],"已核验作品年表":["Verified release timeline","검증된 발매 기록","已查核的作品時間軸"],"个人署名作品":["Solo-credited work","개인 명의 작품","個人署名作品"],"点成员进入独立公开档案。只列有可靠来源的成员资料。":["Select a member to open their profile. Only sourced profiles are shown.","멤버를 선택하면 프로필이 열립니다. 출처가 확인된 프로필만 표시합니다.","點選成員即可查看檔案。只列出有可靠來源的資料。"],"逐日快照：文件数 · 平台命中 · 行数 · 新闻条数":["Daily archives: files, platforms, rows and news items","일별 보관 기록: 파일·플랫폼·데이터 행·뉴스 건수","逐日存檔：檔案數、平台數、資料列數及新聞則數"],"无逐日快照":["No daily archives","일별 보관 기록 없음","沒有逐日存檔"],"无版本记录":["No version records","버전 기록 없음","沒有版本紀錄"],"无可用出道年":["No verified debut years available","확인 가능한 데뷔 연도 없음","沒有可用的出道年份"],"区间已稳定":["Established date range","안정된 기간 구분","區間已大致確立"],"开口代":["Current open-ended generation","현재 진행형 세대","仍在延續的世代"],"预留位":["Reserved","예비 구간","預留"],"争议":["Disputed","이견 있음","有爭議"],"边界年":["Boundary year","경계 연도","交界年份"],"配置驱动":["Rule-based","규칙 기반","依規則設定"],"非 KPOP 已排除":["Non-K-pop acts excluded","K-pop 외 아티스트 제외","已排除非 K-pop 藝人"],"源：资料库 baike/data.json 出道年 + 本地艺人库交叉；置信度 high=官方/出道年，mid=库补，low=无据":["Debut years are cross-checked against the artist catalog. High: official source or verified year. Medium: catalog evidence. Low: insufficient evidence.","데뷔 연도와 아티스트 자료실을 대조합니다. 높음: 공식 출처 또는 확인된 연도. 보통: 자료실 참고. 낮음: 근거 부족.","出道年份與藝人資料庫交叉核對。高：官方來源或已確認年份；中：資料庫佐證；低：證據不足。"],"快照日期":["Snapshot date","스냅샷 날짜","快照日期"],"未核实数据":["Data unverified","데이터 미확인","資料未查證"],"未见于收录范围":["Not in the available chart coverage","수록 범위 내에서 확인되지 않음","未在收錄範圍內出現"],"位次取各平台已收录的最高名次；平台缺数据与收录范围内未见分开显示。":["Shows the highest-ranked available track on each platform. Missing platform data and tracks not found in the available chart are shown separately.","플랫폼별 수록 곡 중 가장 높은 순위를 표시합니다. 플랫폼 데이터 미확인과 수록 범위 내 미확인은 구분합니다.","顯示各平台已收錄的最高名次，平台資料未查證與未在收錄範圍內出現分開標示。"],"说明：20.0–20.5 段日志已按 10 天留存窗口清理，现存三份日志（当前 / 归档 / 备份）之间有空档，缺失版本不回填、不推测。":["Some 20.0–20.5 entries expired under a ten-day retention policy. Gaps between the current, archived and backup logs are not reconstructed.","10일 보존 정책으로 20.0–20.5 구간의 일부 기록이 삭제됐습니다. 현재·보관·백업 기록에 없는 버전은 추정해 채우지 않습니다.","部分 20.0–20.5 版紀錄已依十天保留期清理；目前、存檔和備份之間的缺漏不推測、不補填。"],"新增代际置信度与争议字段（conf / disputed），override 必须带理由留痕":["Added generation-confidence and dispute fields (conf / disputed). Overrides must include an auditable reason.","세대 분류에 신뢰도와 이견 필드(conf / disputed)를 추가했습니다. 예외에는 검토 가능한 근거를 남겨야 합니다.","新增世代分類的信賴程度及爭議欄位（conf / disputed）；例外規則須留下理由。"],"同代判定需要可审计，争议条目只列依据不下结论":["Generation assignments must be auditable. Disputed entries state the evidence without a final ruling.","세대 분류는 검토할 수 있어야 합니다. 이견이 있는 항목은 근거만 제시하고 결론을 내리지 않습니다.","世代判定須可查核，有爭議的項目只列依據，不下結論。"],"粉圈尚未形成六代共识，保留拆分位，避免新人被硬塞进空代":["There is no stable consensus on a sixth generation. Future slots are reserved without assigning new acts to them.","6세대의 기준에는 아직 합의가 없습니다. 이후 구간은 비워 두고 신인을 임의 배정하지 않습니다.","目前對第六世代沒有穩定共識，先預留空間，不強行將新人分入其中。"],"代际体系改为配置驱动 v2：五代改为开口代（2024–2099），预留 gen6–gen10，reserved 世代不参与判定":["Historical rule v2: generation five became open-ended (configured as 2024–2099); generations 6–10 were reserved and excluded from classification.","당시 규칙 v2에서는 5세대를 진행형 구간(설정상 2024–2099년)으로 두고, 6~10세대는 분류에서 제외한 예비 구간으로 남겼습니다.","歷史規則 v2 將第五世代設為仍在延續的區間（設定值 2024–2099）；第六至第十世代預留，不參與判定。"]});
  const labels=Object.keys(names).sort((a,b)=>b.length-a.length);
  const escRE=x=>[...x].map(c=>'.?*+^$()[]{}|\\'.includes(c)?'\\'+c:c).join('');
  const table=new Map(labels.flatMap(k=>[[k,names[k]],[tw(k),names[k]]]));
@@ -1677,10 +1678,51 @@
   [/^(出道日期或年份|公司原始字段|成员名单或成员链接|曲风|本轮有来源的团体复核|已发布成员档案带来源)：(\d+\/\d+)。(?:(\d+) 份尚未填写。)$/,(k,n,m)=>({"出道日期或年份":"出道日期或年份","公司原始字段":"原始公司欄位","成员名单或成员链接":"成員名單或成員連結","曲风":"曲風","本轮有来源的团体复核":"本次附來源的團體查核","已发布成员档案带来源":"發布的成員檔案附來源"}[k])+"："+n+"。"+m+" 份尚未填寫。"],
   [/^(\d+) 个艺人 · 均有事件出处$/,n=>n+" 組或位藝人・事件均附來源"]
  );
+
+ Object.assign(curatedUI,{
+  "已拉黑":["Blocked","차단됨","已封鎖"],
+  "关注此艺人":["Follow this artist","이 아티스트 팔로우","追蹤此藝人"],
+  "不感兴趣：拉黑后不再出现在专题首页与提醒":["Not interested: hide this artist from featured cards and reminders","관심 없음: 이 아티스트를 주요 카드와 알림에서 숨김","不感興趣：從精選卡片及提醒隱藏這位藝人"],
+  "开口代":["Current open-ended generation","현재 진행형 세대","仍在延續的世代"],
+  "暂无迭代记录":["No changes recorded","변경 기록 없음","沒有變更紀錄"],
+  "来源":["Sources","출처","資料來源"]
+ });
+ const regionLive={
+   "zh-HK":{"资料库":"藝人資料庫","全量":"全部","搜索":"搜尋","关注":"關注","已关注":"已關注","不感兴趣":"不感興趣","完整度":"資料完整度","今日最佳":"本期最高排名","未核实数据":"數據未核實","未见于收录范围":"收錄範圍內未見","代际定位":"組合世代","成员个人档案":"成員資料"},
+   "zh-MO":{"资料库":"藝人資料庫","全量":"全部","搜索":"搜尋","关注":"關注","已关注":"已關注","不感兴趣":"不感興趣","完整度":"資料完整度","今日最佳":"本期最高排名","未核实数据":"數據未核實","未见于收录范围":"收錄範圍內未見","代际定位":"組合世代","成员个人档案":"成員資料"}
+ };
+ Object.assign(regionLive["zh-HK"],{"今日榜单成绩":"本期排行榜成績","成员个人档案":"成員資料","完整度":"資料完整度","暂无可靠公开来源":"暫未找到可靠公開來源","相关新闻（页内直达）":"本期相關新聞","位次取各平台已收录的最高名次；平台缺数据与收录范围内未见分开显示。":"各平台顯示收錄的最高排名。未核實數據與榜單收錄範圍內未見，會分開標示。"});
+ Object.assign(regionLive["zh-MO"],{"今日榜单成绩":"本期排行榜成績","成员个人档案":"成員資料","完整度":"資料完整度","暂无可靠公开来源":"暫無可靠的公開資料來源","相关新闻（页内直达）":"本期相關消息","位次取各平台已收录的最高名次；平台缺数据与收录范围内未见分开显示。":"各平台列出已收錄的最高名次。未核實數據與收錄範圍內未見，分開標示。"});
+ const regionalCount=(key,n)=>({
+   'zh-HK':{'follow':n+' 個排行榜有紀錄'},'zh-MO':{'follow':n+' 個排行榜有排名'}
+ }[key]?.follow);
+ const dynamicUi=[
+  [/^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d) · ([\w.-]+) · 依据：韩媒世代综述、粉圈代际讨论聚合$/, (d,v)=>[d+' · '+v+' · References: Korean media reviews and fan discussions',d+' · '+v+' · 참고: 한국 언론의 세대 분석 및 팬 커뮤니티 논의',d+'・'+v+'・依據：韓媒世代綜述及粉絲社群討論']],
+  [/^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d) · ([\w.-]+) · 依据：内部口径$/, (d,v)=>[d+' · '+v+' · Basis: editorial criteria',d+' · '+v+' · 근거: 편집 기준',d+'・'+v+'・依據：編輯準則']],
+  [/^(\d+) 个榜单在榜$/, n=>[n+' charts with entries','차트 '+n+'개 진입','收錄於 '+n+' 份榜單']],
+  [/^平台 (\d+) 个 · (\d+) 行 · 快照文件 (\d+) 个 · 新闻 (\d+) 条$/, (p,r,f,n)=>[p+' platforms · '+r+' rows · '+f+' files · '+n+' news items','플랫폼 '+p+'개 · 데이터 '+r+'행 · 파일 '+f+'개 · 뉴스 '+n+'건',p+' 個平台・'+r+' 筆資料・'+f+' 個存檔・'+n+' 則新聞']],
+  [/^覆盖 (\d{4})[–-](\d{4}) · 共 (\d+) 组，柱高按该代最大值归一$/, (a,b,n)=>[a+'–'+b+' · '+n+' groups. Bars are scaled to the largest yearly count in this generation.',a+'~'+b+'년 · 총 '+n+'팀. 막대 높이는 이 세대의 연도별 최대 팀 수를 기준으로 합니다.',a+'–'+b+' 年，共 '+n+' 組；柱高以該世代單年最高團數為基準。']],
+  [/^(gen-rules[-\d.]+)?\s*· 配置驱动$/,v=>[(v||'')+' · Rule-based',(v||'')+' · 규칙 기반',(v||'')+'・依規則設定']],
+  [/^多日在榜走势（(\d+\/\d+) 天）$/,n=>['Multi-day chart trend ('+n+' days)','기간별 순위 추이('+n+'일)','多日排名走勢（'+n+' 天）']],
+  [/^成员（现役 (\d+) 人）$/,n=>['Current members ('+n+')','현재 멤버 '+n+'명','現任成員（'+n+' 人）']],
+  [/^(艺人|团体|成员) · (.+)$/, (a,n)=>[({艺人:'Artist',团体:'Group',成员:'Member'})[a]+' · '+n,({艺人:'아티스트',团体:'그룹',成员:'멤버'})[a]+' · '+n,({艺人:'藝人',团体:'團體',成员:'成員'})[a]+'・'+n]],
+  [/^(男团|女团|团体) · (.+) · 出道 (\d{4}-\d{2}-\d{2}) ·?$/, (a,c,d)=>[({男团:'Boy group',女团:'Girl group',团体:'Group'})[a]+' · '+c+' · Debut '+d,({男团:'보이 그룹',女团:'걸 그룹',团体:'그룹'})[a]+' · '+c+' · 데뷔 '+d,({男团:'男團',女团:'女團',团体:'團體'})[a]+'・'+c+'・出道 '+d]],
+  [/^待补：(.+)$/,x=>{const labels={公司:['Company','소속사','公司'],出道:['Debut','데뷔','出道'],风格:['Genre','음악 스타일','曲風'],年表:['Timeline','활동 기록','時間軸'],荣誉:['Awards','수상','獎項'],作品:['Releases','작품','作品'],简介:['Biography','소개','簡介'],阵容:['Lineup','멤버 구성','陣容']};const items=x.split('·');return ['Still missing: ','미확인: ','尚待補充：'].map((p,i)=>p+items.map(k=>labels[k]?.[i]||k).join(' · '));}],
+  [/^(.+?) 的成员名单按官方艺名显示：(.+?)。\s*截至 (\d{4}-\d{2}-\d{2}) 当日快照，(?:该团体)?共 (\d+) 首曲目进入七榜、覆盖 (\d+) 个平台(?:，最好位列第 (\d+) 位)?。$/, (a,n,d,r,p,k)=>[
+   a+'’s members are listed by official stage name: '+n+'. In the '+d+' snapshot, '+r+' tracks appeared across '+p+' platforms'+(k?', with a peak of #'+k:'')+'.',
+   a+' 멤버는 공식 활동명으로 표기합니다: '+n+'. '+d+' 스냅샷에서 '+r+'곡이 '+p+'개 플랫폼 차트에 진입했습니다'+(k?'(최고 '+k+'위)':'')+'.',
+   a+' 的成員以官方藝名列出：'+n+'。'+d+' 快照顯示 '+r+' 首作品收錄於 '+p+' 個平台'+(k?'，最高第 '+k+' 名':'')+'。']]
+ ];
  const ui=(s,code=lang)=>{
+  const regionalCode=code;
   if(code==="zh-HK"||code==="zh-MO")code="zh-TW";
   const t=String(s??""), m=t.match(/^(\s*)([\s\S]*?)(\s*)$/), src=cn(m[2]);
   if(code==="zh-CN")return m[1]+src+m[3];
+  const idx=code==="ko"?1:code==="zh-TW"?2:0;
+  const followedCount=src.match(/^(\d+) 个榜单在榜$/);
+  if(followedCount&&regionalCount(regionalCode,followedCount[1]))return m[1]+regionalCount(regionalCode,followedCount[1])+m[3];
+  if(regionLive[regionalCode]?.[src])return m[1]+regionLive[regionalCode][src]+m[3];
+  for(const [pattern,render] of dynamicUi){const hit=src.match(pattern);if(hit)return m[1]+render(...hit.slice(1))[idx]+m[3];}
   const direct=curatedUI[src]||curatedUI[m[2]];
   if(direct)return m[1]+direct[code==="ko"?1:code==="zh-TW"?2:0]+m[3];
   if(code==="zh-TW"){
@@ -1702,7 +1744,7 @@
    "#official-evidence h2","#official-evidence p","#official-evidence a","#boards .hint","#b2more","#bhi","#kpi h3",
    "#kpSectionsTitle","#kpSections [data-kp-menu-close]","#kpSections button","#kpSections a",
    ".lchip",".lhead > b",".kp-edition-language",".navin","#gfloat",".lbar button","#libCnt",".lt>em",".lt>.lgen",".lmem:not([data-lg])",".gtrack .gs",".nfilter button",
-   ".wsec h3",".winfobox .ih",".ir>b",".wlead+.wpill",".whero .wgen",".dlgbox h3",".dlgbox .sub",
+   ".wsec h3",".winfobox .ih",".ir>b",".wlead+.wpill",".whero .wgen",".dlgbox h3",".dlgbox .sub","#sfab","#libf","#dpane button","#dpane .wtoc","#dpane .evbar","#dpane .wlead","#dpane .wmeta","#dpane .wsub","#dpCrumb","#dpane .whero","#dpane .wgen","#dpane .wsec .wnote",
    "th[scope=col]","h1","main label:not(.ignore-i18n)","summary>small",".sgrp","#sCnt",".semp","#clog h3",
    "#clog .cnote","#clog .clogEmpty","#clog button","#clog a","#clog li","#clog .cver",
    "#edition-bar .chip","#edition-count","#open","#lab","[data-hub-schedule]","[data-hub-dashboard]",
@@ -1849,7 +1891,12 @@
      if(valid(new URLSearchParams(location.search).get("lang"))){const url=new URL(location.href);url.searchParams.set("lang",code);history.replaceState(history.state,"",url);}
    }
    const caption={"zh-CN":"语言","zh-TW":"語言","zh-HK":"語言","zh-MO":"語言",en:"Language",ko:"언어"}[code];
-   document.querySelectorAll(".kp-edition-language select").forEach(picker=>{picker.value=code;picker.setAttribute("aria-label",caption);});
+   document.querySelectorAll(".kp-edition-language select").forEach(picker=>{
+     picker.value=code;picker.setAttribute("aria-label",caption);
+     const labels=code==="zh-CN"?{"zh-TW":"繁体中文（中国台湾）","zh-HK":"繁体中文（中国香港）","zh-MO":"繁体中文（中国澳门）"}:
+       {"zh-TW":"繁體中文・台灣","zh-HK":"繁體中文・香港","zh-MO":"繁體中文・澳門"};
+     for(const option of picker.options)if(labels[option.value]&&option.textContent!==labels[option.value])option.textContent=labels[option.value];
+   });
    document.querySelectorAll(".kp-edition-language>span").forEach(label=>{label.textContent=caption;});
    if(document.body){loadEditorial(code);manageSourceLanguage(code);scan(document.body);}
    document.dispatchEvent(new CustomEvent("kp:locale",{detail:{code}}));

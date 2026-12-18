@@ -62,7 +62,10 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=ROOT)) as serve
   expect(page.locator("#gfloat .grow").first).to_contain_text("玻璃效果")
   expect(page.locator("#official-evidence h2")).to_have_text("官方榜單查核")
   expect(page.locator("#news article p").first).to_contain_text("下午 2 點")
-  expect(page.locator("#lib .lhead b")).to_have_text("資料庫")
+  expect(page.locator("#lib .lhead b")).to_have_text("藝人資料庫")
+  expect(page.locator("#libf span")).to_have_text("藝人資料庫")
+  expect(page.locator("#sfab span")).to_have_text("搜尋")
+  expect(page.locator("#fList .frow").filter(has_text="Spotify")).to_contain_text("資料未查證")
   assert page.evaluate("""() => KPTW.ui('男团／女团')==='男團／女團' &&
     KPSearch.score('防弹少年团',['防彈少年團']) === 100 &&
     S.tabs.find(t=>t.id==='melon').rows[0].artist==='머무르' """)
@@ -130,6 +133,9 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=ROOT)) as serve
   expect(new.locator("#news article p").first).to_contain_text("홀리데이 버전 발매")
   expect(new.locator("#quality")).to_contain_text("장르")
   expect(new.locator("#focus th").first).to_have_text("플랫폼")
+  expect(new.locator("#libf span")).to_have_text("아티스트 자료실")
+  expect(new.locator("#sfab span")).to_have_text("검색")
+  expect(new.locator("#fList .frow").filter(has_text="Spotify")).to_contain_text("데이터 미확인")
   expect(new.locator("#gfloat .grow").first).to_contain_text("글래스 효과")
   new.reload(wait_until="domcontentloaded")
   expect(new.locator("html")).to_have_attribute("lang","ko")

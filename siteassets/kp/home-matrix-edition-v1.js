@@ -368,9 +368,10 @@ function drawFocus(name){
     p.animate([{strokeDasharray:L,strokeDashoffset:L},{strokeDasharray:L,strokeDashoffset:0}],
       {duration:1150,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
   });
-  const miss = pts.filter(p=>!p.rk).map(p=>p.c.name);
+  const available=new Set(S.tabs.filter(t=>(t.rows||[]).length>0).map(t=>t.id));
+  const missing=c=>available.has(c.id)?'未见于收录范围':'未核实数据';
   document.getElementById('fNote').textContent =
-    `位次取该艺人在各榜的最高位曲目${miss.length?`；${miss.join('、')} 未进前 100，折线在此断开`:''}。折线仅反映当日位次，趋势需连续多日数据累积。`;
+    '位次取各平台已收录的最高名次；平台缺数据与收录范围内未见分开显示。';
 
   const fList=document.getElementById('fList');
   let inspect=document.getElementById('kp-focus-exact');
@@ -382,14 +383,14 @@ function drawFocus(name){
   inspect.innerHTML='<summary style="cursor:pointer;padding:8px 0">查看 '+esc(S.date)+' 各平台榜位</summary>'
     +'<div style="overflow-x:auto"><table><caption>'+esc(S.date)+' · '+esc(a.name)+' · 最高位曲目</caption>'
     +'<thead><tr><th scope="col">平台</th><th scope="col">榜位</th><th scope="col">曲目</th></tr></thead><tbody>'
-    +CH.map(c=>'<tr><th scope="row">'+esc(c.name)+'</th><td>'+esc(a.ranks[c.id]?'#'+a.ranks[c.id]:'未进前 100')+'</td><td>'+esc(a.titles[c.id]||'—')+'</td></tr>').join('')
+    +CH.map(c=>'<tr><th scope="row">'+esc(c.name)+'</th><td>'+esc(a.ranks[c.id]?'#'+a.ranks[c.id]:missing(c))+'</td><td>'+esc(a.titles[c.id]||'—')+'</td></tr>').join('')
     +'</tbody></table></div>';
   fList.innerHTML = CH.map(c=>{
     const rk = a.ranks[c.id], tt = a.titles[c.id];
     const pct = rk? Math.max(4, Math.min(100, 100-(rk-1)*1.05)) : 0;
     const sn = c.name.replace('Apple Music KR','Apple KR').replace('Spotify KR','Spotify');
     return `<div class="frow"><i>${sn}</i>
-      <span class="tt">${rk?esc(tt):'未进前 100'}</span>
+      <span class="tt">${rk?esc(tt):esc(missing(c))}</span>
       <b style="color:${rk?(rk<=10?c.color:'#cfd4e4'):'#4a5063'}">${rk?'#'+rk:'—'}</b>
       <span class="bar"><u style="width:${pct}%;background:linear-gradient(90deg,${c.color},rgba(255,255,255,.55))"></u></span>
     </div>`;
@@ -1136,7 +1137,7 @@ function niceStep(raw){const p=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/p;
     dayBox.innerHTML=dates.map((d,i)=>{
       const v=vals[i];
       const best=B.map((b,bi)=>({n:shortB(b.name),r:(a.p[bi]||[])[i]})).filter(x=>x.r).sort((x,y)=>x.r-y.r)[0];
-      return v==null?`<div class="dcell miss"><span>${d.slice(5)}</span><b>—</b><u>未进前 100</u></div>`
+      return v==null?`<div class="dcell miss"><span>${d.slice(5)}</span><b>—</b><u>未核实数据</u></div>`
         :`<div class="dcell"><span>${d.slice(5)}</span><b>${isC?v.toFixed(1):'#'+v}</b><u>${best?best.n+' #'+best.r:'—'}</u></div>`;
     }).join('');
 
@@ -1152,7 +1153,7 @@ function niceStep(raw){const p=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/p;
       +B.map(b=>'<th scope="col">'+esc(b.name)+'</th>').join('')
       +'</tr></thead><tbody>'+dates.map((d,j)=>
         '<tr><th scope="row">'+esc(d)+'</th><td>'+esc(a.c?.[j]==null?'—':Number(a.c[j]).toFixed(1))+'</td>'
-        +B.map((_,i)=>'<td>'+esc(a.p?.[i]?.[j]==null?'未进前 100':'#'+a.p[i][j])+'</td>').join('')+'</tr>'
+        +B.map((_,i)=>'<td>'+esc(a.p?.[i]?.[j]==null?'未核实数据':'#'+a.p[i][j])+'</td>').join('')+'</tr>'
       ).join('')+'</tbody></table></div>';
 
     // 变化摘要

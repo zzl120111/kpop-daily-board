@@ -1,48 +1,54 @@
 {
-  "title": "艺人资料库收录 AND2BLE 和五位成员",
+  "title": "补齐动态界面译文，修正缺榜状态",
   "published_scope": "formal-pages",
   "daily_snapshot": {
     "date": "2026-12-18",
     "version": "26.12.18(1)"
   },
   "notes": [
-    "公开艺人资料新增 AND2BLE，标明 2026-05-26 出道与《Sequence 01: Curiosity》来源。已发布成员档案由 83 增至 88。",
-    "章昊支持中文、英文和韩文艺名搜索；个人署名 OST 与团体作品分别显示。其余成员未经证实的生日留空。"
+    "修补手机截图里的艺人详情、追踪卡、浮动工具、世代说明与快照记录翻译。官方艺名、歌名、实际数值和榜位保持不变。",
+    "将平台数据缺失与未在已收录榜单范围内出现分开显示；Spotify 无已核实数据不再写成「未进前 100」。",
+    "更新简中用词和地区标签规范；台、港、澳用词各自维护，不用一份机械转换稿。"
   ],
   "localized_notes": {
     "zh-TW": {
-      "title": "藝人資料庫新增 AND2BLE 與五位成員",
+      "title": "補齊動態界面譯文及修正榜單資料狀態",
       "items": [
-        "新增 AND2BLE 出道與首張作品來源；公開成員檔案從 83 份增至 88 份。",
-        "可用章昊的中、英、韓文藝名搜尋。單列個人署名 OST；未核實的生日不填寫。"
+        "補上藝人詳情、追蹤卡、浮動工具、世代說明與快照紀錄的譯文。",
+        "平台資料未查證與未在收錄範圍內出現分開標示。",
+        "簡中及台灣、香港、澳門的介面用語分開維護。"
       ]
     },
     "zh-HK": {
-      "title": "藝人資料庫收錄 AND2BLE 及五位成員",
+      "title": "補回動態介面譯文及排行榜資料狀況",
       "items": [
-        "加入 AND2BLE 出道及首張作品來源；公開成員資料由 83 份增至 88 份。",
-        "可用章昊的中文、英文或韓文藝名搜尋；個人 OST 另列，未核實生日留空。"
+        "補回藝人資料、關注卡、浮動工具、組合世代說明及存檔紀錄。",
+        "未核實數據與收錄範圍內未見，分開標示。",
+        "簡中和香港、澳門、台灣的介面用語分開維護。"
       ]
     },
     "zh-MO": {
-      "title": "藝人資料庫收錄 AND2BLE 和五位成員",
+      "title": "增補動態界面譯文及排行榜資料情況",
       "items": [
-        "新增 AND2BLE 出道及首張作品的資料來源；公開成員檔案由 83 份增至 88 份。",
-        "可按章昊的中、英、韓文藝名搜尋。個人 OST 另列，未核實生日留空。"
+        "增補藝人資料、關注卡、浮動工具、世代說明和存檔紀錄的譯文。",
+        "分開標示未核實數據和收錄範圍內未見。",
+        "簡中及澳門、香港、台灣的界面用語分開維護。"
       ]
     },
     "en": {
-      "title": "Added AND2BLE and its five members to the artist catalog",
+      "title": "Localized dynamic controls and corrected missing chart labels",
       "items": [
-        "Added the group’s sourced debut and first release. Published member profiles increased from 83 to 88.",
-        "Search for Zhang Hao by Chinese, English or Korean name. His solo OST is listed separately; unverified birthdays remain blank."
+        "Localized artist details, followed-artist cards, floating controls, generation notes and snapshot records.",
+        "Unverified platform data is distinct from tracks not found in available charts.",
+        "Updated mainland Chinese wording and separate regional Traditional Chinese copy."
       ]
     },
     "ko": {
-      "title": "AND2BLE과 멤버 5명의 프로필 추가",
+      "title": "동적 화면 번역과 차트 데이터 상태 개선",
       "items": [
-        "그룹 데뷔일과 첫 음반의 출처를 추가했습니다. 공개 멤버 프로필은 83개에서 88개로 늘었습니다.",
-        "장하오를 중국어·영어·한국어 이름으로 검색할 수 있습니다. 개인 OST는 따로 표시하고 미확인 생일은 비워 두었습니다."
+        "아티스트 상세 화면, 팔로우 카드, 플로팅 도구, 세대 설명 및 스냅샷 기록을 번역했습니다.",
+        "플랫폼 데이터 미확인과 수록 범위에서 찾지 못한 경우를 구분합니다.",
+        "간체 중국어와 대만·홍콩·마카오의 번체 표현을 구분해 관리합니다."
       ]
     }
   }
