@@ -61,17 +61,20 @@ function overview(){
  '<article class="card"><div class="panel-title">新闻与事件</div><p class="panel-sub">RSS 发现归档；待原始来源核验。</p><span class="tag '+(social.news?.length?"ok":"warn")+'">'+fmt(social.news?.length||0)+' 条新闻线索</span></article></div>';
 }
 function songsView(){
- const rows=state.observations||[];
- if(!state.chartLoaded)return section("歌曲与音源数据","读取 observations 历史分区；各平台排名、播放量与指数独立保存。")+'<div class="empty"><b>正在恢复歌曲历史数据</b>正在读取数据仓库中的历史观测分区。</div>';
- const map=new Map();
- for(const r of rows){const id=r.entity_id||r.entity_name;if(!id)continue;let x=map.get(id);if(!x){x={id,name:r.entity_name||id,platforms:new Set(),metrics:new Set(),dates:[],records:0};map.set(id,x);}x.platforms.add(r.platform_id);x.metrics.add(r.metric);x.dates.push(r.event_date);x.records++;}
- const items=[...map.values()].sort((a,b)=>b.records-a.records);
+ const rows=state.observations||[],catalog=state.db?.songs?.s||{};
+ if(!state.chartLoaded)return section("歌曲与发行","读取 843 条歌曲目录记录及平台历史观测。")+'<div class="empty"><b>正在读取歌曲历史数据</b>正在加载数据仓库的 JSONL 分区。</div>';
+ const map=new Map();for(const r of rows){const id=r.entity_id||r.entity_name;if(!id)continue;let x=map.get(id);if(!x){x={id,name:r.entity_name||id,platforms:new Set(),metrics:new Set(),dates:[],records:0};map.set(id,x);}x.platforms.add(r.platform_id);x.metrics.add(r.metric);x.dates.push(r.event_date);x.records++;}
+ const items=[...map.values()].sort((a,b)=>b.records-a.records),songs=Object.entries(catalog).map(([key,v])=>({key,...(v||{})})).sort((a,b)=>String(a.t||a.key).localeCompare(String(b.t||b.key)));
  const latest=rows.reduce((m,x)=>x.event_date>m?x.event_date:m,"—");
- return section("歌曲与音源历史","来自已入库的历史观测记录；不同平台、不同指标独立呈现，不跨平台相加。")+
- '<div class="grid stats">'+card("歌曲 / 视频实体",fmt(items.length),"按 entity_id 去重")+card("观测记录",fmt(rows.length),"已读取的 JSONL 历史记录")+card("覆盖平台",fmt(new Set(rows.map(x=>x.platform_id)).size),"音源与视频平台")+card("最新观测日期",escapeHtml(latest),"按 event_date 统计")+'</div>'+
+ const catalogRows=songs.slice(0,500).map(x=>'<tr><td><b>'+escapeHtml(x.t||x.key)+'</b><div class="panel-sub">'+escapeHtml(x.key)+'</div></td><td>'+escapeHtml((x.ar||[]).join("、"))+'</td><td>'+fmt(Object.keys(x.p||{}).length)+'</td><td>'+escapeHtml(x.f||"—")+' — '+escapeHtml(x.l||"—")+'</td><td>'+escapeHtml(x.bp||"—")+' · '+escapeHtml(x.b??"—")+'</td></tr>').join("");
+ return section("歌曲与发行","合并歌曲目录与音源历史观测；各平台指标独立保存，不跨平台相加。")+
+ '<div class="grid stats">'+card("歌曲目录",fmt(songs.length),"已恢复歌曲实体")+card("观测歌曲 / 视频",fmt(items.length),"按 entity_id 去重")+card("观测记录",fmt(rows.length),"JSONL 历史记录")+card("最新观测日期",escapeHtml(latest),"从 2026-11-01 起")+'</div>'+
+ '<div class="section-head"><div><h2>歌曲目录</h2><p>展示歌曲标题、艺人关联、覆盖平台与观察区间。</p></div></div>'+
+ '<div class="table-wrap"><table><thead><tr><th>歌曲</th><th>艺人 / 团体</th><th>平台数</th><th>观察区间</th><th>最佳记录</th></tr></thead><tbody>'+catalogRows+'</tbody></table></div>'+
+ '<div class="section-head"><div><h2>历史观测汇总</h2><p>排名、播放量、累计播放量等数据保留各自平台与指标。</p></div></div>'+
  '<div class="table-wrap"><table><thead><tr><th>歌曲 / 视频</th><th>平台数</th><th>指标类型</th><th>观测记录</th><th>覆盖日期</th></tr></thead><tbody>'+
  items.slice(0,500).map(x=>'<tr><td><b>'+escapeHtml(x.name)+'</b><div class="panel-sub">'+escapeHtml(x.id)+'</div></td><td>'+x.platforms.size+'</td><td>'+escapeHtml([...x.metrics].map(metricLabel).join("、"))+'</td><td>'+fmt(x.records)+'</td><td>'+escapeHtml(x.dates.reduce((a,b)=>a<b?a:b))+' — '+escapeHtml(x.dates.reduce((a,b)=>a>b?a:b))+'</td></tr>').join("")+
- '</tbody></table></div>'+(items.length>500?'<p class="panel-sub">显示前 500 项；完整数据仍保留在观测库中。</p>':"");
+ '</tbody></table></div>';
 }
 function socialView(){
  const d=state.socialData||{};
