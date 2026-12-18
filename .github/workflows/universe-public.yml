@@ -1,0 +1,40 @@
+name: UNIVERSE public data validation
+on:
+  pull_request:
+    paths:
+      - "universe/**"
+      - "scripts/universe_public*"
+      - ".github/workflows/universe-public.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: zzl120111/kpop-daily-data
+          ref: main
+          path: .public-data-checkout
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify public origin and preservation of source observations
+        run: |
+          for file in universe/*.js; do node --check "$file"; done
+          node scripts/universe_public_data_test.cjs .public-data-checkout
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Visit existing UNIVERSE entry point on mobile and desktop
+        run: python scripts/universe_public_smoke.py
