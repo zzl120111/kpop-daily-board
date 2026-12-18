@@ -1,54 +1,42 @@
 {
-  "title": "同名艺人分开、跨团履历与 18 期榜首摘要",
+  "title": "补齐 I.O.I 成员的跨团经历",
   "published_scope": "formal-pages",
   "daily_snapshot": {
     "date": "2026-12-18",
     "version": "26.12.18(1)"
   },
   "notes": [
-    "同名不再自动跳转。先核对 20 人的身份证据，7 人的多团经历沿用一个身份；能确认的个人发行按作品与来源归属。",
-    "艺人区显示炽、吒、芙、娃、鲸等粉丝简称和有出处的地区写法；可搜索，但不替代官方署名。",
-    "日期目录自动读取各期公开 JSON 的榜首。18 期 8 个榜首按实际榜期区分，提供六种界面措辞；未收录的平台不补数。"
+    "核对七位艺人的 I.O.I 与其他团体经历，沿用同一个艺人档案。2016 年出道与 2026 年九人回归分别标注，不把姜美娜写进回归阵容。"
   ],
   "localized_notes": {
     "en": {
-      "title": "Disambiguated artists, group histories, aliases, and edition leaders",
+      "title": "I.O.I cross-group histories",
       "items": [
-        "Same-name artists stay separate; seven multi-group careers share one identity each, with source evidence.",
-        "Artist cards show searchable fan nicknames and verified regional spellings without replacing original credits.",
-        "The archive automatically reads each edition’s JSON. The Dec 18 edition shows eight chart leaders with their actual reporting periods."
+        "Seven artists’ I.O.I and other group histories are linked to their existing profiles. The 2016 debut and the nine-member 2026 reunion are distinguished; Kang Mina is not listed for the reunion."
       ]
     },
     "ko": {
-      "title": "동명이인 구분, 그룹 활동 이력과 일보 1위 요약",
+      "title": "아이오아이 멤버의 그룹 활동 이력 보완",
       "items": [
-        "동명이인을 구분하고, 여러 그룹에서 활동한 7명의 출처를 각 인물에 연결했습니다.",
-        "팬 별칭과 지역 표기를 확인할 수 있으며 공식 크레딧은 바꾸지 않습니다.",
-        "날짜별 일보 데이터에서 1위를 가져옵니다. 12월 18일 호의 8개 차트는 실제 집계 기간을 구분합니다."
+        "7명의 아이오아이 및 다른 그룹 활동 이력을 기존 아티스트 페이지에 연결했습니다. 2016년 데뷔와 2026년 9인 재결합을 구분했으며 강미나는 재결합 명단에 넣지 않았습니다."
       ]
     },
     "zh-TW": {
-      "title": "同名藝人分開、跨團經歷與 18 期榜首快覽",
+      "title": "補齊 I.O.I 成員的跨團經歷",
       "items": [
-        "同名不自動跳轉，七位藝人的跨團經歷以同一身分呈現，並列查證來源。",
-        "藝人區顯示可搜尋的粉絲簡稱和有來源的地區寫法，不變更官方署名。",
-        "日期目錄自動讀取各期榜首；18 期八項榜首各自標明統計期間。"
+        "七位藝人的 I.O.I 與其他團體經歷整合至原有藝人頁。分開註明 2016 年出道及 2026 年九人回歸，姜美娜不列入回歸陣容。"
       ]
     },
     "zh-HK": {
-      "title": "區分同名藝人、跨隊經歷及 18 期榜首速覽",
+      "title": "補充 I.O.I 成員的跨組合經歷",
       "items": [
-        "同名藝人不自動跳轉；七名藝人的跨隊經歷歸入同一身份，並附資料來源。",
-        "可搜尋歌迷簡稱及有來源的地區寫法，官方署名照錄。",
-        "日報存檔自動讀取各期榜首；18 期八項榜首列明實際統計時段。"
+        "七位藝人的 I.O.I 及其他組合經歷歸入原有藝人頁。2016 年出道和 2026 年九人重組分開標示，姜美娜不列入重組名單。"
       ]
     },
     "zh-MO": {
-      "title": "區分同名藝人、跨團履歷及 18 期榜首速覽",
+      "title": "補充 I.O.I 成員的跨團體經歷",
       "items": [
-        "不再為同名藝人自動跳轉，七名藝人的跨團履歷沿用同一身份並列出處。",
-        "可查閱及搜尋粉絲簡稱與有來源的地區寫法，不更改官方署名。",
-        "存檔目錄自動讀取各期榜首，18 期八項榜首分別列明統計時段。"
+        "七位藝人的 I.O.I 及其他團體經歷歸入原有藝人頁。2016 年出道與 2026 年九人回歸分開標示，姜美娜不列入回歸名單。"
       ]
     }
   }

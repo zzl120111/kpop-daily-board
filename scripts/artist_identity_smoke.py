@@ -35,6 +35,16 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=root)) as serve
             expect(q.locator('#dpBody [data-kp-collision]')).to_be_visible()
             for id in ids:expect(q.locator('#dpBody [data-member-route="'+id+'"]').first).to_be_visible()
             assert not q.locator('#dpBody h1[data-member-id]').count()
+        for id,other in [('wjsn-yeonjung','WJSN'),('weki-meki-kim-doyeon','Weki Meki'),('gugudan-kang-mina','gugudan')]:
+            q.evaluate("id=>__openMemberRoute(id)",id)
+            panel=q.locator('#dpBody [data-kp-identity-panel="'+id+'"]')
+            expect(panel.locator('[data-identity-group="'+other+'"]')).to_be_visible()
+            ioi=panel.locator('[data-identity-group="I.O.I"]')
+            expect(ioi).to_be_visible()
+            if id=='gugudan-kang-mina':
+                expect(ioi.locator('time')).to_have_count(0)
+            else:
+                expect(ioi.locator('time')).to_have_text('2026-05-19')
         q.evaluate("()=>__openMemberRoute('ive-jangwonyoung')")
         expect(q.locator('#dpBody [data-kp-identity-panel] [data-identity-group="IZ*ONE"]')).to_have_attribute('data-identity-status','former')
         expect(q.locator('#dpBody [data-kp-identity-panel] [data-identity-group="IVE"]')).to_have_attribute('data-identity-status','listed')

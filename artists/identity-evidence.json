@@ -125,6 +125,38 @@
     "clc-interview": {
       "publisher": "Teen Vogue · interview with Yujin",
       "url": "https://www.teenvogue.com/story/kep1er-on-first-impact-girls-planet-999-whats-next-interview"
+    },
+    "ioi-2016": {
+      "publisher": "Chrysalis · Melon",
+      "url": "https://www.melon.com/album/detail.htm?albumId=2683309"
+    },
+    "ioi-2026": {
+      "publisher": "SWING Entertainment announcement · SBS",
+      "url": "https://news.sbs.co.kr/amp/news.amp?news_id=N1008526180"
+    },
+    "wjsn-roster": {
+      "publisher": "Starship Entertainment · WJSN",
+      "url": "https://www.starship-ent.com/musician/wjsn?page=1&tab=1"
+    },
+    "weki-roster": {
+      "publisher": "WEME · Melon",
+      "url": "https://www.melon.com/album/detail.htm?albumId=10086118"
+    },
+    "dia-chaeyeon": {
+      "publisher": "Melon · artist profile",
+      "url": "https://www.melon.com/artist/detail.htm?artistId=896291"
+    },
+    "gugudan-sejeong": {
+      "publisher": "Melon · artist profile",
+      "url": "https://www.melon.com/artist/detail.htm?artistId=968261"
+    },
+    "gugudan-mina": {
+      "publisher": "Melon · artist profile",
+      "url": "https://www.melon.com/artist/detail.htm?artistId=968272"
+    },
+    "pristin-nayoung": {
+      "publisher": "Melon · artist profile",
+      "url": "https://www.melon.com/artist/detail.htm?artistId=968274"
     }
   },
   "people": [
@@ -524,6 +556,188 @@
           "evidence": [
             "clc-interview"
           ]
+        }
+      ]
+    },
+    {
+      "id": "wjsn-yeonjung",
+      "stage": "YEONJUNG",
+      "native": "유연정",
+      "aliases": [
+        "연정",
+        "Yoo Yeonjung"
+      ],
+      "memberships": [
+        {
+          "group": "WJSN",
+          "status": "listed",
+          "evidence": [
+            "wjsn-roster"
+          ]
+        },
+        {
+          "group": "I.O.I",
+          "status": "historical",
+          "evidence": [
+            "ioi-2026",
+            "ioi-2016"
+          ],
+          "evidence_date": "2026-05-19"
+        }
+      ]
+    },
+    {
+      "id": "weki-meki-choi-yoojung",
+      "stage": "CHOI YOOJUNG",
+      "native": "최유정",
+      "aliases": [
+        "Choi Yu-jeong"
+      ],
+      "memberships": [
+        {
+          "group": "Weki Meki",
+          "status": "historical",
+          "evidence": [
+            "weki-roster"
+          ]
+        },
+        {
+          "group": "I.O.I",
+          "status": "historical",
+          "evidence": [
+            "ioi-2026",
+            "ioi-2016"
+          ],
+          "evidence_date": "2026-05-19"
+        }
+      ]
+    },
+    {
+      "id": "weki-meki-kim-doyeon",
+      "stage": "KIM DOYEON",
+      "native": "김도연",
+      "aliases": [
+        "Kim Do-yeon"
+      ],
+      "memberships": [
+        {
+          "group": "Weki Meki",
+          "status": "historical",
+          "evidence": [
+            "weki-roster"
+          ]
+        },
+        {
+          "group": "I.O.I",
+          "status": "historical",
+          "evidence": [
+            "ioi-2026",
+            "ioi-2016"
+          ],
+          "evidence_date": "2026-05-19"
+        }
+      ]
+    },
+    {
+      "id": "dia-jung-chaeyeon",
+      "stage": "JUNG CHAEYEON",
+      "native": "정채연",
+      "aliases": [
+        "Jung Chae-yeon"
+      ],
+      "memberships": [
+        {
+          "group": "DIA",
+          "status": "historical",
+          "evidence": [
+            "dia-chaeyeon"
+          ]
+        },
+        {
+          "group": "I.O.I",
+          "status": "historical",
+          "evidence": [
+            "ioi-2026",
+            "ioi-2016"
+          ],
+          "evidence_date": "2026-05-19"
+        }
+      ]
+    },
+    {
+      "id": "gugudan-kim-sejeong",
+      "stage": "KIM SEJEONG",
+      "native": "김세정",
+      "aliases": [
+        "Kim Se-jeong"
+      ],
+      "memberships": [
+        {
+          "group": "gugudan",
+          "status": "former",
+          "evidence": [
+            "gugudan-sejeong"
+          ]
+        },
+        {
+          "group": "I.O.I",
+          "status": "historical",
+          "evidence": [
+            "ioi-2026",
+            "ioi-2016"
+          ],
+          "evidence_date": "2026-05-19"
+        }
+      ]
+    },
+    {
+      "id": "gugudan-kang-mina",
+      "stage": "KANG MINA",
+      "native": "강미나",
+      "aliases": [
+        "Kang Mi-na"
+      ],
+      "memberships": [
+        {
+          "group": "gugudan",
+          "status": "historical",
+          "evidence": [
+            "gugudan-mina"
+          ]
+        },
+        {
+          "group": "I.O.I",
+          "status": "historical",
+          "evidence": [
+            "gugudan-mina",
+            "ioi-2016"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pristin-lim-nayoung",
+      "stage": "LIM NAYOUNG",
+      "native": "임나영",
+      "aliases": [
+        "Im Nayoung"
+      ],
+      "memberships": [
+        {
+          "group": "PRISTIN",
+          "status": "historical",
+          "evidence": [
+            "pristin-nayoung"
+          ]
+        },
+        {
+          "group": "I.O.I",
+          "status": "historical",
+          "evidence": [
+            "ioi-2026",
+            "ioi-2016"
+          ],
+          "evidence_date": "2026-05-19"
         }
       ]
     }
