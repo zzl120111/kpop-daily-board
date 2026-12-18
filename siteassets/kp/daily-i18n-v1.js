@@ -41,7 +41,7 @@
  const copy=document.getElementById("kp-daily-copy");
  if(copy){try{const x=JSON.parse(copy.textContent);for(const k of Object.keys(B))if(x[k])Object.assign(B[k],x[k]);}catch(_){}}
  const key='kpulse.ui-language.v1';
- const requested=new URLSearchParams(location.search).get('lang');
+ const requested=document.documentElement.dataset.kpLocale||new URLSearchParams(location.search).get('lang');
  function get(){try{return Object.hasOwn(B,requested)?requested:(localStorage.getItem(key)||'zh-CN');}catch(_){return 'zh-CN';}}
  let locale=Object.hasOwn(B,get())?get():'zh-CN';
  const one=(q,v)=>{const e=document.querySelector(q);if(e&&v!=null)e.textContent=v;};
@@ -79,5 +79,5 @@
  window.KPDailyLocale=Object.freeze({get lang(){return locale;},get strings(){return B[locale];},set});
  const init=()=>{document.getElementById('daily-language')?.addEventListener('change',e=>set(e.currentTarget.value));set(locale);};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
- window.addEventListener('storage',e=>{if(e.key===key&&Object.hasOwn(B,e.newValue)&&locale!==e.newValue)set(e.newValue);});
+ window.addEventListener('storage',e=>{if(!document.documentElement.dataset.kpLocale&&e.key===key&&Object.hasOwn(B,e.newValue)&&locale!==e.newValue)set(e.newValue);});
 })();

@@ -37,11 +37,35 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=ROOT)) as serve
   subset=[x for x in actual if x in classic]
   assert subset==[x for x in classic if x in actual],(classic,subset)
   assert not page.locator(".newsgrid").text_content().find("Stray Kids")>=0
+  expect(page.locator("html")).to_have_attribute("lang","zh-CN")
+  page.locator("#kp-edition-language").evaluate("(e)=>{e.value='zh-TW';e.dispatchEvent(new Event('change',{bubbles:true}));}")
+  expect(page.locator("#boards .head h2")).to_contain_text("分榜完整明細")
+  expect(page.locator("#news .head h2")).to_contain_text("新聞")
+  expect(page.locator("#lib .lhead b")).to_have_text("資料庫")
+  assert page.evaluate("""() => KPTW.ui('男团／女团')==='男團／女團' &&
+    KPSearch.score('防弹少年团',['防彈少年團']) === 100 &&
+    S.tabs.find(t=>t.id==='melon').rows[0].artist==='머무르' """)
   assert not errors,errors
   page.goto(base+"daily/2026-12-18.html",wait_until="domcontentloaded")
   expect(page.locator("html")).to_have_attribute("data-report-date","2026-12-18")
   expect(page.locator("#tabbar button")).to_have_count(7)
   expect(page.locator("#news article.news")).to_have_count(3)
-  print("PASS",width,"same shell, date, source ranks, dated archive and news")
+  expect(page.locator("html")).to_have_attribute("lang","zh-TW")
+  page.goto(base+"hub.html",wait_until="domcontentloaded")
+  page.locator("#daily-language").select_option("en")
+  expect(page.locator("#open")).to_have_attribute("href","daily/2026-12-18.html?lang=en")
+  with page.expect_popup() as popup:
+   page.locator("#open").click()
+  new=popup.value
+  new.wait_for_load_state("domcontentloaded")
+  expect(new.locator("html")).to_have_attribute("lang","en")
+  expect(new.locator("#boards .head h2")).to_contain_text("Complete Chart Rankings")
+  expect(new.locator("html")).to_have_attribute("data-report-date","2026-12-18")
+  new.locator("#kp-edition-language").evaluate("(e)=>{e.value='ko';e.dispatchEvent(new Event('change',{bubbles:true}));}")
+  expect(new.locator("#boards .head h2")).to_contain_text("차트별 전체 순위")
+  expect(new.locator("html")).to_have_attribute("lang","ko")
+  assert new.evaluate("S.tabs[0].rows[0].artist")=='머무르'
+  new.close()
+  print("PASS",width,"original layout, same date in a new window, and language carried through")
   page.close()
  browser.close()
