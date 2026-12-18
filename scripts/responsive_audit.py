@@ -36,8 +36,8 @@ def main():
     if html_path.as_posix()=="v2/index.html" and not p.nav:
         errors.append("main navigation must be keyboard focusable and have an accessible name")
     if css.count("{")!=css.count("}"): errors.append("CSS brace count is unbalanced")
-    compact=re.sub(r"\\s+","",css)
-    if not re.search(r"@media\\(max-width:",compact): errors.append("missing responsive mobile breakpoint")
+    compact=re.sub(r"\s+","",css)
+    if not re.search(r"@media\(max-width:",compact): errors.append("missing responsive mobile breakpoint")
     if "overflow:auto" not in compact and "overflow-x:auto" not in compact:
         errors.append("missing scroll handling for wide data tables")
     if ":focus-visible" not in compact: errors.append("missing visible keyboard focus styles")
