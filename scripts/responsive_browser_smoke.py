@@ -91,6 +91,55 @@ def main() -> int:
                 if overflow > 2:
                     failures.append(f"{width}px viewport: main/page horizontal overflow {overflow}px")
 
+            modal_viewports = [{"width": 320, "height": 568}, {"width": 390, "height": 844}, {"width": 844, "height": 390}, {"width": 667, "height": 375}]
+            for viewport in modal_viewports:
+                page.set_viewport_size(viewport)
+                modal_metrics = page.evaluate("""() => {
+                  const specs = [
+                    ["sf", "spanel", "sres"],
+                    ["nf", "npanel", "nbody"],
+                    ["clog", "cpanel", "cbody"]
+                  ];
+                  const results = [];
+                  for (const [id, panelClass, bodyClass] of specs) {
+                    const overlay = document.createElement("div");
+                    overlay.id = id;
+                    Object.assign(overlay.style, {position:"fixed", inset:"0", display:"block", visibility:"hidden", pointerEvents:"none", zIndex:"99999"});
+                    const panel = document.createElement("div");
+                    panel.className = panelClass;
+                    const header = document.createElement("div");
+                    header.style.height = "64px";
+                    header.style.flex = "0 0 64px";
+                    const body = document.createElement("div");
+                    body.className = bodyClass;
+                    const content = document.createElement("div");
+                    content.style.height = "1500px";
+                    content.style.minHeight = "1500px";
+                    body.appendChild(content);
+                    if (id === "clog") {
+                      const note = document.createElement("div"); note.style.height = "48px"; note.style.flex = "0 0 48px";
+                      const checks = document.createElement("div"); checks.style.height = "28px"; checks.style.flex = "0 0 28px";
+                      const foot = document.createElement("div"); foot.style.height = "58px"; foot.style.flex = "0 0 58px";
+                      panel.append(header, note, checks, body, foot);
+                    } else panel.append(header, body);
+                    overlay.appendChild(panel);
+                    document.body.appendChild(overlay);
+                    const p = panel.getBoundingClientRect();
+                    const b = body.getBoundingClientRect();
+                    results.push({id, panelTop:p.top, panelBottom:p.bottom, panelHeight:p.height, panelMaxHeight:getComputedStyle(panel).maxHeight, bodyClientHeight:body.clientHeight, bodyScrollHeight:body.scrollHeight, bodyOverflow:getComputedStyle(body).overflowY});
+                    overlay.remove();
+                  }
+                  return results;
+                }""")
+                for item in modal_metrics:
+                    bad = item["panelTop"] < -1 or item["panelBottom"] > viewport["height"] + 2
+                    if bad:
+                        failures.append(f'{viewport["width"]}x{viewport["height"]} {item["id"]}: panel outside viewport ({item["panelTop"]:.1f}..{item["panelBottom"]:.1f})')
+                    if item["bodyClientHeight"] <= 0 or item["bodyScrollHeight"] <= item["bodyClientHeight"] or item["bodyOverflow"] not in ("auto", "scroll"):
+                        failures.append(f'{viewport["width"]}x{viewport["height"]} {item["id"]}: internal content is not independently scrollable')
+                results.append({"viewport": viewport, "modal_panels": modal_metrics})
+                print(json.dumps({"modal_viewport": viewport, "panels": modal_metrics}, ensure_ascii=False))
+
             browser.close()
     finally:
         server.terminate()
