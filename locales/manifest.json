@@ -6,21 +6,42 @@
   "locales": {
     "zh-CN": {
       "edition_path": "zh-CN/daily/{date}.json",
-      "sha256": "8b78b4cab20e63342dd8acc239a68afc08a26559a7802db6e8de9399d90712a5"
+      "sha256": "8b78b4cab20e63342dd8acc239a68afc08a26559a7802db6e8de9399d90712a5",
+      "ui_path": "zh-CN/ui-interface-v1.json",
+      "ui_sha256": "9fc0bdb0b60c114341c150812bcc0c6361fa10806d0874d455f93002ef6e8b3a"
     },
     "zh-TW": {
       "edition_path": "zh-TW/daily/{date}.json",
-      "sha256": "74d77214a9782ca53b7870390cdf85f4ea2dc55bea9ee15ea7ff06f49055a6bb"
+      "sha256": "74d77214a9782ca53b7870390cdf85f4ea2dc55bea9ee15ea7ff06f49055a6bb",
+      "ui_path": "zh-TW/ui-interface-v1.json",
+      "ui_sha256": "e2ae129bd2f11e27be832c0b15a9f4ae79115dcde79ec290fbe5aa1c45cf23d0"
     },
     "en": {
       "edition_path": "en/daily/{date}.json",
-      "sha256": "80493c80674ee4a649e9773370cc1301332d30ac3a13de683119210383903123"
+      "sha256": "80493c80674ee4a649e9773370cc1301332d30ac3a13de683119210383903123",
+      "ui_path": "en/ui-interface-v1.json",
+      "ui_sha256": "f6b25eb8c6a746c1809cb7c779857f97724c646d91258de7f62c6aa0145fe812"
     },
     "ko": {
       "edition_path": "ko/daily/{date}.json",
-      "sha256": "e9a124582e4f083191d025c16e7a7407382307c96cc3b298eb9a392c21bbab35"
+      "sha256": "e9a124582e4f083191d025c16e7a7407382307c96cc3b298eb9a392c21bbab35",
+      "ui_path": "ko/ui-interface-v1.json",
+      "ui_sha256": "712bcd7e6b1996b0d13d6608da78edbdb9fc7ef84b5ac07ae7f1c79d3eea66cd"
     }
   },
   "publication": "Reviewed Pages copies only. Source repositories are private and browsers never fetch directly from them.",
-  "edition": "2026-12-18"
+  "edition": "2026-12-18",
+  "interface_revision": "23.0.20",
+  "regional_interfaces": {
+    "zh-HK": {
+      "ui_path": "zh-TW/ui-zh-HK.json",
+      "sha256": "9eb00ea4bba17b68118ce89e7bf782a955a4356d5cbac58580dfa6b4bd1bcf38",
+      "common_locale": "zh-TW"
+    },
+    "zh-MO": {
+      "ui_path": "zh-TW/ui-zh-MO.json",
+      "sha256": "76b2f1ba312939cab69b4510c423e662173c8dae5df5cdd598f8ee974b9f50c8",
+      "common_locale": "zh-TW"
+    }
+  }
 }

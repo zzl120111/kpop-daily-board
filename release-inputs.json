@@ -1,34 +1,35 @@
 {
-  "title": "恢复 17 → 18 日榜单快照进退",
+  "title": "独立界面文案、地区繁中与可核实艺名",
   "published_scope": "formal-pages",
   "daily_snapshot": {
     "date": "2026-12-18",
     "version": "26.12.18(1)"
   },
   "notes": [
-    "五个平台按相同来源与榜深比较 17、18 日档案；分榜显示新进、升降和持平，“跨日变化”可展开查看掉出曲目与前后名次。",
-    "共 8 首新进、8 首掉出、197 首上升、150 首下降；明确标注留存快照口径，不当作正式日榜涨跌。"
+    "日刊新增 50 个独立界面文案键，覆盖栏目、说明、分榜筛选和显示设置；简中与繁中用词分别核查。",
+    "有出处的成员显示名随语种变化，例如张员瑛、張員瑛、JANGWONYOUNG、장원영；同一成员 ID、生日和出处不变，榜单原始署名也不改。",
+    "繁中可选台湾、香港或澳门。地区用语和已核实的不同署名分别标注出处；未查到地区差异的内容不编造另一个版本。"
   ],
   "localized_notes": {
     "zh-TW": {
-      "title": "恢復 17 至 18 日榜單快照進出比較",
+      "title": "日刊介面與人名依目前語言獨立顯示",
       "items": [
-        "五個平台呈現新增、退出和升跌。",
-        "比較的是留存快照，不是正式結算日榜。"
+        "欄目、說明與操作文字使用各語種獨立詞表。",
+        "有可追溯來源的顯示名隨目前語言切換；同一人與榜單原署名不變。"
       ]
     },
     "en": {
-      "title": "December 17–18 chart snapshot movements restored",
+      "title": "Edition interface and member display names now follow the selected locale",
       "items": [
-        "Five platforms now list entries, exits, and rank movements across matching snapshots.",
-        "This is not a comparison of final daily charts."
+        "The current edition loads separately edited wording for headings, captions, and controls.",
+        "Sourced display names may change by locale; artist identity and original chart credits do not."
       ]
     },
     "ko": {
-      "title": "17~18일 차트 스냅샷 변동 복원",
+      "title": "일보 화면과 멤버 표시 이름을 언어별로 적용",
       "items": [
-        "5개 플랫폼에서 동일 범위 보관본의 신규 진입, 이탈, 순위 변동을 확인할 수 있습니다.",
-        "공식 일간 마감 순위 비교는 아닙니다."
+        "제목·설명·조작 문구에 언어별 독립 원고를 적용했습니다.",
+        "출처가 있는 표시 이름만 언어에 맞추고, 인물 식별자 및 차트 원본 표기는 바꾸지 않습니다."
       ]
     }
   }

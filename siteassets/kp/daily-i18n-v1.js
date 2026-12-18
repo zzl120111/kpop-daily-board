@@ -38,6 +38,7 @@
    foot:'K-PULSE · 12월 18일 일보 · 차트의 원본 표기와 순위를 유지합니다.',hub:['일보 날짜 선택','일일 음원 차트와 뉴스','대시보드로 돌아가기','새 탭에서 열기','최신','보충판','정식 일보','매일 00:30 KST에 전날 자료 갱신','공개된 일보','이 날짜의 1위 요약이 없습니다.']
   }
  };
+ B["zh-HK"]={...B["zh-TW"]}; B["zh-MO"]={...B["zh-TW"]};
  const copy=document.getElementById("kp-daily-copy");
  if(copy){try{const x=JSON.parse(copy.textContent);for(const k of Object.keys(B))if(x[k])Object.assign(B[k],x[k]);}catch(_){}}
  const key='kpulse.ui-language.v1';

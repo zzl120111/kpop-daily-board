@@ -38,3 +38,25 @@ assert set(shared)=={r['id'] for r in roster['records']}
 for r in roster['records']:
  for key,value in shared[r['id']].items():assert value==r.get(key),(r['id'],key)
 print(f'PASS: all {len(shared)} in-drawer member facts match the one published catalog')
+ui_rows={}
+for loc in locales:
+ cfg=manifest['locales'][loc]
+ if 'ui_path' not in cfg:continue
+ raw=(ROOT/'locales'/cfg['ui_path']).read_bytes();copy=json.loads(raw)
+ assert copy['schema']=='kpulse-ui-interface.v1' and copy['locale']==loc
+ assert hashlib.sha256(raw).hexdigest()==cfg['ui_sha256']
+ assert all(isinstance(t,str) and t.strip() for t in copy['strings'].values())
+ ui_rows[loc]=copy['strings']
+if ui_rows:
+ assert set(ui_rows)==locales
+ assert all(set(u)==set(ui_rows['zh-CN']) for u in ui_rows.values())
+ for key in ['mine.title','quality.title','controls.archive','meta.title']:
+  assert ui_rows['zh-CN'][key]!=ui_rows['zh-TW'][key],key
+ print(f'PASS: {len(ui_rows["en"])} stable interface keys across four separately authored locale packs')
+
+for loc,cfg in manifest.get('regional_interfaces',{}).items():
+ assert loc in ('zh-HK','zh-MO') and cfg['common_locale']=='zh-TW'
+ rb=(ROOT/'locales'/cfg['ui_path']).read_bytes();r=json.loads(rb)
+ assert r['locale']==loc and hashlib.sha256(rb).hexdigest()==cfg['sha256']
+ assert set(r['regional_overrides'])<=set(ui_rows['zh-TW']) and r.get('regional_note')
+print('PASS: regional Traditional Chinese overrides have explicit evidence boundary notes')

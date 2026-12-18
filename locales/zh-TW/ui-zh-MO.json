@@ -1,0 +1,27 @@
+{
+  "schema": "kpulse-ui-interface.v1",
+  "locale": "zh-MO",
+  "inherits_shared_writing_from": "zh-TW",
+  "regional_overrides": {
+    "portal.title": "日報總覽",
+    "portal.note": "在同一頁查看本期排行榜、新聞及藝人資料；下列數字以這期為準。",
+    "mine.title": "我關注的藝人",
+    "mine.note": "按星號關注藝人。關注名單只儲存在這個瀏覽器。",
+    "artist-calendar.title": "藝人演出日曆",
+    "artist-calendar.link": "查閱完整日曆及公開行程",
+    "tl.title": "本期新聞時間線",
+    "tl.note": "本期消息按刊出時間排序，活動預告會另作標記。",
+    "boards.title": "各排行榜完整名次",
+    "boards.note": "按照各平台原有名次和歌曲名稱展示；兩次存檔的變動與正式日榜升跌不同。",
+    "chg.title": "兩日排名變動",
+    "chg.note": "比較同一平台在兩個日期的存檔。存檔無法代表平台的正式日榜結算。",
+    "meta.title": "統計準則及收錄情況",
+    "meta.note": "查看各平台的統計期間與資料收錄狀態；缺項不沿用舊數據。",
+    "quality.title": "資料庫收錄情況",
+    "controls.archive": "按日期查閱日報 ↗",
+    "controls.search": "搜尋歌名或藝人，可用不同語言",
+    "controls.global": "搜尋藝人、歌曲、新聞或公開日程",
+    "controls.settings": "調整顯示設定"
+  },
+  "regional_note": "已核對的界面差異採用澳門用語。未確認有不同地區版本的文案及日刊內容使用共通繁體；不假定某地只能使用其中一個名稱。"
+}

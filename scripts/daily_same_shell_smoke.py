@@ -57,7 +57,7 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=ROOT)) as serve
   assert not page.locator(".newsgrid").text_content().find("Stray Kids")>=0
   expect(page.locator("html")).to_have_attribute("lang","zh-CN")
   page.locator("#kp-edition-language").evaluate("(e)=>{e.value='zh-TW';e.dispatchEvent(new Event('change',{bubbles:true}));}")
-  expect(page.locator("#boards .head h2")).to_contain_text("分榜完整明細")
+  expect(page.locator("#boards .head h2")).to_contain_text("各榜完整排名")
   expect(page.locator("#news .head h2")).to_contain_text("新聞")
   expect(page.locator("#gfloat .grow").first).to_contain_text("玻璃效果")
   expect(page.locator("#official-evidence h2")).to_have_text("官方榜單查核")
@@ -108,7 +108,7 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=ROOT)) as serve
   new=popup.value
   new.wait_for_load_state("domcontentloaded")
   expect(new.locator("html")).to_have_attribute("lang","en")
-  expect(new.locator("#boards .head h2")).to_contain_text("Complete Chart Rankings")
+  expect(new.locator("#boards .head h2")).to_contain_text("Complete chart rankings")
   expect(new.locator("#official-evidence h2")).to_have_text("Verified chart evidence")
   expect(new.locator("#kp-ni-topics")).to_have_text("Story topics")
   expect(new.locator("#newsenh")).to_contain_text("no verified comment sample")

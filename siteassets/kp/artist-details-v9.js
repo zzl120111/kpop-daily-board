@@ -630,7 +630,7 @@ function buildFormer(src){const m={};((src&&src.items)||[]).forEach(it=>{
     url.searchParams.set('view','dashboard');
     url.searchParams.set('member',id);
     const language=document.documentElement.lang;
-    if(['zh-CN','zh-TW','en','ko'].includes(language))url.searchParams.set('lang',language);
+    if(['zh-CN','zh-TW','zh-HK','zh-MO','en','ko'].includes(language))url.searchParams.set('lang',language);
     return url.href;
   };
 
