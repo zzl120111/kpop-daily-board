@@ -142,6 +142,61 @@ def main() -> int:
                 results.append({"viewport": viewport, "modal_panels": modal_metrics})
                 print(json.dumps({"modal_viewport": viewport, "panels": modal_metrics}, ensure_ascii=False))
 
+            social_page = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=1)
+            social_errors: list[str] = []
+            social_page.on("pageerror", lambda error: social_errors.append(str(error)))
+            social_page.route(
+                "**/*",
+                lambda route: route.continue_()
+                if route.request.url.startswith(BASE)
+                or route.request.url.startswith(("data:", "blob:", "about:"))
+                else route.abort(),
+            )
+            social_page.goto(BASE + "/social/", wait_until="domcontentloaded", timeout=30000)
+            social_page.wait_for_function(
+                "() => document.querySelector('#entityCount') && document.querySelector('#entityCount').textContent !== '—'",
+                timeout=15000,
+            )
+            social_counts = social_page.evaluate("""() => ({
+              entities: document.querySelector('#entityCount').textContent,
+              accounts: document.querySelector('#accountCount').textContent,
+              metrics: document.querySelector('#metricCount').textContent,
+              comments: document.querySelector('#commentCount').textContent
+            })""")
+            expected = {"entities": "60", "accounts": "12", "metrics": "25", "comments": "0"}
+            if social_counts != expected:
+                failures.append(f"social data counts mismatch: {social_counts}")
+            social_viewports = []
+            for width in [320, 375, 768, 1440]:
+                social_page.set_viewport_size({"width": width, "height": 900})
+                social_page.wait_for_timeout(120)
+                dims = social_page.evaluate("""() => ({
+                  viewport: innerWidth,
+                  root: document.documentElement.scrollWidth,
+                  body: document.body.scrollWidth,
+                  main: document.querySelector('main.wrap')?.scrollWidth ?? 0
+                })""")
+                overflow = max(dims["root"], dims["body"], dims["main"]) - width
+                social_viewports.append({"width": width, "overflow_px": max(0, overflow)})
+                if overflow > 2:
+                    failures.append(f"social page {width}px viewport overflow: {overflow}px")
+                if width == 375:
+                    social_page.screenshot(path=str(OUT / "social-viewport-375.png"), full_page=True, animations="disabled")
+            social_page.locator('[data-tab="platform"]').click()
+            social_page.locator('#platformSelect [data-platform="tiktok"]').click()
+            social_page.wait_for_function("document.querySelector('#pMetrics').textContent === '8'", timeout=10000)
+            social_page.locator("#metricEntity").select_option(index=1)
+            social_page.locator("#metricKind").select_option(index=1)
+            if social_page.locator("#metricChart svg").count() != 1:
+                failures.append("social platform metric chart did not render")
+            social_page.locator('[data-tab="comments"]').click()
+            social_page.locator('#commentPlatform [data-platform="youtube"]').click()
+            social_page.wait_for_function("document.querySelector('#commentPanel').textContent.includes('没有可展示的评论样本')", timeout=10000)
+            if social_errors:
+                failures.extend("social page JavaScript error: " + e for e in social_errors[:10])
+            results.append({"social_data_counts": social_counts, "social_viewports": social_viewports, "social_page_errors": social_errors})
+            print(json.dumps({"social_data_counts": social_counts, "social_viewports": social_viewports, "social_page_errors": social_errors}, ensure_ascii=False))
+            social_page.close()
             browser.close()
     finally:
         server.terminate()
