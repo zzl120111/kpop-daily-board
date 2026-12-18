@@ -245,7 +245,7 @@
 <section id="boards" class="reveal">
   <div class="head">
     <h2><i>04</i>分榜完整明细</h2>
-    <p>韩文/英文名不统一属正常</p>
+    <p>已核实的艺人别名统一显示；同一艺人的不同歌曲仍分别保留原榜位。</p>
   </div>
   <div class="tabbar" id="tabbar"></div>
   <div class="focusbar" id="blim" style="margin:-4px 0 12px">
@@ -850,7 +850,8 @@
 </footer>
 </div>
 
-<script src="./siteassets/kp/home-matrix-v3.js"></script>
+<script src="./siteassets/kp/home-identity-v1.js"></script>
+<script src="./siteassets/kp/home-matrix-v4.js"></script>
 <script src="./siteassets/kp/k33c9e27ba2.js"></script>
 <div class="dlgwrap" id="dlgWrap">
   <div class="dlgmask" data-close></div>
@@ -962,7 +963,7 @@
   </div></div>
 </div>
 <div id="libf"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.2h4.1a2 2 0 0 1 2 2v10a1.6 1.6 0 0 0-1.6-1.6H4z"/><path d="M16 4.2h-4.1a2 2 0 0 0-2 2v10a1.6 1.6 0 0 1 1.6-1.6H16z"/></svg><span>资料库</span><i>全量</i></div>
-<div id="clog" role="dialog" aria-modal="true" aria-label="更新日志" aria-hidden="true" data-release="2026-12-18-artist-navigation">
+<div id="clog" role="dialog" aria-modal="true" aria-label="更新日志" aria-hidden="true" data-release="2026-12-18-home-identity">
   <div class="cbg" data-close></div>
   <div class="cpanel">
     <div class="chead"><b>更新日志</b><span class="cver">V 22.4.0 <i class="cn">(437)</i> <i class="vst">正式版</i> · data 26.12.17(32)</span><div class="sp"></div>
@@ -976,19 +977,20 @@
       <button class="cok" data-close>知道了</button></div>
   </div>
 </div>
-<script type="application/json" id="clogReleaseNotes">{"title": "艺人资料与首页导航", "date": "2026-12-18", "items": ["首页艺人入口按身份跳转。合作演出打开合作资料，不再误跳到单个成员。", "首页已核实的中、英、韩艺人别名合并显示；同名不同人和原始榜位保留。", "资料库新增 83 份公开成员档案，可往返个人档案与所属团体。", "恢复艺人月历，支持筛选生日、出道纪念、回归发行和公开行程。", "每次正式版更新后，用户首次打开首页会看到更新日志；刷新当前版本不会重复弹出。"]}</script>
-<script src="./siteassets/kp/home-changelog-v1.js"></script>
+<script type="application/json" id="clogReleaseNotes">{"title": "首页同团异名统一", "date": "2026-12-18", "items": ["逐块核对首页艺人入口和列表。代际、跨榜矩阵、分榜、百科年表、对比与音源趋势使用同一份中英韩艺名规则。", "同一团体的重复条目不再重复计数；不同歌曲、子团、合作署名和同名不同人分开保留。", "保留原始榜位；已知别名仍可搜索。"]}</script>
+<script type="application/json" id="clogReleaseHistory">[{"title": "艺人资料与首页导航", "date": "2026-12-18", "items": ["首页艺人入口按身份跳转。合作演出打开合作资料，不再误跳到单个成员。", "首页已核实的中、英、韩艺人别名合并显示；同名不同人和原始榜位保留。", "资料库新增 83 份公开成员档案，可往返个人档案与所属团体。", "恢复艺人月历，支持筛选生日、出道纪念、回归发行和公开行程。", "每次正式版更新后，用户首次打开首页会看到更新日志；刷新当前版本不会重复弹出。"]}]</script>
+<script src="./siteassets/kp/home-changelog-v2.js"></script>
 
 <script src="./siteassets/kp/k857f4e3563.js"></script>
 <script src="./siteassets/kp/artist-public-v4.js"></script>
 
-<script src="./siteassets/kp/k8ff220ae28.js"></script>
+<script src="./siteassets/kp/home-follow-v1.js"></script>
 
-<script src="./siteassets/kp/k01a0abfef8.js"></script>
+<script src="./siteassets/kp/home-library-v1.js"></script>
 
-<script src="./siteassets/kp/k80b0b6b63c.js"></script>
+<script src="./siteassets/kp/home-insight-v1.js"></script>
 
-<script src="./siteassets/kp/k92deb6c006.js"></script>
+<script src="./siteassets/kp/home-chart-delta-v1.js"></script>
 
 <script src="./siteassets/kp/k4ff8ee04e0.js"></script>
 
@@ -1003,13 +1005,13 @@
 <script src="./siteassets/kp/k01cbcc4bee.js"></script>
 <script src="./siteassets/kp/kc804b493fc.js"></script>
 <script src="./siteassets/kp/k907c29199b.js"></script>
-<script src="./siteassets/kp/ke26b3a48fb.js"></script>
+<script src="./siteassets/kp/home-generation-v1.js"></script>
 <script src="./siteassets/kp/k3743b0fee1.js"></script>
-<script src="./siteassets/kp/home-index-v2.js"></script>
-<script src="./siteassets/kp/home-radar-v2.js"></script>
-<script src="./siteassets/kp/home-compare-v2.js"></script>
-<script src="./siteassets/kp/k9d38632c2e.js"></script>
-<script src="./siteassets/kp/home-timeline-v2.js"></script>
+<script src="./siteassets/kp/home-index-v3.js"></script>
+<script src="./siteassets/kp/home-radar-v3.js"></script>
+<script src="./siteassets/kp/home-compare-v3.js"></script>
+<script src="./siteassets/kp/home-portal-v1.js"></script>
+<script src="./siteassets/kp/home-timeline-v3.js"></script>
 </body>
 
 </html>
