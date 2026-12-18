@@ -1,0 +1,42 @@
+name: K-PULSE 用户反馈 / 数据纠错
+description: 上报页面 Bug、榜单数据错误、新闻问题或功能建议
+title: "[反馈] "
+labels: ["user-report"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: 反馈类型
+      options:
+        - 页面 Bug / 显示异常
+        - 音源榜单数据错误
+        - 播放量 / 历史曲线错误
+        - 新闻内容 / 来源核验
+        - 团体 / 成员资料错误
+        - 功能建议
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: 页面或数据日期
+      description: 请填写页面链接、榜单平台或日报日期
+      placeholder: daily/YYYY-MM-DD.html / Melon / Spotify
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 问题描述
+      description: 请说明预期结果、实际结果及复现步骤
+      placeholder: 发生了什么？正确内容应该是什么？
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 证据与来源
+      description: 可附官方链接、截图或原始数据；请避免提交个人敏感信息
+    validations:
+      required: false
