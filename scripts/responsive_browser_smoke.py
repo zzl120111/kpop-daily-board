@@ -107,6 +107,8 @@ def main() -> int:
                     Object.assign(overlay.style, {position:"fixed", inset:"0", display:"block", visibility:"hidden", pointerEvents:"none", zIndex:"99999"});
                     const panel = document.createElement("div");
                     panel.className = panelClass;
+                    panel.style.animation = "none";
+                    panel.style.transform = "none";
                     const header = document.createElement("div");
                     header.style.height = "64px";
                     header.style.flex = "0 0 64px";
