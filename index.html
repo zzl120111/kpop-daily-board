@@ -4941,17 +4941,28 @@ document.addEventListener('click',async e=>{
   function buildBase(){
     const _L2=window.__LIB||{}; const BK=_L2.BK||{}, PROF=_L2.PROF||{}, MEML=_L2.MEML||[];
     BASE.g.clear(); BASE.m.clear();
+    const dupAudit=[];
 
   const _lat=n=>{const m=String(n||'').match(/[A-Za-z][A-Za-z0-9.'&\- ]{1,}/);return m?m[0].trim():'';};
   Object.keys(BK).forEach(k=>{
     const v=BK[k]; if(!v) return;
     const key=artistKey((v.keys&&v.keys[0])||k);
-    if(BASE.g.has(key)) return;
     const zh=(v.zh||'').trim()||(/[\u3400-\u9fff]/.test(k)?k:'');
     const en=_lat(v.en)||_lat(k)||k;
     let deb=String(v.deb||'').replace(/年.*$/,'').replace(/\//g,'-').trim();
     if(/^\d{4}$/.test(deb)) deb=deb;
     const keys=[...(v.keys||[]),k,zh,en,_lat(v.en)].filter(Boolean);
+    if(BASE.g.has(key)){
+      const prev=BASE.g.get(key);
+      prev.keys=[...new Set([...(prev.keys||[]),...keys])];
+      [['type',v.type],['co',v.co],['deb',deb],['mem',v.members],['fan',v.fan],['sub',v.sub],['lead',v.lead]].forEach(([f,val])=>{
+        if(!prev[f]&&val)prev[f]=val;
+        else if(prev[f]&&val&&String(prev[f]).trim()!==String(val).trim()&&['type','co','deb'].includes(f))
+          dupAudit.push({key,name:prev.name,field:f,first:String(prev[f]),other:String(val),source:k});
+      });
+      dupAudit.push({key,name:prev.name,alias:k,kind:'same_entity_record_merged'});
+      return;
+    }
     BASE.g.set(key,{key,keys,name:zh||en,en,type:v.type||'',co:v.co||'',deb:deb,mem:v.members||'',fan:v.fan||'',sub:v.sub||'',lead:v.lead||'',src:'百科'});
   });
   Object.keys(PROF).forEach(k=>{
@@ -4963,6 +4974,7 @@ document.addEventListener('click',async e=>{
     cur.status=p.status||cur.status||'';
     BASE.g.set(key,cur);
   });
+  window.__LIB_DUP_AUDIT=dupAudit;
   MEML.forEach(m=>{ if(!BASE.m.has(m.id)) BASE.m.set(m.id,{id:m.id,name:(window.dispMemName?window.dispMemName(m):(m.cn||m.zh||m.en)),en:m.en||'',zh:m.zh||'',g:m.group||'',src:'百科'}); });
 
   const TYPEHINT={uniq:'男团','15&':'混声',bestie:'女团',wham:'乐队','back number':'乐队','official hige dandism':'乐队','epik high':'男团','dynamicduo':'男团',akmu:'混声',melomance:'混声',davichi:'女团'};
@@ -5002,9 +5014,10 @@ document.addEventListener('click',async e=>{
 
   function groups(){
     const out=[]; const del=new Set(OV.del.g||[]), seen=new Map();
+    window.__LIB_ALIAS_DUP_AUDIT=[];
     BASE.g.forEach((v,k)=>{ if(del.has(k)) return;
       const nk=artistKey(v.name);
-      if(seen.has(nk)){ const p=out[seen.get(nk)]; p.keys=[...new Set([...(p.keys||[]),...(v.keys||[]),k])]; return; }
+      if(seen.has(nk)){ const p=out[seen.get(nk)]; p.keys=[...new Set([...(p.keys||[]),...(v.keys||[]),k])]; window.__LIB_ALIAS_DUP_AUDIT.push({canonical:p.name,duplicate:v.name,key:k}); return; }
       seen.set(nk,out.length); out.push(Object.assign({},v)); });
     Object.keys(OV.g).forEach(k=>{ const idx=out.findIndex(x=>x.key===k); if(idx>=0) out[idx]=Object.assign(out[idx],OV.g[k]); else out.push(Object.assign({key:k},OV.g[k])); });
     (STG.del.g||[]).forEach(k=>{ const i2=out.findIndex(x=>x.key===k); if(i2>=0) out.splice(i2,1); });
@@ -5244,6 +5257,9 @@ document.addEventListener('click',async e=>{
     if(missingDebut) tips.push(`缺少正式出道日期：${missingDebut} 组，暂不强行划分五/六代`);
     if(unclassified) tips.push(`尚未能按日期规则归类：${unclassified} 组（含非韩国艺人及资料不足记录）`);
     const genAudit=window.__GEN_AUDIT||{};
+    const sourceDup=window.__LIB_DUP_AUDIT||[], aliasDup=window.__LIB_ALIAS_DUP_AUDIT||[];
+    if(sourceDup.length) tips.push(`源数据重复/字段冲突：${sourceDup.length} 项，已合并可兼容字段；冲突字段待复核`);
+    if(aliasDup.length) tips.push(`名称归一后重复实体：${aliasDup.length} 项，已合并到同一团体卡片`);
     if(genAudit.aliasCollisions&&genAudit.aliasCollisions.length) issues.push(`代际别名冲突：${genAudit.aliasCollisions.length} 项，请核对实体别名`);
     const orphan=gs.filter(g=>!ms.some(m=>artistKey(m.g)===g.key));
     const noLead=gs.filter(g=>!g.lead&&!g.co).length;
