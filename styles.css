@@ -84,3 +84,20 @@ main.wrap{width:100%;max-width:1180px;min-width:0;margin-inline:auto}
   .scroll{border-radius:14px}
 }
 @media(max-width:380px){main.wrap{padding-left:9px;padding-right:9px}}
+
+/* 22.5.5: mobile section hierarchy, responsive grids and site-wide accessibility */
+:where(a,button,input,select,textarea,[role="button"],[tabindex]):focus-visible{outline:2px solid var(--pink,var(--pos,#ff5c96));outline-offset:3px}
+@media(max-width:760px){.cgrid,.metagrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+  .head{align-items:flex-start}
+  .head h2{flex:1 1 100%;min-width:0}
+  .head p{flex:1 1 100%;margin:0;max-width:100%;text-align:left}
+  .hstats,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .panel h3{align-items:flex-start;flex-wrap:wrap;min-width:0}
+  .panel h3 small{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+  section{margin-top:42px}
+}
+@media(pointer:coarse){.navin a,.chip,.tabbar button{min-height:40px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
