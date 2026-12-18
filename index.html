@@ -4036,6 +4036,7 @@ function artistView(name){
     const gp=(dbMeta&&dbMeta.generation_policy)||{fifth_start:'2018-01-01',fifth_end:'2022-12-31',sixth_start:'2023-01-01'};
     Object.keys(GENM).forEach(k=>delete GENM[k]);
     const genAudit={groups:0,fifth:0,sixth:0,preFifth:0,missingDate:0,aliasCollisions:[]};
+    const classifiedEntities=new Set();
     const parseDebut=v=>{
       const raw=String(v||'').trim();
       const m=raw.match(/(?:19|20)\d{2}(?:[-./年]\s*\d{1,2})?(?:[-./月]\s*\d{1,2}日?)?/);
@@ -4053,7 +4054,8 @@ function artistView(name){
       if(!debut){genAudit.missingDate++;return;}
       let code=debut<gp.fifth_start?'pre5':debut<=gp.fifth_end?'gen5':debut>=gp.sixth_start?'gen6':'';
       if(!code)return;
-      genAudit.groups++;if(code==='pre5')genAudit.preFifth++;if(code==='gen5')genAudit.fifth++;if(code==='gen6')genAudit.sixth++;
+      const entityId=_gnk(rec.name||rec.en||name||sourceKey);
+      if(!classifiedEntities.has(entityId)){classifiedEntities.add(entityId);genAudit.groups++;if(code==='pre5')genAudit.preFifth++;if(code==='gen5')genAudit.fifth++;if(code==='gen6')genAudit.sixth++;}
       const names=[name,sourceKey,rec.name,rec.zh,rec.en,...(Array.isArray(rec.keys)?rec.keys:[])].filter(Boolean);
       names.forEach(n=>{
         const k=_gnk(n);if(!k)return;
