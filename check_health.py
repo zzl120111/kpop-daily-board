@@ -169,9 +169,12 @@ def main():
     tests=[
         ("正式网页静态检查",["scripts/responsive_audit.py"]),
         ("18 日 MV 播放统计窗口与排行",["scripts/verify_dec18_mv.py"]),
+        ("午夜口径与跨日参考图隔离",["scripts/mv_window_scope_smoke.py",*flags]),
         ("四语译稿事实一致性",["scripts/check_locale_facts.py"]),
         ("首页与 18 日同一日刊、旧刊版式、来源及交互",["scripts/daily_same_shell_smoke.py",*flags]),
+        ("艺人详情原文边界与六种语言",["scripts/artist_drawer_locale_smoke.py",*flags]),
         ("日期目录六种语言与新窗口",["scripts/archive_locales_smoke.py",*flags]),
+        ("触屏设置收起与首页短标签",["scripts/home_details_smoke.py",*flags]),
         ("更新日志及版本提醒",["scripts/home_changelog_smoke.py",*flags]),
     ]
     checks=[{"name":"版本号、快照与资料库哈希","status":"PASS"}]

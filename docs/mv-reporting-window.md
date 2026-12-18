@@ -1,0 +1,5 @@
+# MV viewing windows
+- The main edition day is the civil date in Asia/Seoul, from 00:00 inclusive to the following midnight exclusive. Do not fill absent observations with zero and do not relabel rolling or provider-local windows.
+- Accept a daily figure only when a public source publishes the exact matching window and permits reuse, or an appropriately licensed source permits the underlying measurement and calculation. Record both endpoint times, source, and video ID. Near-midnight observations must be described as sampled estimates, not exact daily totals. Do not use current totals to reconstruct a past day.
+- A third-party rolling chart can be kept as a separate, clearly labelled reference. It does not contribute to the daily score, totals, or rank movement. Do not carry a previous edition's reference into the next issue.
+- The public YouTube Data API exposes current cumulative counts, not an arbitrary historical daily series. Review the [YouTube developer policies](https://developers.google.com/youtube/terms/developer-policies) before considering any API-based derivative metric or retained history.

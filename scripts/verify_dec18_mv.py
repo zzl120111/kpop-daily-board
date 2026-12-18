@@ -12,6 +12,9 @@ for f in (ROOT/"daily/2026-12-18.html", ROOT/"index.html"):
         assert 'data-mv-window-end="2026-12-18"' not in page
         continue
     assert 'data-mv-window-end="2026-12-18"' in page
+    assert 'data-mv-date="2026-12-18"' in page
+    assert '2026-12-18 00:00 → 2026-12-19 00:00 KST' in page
+    assert 'KPOP MV 播放 TOP 15' not in page
     for row in a["rows"]:
         assert f'watch?v={row["video"]}"' in page and format(row["views"],",") in page
 assert 'data-mv-window-end="2026-12-18"' not in (ROOT/"daily/2026-12-17.html").read_text()

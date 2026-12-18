@@ -1,48 +1,54 @@
 {
-  "title": "修复日期目录语言和艺人详情混语",
+  "title": "分离 MV 当日与跨日数据，统一艺人页翻译",
   "published_scope": "formal-pages",
   "daily_snapshot": {
     "date": "2026-12-18",
     "version": "26.12.18(1)"
   },
   "notes": [
-    "日期目录、预览和新窗口共用六种语言设置，切换语言不改变所选日期。",
-    "艺人页补齐年表、阵容和资料字段。月历生日卡的 Young K 和更新日志摘要按语言显示。独立资料库补齐导航、说明和筛选用语。"
+    "18 日 MV 当日统计按韩国时间 00:00 至次日 00:00；缺测不补零。跨日参考单独折叠，提供可选择数据点与显示条数的条形图。",
+    "团体、Solo 与成员共用同一套详情翻译规则；还没译完的旧履历单独注明原文，保留原始艺名、作品和出处。",
+    "补齐繁中首页概览短标签，并修复手机收起设置后仍露出省电开关的问题。"
   ],
   "localized_notes": {
     "en": {
-      "title": "Fix archive language and mixed artist-page labels",
+      "title": "Separate MV windows and unify artist-detail translations",
       "items": [
-        "The archive, preview, and new tabs use the same locale and preserve the selected date.",
-        "Translated more artist, directory, calendar, and release-history labels."
+        "Dec 18 uses midnight-to-midnight Korea time; missing counts stay missing. The separate rolling reference has an interactive bar chart.",
+        "Group, solo, and member views share the same translation rules. Untranslated legacy text is labelled as original.",
+        "Translated overview shortcuts and fixed a power control that stayed visible when phone settings were collapsed."
       ]
     },
     "ko": {
-      "title": "아카이브 언어 및 아티스트 페이지 혼용 수정",
+      "title": "뮤직비디오 집계 구분 및 아티스트 상세 번역 통일",
       "items": [
-        "아카이브·미리보기·새 탭에서 같은 언어와 선택한 날짜를 유지합니다.",
-        "아티스트·자료실·일정·업데이트 기록의 누락 번역을 보완했습니다."
+        "12월 18일 집계는 한국 시간 자정부터 다음 자정까지입니다. 별도의 24시간 참고 자료는 대화형 막대 차트로 표시합니다.",
+        "그룹·솔로·멤버 상세에 같은 번역 규칙을 적용하고 미번역 자료는 원문으로 표시합니다.",
+        "요약 화면의 누락 번역과 모바일 설정을 접어도 절전 스위치가 남는 오류를 수정했습니다."
       ]
     },
     "zh-TW": {
-      "title": "修復日期目錄語言及藝人頁混用文字",
+      "title": "分開 MV 當日與跨日統計，統一藝人詳情譯文",
       "items": [
-        "日期目錄、預覽與新視窗保留同一語言及所選日期。",
-        "補譯藝人頁、資料庫、行事曆和更新紀錄。"
+        "18 日依韓國時間午夜至次日午夜統計；跨日參考另以互動長條圖呈現。",
+        "團體、個人與成員使用同一套譯文規則，未翻譯的舊資料清楚標為原文。",
+        "補上首頁總覽短標籤，修正手機收合設定後仍顯示省電開關。"
       ]
     },
     "zh-HK": {
-      "title": "修正日報存檔語言和藝人頁混用文字",
+      "title": "區分 MV 全日及跨日數據，統一藝人詳情譯文",
       "items": [
-        "日報存檔、預覽和新分頁沿用所選語言及日期。",
-        "補回藝人頁、資料庫、日曆和更新紀錄的譯文。"
+        "18 日按韓國時間午夜至翌日午夜計算，缺測不補零；跨日參考另設互動橫條圖。",
+        "組合、個人及成員共用翻譯規則，未有譯文的舊資料列明為原文。",
+        "補回首頁總覽標籤，修正手機收起設定後仍顯示慳電開關。"
       ]
     },
     "zh-MO": {
-      "title": "修正日報存檔語言及藝人頁混用文字",
+      "title": "區分 MV 當日及跨日數據，統一藝人詳情譯文",
       "items": [
-        "存檔目錄、預覽和獨立視窗保留所選語言及日期。",
-        "補上藝人頁、資料庫、月曆與更新紀錄的譯文。"
+        "18 日以韓國時間午夜至翌日午夜為統計時段；跨日參考另以互動條形圖展示。",
+        "團體、個人與成員使用同一套翻譯規則，未譯舊資料另標為原文。",
+        "增補首頁總覽標籤，修正手機收合設定後仍顯示省電開關。"
       ]
     }
   }

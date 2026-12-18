@@ -1,0 +1,47 @@
+"""Exercise group, solo and member copy, source preservation, and switching in an open drawer."""
+import argparse
+import os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "siteassets/kp/artist-drawer-locale-v1.js"
+args=argparse.ArgumentParser()
+args.add_argument('--chromium')
+options=args.parse_args()
+with sync_playwright() as pw:
+    chromium = options.chromium or os.getenv("CHROMIUM", "/usr/bin/chromium")
+    browser = pw.chromium.launch(executable_path=chromium, args=["--no-sandbox"])
+    page = browser.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.set_content('<html lang="en"><main><div id="dpBody"></div></main></html>')
+    page.add_script_tag(path=str(SCRIPT))
+    for name, cover in [
+        ("A2O LITE", "原始编者记述不作译文。"),
+        ("Jung Kook", "此为来源附带的原文。"),
+        ("LILY", "此段公开资料尚无英文原译。"),
+    ]:
+        page.eval_on_selector("#dpBody", """(e, [name,source])=>{
+          e.innerHTML='<h1 class="wtitle"></h1><div class="wlead"></div>'+
+          '<div class="ir"><b>队内担当</b><span class="original-fact">领唱</span></div>'+
+          '<nav class="wtoc"><a>关联入口</a></nav><div class="wrel"><button>今日新闻 →</button>'+
+          '<a href="https://example.com" data-artist="独立艺人名">独立艺人名</a></div>';
+          e.querySelector('.wtitle').textContent=name;
+          e.querySelector('.wlead').textContent=source;
+        }""", [name, cover])
+        labels = [('en','Role in group'), ('ko','팀 내 역할'), ('zh-TW','團內定位'),
+                  ('zh-HK','隊內角色'), ('zh-MO','隊內角色'), ('zh-CN','队内担当')]
+        for lang, expected in labels:
+            page.evaluate("(lang)=>{document.documentElement.lang=lang}", lang)
+            page.wait_for_function("expected=>document.querySelector('.ir>b').textContent===expected", arg=expected, timeout=2500)
+            page.wait_for_function("lang=>!!document.querySelector('.wlead [data-marked]')===(lang!=='zh-CN')", arg=lang, timeout=2500)
+            assert page.locator('.wlead [data-kp-drawer-copy]>span').text_content() == cover
+            assert page.locator('.wtitle').text_content() == name
+            role={'zh-CN':'领唱','en':'Lead vocalist','ko':'리드 보컬','zh-TW':'領唱','zh-HK':'領唱','zh-MO':'領唱'}[lang]
+            assert page.locator('.original-fact').text_content() == role
+            assert page.locator('a[data-artist]').get_attribute('data-artist') == '独立艺人名'
+            if lang!='zh-CN':
+                assert page.locator('.wlead [data-marked]>span').get_attribute('lang')=='zh'
+    assert not errors, errors
+    browser.close()
+print("PASS drawer group/solo/member: six locales; preserved names, source prose, localized role and preserved artist link")

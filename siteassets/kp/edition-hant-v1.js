@@ -1694,6 +1694,30 @@
  Object.assign(regionLive["zh-HK"],{"今日榜单成绩":"本期排行榜成績","成员个人档案":"成員資料","完整度":"資料完整度","暂无可靠公开来源":"暫未找到可靠公開來源","相关新闻（页内直达）":"本期相關新聞","位次取各平台已收录的最高名次；平台缺数据与收录范围内未见分开显示。":"各平台顯示收錄的最高排名。未核實數據與榜單收錄範圍內未見，會分開標示。"});
  Object.assign(regionLive["zh-MO"],{"今日榜单成绩":"本期排行榜成績","成员个人档案":"成員資料","完整度":"資料完整度","暂无可靠公开来源":"暫無可靠的公開資料來源","相关新闻（页内直达）":"本期相關消息","位次取各平台已收录的最高名次；平台缺数据与收录范围内未见分开显示。":"各平台列出已收錄的最高名次。未核實數據與收錄範圍內未見，分開標示。"});
  const auditUI={
+  "状态":["Status", "상태", "狀態", "狀態", "狀態"],
+  "荣誉":["Honors", "수상 및 성과", "榮譽", "榮譽", "榮譽"],
+  "成员构成":["Lineup", "멤버 구성", "成員組成", "成員組合", "成員組成"],
+  "参与艺人":["Participating artists", "참여 아티스트", "參與藝人", "參與藝人", "參與藝人"],
+  "合作曲目今日成绩":["Collaborative tracks in this issue", "이번 호 협업곡 성적", "合作曲目本期成績", "合作歌曲本期成績", "合作曲目本期成績"],
+  "七榜位次":["Ranks across seven charts", "7개 차트 순위", "七榜名次", "七個排行榜的排名", "七榜名次"],
+  "合作曲目明细":["Collaborative track details", "협업곡 상세 정보", "合作曲目明細", "合作歌曲詳情", "合作曲目詳情"],
+  "企划与团体":["Projects and groups", "프로젝트 및 그룹", "企劃與團體", "企劃及組合", "企劃及團體"],
+  "上报收录":["User-reported entries", "사용자 제보 수록", "使用者回報紀錄", "用戶回報紀錄", "用戶回報紀錄"],
+  "关联展示会":["Related showcase", "관련 쇼케이스", "相關展示會", "相關展示活動", "相關展示會"],
+  "展示会名称":["Showcase name", "쇼케이스 명칭", "展示會名稱", "展示活動名稱", "展示會名稱"],
+  "旗下团体":["Affiliated groups", "산하 그룹", "旗下團體", "旗下組合", "旗下團體"],
+  "看艺人月历":["Open artist calendar","아티스트 일정 보기","查看藝人行事曆","查看藝人日曆","查閱藝人月曆"],
+  "跨榜艺人对照":["Artists compared across charts","차트 간 아티스트 비교","跨榜藝人比較","跨排行榜藝人比較","跨榜藝人比較"],
+  "18 日 MV 播放净增":["Dec 18 MV net views", "12월 18일 뮤직비디오 조회수 순증", "18 日 MV 播放次數淨增", "18 日 MV 觀看次數淨增", "18 日 MV 播放淨增"],
+  "缺测":["No measurement", "집계 자료 없음", "缺少量測資料", "未有量度數據", "缺少測量數據"],
+  "缺少一对可核验的午夜累计播放量，无法计算当天净增。不补零，不拿跨日榜替代。":["The two midnight view totals needed to measure this day are not available. Missing data are not reported as zero or replaced with a rolling chart.", "당일 순증을 계산할 수 있는 두 자정의 누적 조회수가 없습니다. 빈 값을 0으로 넣거나 다른 시간대의 차트로 대체하지 않습니다.", "缺少兩個午夜的可查證累計播放次數，無法計算當日淨增；不以零或跨日榜單代替。", "缺少兩個午夜可核實的累計觀看次數，無法計算當日淨增，不會當作零或以跨日排行榜替代。", "缺少兩個午夜可核實的累計播放次數，無法計算當日淨增，不補零，也不以跨日榜單代替。"],
+  "查看往期历史走势":["View archived trends", "지난 호 추이 보기", "查看往期走勢", "查閱往期走勢", "查看歷期走勢"],
+  "查看跨日参考图":["Open separate rolling-window chart", "별도 24시간 참고 차트 보기", "查看跨日參考圖", "查看跨日參考圖", "查閱跨日參考圖"],
+  "跨日参考图":["Separate rolling-window chart", "별도 24시간 참고 차트", "跨日參考圖", "跨日參考圖", "跨日參考圖"],
+  "不计入 18 日净增":["Not part of Dec 18 net views", "12월 18일 순증에 미포함", "不計入 18 日淨增", "不計入 18 日淨增", "不計入 18 日淨增"],
+  "第三方榜 · YouTube MV 观看增量":["Third-party chart · YouTube MV views gained", "외부 차트 · YouTube 뮤직비디오 조회수 증가", "第三方榜單・YouTube MV 增加播放次數", "第三方排行榜・YouTube MV 新增觀看次數", "第三方榜單・YouTube MV 播放增量"],
+  "查看全部 50 支的精确数值":["View all 50 exact counts", "50편 전체 수치 보기", "查看全部 50 部的實際數值", "查閱全部 50 段的實際數值", "查閱全部 50 首的實際數值"],
+  "MV 数据来源":["MV data sources", "뮤직비디오 출처", "MV 資料來源", "MV 數據來源", "MV 數據來源"],
   "ILLIT、BABYMONSTER、TWS、KATSEYE、izna、ALLDAY PROJECT、CORTIS；开口代，六代共识形成后拆分":["ILLIT, BABYMONSTER, TWS, KATSEYE, izna, ALLDAY PROJECT, CORTIS. An open-ended generation; the boundary will be revisited once a sixth-generation consensus emerges.", "ILLIT, BABYMONSTER, TWS, KATSEYE, izna, ALLDAY PROJECT, CORTIS. 아직 끝나는 시점이 정해지지 않았으며 6세대에 대한 합의가 형성되면 경계를 재검토합니다.", "ILLIT、BABYMONSTER、TWS、KATSEYE、izna、ALLDAY PROJECT、CORTIS。這一世代仍在延續，待第六世代形成共識後再檢視分界。", "ILLIT、BABYMONSTER、TWS、KATSEYE、izna、ALLDAY PROJECT、CORTIS。這一世代仍未結束，待第六世代有共識再檢視分界。", "ILLIT、BABYMONSTER、TWS、KATSEYE、izna、ALLDAY PROJECT、CORTIS。這一世代尚未劃定終點，待第六世代形成共識後再審視分界。"],
   "H.O.T、神话、g.o.d、S.E.S、FIN.K.L、水晶男孩":["H.O.T., SHINHWA, g.o.d, S.E.S., Fin.K.L, SECHSKIES", "H.O.T., 신화, g.o.d, S.E.S., 핑클, 젝스키스", "H.O.T.、神話、g.o.d、S.E.S.、Fin.K.L、水晶男孩"],
   "东方神起、BIGBANG、少女时代、Super Junior、2NE1、Wonder Girls、SHINee、2PM、KARA":["TVXQ!, BIGBANG, Girls’ Generation, Super Junior, 2NE1, Wonder Girls, SHINee, 2PM, KARA", "동방신기, BIGBANG, 소녀시대, Super Junior, 2NE1, Wonder Girls, SHINee, 2PM, KARA", "東方神起、BIGBANG、少女時代、Super Junior、2NE1、Wonder Girls、SHINee、2PM、KARA"],
@@ -1841,6 +1865,10 @@
   const ai=auditRegionIndex[regionalCode], extra=(k)=>auditUI[k]?.[ai]??(ai>2?auditUI[k]?.[2]:undefined)??k;
   if(auditUI[src])return m[1]+extra(src)+m[3];
   let auditHit;
+  if((auditHit=src.match(/^成员（曾 (\d+) 人）$/))){
+    const n=auditHit[1];return m[1]+[`Members (formerly ${n})`,`멤버 (이전 ${n}명)`,`成員（曾有 ${n} 人）`,`成員（曾有 ${n} 人）`,`成員（曾有 ${n} 人）`][ai]+m[3];
+  }
+
   if((auditHit=src.match(/^规则版本 ([\w.-]+)$/)))return m[1]+(ai===0?'Rules version ':ai===1?'규칙 버전 ':'規則版本 ')+auditHit[1]+m[3];
   if((auditHit=src.match(/^未定世代 (\d+) 组 \/ 成员 (\d+)$/))){
     const [_,g,n]=auditHit;
@@ -1903,7 +1931,7 @@
   for(const [re, fn] of fmt){const hit=src.match(re);if(hit)return m[1]+fn(...hit.slice(1))[ix]+m[3];}
   return t;
  };
- window.KPTW=Object.freeze({ui,get language(){return lang;}});
+ window.KPTW=Object.freeze({ui,originalText(n){return originals.get(n)??n?.data??'';},get language(){return lang;}});
  document.documentElement.lang=lang;
  const originals=new WeakMap(), rendered=new WeakMap(), savedAttrs=new WeakMap();
  const eligible=[
@@ -1912,7 +1940,7 @@
    "#official-evidence h2","#official-evidence p","#official-evidence a","#boards .hint","#b2more","#bhi","#kpi h3",
    "#kpSectionsTitle","#kpSections [data-kp-menu-close]","#kpSections button","#kpSections a",
    ".lchip",".lhead > b",".kp-edition-language",".navin","#gfloat",".lbar button","#libCnt",".lt>em",".lt>.lgen",".lmem:not([data-lg])",".gtrack .gs",".nfilter button",
-   ".wsec h3",".winfobox .ih",".ir>b",".wlead+.wpill",".whero .wgen",".dlgbox h3",".dlgbox .sub","#sfab","#libf","#dpane button","#dpane .wtoc","#dpane .evbar","#dpane .wlead","#dpane .wmeta","#dpane .wsub","#dpCrumb","#dpane .whero","#dpane .wgen","#dpane .wsec .wnote","#dpane .wsec",".wgrid","#dpane .wnote","[data-mv-window-end]","#wxVerN",
+   ".wsec h3",".winfobox .ih",".ir>b",".wlead+.wpill",".whero .wgen",".dlgbox h3",".dlgbox .sub","#sfab","#libf","#dpane button","#dpane .wtoc","#dpane .evbar","#dpane .wlead","#dpane .wmeta","#dpane .wsub","#dpCrumb","#dpane .whero","#dpane .wgen","#dpane .wsec .wnote","#dpane .wsec",".wgrid","#dpane .wnote","[data-mv-window-end]","[data-mv-date]","#wxVerN",
    "th[scope=col]","h1","main label:not(.ignore-i18n)","summary>small",".sgrp","#sCnt",".semp","#clog h3",
    "#clog .cnote","#clog .clogEmpty","#clog button","#clog a","#clog li","#clog .cver",
    "#edition-bar .chip","#edition-count","#open","#lab","[data-hub-schedule]","[data-hub-dashboard]",

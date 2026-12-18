@@ -3,7 +3,7 @@ html.kp-mobile-saver{scroll-behavior:auto!important}html.kp-mobile-saver #bg i{d
   }html.kp-mobile-saver .glass::before,html.kp-mobile-saver .glass::after{display:none!important}html.kp-mobile-saver #sf .spanel,html.kp-mobile-saver #clog .cpanel{background:#1b2030!important}html.kp-mobile-saver[data-theme=light] #sf .spanel,html.kp-mobile-saver[data-theme=light] #clog .cpanel{background:#fff!important}html.kp-mobile-saver .prog{display:none}
 
 .kp-power-row{display:none!important}
-@media (max-width:760px) and (pointer:coarse){.kp-power-row{display:grid!important;grid-template-columns:auto 1fr;gap:.5rem;align-items:center}.kp-power-row button{justify-self:end;min-height:44px}}
+@media (max-width:760px) and (pointer:coarse){#gfloat:not(.fold) .kp-power-row{display:grid!important;grid-template-columns:auto 1fr;gap:.5rem;align-items:center}.kp-power-row button{justify-self:end;min-height:44px}}
 html.kp-mobile-saver.kp-motion-paused :is(#bg i,.live,.newdot,.tabbar button.on i,.sk,.nxsk,.wxsk){animation-play-state:paused!important}
 
 /* Standard motion: same visual effects, softer deceleration at the end. */
