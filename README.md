@@ -21,6 +21,6 @@
 - 计划触发：每天新加坡时间 23:30（UTC 15:30；晚于文档约定的 23:10 日报构建时间，GitHub Actions 实际启动可能延迟）
 - 检查内容：当日日报快照、加密数据仓库清单、最新 .enc 对象的 KPD1 文件头与字节数、加密元数据、Pages 首页可访问性、未关闭的用户上报 Issue。
 - 巡检报告：每次运行生成 Markdown 摘要并保存为 30 天的 Actions Artifact。
-- 用户反馈：通过 GitHub 的「K-PULSE 用户反馈 / 数据纠错」Issue 模板提交。
+- 用户反馈：巡检直接读取 `kpop-daily-data/reports/index.json` 的六状态上报索引（pending / accepted / resolved / closed / rejected / exempt）；不会依赖 GitHub Issues，也不会自动修改或关闭上报。
 
 **限制：** 当前网站仓库尚未包含可运行的音源平台采集器与 HTML 日报生成器。本工作流负责巡检与反馈汇总，不会伪造或复制旧数据生成新日报。要自动更新榜单内容，必须先补齐可运行的数据采集和日报构建程序。
