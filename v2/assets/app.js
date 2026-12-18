@@ -158,7 +158,7 @@ function entityDetailView(e){
  '<div class="section-head"><div><h2>别名与身份映射</h2></div></div><div class="entity-aliases">'+aliases+'</div>'+
  '<div class="section-head"><div><h2>跨表冲突审计</h2><p>冲突值并列保留，不静默覆盖。</p></div></div>'+conflicts;
 }
-function lockedEncyclopedia(){return section("K-POP 艺人百科","公开艺人数据库尚未加载。") '+'<div class="empty"><b>艺人百科数据尚未加载</b>请刷新数据中心；访问者不需要解密口令。</div>';}
+function lockedEncyclopedia(){return section("K-POP 艺人百科","公开艺人数据库尚未加载。")+"<div class='empty'><b>艺人百科数据尚未加载</b>请刷新数据中心；访问者不需要解密口令。</div>";}
 
 function quality(){const q=state.artistManifest?.data_quality||{};const conflicts=q.cross_table_conflicts||[];const missing=q.missing_group_debut_dates||{};return section("数据质量审计","读取现有数据中心 manifest 中已记录的审计结果。")+'<div class="grid stats">'+card("跨表字段冲突",fmt(conflicts.length),"现有 manifest 记录的冲突条数","stat-accent")+card("别名碰撞",fmt(q.duplicate_alias_collision_count||0),"仅作为审计候选，不自动合并")+card("BK 缺失出道日期",fmt(missing.bk?.length||0),"需要逐项核验")+card("PROF 缺失出道日期",fmt(missing.prof?.length||0),"需要逐项核验")+'</div><div class="grid two-col" style="margin-top:14px"><article class="card"><div class="panel-title">代际旧数据统计</div><div class="data-list">'+Object.entries(q.generation_counts||{}).map(([k,v])=>'<div class="data-item"><span>'+k+' · 团体数</span><b>'+fmt(v.groups)+'</b></div><div class="data-item"><span>'+k+' · 旧五代标签</span><b>'+fmt(v.fifth)+'</b></div><div class="data-item"><span>'+k+' · 旧六代标签</span><b>'+fmt(v.sixth)+'</b></div>').join("")+'</div></article><article class="card"><div class="panel-title">审计结论</div><p class="callout">旧库仍使用「五代=2018–2022、六代=2023+」字段。新架构会将其保留为 legacy 标签，并按新的连续代际政策重新计算；不能直接覆盖旧字段。</p><p class="panel-sub">审计时间：'+escapeHtml(q.checked_at||"未记录")+'</p></article></div><div class="section-head"><div><h2>跨表冲突样例</h2><p>来源值冲突必须保留，不自动选择一方覆盖。</p></div></div><div class="table-wrap"><table><thead><tr><th>BK 记录</th><th>字段</th><th>BK 值</th><th>PROF 值 / 原因</th></tr></thead><tbody>'+conflicts.slice(0,80).map(x=>'<tr><td>'+escapeHtml(x.bk)+'</td><td>'+escapeHtml(x.field||"别名")+'</td><td>'+escapeHtml(x.bk_value||"—")+'</td><td>'+escapeHtml(x.profile_value||x.reason||"—")+'</td></tr>').join("")+'</tbody></table></div>';}
 
@@ -200,7 +200,22 @@ async function loadSocialData(){
  finally{state.socialLoading=false;if(["social","news","overview"].includes(state.view))render();}
 }
 function render(){
- const v=state.view;$("#page-title").textContent=titles[v];document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>{state.view=b.dataset.view;state.query="";$("#sidebar").classList.remove("open");render();}));
+ const v=state.view;$("#page-title").textContent=titles[v];document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===v));
+ const root=$("#view");
+ root.innerHTML=v==="overview"?overview():v==="charts"?chartsView():v==="groups"?(state.db?groupsView():lockedEncyclopedia()):v==="songs"?songsView():v==="social"?socialView():v==="news"?newsView():v==="quality"?quality():overview();
+ if(v==="charts"||v==="songs")loadChartData();
+ if(v==="social"||v==="news")loadSocialData();
+ const search=$("#entity-search");if(search)search.addEventListener("input",e=>{state.query=e.target.value;const p=e.target.selectionStart;render();const n=$("#entity-search");if(n){n.focus();n.setSelectionRange(p,p);}});
+ const filter=$("#generation-filter");if(filter)filter.addEventListener("change",e=>{state.groupFilter=e.target.value;render();});
+ const kind=$("#entity-kind");if(kind)kind.addEventListener("change",e=>{state.entityKindFilter=e.target.value;render();});
+ const back=$("#entity-back");if(back)back.addEventListener("click",()=>{state.selectedEntity=null;render();});
+ document.querySelectorAll("[data-entity-id]").forEach(el=>el.addEventListener("click",()=>{state.selectedEntity=el.dataset.entityId;render();}));
+ const cp=$("#chart-platform");if(cp)cp.addEventListener("change",e=>{state.chartPlatform=e.target.value;state.chartEntityIds=[];render();});
+ const cm=$("#chart-metric");if(cm)cm.addEventListener("change",e=>{state.chartMetric=e.target.value;state.chartEntityIds=[];render();});
+ const ce=$("#chart-entities");if(ce)ce.addEventListener("change",e=>{state.chartEntityIds=[...e.target.selectedOptions].slice(0,10).map(o=>o.value);render();});
+}
+document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>{state.view=b.dataset.view;state.query="";$("#sidebar").classList.remove("open");render();}));
 $("#refresh").addEventListener("click",refresh);
 $("#mobile-menu").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
-$("#today").textContent=new Intl.DateTimeFormat("zh-CN",{year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());refresh();
+$("#today").textContent=new Intl.DateTimeFormat("zh-CN",{year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+refresh();
