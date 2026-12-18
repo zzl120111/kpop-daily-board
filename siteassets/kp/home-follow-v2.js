@@ -292,19 +292,21 @@
     const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     const _fa=()=>window.__followAPI||{};
 
+    const kstDate=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
     function todayEvents(){
-      const KP=window.KPTime; if(!KP) return [];
-      const kst=KP.kstKey(new Date()), now=new Date(), evs=[];
+      const kst=kstDate(), year=Number(kst.slice(0,4)), evs=[];
       const B=(CALP||{}).bdays||[], DD=(CALP||{}).debuts||[], CB=(CALP||{}).cbs||[];
+      const md=v=>String(v??'').split('-').slice(-2).map(x=>x.padStart(2,'0')).join('-');
       B.forEach(b=>{
-        const p=String(b.md||'').split('-'); if(!p[0]||!p[1]) return;
-        const dt=new Date(now.getFullYear(),+p[0]-1,+p[1]);
-        if(KP.key(dt)===kst) evs.push({type:'b',name:b.name,g:b.g,id:b.id,detail:b.by+' 年生 · 当日满 '+(dt.getFullYear()-b.by)+' 岁'});
+        if(md(b.md)===kst.slice(5)&&b.name)evs.push({type:'b',name:b.name,g:b.g,id:b.id,detail:b.g||'成员生日'});
       });
       DD.forEach(d=>{
-        if(d.date===kst) evs.push({type:'d',name:d.name,co:d.co,detail:d.deb+' 年出道 · 第 '+(kst.slice(0,4)-d.deb)+' 周年'});
+        if(/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&d.date.slice(5)===kst.slice(5)&&d.name&&Number(d.deb)<year)
+          evs.push({type:'d',name:d.name,detail:'出道 '+(year-Number(d.deb))+' 周年'});
       });
-      CB.forEach(c=>{ if(c.date===kst) evs.push({type:'c',name:c.title,kind:c.kind,detail:c.kind||'回归排期'}); });
+      CB.forEach(c=>{
+        if(c.date===kst&&c.title)evs.push({type:'c',name:c.title,g:c.artist||c.group||c.g||c.ar,detail:c.kind||'回归排期'});
+      });
       return evs;
     }
     const blk=nm=>{const f=_fa();const l=f.black?f.black():[];return l.some(x=>artistKey(x)===artistKey(nm));};
@@ -312,22 +314,17 @@
 
     function render(){
       const evs=todayEvents();
-      const mine=evs.filter(e=>!blk(e.name||'')&&fol(e.name||''));
-      const other=evs.filter(e=>!blk(e.name||''));
-      let h='<div class="nsec"><div class="nsec-t">日报更新</div><div class="nrow ok">今日快照已生成 · 数据日 2026-12-17</div></div>';
+      const other=evs.filter(e=>![e.name,e.g].filter(Boolean).some(blk));
+      const mine=other.filter(e=>[e.name,e.g].filter(Boolean).some(fol));
+      const stamp=document.querySelector('[data-kp-version-line]')?.textContent||'';
+      const day=/日报快照\s+(\d{4}-\d{2}-\d{2})/.exec(stamp)?.[1];
+      let h='<div class="nsec"><div class="nsec-t">已发布日报</div><div class="nrow">'+(day?'最新已发布快照：'+esc(day):'尚未读到已发布快照日期')+'</div></div>';
       h+='<div class="nsec"><div class="nsec-t">关注艺人今日动态</div>';
       h+=mine.length?mine.map(evRow).join(''):'<div class="nrow dim">今日关注列表暂无生日 / 回归 / 出道纪念</div>';
       h+='</div>';
       if(other.length){ h+='<div class="nsec"><div class="nsec-t">今日全站日程（已屏蔽不感兴趣）</div>'+other.map(evRow).join('')+'</div>'; }
-      h+='<div class="nsec"><div class="nsec-t">桌面通知</div>';
-      if('Notification' in window){
-        if(Notification.permission==='granted') h+='<div class="nrow ok">已开启桌面通知</div>';
-        else h+='<div class="nrow"><button type="button" id="nfNotify" class="nbtn">开启桌面通知</button></div>';
-      } else h+='<div class="nrow dim">当前浏览器不支持桌面通知，本地提醒仍在本面板内</div>';
-      h+='</div>';
+      h+='<div class="nsec"><div class="nsec-t">关掉网页也想收到提醒？</div><div class="nrow"><div><a class="nbtn" href="./artists/calendar.html">去月历添加到系统日历</a><i>本站不发送后台通知。导入活动后，由手机或电脑上的日历应用按你的通知设置提醒。</i></div></div></div>';
       body.innerHTML=h;
-      const nb=body.querySelector('#nfNotify');
-      if(nb) nb.onclick=()=>{ Notification.requestPermission().then(()=>render()); };
     }
     function evRow(e){
       return '<div class="nrow"><span class="ntag '+e.type+'">'+LAB[e.type]+'</span><div><b>'+esc(e.name||'')+'</b><i>'+esc(e.detail||'')+'</i></div></div>';

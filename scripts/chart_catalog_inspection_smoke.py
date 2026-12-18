@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check keyboard/tap numeric readouts and audited company/label information."""
 import argparse
+from datetime import datetime, timezone
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -76,6 +77,23 @@ def run(url,args):
             expect(pg.locator("#artist-9muses summary")).to_contain_text("9MUSES")
             pg.locator("#artist-9muses summary").click()
             assert "55tJwpPIz9BMrSLM45iEXX" in pg.locator("#artist-9muses").get_by_role("link",name="Spotify 艺人主页").get_attribute("href")
+            pg.goto(url,wait_until="domcontentloaded")
+            pg.evaluate("openNotice()")
+            expect(pg.locator("#nfBody")).to_contain_text("最新已发布快照：2026-12-17")
+            expect(pg.locator("#nfBody")).not_to_contain_text("今日快照已生成")
+            expect(pg.locator("#nfBody")).not_to_contain_text("开启桌面通知")
+            pg.clock.set_fixed_time(datetime(2026,12,18,14,0,tzinfo=timezone.utc))
+            pg.goto(url+"artists/calendar.html",wait_until="domcontentloaded")
+            pg.locator('[data-day="2026-12-19"]').click()
+            with pg.expect_download() as timed:
+                pg.get_by_role("button",name="添加到系统日历").click()
+            tc=timed.value.path().read_text()
+            assert "DTSTART:20261219T090000Z" in tc and "TRIGGER:-PT1H" in tc and "BEGIN:VCALENDAR" in tc,tc
+            pg.locator('[data-day="2026-12-24"]').click()
+            with pg.expect_download() as plain:
+                pg.locator("article").filter(has_text="SBS 歌谣大战").get_by_role("button",name="添加到系统日历").click()
+            pc=plain.value.path().read_text()
+            assert "DTSTART;VALUE=DATE:20261224" in pc and "DTEND;VALUE=DATE:20261225" in pc and "VALARM" not in pc,pc
             assert not errors, errors
             pg.close()
             print(f"PASS {width}px: accessible chart readouts, scoped coverage, label/ownership filters, and linked Spotify profiles")
