@@ -80,7 +80,7 @@ def verify_latest_encrypted_object(manifest: dict) -> None:
     try:
         req = urllib.request.Request(
             url,
-            headers={"User-Agent": "K-PULSE-Nightly-Audit", "Range": "bytes=0-3"},
+            headers={"User-Agent": "K-PULSE-Nightly-Audit"},
         )
         with urllib.request.urlopen(req, timeout=20) as response:
             magic = response.read(4)
