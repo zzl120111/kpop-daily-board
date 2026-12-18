@@ -20,18 +20,18 @@
       <button class="nav-item" data-view="news"><span>▤</span> 新闻与事件</button>
       <button class="nav-item" data-view="quality"><span>⌗</span> 数据质量</button>
     </nav>
-    <div class="sidebar-bottom"><span class="pulse"></span><span id="connection-label">正在连接数据中心</span><small>REBUILD · 0.1.0</small></div>
+    <div class="sidebar-bottom"><span class="pulse"></span><span id="connection-label">正在连接数据中心</span><small>PUBLIC DATA · 0.2.0</small></div>
   </aside>
   <main class="main">
     <header class="topbar">
       <button class="mobile-menu" id="mobile-menu" aria-label="打开菜单">☰</button>
       <div><div class="eyebrow">K-POP DATA PLATFORM</div><h1 id="page-title">数据总览</h1></div>
-      <div class="top-actions"><span class="date-pill" id="today"></span><button class="btn secondary" id="refresh">↻ 刷新数据</button><button class="btn primary" id="unlock">解锁艺人百科</button></div>
+      <div class="top-actions"><span class="date-pill" id="today"></span><button class="btn secondary" id="refresh">↻ 刷新数据</button></div>
     </header>
     <section class="notice" id="system-notice"><b>重构环境</b><span>当前运行于独立 Next 架构分支。数据状态以数据中心实际返回结果为准；尚未接入的指标不会用模拟数据填充。</span></section>
     <section id="view" aria-live="polite"></section>
-<div class="modal-backdrop" id="unlock-modal" hidden><section class="unlock-dialog" role="dialog" aria-modal="true" aria-labelledby="unlock-title"><button class="modal-close" id="close-modal" aria-label="关闭">×</button><div class="eyebrow">LOCAL DECRYPTION</div><h2 id="unlock-title">解锁艺人百科</h2><p>输入原数据库口令。解密在当前浏览器本地完成，不会上传口令或明文数据库。</p><label for="passphrase">数据库口令</label><input id="passphrase" type="password" autocomplete="current-password" placeholder="输入原数据库口令"><div class="unlock-error" id="unlock-error" role="alert"></div><div class="unlock-actions"><button class="btn secondary" id="cancel-unlock">取消</button><button class="btn primary" id="confirm-unlock">开始解密</button></div></section></div>
-    <footer><span>K-POP DAILY NEXT</span><span>数据来源、采集时间与可信度优先于视觉排名</span></footer>
+
+    <footer><span>K-POP DAILY</span><span>数据来源、采集时间与可信度优先于视觉排名</span></footer>
   </main>
 </div>
 <script type="module" src="./assets/app.js"></script>
