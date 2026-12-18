@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "index.html"
+      - "siteassets/kp/kpulse-ia.css"
+      - "siteassets/kp/kpulse-ia.js"
       - "styles.css"
       - "social/index.html"
       - "social/data/**"

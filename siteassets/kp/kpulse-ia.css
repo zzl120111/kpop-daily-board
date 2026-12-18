@@ -1,0 +1,68 @@
+/* K-PULSE information architecture layer — additive; existing modules/data remain intact */
+:root{--kp-ia-border:rgba(140,160,220,.22);--kp-ia-bg:rgba(120,140,200,.075)}
+.kp-ia-oldnav>a{display:none!important}.kp-ia-nav{display:flex;align-items:center;gap:7px;min-width:0;flex:1;padding:0 8px;overflow:visible}
+.kp-ia-nav details{position:relative;flex:none}
+.kp-ia-nav summary{list-style:none;cursor:pointer;white-space:nowrap;padding:8px 11px;border:1px solid var(--kp-ia-border);border-radius:999px;background:var(--kp-ia-bg);color:var(--tx,var(--ink,#e6ebf7));font-size:12px}
+.kp-ia-nav summary::-webkit-details-marker{display:none}
+.kp-ia-nav details[open] summary{border-color:rgba(139,125,255,.6);background:rgba(139,125,255,.16)}
+.kp-ia-menu{position:absolute;z-index:80;top:calc(100% + 8px);left:0;min-width:190px;max-height:min(65vh,420px);overflow:auto;padding:7px;border:1px solid var(--kp-ia-border);border-radius:14px;background:var(--surf1,rgba(18,22,38,.97));box-shadow:0 16px 44px rgba(0,0,0,.28);backdrop-filter:blur(22px)}
+.kp-ia-menu a{display:block;padding:8px 10px;border-radius:8px;color:var(--tx,var(--ink,#e6ebf7));font-size:12px;text-decoration:none;white-space:nowrap}
+.kp-ia-menu a:hover,.kp-ia-menu a:focus-visible{background:var(--kp-ia-bg);outline:none}
+.kp-ia-nav .kp-ia-util{margin-left:auto;display:flex;gap:6px;align-items:center}
+.kp-ia-util button{border:1px solid var(--kp-ia-border);background:var(--kp-ia-bg);color:var(--tx,var(--ink,#e6ebf7));border-radius:999px;padding:7px 10px;font-size:11px;white-space:nowrap}
+.kp-ia-util button[aria-pressed=true]{border-color:rgba(87,205,159,.55);background:rgba(87,205,159,.12)}
+.kp-ia-overview{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 14px;padding:11px 14px;border:1px solid var(--kp-ia-border);border-radius:14px;background:var(--kp-ia-bg)}
+.kp-ia-overview strong{font-size:12px}.kp-ia-overview span{font-size:11px;color:var(--tx3,var(--k2,#8992ad))}
+.kp-ia-shortcuts{display:flex;gap:6px;flex-wrap:wrap}
+.kp-ia-shortcuts button{border:1px solid var(--kp-ia-border);border-radius:999px;background:transparent;color:var(--tx,var(--ink,#e6ebf7));padding:6px 10px;font-size:11px}
+.kp-ia-shortcuts button:hover{background:var(--kp-ia-bg)}
+.kp-section-groups{display:grid;gap:11px;margin-top:12px}
+.kp-section-group{border:1px solid var(--kp-ia-border);border-radius:17px;background:var(--kp-ia-bg);overflow:clip;content-visibility:auto;contain-intrinsic-size:auto 900px}
+.kp-section-group>summary{display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;padding:14px 16px;user-select:none}
+.kp-section-group>summary::-webkit-details-marker{display:none}
+.kp-section-group>summary:after{content:"＋";margin-left:auto;color:var(--tx3,var(--k2,#8992ad));font-size:16px}
+.kp-section-group[open]>summary:after{content:"−"}
+.kp-section-group>summary:hover{background:rgba(140,160,220,.06)}
+.kp-section-group .kp-group-index{display:grid;place-items:center;width:27px;height:27px;flex:none;border-radius:9px;background:rgba(139,125,255,.16);color:var(--tx,var(--ink,#e6ebf7));font:700 10px/1 SF Mono,monospace}
+.kp-section-group .kp-group-title{font-weight:750;font-size:13px}
+.kp-section-group .kp-group-desc{display:block;margin-top:2px;color:var(--tx3,var(--k2,#8992ad));font-size:10.5px;font-weight:400}
+.kp-section-group .kp-group-count{font-size:10px;color:var(--tx3,var(--k2,#8992ad));padding:3px 8px;border:1px solid var(--kp-ia-border);border-radius:99px}
+.kp-section-group .kp-group-body{padding:0 10px 12px}
+.kp-section-group .kp-group-body>section{scroll-margin-top:92px}
+.kp-section-group .kp-group-body>section+section{margin-top:12px}
+.kp-section-group .kp-group-body>section>.head{margin-top:0}
+.kp-section-group:not([open]) .kp-group-body{display:none}
+.kp-section-group[open] .kp-group-body{animation:kpGroupIn .18s ease-out}
+@keyframes kpGroupIn{from{opacity:.7;transform:translateY(3px)}to{opacity:1;transform:none}}
+.kp-ia-mobilebar{display:none}
+body.kp-compact .kp-section-group:not([open]){opacity:.92}
+body.kp-compact .kp-ia-overview>span{display:none}
+@media(max-width:900px){.kp-ia-nav{gap:5px;padding:0 5px}.kp-ia-nav summary{padding:7px 9px;font-size:11px}.kp-ia-nav .kp-ia-util{gap:4px}.kp-ia-util button{padding:6px 8px}}
+@media(max-width:650px){
+ .kp-ia-nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:visible;scrollbar-width:none;padding:0 5px;gap:5px}
+ .kp-ia-nav::-webkit-scrollbar{display:none}
+ .kp-ia-nav summary{font-size:10.5px;padding:7px 9px}
+ .kp-ia-nav .kp-ia-util{margin-left:0}
+ .kp-ia-util button{font-size:10px;padding:6px 8px}
+ .kp-ia-menu{position:fixed;left:10px;right:10px;top:64px;min-width:0;max-height:60vh}
+ .kp-ia-overview{padding:9px 11px;margin:8px 0 11px}
+ .kp-ia-shortcuts{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .kp-ia-shortcuts button{white-space:nowrap;flex:none}
+ .kp-section-groups{gap:8px;margin-top:9px}
+ .kp-section-group{border-radius:13px}
+ .kp-section-group>summary{padding:12px 11px;gap:8px}
+ .kp-section-group .kp-group-body{padding:0 7px 9px}
+ .kp-section-group .kp-group-title{font-size:12px}
+ .kp-section-group .kp-group-desc{font-size:9.5px}
+ .kp-section-group .kp-group-count{font-size:9px;padding:2px 6px}
+}
+@media(prefers-reduced-motion:reduce){.kp-section-group[open] .kp-group-body{animation:none}}
+
+/* Navigation is intentionally button-based: dropdowns inside the legacy overflow-clipped nav
+   would be inaccessible on touch devices. Detailed destinations live in the section groups. */
+.kp-ia-nav{flex:0 0 auto;min-width:0;overflow:visible;gap:4px;padding:0}
+.kp-ia-nav-btn{border:1px solid var(--kp-ia-border);border-radius:999px;background:var(--kp-ia-bg);color:var(--tx,var(--ink,#e6ebf7));padding:7px 10px;font-size:11.5px;font-weight:650;white-space:nowrap}
+.kp-ia-nav-btn:hover,.kp-ia-nav-btn:focus-visible{background:rgba(139,125,255,.17);border-color:rgba(139,125,255,.5);outline:none}
+.kp-ia-menu,.kp-ia-nav-group{display:none!important}
+.kp-ia-util{display:flex;flex:none;align-items:center}
+@media(max-width:650px){.kp-ia-nav{gap:4px}.kp-ia-nav-btn{padding:7px 9px;font-size:10.5px}.kp-ia-util button{padding:6px 8px}}
