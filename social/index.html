@@ -1,45 +1,176 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>K-POP DAILY 社交情报 · Production</title>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="K-POP DAILY 艺人社交数据分块看板">
+<title>K-POP DAILY · 社交数据中心</title>
 <style>
-:root{color-scheme:light;--bg:#f4f5fa;--card:#fff;--ink:#182033;--mut:#68738a;--line:#e5e8f0;--a:#7658d8;--b:#17a99a}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f4f1ff,#eef8f7 65%,#f7f8fc);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{max-width:1180px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.brand{font-weight:850;font-size:20px;letter-spacing:.04em}.brand span{color:var(--a)}.tag{font-size:12px;color:#7046c4;background:#eee8ff;border:1px solid #ded3ff;border-radius:99px;padding:5px 10px}.hero,.card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 28px #25345a0b}.hero{padding:25px;margin:20px 0}.hero h1{font-size:clamp(25px,4vw,38px);line-height:1.15;margin:8px 0}.hero p{color:var(--mut);max-width:800px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}.stat{padding:14px;border-radius:14px;background:#f8f8fc;border:1px solid var(--line)}.stat b{display:block;font-size:25px}.stat small{color:var(--mut)}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.card{padding:18px;margin-bottom:14px}.card h2{font-size:17px;margin:0 0 12px}.muted{color:var(--mut);font-size:13px}.controls{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.input,select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);min-width:130px}.input{flex:1;min-width:180px}button{border:1px solid var(--line);background:#fff;padding:9px 12px;border-radius:10px;cursor:pointer;color:var(--ink);font-weight:650}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--mut);font-weight:650;position:sticky;top:0;background:#fff}.pill{font-size:11px;padding:3px 7px;border-radius:99px;background:#e9f8f5;color:#167d70}.pending{background:#fff3df;color:#94590e}.empty{padding:18px;background:#fafbfe;border:1px dashed #d8ddeb;border-radius:12px;color:var(--mut)}a{color:#6149b6;text-decoration:none}.notice{background:#fff7e8;border:1px solid #f2dfb7;border-radius:12px;padding:12px;color:#75501c;font-size:13px}.footer{padding:20px;color:var(--mut);font-size:12px;text-align:center}@media(max-width:760px){.wrap{padding:13px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.hero{padding:18px}.card{padding:14px}}
-</style></head><body><div class="wrap">
-<div class="top"><div class="brand"><span>K</span>·PULSE / SOCIAL INTELLIGENCE</div><div><span class="tag">PRODUCTION · 正式版</span>　<a href="../index.html">返回正式版首页</a></div></div>
-<section class="hero"><div class="tag">SOCIAL DATA LAYER · BETA</div><h1>艺人社交影响力与评论观察</h1><p>将艺人官方账号身份、粉丝规模历史快照、内容互动和公开评论分开管理。账号身份种子来自经过官方来源核验的目录；粉丝数、播放量、点赞数和评论数只有在真实采集后才显示。</p>
-<div class="stats"><div class="stat"><b id="nAccounts">—</b><small>已导入艺人实体</small></div><div class="stat"><b id="nGroups">—</b><small>团体账号</small></div><div class="stat"><b id="nMetrics">0</b><small>真实指标快照</small></div><div class="stat"><b id="nComments">0</b><small>已导入评论样本</small></div></div></section>
-<div class="grid"><div>
-<section class="card"><h2>艺人账号库</h2><div class="controls"><input class="input" id="q" placeholder="搜索团体、艺人或账号"><select id="kind"><option value="all">全部类型</option><option value="group">团体</option><option value="solo">个人艺人</option><option value="member">成员</option></select><select id="platform"><option value="all">全部平台</option><option value="tiktok">TikTok</option><option value="instagram">Instagram</option><option value="youtube">YouTube</option><option value="x">X</option></select></div><div class="tablewrap"><table><thead><tr><th>艺人 / 团体</th><th>类型</th><th>已登记账号 / 候选</th><th>账号状态</th><th>来源</th></tr></thead><tbody id="rows"></tbody></table></div><p class="muted" id="rowCount"></p></section>
-<section class="card"><h2>历史指标快照</h2><p class="muted">不同平台分别统计，不合并粉丝数；只有两个可比日期之间才能计算增长。</p><div id="metricList" class="empty">当前没有真实指标快照。请导入有来源链接和采集时间的 CSV。</div><div class="controls"><button id="metricImport">导入指标 CSV</button><button id="metricExport">导出指标 JSON</button><input id="metricFile" type="file" accept=".csv,text/csv" hidden></div></section>
-<section class="card"><h2>公开评论样本与舆情</h2><p class="muted">仅用于有权访问的公开评论。默认不保存评论者用户名；评论情绪必须展示样本量、语言和置信度。</p><div id="commentList" class="empty">暂无评论样本。未接入授权 API 前不会显示虚构评论或情绪占比。</div><div class="controls"><button id="commentImport">导入评论 CSV</button><button id="commentExport">导出评论 JSON</button><input id="commentFile" type="file" accept=".csv,text/csv" hidden></div></section>
-</div><aside>
-<section class="card"><h2>平台接入状态</h2><div id="connectors"></div></section>
-<section class="card"><h2>数据质量规则</h2><ul class="muted"><li>每个数值必须带时间、来源 URL、采集方式。</li><li>不同平台粉丝数不相加。</li><li>没有数据记为缺失，不记为 0。</li><li>不以小样本代表整体粉丝舆论。</li><li>评论者身份信息不进入数据仓库。</li><li>账号映射到正式艺人 ID 前必须消歧。</li></ul></section>
-<section class="card"><h2>导入格式</h2><p class="muted"><b>指标 CSV</b><br>entity_id,platform,metric,value,observed_at,timezone,source_url,method</p><p class="muted"><b>评论 CSV</b><br>entity_id,platform,content_id,comment_id,text,language,created_at,likes,replies,source_url</p><div class="notice">浏览器导入只保存在当前设备 localStorage。需要共享或自动采集时，必须经过数据审核后再提交到对应仓库。</div></section>
-</aside></div><div class="footer">K-POP DAILY Production · Social Intelligence · 不绕过登录、验证码、付费墙或平台访问控制</div></div>
+:root{color-scheme:dark;--bg:#080910;--fg:#f1f2fa;--muted:#9da3ba;--line:rgba(255,255,255,.12);--pink:#ff5b9a;--violet:#9a78ff;--cyan:#51d9e8;--glass:linear-gradient(150deg,rgba(255,255,255,.105),rgba(255,255,255,.035));}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+body{padding:22px 16px 42px;background:radial-gradient(900px 520px at 8% -10%,rgba(255,75,145,.2),transparent 65%),radial-gradient(900px 520px at 95% 0%,rgba(130,92,255,.22),transparent 65%),radial-gradient(800px 480px at 55% 110%,rgba(38,195,220,.11),transparent 65%),var(--bg)}
+a{color:#c9baff;text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1240px;margin:auto;min-width:0}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(22px) saturate(150%);box-shadow:0 20px 55px #0005,inset 0 1px #ffffff12}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}.brand{font-weight:850;letter-spacing:.06em;font-size:17px}.brand b{background:linear-gradient(95deg,var(--pink),var(--violet),var(--cyan));background-clip:text;color:transparent}.top a{font-size:12px}
+.hero{padding:25px 27px;margin-bottom:14px;position:relative;overflow:hidden}.eyebrow{font:700 10px/1.4 ui-monospace,monospace;letter-spacing:1.8px;color:#d6c7ff}.hero h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:9px 0}.hero p{color:var(--muted);max-width:850px;margin:0}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}.stat{padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:#ffffff08;min-width:0}.stat strong{display:block;font-size:24px;font-variant-numeric:tabular-nums}.stat small{color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:3px 1px 12px;margin-bottom:4px;scrollbar-width:thin}.tab{flex:none;border:1px solid var(--line);border-radius:999px;padding:9px 15px;background:#ffffff09;color:#d9dced;font-weight:650;cursor:pointer}.tab[aria-selected=true]{background:linear-gradient(110deg,#ff5b9a,#886bfa);border-color:#ffffff55;color:white}
+.panel{padding:19px;margin:0 0 14px;min-width:0}.panel h2{font-size:17px;margin:0 0 4px}.desc{color:var(--muted);font-size:12px;margin:0 0 13px}.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:14px;min-width:0}.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}.kpi{border:1px solid var(--line);border-radius:13px;padding:12px;background:#ffffff07;min-width:0}.kpi b{font-size:19px;display:block}.kpi small{color:var(--muted)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.controls input,.controls select{min-width:0;max-width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#111421;color:var(--fg)}.controls input{flex:1 1 210px}.controls select{flex:0 1 180px}
+.tablewrap{width:100%;overflow:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:700px}th,td{padding:10px 11px;border-bottom:1px solid #ffffff12;text-align:left;font-size:12px;vertical-align:top}th{position:sticky;top:0;background:#171a28;color:#b7bdd1;font-weight:700;white-space:nowrap}td small{color:var(--muted)}tbody tr:hover{background:#ffffff08}
+.pill{display:inline-block;border:1px solid #8d7aff55;background:#8d7aff18;color:#d7ccff;border-radius:99px;padding:3px 8px;font-size:10px;white-space:nowrap}.pill.warn{border-color:#e7b75c55;background:#e7b75c16;color:#f2d79e}.pill.good{border-color:#4ad4bd55;background:#4ad4bd16;color:#9ae9db}
+.notice{border:1px solid #e7b75c44;background:#e7b75c0d;border-radius:12px;padding:12px;color:#d9c49a;font-size:12px}.empty{padding:18px;border:1px dashed #ffffff2b;border-radius:12px;color:var(--muted);text-align:center}
+.platforms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.platform{border:1px solid var(--line);background:#ffffff08;border-radius:13px;padding:13px;cursor:pointer;text-align:left;color:var(--fg);min-width:0}.platform[aria-pressed=true]{border-color:#a88cff;background:#9878ff20}.platform b{display:block;font-size:13px}.platform small{display:block;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.chartbox{border:1px solid var(--line);border-radius:13px;padding:12px;min-width:0;background:#ffffff06}.chartbox svg{display:block;width:100%;height:auto;overflow:visible}.chartnote{font-size:11px;color:var(--muted)}
+.connector{padding:11px 0;border-bottom:1px solid #ffffff12}.connector:last-child{border-bottom:0}.connector b{display:inline-block;margin-right:8px}.connector p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.section{display:none}.section.active{display:block}.foot{text-align:center;color:#7f859a;font-size:11px;padding:15px}.right{text-align:right}.hidden{display:none!important}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(max-width:760px){body{padding:14px 11px 30px}.hero{padding:20px 17px}.panel{padding:14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.platforms{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:20px}.tab{padding:8px 12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><b>K</b> · K-POP DAILY / SOCIAL DATA</div><a href="../index.html">← 返回正式版首页</a></header>
+<section class="hero glass">
+<div class="eyebrow">PRODUCTION DATA MODULE · CHUNKED V2</div>
+<h1>艺人社交数据中心</h1>
+<p>按艺人实体、平台账号、平台/月度指标、评论样本和 API 接入状态独立分块。平台数据分开呈现；历史快照不代表实时数据；未采集不等于数值为零。</p>
+<div class="stats">
+<div class="stat"><strong id="entityCount">—</strong><small>艺人实体</small></div>
+<div class="stat"><strong id="accountCount">—</strong><small>平台账号映射</small></div>
+<div class="stat"><strong id="metricCount">—</strong><small>历史指标快照</small></div>
+<div class="stat"><strong id="commentCount">—</strong><small>公开评论样本</small></div>
+</div></section>
+<nav class="tabs" aria-label="社交数据分区">
+<button class="tab" data-tab="overview" aria-selected="true">数据总览</button>
+<button class="tab" data-tab="artists" aria-selected="false">艺人库</button>
+<button class="tab" data-tab="platform" aria-selected="false">平台指标</button>
+<button class="tab" data-tab="comments" aria-selected="false">评论观察</button>
+<button class="tab" data-tab="sources" aria-selected="false">数据来源与接入</button>
+</nav>
+<section id="overview" class="section active">
+<div class="grid">
+<article class="panel glass"><h2>平台数据分布</h2><p class="desc">选择平台后只加载该平台的账号与历史指标分块。</p><div id="platformCards" class="platforms"></div><div id="overviewNote" class="notice" style="margin-top:12px">正在读取数据清单……</div></article>
+<article class="panel glass"><h2>数据质量与口径</h2><p class="desc">数据集的限制必须与数字同时展示。</p>
+<div class="connector"><b>实体映射</b><span class="pill warn">部分待消歧</span><p>当前保留临时 social: ID；未与正式艺人主库完成匹配的记录不会自动合并。</p></div>
+<div class="connector"><b>历史快照</b><span class="pill">第三方来源</span><p>现有粉丝数记录来自第三方目录观察，不是平台实时 API 拉取。</p></div>
+<div class="connector"><b>评论样本</b><span class="pill warn">暂无样本</span><p>没有评论数据时不生成情绪比例、热度判断或虚构评论。</p></div>
+<div class="connector"><b>平台口径</b><span class="pill good">独立统计</span><p>Instagram、TikTok、YouTube 与 X 不跨平台相加；不同指标不混算。</p></div>
+</article></div>
+<article class="panel glass"><h2>艺人实体快速检索</h2><p class="desc">此处只展示已登记实体；代际未核验的记录保持未分类。</p><div class="controls"><input id="quickSearch" type="search" placeholder="搜索团体或艺人名称"><select id="quickType"><option value="all">全部实体类型</option><option value="group">团体</option><option value="solo">个人艺人</option><option value="member">成员</option></select></div><div id="quickRows" class="tablewrap"></div></article>
+</section>
+<section id="artists" class="section">
+<article class="panel glass"><h2>艺人实体库</h2><p class="desc">实体资料按类型拆分；账号身份另存于各平台账号块，避免同一实体信息在多个文件重复维护。</p>
+<div class="controls"><input id="artistSearch" type="search" placeholder="搜索艺人、别名或临时 ID"><select id="artistType"><option value="all">全部类型</option><option value="group">团体</option><option value="solo">个人艺人</option><option value="member">成员</option></select></div>
+<div id="artistRows" class="tablewrap"></div><p class="chartnote" id="artistCount"></p></article>
+</section>
+<section id="platform" class="section">
+<article class="panel glass"><h2>平台指标与历史趋势</h2><p class="desc">平台数据按月存档；只显示实际记录的观测点，不插值、不推算不存在的日期。</p>
+<div id="platformSelect" class="platforms"></div>
+<div class="kpis"><div class="kpi"><b id="pAccount">—</b><small>账号映射</small></div><div class="kpi"><b id="pMetrics">—</b><small>历史观测记录</small></div><div class="kpi"><b id="pMonths">—</b><small>月度数据块</small></div></div>
+<div class="controls"><select id="metricEntity"><option value="">选择艺人</option></select><select id="metricKind"><option value="">选择指标</option></select><button class="tab" id="exportMetric" type="button">导出当前平台数据</button></div>
+<div id="metricChart" class="chartbox"><div class="empty">选择平台与艺人后显示历史曲线。</div></div>
+<div id="metricRows" class="tablewrap" style="margin-top:12px"></div>
+<div class="notice" id="metricNotice" style="margin-top:12px">数值来自带来源链接的历史观察记录；不能视为当前实时粉丝数。</div>
+</article></section>
+<section id="comments" class="section">
+<article class="panel glass"><h2>公开评论与内容互动</h2><p class="desc">评论数据独立按平台管理。仅收录可合法访问且满足隐私规则的公开评论。</p>
+<div id="commentPlatform" class="platforms"></div><div id="commentPanel" class="empty" style="margin-top:12px">正在读取评论分块……</div>
+<div class="notice" style="margin-top:12px">隐私规则：不存评论者用户名、个人主页链接、私信或其他个人身份信息。小样本不得代表全体粉丝观点。</div></article>
+</section>
+<section id="sources" class="section">
+<article class="panel glass"><h2>平台接入状态</h2><p class="desc">接入状态来自配置文件，不代表 API 已经成功授权或正在采集。</p><div id="connectorRows"></div></article>
+<article class="panel glass"><h2>分块清单</h2><p class="desc">Manifest 记录各分区文件路径与条数，新增数据只需更新对应分块及清单。</p><div id="manifestRows" class="tablewrap"></div></article>
+</section>
+<footer class="foot">K-POP DAILY Production · Social Data v2 · 只使用公开且获授权的数据源</footer>
+</main>
 <script>
-const el=id=>document.getElementById(id);let accounts=[],metrics=[],comments=[],connectors=[];
+(function(){
+"use strict";
+const $=id=>document.getElementById(id),PLATFORMS=["instagram","tiktok","youtube","x"],NAMES={instagram:"Instagram",tiktok:"TikTok",youtube:"YouTube",x:"X"};
+let manifest=null,entities=[],accountCache={},platformCache={},activePlatform="instagram";
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function csvParse(t){const out=[];let row=[],v="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q&&c==='"'&&t[i+1]==='"'){v+='"';i++;}else if(c==='"')q=!q;else if(c===","&&!q){row.push(v);v="";}else if((c==="\n"||c==="\r")&&!q){if(c==="\r"&&t[i+1]==="\n")i++;row.push(v);if(row.some(x=>x.trim()))out.push(row);row=[];v="";}else v+=c;}row.push(v);if(row.some(x=>x.trim()))out.push(row);const heads=(out.shift()||[]).map(x=>x.trim());return out.map(r=>Object.fromEntries(heads.map((h,i)=>[h,(r[i]||"").trim()])));}
-function readLocal(){try{metrics=JSON.parse(localStorage.getItem("kp.social.metrics")||"[]");comments=JSON.parse(localStorage.getItem("kp.social.comments")||"[]");}catch(e){metrics=[];comments=[];}}
-function render(){
- const q=el("q").value.toLowerCase(),kind=el("kind").value,plat=el("platform").value;
- const filtered=accounts.filter(a=>(kind==="all"||a.entity_type===kind)&&((a.display_name+" "+a.entity_id+" "+Object.values(a.platforms||{}).map(x=>x&&x.handle||"").join(" ")+" "+(a.candidate_handle||"")).toLowerCase().includes(q))&&(plat==="all"||(a.platforms&&a.platforms[plat])));
- el("rows").innerHTML=filtered.map(a=>{
-  const p=Object.entries(a.platforms||{}).filter(([k,v])=>v).map(([k,v])=>'<a target="_blank" rel="noopener" href="'+esc(v.url)+'">'+esc(k)+" @"+esc(v.handle)+'</a>').join("");
-  const candidate=a.candidate_handle?"<span class='pill pending'>待核验候选 @"+esc(a.candidate_handle)+"</span>":"";
-  const status=p?"<span class='pill'>平台账号已核验</span>":"<span class='pill pending'>社交账号待核验</span>";
-  return "<tr><td><b>"+esc(a.display_name)+"</b><br><small>"+esc(a.entity_id)+"</small></td><td>"+(a.entity_type==="group"?"团体":a.entity_type==="solo"?"个人":"成员")+"</td><td>"+(p||candidate||"—")+"</td><td>"+status+"</td><td><a target='_blank' rel='noopener' href='"+esc(a.source.url)+"'>来源</a></td></tr>";
- }).join("")||"<tr><td colspan='5'>没有匹配结果</td></tr>";
- el("rowCount").textContent="显示 "+filtered.length+" / "+accounts.length+" 条";
- el("nAccounts").textContent=accounts.length;
- el("nGroups").textContent=accounts.filter(x=>x.entity_type==="group").length;
- el("nMetrics").textContent=metrics.length;
- el("nComments").textContent=comments.length;
- el("metricList").innerHTML=metrics.length?"<div class='tablewrap'><table><thead><tr><th>艺人</th><th>平台</th><th>指标</th><th>数值</th><th>日期</th><th>来源</th></tr></thead><tbody>"+metrics.slice().sort((a,b)=>String(b.observed_at).localeCompare(String(a.observed_at))).slice(0,40).map(x=>"<tr><td>"+esc(accounts.find(a=>a.entity_id===x.entity_id)?.display_name||x.entity_id)+"</td><td>"+esc(x.platform)+"</td><td>"+esc(x.metric)+"</td><td>"+Number(x.value).toLocaleString()+"</td><td>"+esc(String(x.observed_at).slice(0,10))+"</td><td><a target='_blank' rel='noopener' href='"+esc(x.source_url)+"'>查看</a></td></tr>").join("")+"</tbody></table></div>":"当前没有真实指标快照。请导入有来源链接和采集时间的 CSV。";
- el("commentList").textContent=comments.length?comments.length+" 条本地评论样本（仅当前浏览器）":"暂无评论样本。未接入授权 API 前不会显示虚构评论或情绪占比。";
+const fmt=n=>Number(n||0).toLocaleString("en-US");
+async function json(path){const r=await fetch(path,{cache:"no-store"});if(!r.ok)throw Error("读取失败："+path+" ("+r.status+")");return r.json();}
+function typeName(t){return t==="group"?"团体":t==="solo"?"个人艺人":t==="member"?"成员":"未分类";}
+function statusPill(s){const good=s==="official_link_verified"||s==="directory_verified";return '<span class="pill '+(good?"good":"warn")+'">'+(s==="directory_verified"?"目录交叉核验":s==="official_link_verified"?"官方链接核验":s==="needs_review"?"待复核":"未核验")+'</span>';}
+async function loadEntities(){const chunks=await Promise.all(manifest.entities.map(x=>json("../"+x.path.replace(/^social\//,""))));entities=chunks.flatMap(x=>x.records||[]);}
+async function loadAccounts(){const vals=await Promise.all(PLATFORMS.map(async p=>{const x=await json("../"+manifest.platforms[p].accountPath.replace(/^social\//,""));accountCache[p]=x.records||[];return x;}));}
+async function loadPlatform(p){
+ if(platformCache[p])return platformCache[p];
+ const meta=manifest.platforms[p],chunks=await Promise.all(meta.metrics.map(x=>json("../"+x.path.replace(/^social\//,""))));
+ const comments=await json("../"+meta.commentsPath.replace(/^social\//,""));
+ const connector=await json("../"+meta.connectorPath.replace(/^social\//,""));
+ const metrics=chunks.flatMap(x=>x.records||[]).sort((a,b)=>String(a.observed_at).localeCompare(String(b.observed_at)));
+ platformCache[p]={metrics,comments:comments.records||[],connector,accountCount:meta.accountCount,chunkCount:meta.metrics.length};
+ return platformCache[p];
 }
-function download(name,obj){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);}
-function importFile(file,type){const rd=new FileReader();rd.onload=()=>{const data=csvParse(rd.result);if(type==="metrics"){const clean=data.filter(x=>accounts.some(a=>a.entity_id===x.entity_id)&&["instagram","tiktok","youtube","x"].includes(x.platform)&&x.metric&&Number.isFinite(Number(x.value))&&Number(x.value)>=0&&x.source_url&&x.source_url.startsWith("https://")&&x.observed_at).map(x=>({...x,value:Number(x.value)}));metrics=metrics.concat(clean);localStorage.setItem("kp.social.metrics",JSON.stringify(metrics));}else{const clean=data.filter(x=>accounts.some(a=>a.entity_id===x.entity_id)&&["instagram","tiktok","youtube","x"].includes(x.platform)&&x.source_url&&x.source_url.startsWith("https://")&&x.comment_id&&x.content_id).map(x=>({entity_id:x.entity_id,platform:x.platform,content_id:x.content_id,comment_id:x.comment_id,text:(x.text||"").slice(0,500),language:x.language||"und",created_at:x.created_at||"",likes:Number(x.likes||0),replies:Number(x.replies||0),source_url:x.source_url}));comments=comments.concat(clean);localStorage.setItem("kp.social.comments",JSON.stringify(comments));}render();alert("导入完成。已过滤缺少实体、时间或来源链接的记录。");};rd.readAsText(file);}
-async function init(){const names=["accounts.json","metrics.json","comments.json","connectors.json"];const vals=await Promise.all(names.map(n=>fetch(n).then(r=>{if(!r.ok)throw Error(n);return r.json()})));accounts=vals[0].records;connectors=vals[3].connectors;readLocal();el("connectors").innerHTML=connectors.map(x=>"<p><b>"+esc(x.platform)+"</b> <span class='pill "+((x.status==="authorization_required"||x.status==="approval_required")?"pending":"")+"'>"+esc(x.status)+"</span><br><small class='muted'>"+esc(x.scope)+"</small></p>").join("");render();}
-["q","kind","platform"].forEach(x=>el(x).addEventListener("input",render));el("metricImport").onclick=()=>el("metricFile").click();el("commentImport").onclick=()=>el("commentFile").click();el("metricFile").onchange=e=>e.target.files[0]&&importFile(e.target.files[0],"metrics");el("commentFile").onchange=e=>e.target.files[0]&&importFile(e.target.files[0],"comments");el("metricExport").onclick=()=>download("kpulse-social-metrics.json",metrics);el("commentExport").onclick=()=>download("kpulse-social-comments.json",comments);init().catch(e=>{el("rows").innerHTML="<tr><td>数据加载失败："+esc(e.message)+"</td></tr>";});
+function accountFor(id,p){return (accountCache[p]||[]).find(x=>x.entity_id===id);}
+function platformCard(p,selected){const m=manifest.platforms[p];return '<button class="platform" data-platform="'+p+'" aria-pressed="'+(selected?"true":"false")+'"><b>'+NAMES[p]+'</b><small>'+m.accountCount+' 个账号 · '+m.metricCount+' 条历史指标</small></button>';}
+function renderPlatformCards(){const s=PLATFORMS.map(p=>platformCard(p,false)).join("");$("platformCards").innerHTML=s;$("platformSelect").innerHTML=PLATFORMS.map(p=>platformCard(p,p===activePlatform)).join("");$("commentPlatform").innerHTML=PLATFORMS.map(p=>platformCard(p,false)).join("");}
+function renderEntityTable(target,search,type,limit){
+ const q=(search||"").trim().toLowerCase(),rows=entities.filter(e=>(type==="all"||e.entity_type===type)&&((e.display_name+" "+e.entity_id+" "+(e.notes||"")).toLowerCase().includes(q)));
+ const list=limit?rows.slice(0,limit):rows;
+ $(target).innerHTML='<table><thead><tr><th>艺人 / 团体</th><th>类型</th><th>代际</th><th>账号映射</th><th>数据来源状态</th></tr></thead><tbody>'+list.map(e=>{
+ const links=PLATFORMS.map(p=>{const a=accountFor(e.entity_id,p);return a?'<a href="'+esc(a.url)+'" target="_blank" rel="noopener">'+NAMES[p]+'</a>':""}).filter(Boolean).join(" · ");
+ return '<tr><td><b>'+esc(e.display_name)+'</b><br><small>'+esc(e.entity_id)+'</small></td><td>'+typeName(e.entity_type)+'</td><td>'+(e.generation?esc(e.generation):'<span class="pill warn">未核验</span>')+'</td><td>'+(links||"—")+'</td><td>'+(e.source&&e.source.url?'<a href="'+esc(e.source.url)+'" target="_blank" rel="noopener">来源记录</a>':"未提供")+'</td></tr>';
+ }).join("")+'</tbody></table>';
+ return rows.length;
+}
+function renderOverview(){const total=entities.length,accounts=PLATFORMS.reduce((n,p)=>n+manifest.platforms[p].accountCount,0),metrics=PLATFORMS.reduce((n,p)=>n+manifest.platforms[p].metricCount,0),comments=PLATFORMS.reduce((n,p)=>n+manifest.platforms[p].commentCount,0);
+ $("entityCount").textContent=fmt(total);$("accountCount").textContent=fmt(accounts);$("metricCount").textContent=fmt(metrics);$("commentCount").textContent=fmt(comments);
+ $("overviewNote").textContent="数据版本 "+manifest.data_version+" · 清单更新 "+manifest.generated_at+" · 账号身份与指标快照分开存储。";
+ renderEntityTable("quickRows",$("quickSearch").value,$("quickType").value,12);
+}
+function renderArtists(){const n=renderEntityTable("artistRows",$("artistSearch").value,$("artistType").value,0);$("artistCount").textContent="显示 "+n+" / "+entities.length+" 个实体。";}
+function renderConnectorRows(){const rows=PLATFORMS.map(p=>{const x=platformCache[p]?.connector||null;return x;});$("connectorRows").innerHTML=rows.map(x=>'<div class="connector"><b>'+NAMES[x.platform]+'</b><span class="pill '+(x.status==="ready_when_key_added"?"good":"warn")+'">'+esc(x.status)+'</span><p>'+esc(x.mode)+" · "+esc(x.scope)+"</p><p>"+esc(x.limitations)+"</p></div>").join("");}
+function renderManifest(){const rows=[];for(const p of PLATFORMS){const m=manifest.platforms[p];rows.push({name:NAMES[p]+" / 账号",path:m.accountPath,count:m.accountCount});m.metrics.forEach(c=>rows.push({name:NAMES[p]+" / "+c.month,path:c.path,count:c.count}));rows.push({name:NAMES[p]+" / 评论",path:m.commentsPath,count:m.commentCount});rows.push({name:NAMES[p]+" / 接入",path:m.connectorPath,count:"—"});}
+ $("manifestRows").innerHTML='<table><thead><tr><th>数据块</th><th>文件路径</th><th>记录数</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+esc(x.name)+'</td><td><small>'+esc(x.path)+'</small></td><td>'+esc(x.count)+'</td></tr>').join("")+'</tbody></table>';}
+function drawChart(rows){
+ const series=rows.filter(x=>typeof x.value==="number").sort((a,b)=>String(a.observed_at).localeCompare(String(b.observed_at)));
+ if(!series.length)return '<div class="empty">该艺人暂无此项指标记录。</div>';
+ const w=700,h=230,pad=42,vals=series.map(x=>x.value),min=Math.min.apply(null,vals),max=Math.max.apply(null,vals),range=max-min||1;
+ const pts=series.map((x,i)=>({x:pad+(series.length===1?0:i*(w-2*pad)/(series.length-1)),y:h-pad-(x.value-min)*(h-2*pad)/range,v:x.value,d:String(x.observed_at).slice(0,10)}));
+ const line=pts.map(p=>p.x+","+p.y).join(" ");
+ return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="历史指标趋势">'+
+ '<line x1="'+pad+'" y1="'+(h-pad)+'" x2="'+(w-pad)+'" y2="'+(h-pad)+'" stroke="#ffffff30"/>'+
+ '<line x1="'+pad+'" y1="'+pad+'" x2="'+pad+'" y2="'+(h-pad)+'" stroke="#ffffff30"/>'+
+ (pts.length>1?'<polyline points="'+line+'" fill="none" stroke="#b49aff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>':"")+
+ pts.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="5" fill="#ff6caa"><title>'+esc(p.d)+" · "+fmt(p.v)+'</title></circle>').join("")+
+ '<text x="'+pad+'" y="18" fill="#aeb4ca" font-size="11">'+fmt(max)+'</text><text x="'+pad+'" y="'+(h-8)+'" fill="#aeb4ca" font-size="11">'+fmt(min)+'</text>'+
+ pts.map((p,i)=>'<text x="'+p.x+'" y="'+(h-20)+'" text-anchor="middle" fill="#aeb4ca" font-size="10">'+esc(p.d.slice(5))+'</text>').join("")+
+ '</svg><div class="chartnote">'+(pts.length===1?"目前只有一个观测点，无法计算增长曲线。":("实际观测 "+pts.length+" 次；仅连接已有观测点，不补齐缺失日期。"))+'</div>';
+}
+async function renderPlatform(p){
+ activePlatform=p;const d=await loadPlatform(p),meta=manifest.platforms[p];
+ $("platformSelect").innerHTML=PLATFORMS.map(x=>platformCard(x,x===p)).join("");
+ $("pAccount").textContent=fmt(d.accountCount);$("pMetrics").textContent=fmt(d.metrics.length);$("pMonths").textContent=fmt(d.chunkCount);
+ const ids=Array.from(new Set(d.metrics.map(x=>x.entity_id)));
+ $("metricEntity").innerHTML='<option value="">选择艺人</option>'+ids.map(id=>{const e=entities.find(x=>x.entity_id===id);return '<option value="'+esc(id)+'">'+esc(e?e.display_name:id)+'</option>'}).join("");
+ $("metricKind").innerHTML='<option value="">选择指标</option>'+Array.from(new Set(d.metrics.map(x=>x.metric))).map(k=>'<option value="'+esc(k)+'">'+esc(k)+'</option>').join("");
+ $("metricChart").innerHTML='<div class="empty">选择艺人与指标后显示历史曲线。</div>';
+ $("metricRows").innerHTML=d.metrics.length?'<table><thead><tr><th>艺人</th><th>指标</th><th>数值</th><th>观测时间</th><th>精度</th><th>来源</th></tr></thead><tbody>'+d.metrics.slice().sort((a,b)=>String(b.observed_at).localeCompare(String(a.observed_at))).map(x=>{const e=entities.find(y=>y.entity_id===x.entity_id);return '<tr><td>'+esc(e?e.display_name:x.entity_id)+'</td><td>'+esc(x.metric)+'</td><td>'+fmt(x.value)+'</td><td>'+esc(x.observed_at)+'</td><td>'+esc(x.precision||"未注明")+'</td><td><a href="'+esc(x.source_url)+'" target="_blank" rel="noopener">来源 ↗</a><br><small>'+esc(x.method)+'</small></td></tr>'}).join("")+'</tbody></table>':'<div class="empty">该平台暂无历史指标快照；缺失不代表为 0。</div>';
+ $("metricNotice").textContent=NAMES[p]+"：账号 "+d.accountCount+" 个，历史观测 "+d.metrics.length+" 条，评论样本 "+d.comments.length+" 条。指标来源与观测时间逐条保留。";
+}
+function renderSelectedChart(){const d=platformCache[activePlatform];if(!d)return;const id=$("metricEntity").value,kind=$("metricKind").value;if(!id||!kind){$("metricChart").innerHTML='<div class="empty">选择艺人与指标后显示历史曲线。</div>';return;}const e=entities.find(x=>x.entity_id===id);$("metricChart").innerHTML='<h3 style="margin:0 0 6px;font-size:13px">'+esc(e?e.display_name:id)+" · "+esc(kind)+'</h3>'+drawChart(d.metrics.filter(x=>x.entity_id===id&&x.metric===kind));}
+function renderComments(p){const d=platformCache[p];if(!d)return;const n=d.comments.length;$("commentPanel").innerHTML=n?d.comments.map(x=>'<article class="connector"><b>'+esc(x.platform)+'</b><p>'+esc(x.text)+'</p><small>'+esc(x.created_at||"时间未提供")+' · <a href="'+esc(x.source_url)+'" target="_blank" rel="noopener">原始内容</a></small></article>').join(""):'<div class="empty">'+NAMES[p]+' 当前没有可展示的评论样本。未接入或无权限的数据保持空白，不推算情绪比例，也不生成虚构评论。</div>';}
+async function selectPlatform(p,mode){try{if(mode==="comments"){await loadPlatform(p);$("commentPlatform").innerHTML=PLATFORMS.map(x=>platformCard(x,x===p)).join("");renderComments(p);}else{await renderPlatform(p);}}catch(e){$("metricChart").innerHTML='<div class="empty">'+esc(e.message)+'</div>';}}
+function exportCurrent(){const d=platformCache[activePlatform];if(!d)return;const blob=new Blob([JSON.stringify({platform:activePlatform,metrics:d.metrics},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="social-"+activePlatform+"-metrics.json";a.click();URL.revokeObjectURL(url);}
+function bind(){
+ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",String(x===b)));document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));}));
+ ["quickSearch","quickType"].forEach(id=>$(id).addEventListener("input",renderOverview));
+ ["artistSearch","artistType"].forEach(id=>$(id).addEventListener("input",renderArtists));
+ $("metricEntity").addEventListener("change",renderSelectedChart);$("metricKind").addEventListener("change",renderSelectedChart);$("exportMetric").addEventListener("click",exportCurrent);
+ $("platformSelect").addEventListener("click",e=>{const b=e.target.closest("[data-platform]");if(b)selectPlatform(b.dataset.platform,"metrics");});
+ $("platformCards").addEventListener("click",e=>{const b=e.target.closest("[data-platform]");if(b){document.querySelector('[data-tab="platform"]').click();selectPlatform(b.dataset.platform,"metrics");}});
+ $("commentPlatform").addEventListener("click",e=>{const b=e.target.closest("[data-platform]");if(b)selectPlatform(b.dataset.platform,"comments");});
+}
+async function init(){
+ try{
+ manifest=await json("./data/manifest.json");await loadEntities();await loadAccounts();
+ renderPlatformCards();renderOverview();renderArtists();renderManifest();
+ await Promise.all(PLATFORMS.map(p=>loadPlatform(p)));
+ renderConnectorRows();renderComments("instagram");bind();selectPlatform("instagram","metrics");
+ }catch(e){$("overviewNote").textContent="数据加载失败："+e.message;}
+}
+init();
+})();
 </script></body></html>
