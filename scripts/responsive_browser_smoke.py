@@ -1,93 +1,123 @@
 #!/usr/bin/env python3
-"""Responsive Chromium smoke test for the rebuilt K-POP DAILY production UI."""
-from __future__ import annotations
-import json, subprocess, sys, time
+"""Verify the actual formal homepage, not the separate /v2/ preview."""
+import argparse
+import json
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.request import urlopen
-from playwright.sync_api import sync_playwright
+from threading import Thread
+from urllib.parse import urlparse
+from playwright.sync_api import sync_playwright, expect
 
-ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/"artifacts"/"responsive"
-PORT=8765
-BASE=f"http://127.0.0.1:{PORT}"
-VIEWPORTS=[320,360,375,390,430,768,1024,1280,1440]
-VIEWS=["overview","charts","groups","songs","social","news","quality"]
+ROOT = Path(__file__).resolve().parents[1]
+PIN = "1626f45ae2ec1e8ca3df9d18b5dd4406ec288104"
+WIDTHS = (320, 360, 375, 390, 430, 768, 1024, 1280, 1440)
+NAV = ("#boards", "#matrix", "#index", "#generations", "#news")
 
-def wait_for_server():
-    for _ in range(40):
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+
+def test(base, args):
+    output = ROOT / "artifacts" / "responsive"
+    output.mkdir(parents=True, exist_ok=True)
+    metrics, errors = [], []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(executable_path=args.chromium)
+        page = browser.new_page(viewport={"width": 390, "height": 844})
+        def route(r):
+            u = urlparse(r.request.url)
+            if u.netloc == urlparse(base).netloc:
+                return r.continue_()
+            prefix = "/zzl120111/kpop-daily-data/" + PIN + "/"
+            if u.netloc == "raw.githubusercontent.com" and u.path.startswith(prefix):
+                if args.fixtures:
+                    f = (args.fixtures / u.path[len(prefix):]).resolve()
+                    if f.is_relative_to(args.fixtures.resolve()) and f.is_file():
+                        return r.fulfill(path=f, content_type="application/json",
+                                         headers={"access-control-allow-origin": "*"})
+                return r.continue_()
+            return r.abort()
+        page.route("**/*", route)
+        page.on("pageerror", lambda e: errors.append(str(e)))
         try:
-            with urlopen(BASE+"/index.html",timeout=1) as r:
-                if r.status==200: return
-        except Exception: time.sleep(.25)
-    raise RuntimeError("local static server did not become ready")
-
-def main():
-    OUT.mkdir(parents=True,exist_ok=True)
-    server=subprocess.Popen([sys.executable,"-m","http.server",str(PORT),"--bind","127.0.0.1"],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-    failures=[]; results=[]; page_errors=[]
-    try:
-        wait_for_server()
-        with sync_playwright() as p:
-            browser=p.chromium.launch(headless=True)
-            page=browser.new_page(device_scale_factor=1)
-            page.route("**/*",lambda route: route.continue_() if (
-                route.request.url.startswith(BASE)
-                or "raw.githubusercontent.com/zzl120111/kpop-daily-data/" in route.request.url
-                or route.request.url.startswith(("data:","blob:","about:"))
-            ) else route.abort())
-            page.on("pageerror",lambda error:page_errors.append(str(error)))
-            response=page.goto(BASE+"/index.html",wait_until="domcontentloaded",timeout=30000)
-            if not response or response.status!=200: failures.append("production entry did not return HTTP 200")
-            page.wait_for_url("**/v2/",timeout=10000)
-            page.wait_for_selector("#view",timeout=10000)
-            page.wait_for_function("() => { const x=document.querySelector('#connection-label'); return x && (x.textContent.includes('数据中心已连接') || x.textContent.includes('连接失败')); }",timeout=30000)
-
-            for width in VIEWPORTS:
-                page.set_viewport_size({"width":width,"height":900})
-                page.wait_for_timeout(120)
-                metrics=page.evaluate("""() => ({
-                  viewport:innerWidth,
-                  root:document.documentElement.scrollWidth,
-                  body:document.body.scrollWidth,
-                  main:document.querySelector('.main')?.scrollWidth ?? 0,
-                  view:document.querySelector('#view')?.scrollWidth ?? 0,
-                  title:document.querySelector('#page-title')?.textContent ?? '',
-                  connection:document.querySelector('#connection-label')?.textContent ?? ''
+            response = page.goto(base + "/", wait_until="domcontentloaded")
+            assert response.status == 200 and urlparse(page.url).path == "/"
+            expect(page.locator("main h1").first).to_contain_text("每日音源")
+            log = page.get_by_role("dialog", name="更新日志")
+            expect(log).to_be_visible()
+            log.get_by_role("button", name="知道了").click()
+            for width in WIDTHS:
+                page.set_viewport_size({"width": width, "height": 844})
+                button = page.get_by_role("button", name="全部栏目")
+                expect(button).to_be_visible()
+                sizes = page.evaluate("""() => ({
+                    viewport:innerWidth,root:document.documentElement.scrollWidth,
+                    button:document.getElementById('kpSectionsButton').getBoundingClientRect().toJSON(),
                 })""")
-                overflow=max(metrics["root"],metrics["body"],metrics["main"],metrics["view"])-width
-                results.append({"width":width,"overflow_px":max(0,overflow),"metrics":metrics})
-                print(json.dumps(results[-1],ensure_ascii=False))
-                page.screenshot(path=str(OUT/f"viewport-{width}.png"),full_page=True,animations="disabled")
-                if overflow>2: failures.append(f"{width}px viewport horizontal overflow: {overflow}px")
-
-            page.set_viewport_size({"width":1024,"height":900})
-            for view in VIEWS:
-                page.locator(f'.nav-item[data-view="{view}"]').click()
-                page.wait_for_function("(v) => document.querySelector('#page-title')?.textContent && document.querySelector('#view')",arg=view,timeout=5000)
-                page.wait_for_timeout(80)
-                current=page.evaluate("() => document.querySelector('#view')?.innerText?.slice(0,180) || ''")
-                results.append({"view":view,"rendered":bool(current or view=="overview")})
-                if not page.locator(f'.nav-item[data-view="{view}"]').evaluate("(e)=>e.classList.contains('active')"):
-                    failures.append(f"navigation did not activate {view}")
-            page.set_viewport_size({"width":390,"height":844})
-            page.locator("#mobile-menu").click()
-            if not page.locator("#sidebar").evaluate("(e)=>e.classList.contains('open')"):
-                failures.append("mobile menu did not open")
-            page.locator('.nav-item[data-view="groups"]').click()
-            if page.locator("#sidebar").evaluate("(e)=>e.classList.contains('open')"):
-                failures.append("mobile navigation did not close after selection")
-            if page_errors:
-                failures.extend("browser JavaScript error: "+e for e in page_errors[:5])
+                assert sizes["root"] <= width+2 and sizes["button"]["right"] <= width, sizes
+                metrics.append(sizes)
+                if args.screens and width in (320, 390, 768, 1280):
+                    button.click()
+                    page.locator("#kpSections").screenshot(path=output / f"menu-{width}.png")
+                    page.keyboard.press("Escape")
+            page.set_viewport_size({"width": 390, "height": 844})
+            menu = page.get_by_role("dialog", name="全部栏目")
+            trigger = page.get_by_role("button", name="全部栏目")
+            for href in NAV:
+                trigger.click()
+                expect(menu).to_be_visible()
+                menu.locator(f'a[href="{href}"]').click()
+                expect(menu).to_be_hidden()
+                assert urlparse(page.url).fragment == href[1:]
+            page.locator("#sfab").click()
+            search = page.locator("#sInput")
+            search.fill("SULLYOON")
+            result = page.locator('#sRes [data-member$="@nmixx"]').filter(has_text="SULLYOON")
+            expect(result).to_be_visible(timeout=18000)
+            result.click()
+            expect(page.locator("#dpane.on h1")).to_contain_text("SULLYOON", ignore_case=True)
+            expect(page.locator("#dpane.on")).to_contain_text("NMIXX")
+            page.locator("#dpClose").click()
+            page.locator("#sfab").click()
+            search.fill("JIWOO")
+            h = page.locator('#sRes [data-member$="@hearts2hearts"]').filter(has_text="Jiwoo").first
+            expect(h).to_be_visible()
+            expect(page.locator('#sRes [data-member$="@nmixx"]').filter(has_text="JIWOO").first).to_be_visible()
+            h.click()
+            expect(page.locator("#dpane.on h1")).to_contain_text("Jiwoo", ignore_case=True)
+            expect(page.locator("#dpane.on")).to_contain_text("Hearts2Hearts", ignore_case=True)
+            page.locator("#dpClose").click()
+            page.locator("#matrix").evaluate("e=>e.classList.add('in')")
+            page.locator("#q").fill("SULLYOON")
+            inline = page.locator('#mxNote [data-member-id$="@nmixx"]').filter(has_text="SULLYOON")
+            expect(inline).to_be_visible()
+            inline.click()
+            expect(page.locator("#dpane.on h1")).to_contain_text("SULLYOON", ignore_case=True)
+            page.locator("#dpClose").click()
+            trigger.click()
+            menu.get_by_role("link", name="艺人月历").click()
+            expect(page.locator("#month")).not_to_be_empty()
+            assert urlparse(page.url).path == "/artists/calendar.html"
+            page.locator("#next").click()
+            expect(page.locator("#grid").locator("button").first).to_be_visible()
+            page.goto(base + "/artists/member.html?id=nmixx-sullyoon", wait_until="domcontentloaded")
+            expect(page.get_by_role("heading", name="SULLYOON", exact=True)).to_be_visible()
+            assert not errors, errors
+        finally:
+            (output / "results.json").write_text(json.dumps({"viewports": metrics, "page_errors": errors}, ensure_ascii=False, indent=2), encoding="utf-8")
             browser.close()
-    finally:
-        server.terminate()
-        try: server.wait(timeout=5)
-        except subprocess.TimeoutExpired: server.kill()
-    (OUT/"results.json").write_text(json.dumps({"results":results,"failures":failures,"page_errors":page_errors},ensure_ascii=False,indent=2),encoding="utf-8")
-    if failures:
-        for f in failures: print("FAIL:",f)
-        return 1
-    print(f"PASS: {len(VIEWPORTS)} Chromium viewports and all {len(VIEWS)} navigation modules")
-    return 0
+    print("PASS: 9 widths, no preview redirect, real menu, DB-only and homonymous member search, calendar and stable member URLs")
 
-if __name__=="__main__": raise SystemExit(main())
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--chromium")
+    parser.add_argument("--fixtures", type=Path)
+    parser.add_argument("--screens", action=argparse.BooleanOptionalAction, default=True)
+    args = parser.parse_args()
+    with ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=ROOT)) as server:
+        Thread(target=server.serve_forever, daemon=True).start()
+        test(f"http://127.0.0.1:{server.server_port}", args)

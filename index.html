@@ -10,6 +10,7 @@
 <style>.stamp button.clink{background:none;border:0;padding:0;font:inherit}.stamp button.clink:focus-visible{outline:2px solid currentColor;outline-offset:3px}#clog.on{display:grid;place-items:center;padding:12px;box-sizing:border-box}#clog .cpanel{width:min(100%,520px);min-width:0;margin:0;max-height:calc(100dvh - 24px);box-sizing:border-box}#clog .chead,#clog .cfoot{flex-shrink:0}#clog .cx{flex-shrink:0}#clog .cfoot{flex-wrap:wrap}#clog .cbody{min-height:0}</style>
 <link rel="stylesheet" href="./siteassets/kp/rank-chart-v1.css">
 <link rel="stylesheet" href="./siteassets/kp/heat-data-v1.css">
+<link rel="stylesheet" href="./siteassets/kp/section-menu-v1.css">
 </head>
 <body>
 <a class="skl" href="#wrapmain">跳到主要内容</a>
@@ -62,7 +63,8 @@
   <a href="./artists/calendar.html">艺人月历</a>
   <a href="./artists/member.html">成员档案</a>
   <a href="#meta">口径</a>
-</div><div class="stamp">V 22.4.0(437) <i class="vst">正式版</i><span class="vdata"> · data 26.12.17(32)</span></div></div></nav>
+</div><button type="button" id="kpSectionsButton" aria-haspopup="dialog" aria-expanded="false" aria-controls="kpSections"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke-width="1.7" stroke-linecap="round"/></svg>全部栏目</button><div class="stamp">V 22.4.0(437) <i class="vst">正式版</i><span class="vdata"> · data 26.12.17(32)</span></div></div></nav>
+<dialog id="kpSections" aria-labelledby="kpSectionsTitle"><div class="kp-sections-head"><h2 id="kpSectionsTitle">全部栏目</h2><button type="button" data-kp-menu-close autofocus>关闭</button></div><div class="kp-sections-list"></div></dialog>
 
 <div class="gfloat glass" id="gfloat" title="玻璃动感 0–160；导航不透明度 0%（纯折射）–50%（雾化玻璃）–100%（实心）">
   <span id="gtog" role="button" tabindex="0" aria-label="调节显示效果" title="调节显示效果"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2.8 6.4h8.1"/><path d="M15 6.4h2.2"/><circle cx="13.1" cy="6.4" r="2"/><path d="M2.8 13.6h2.4"/><path d="M9.3 13.6h7.9"/><circle cx="7.2" cy="13.6" r="2"/></svg></span>
@@ -280,7 +282,7 @@
 <section id="circle" class="reveal">
   <div class="head">
     <h2><i>05</i>Circle Chart 第 49 周</h2>
-    <p>统计区间 11/29–12/05；条长为 Circle 指数，非占比</p>
+    <p>原刊周榜区间 11/29–12/05；不是 12/17 日榜。<a href="./daily/verified/2026-12-17.html">查看已复核的 12/06–12/12 周榜</a></p>
   </div>
   <div class="cgrid">
     <div class="panel glass">
@@ -856,7 +858,7 @@
 </div>
 
 <script src="./siteassets/kp/home-identity-v1.js"></script>
-<script src="./siteassets/kp/home-matrix-v4.js"></script>
+<script src="./siteassets/kp/home-matrix-v5.js"></script>
 <script src="./siteassets/kp/k33c9e27ba2.js"></script>
 <div class="dlgwrap" id="dlgWrap">
   <div class="dlgmask" data-close></div>
@@ -969,7 +971,7 @@
   </div></div>
 </div>
 <div id="libf"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.2h4.1a2 2 0 0 1 2 2v10a1.6 1.6 0 0 0-1.6-1.6H4z"/><path d="M16 4.2h-4.1a2 2 0 0 0-2 2v10a1.6 1.6 0 0 1 1.6-1.6H16z"/></svg><span>资料库</span><i>全量</i></div>
-<div id="clog" role="dialog" aria-modal="true" aria-label="更新日志" aria-hidden="true" data-release="2026-12-18-heat-values">
+<div id="clog" role="dialog" aria-modal="true" aria-label="更新日志" aria-hidden="true" data-release="2026-12-18-site-patrol">
   <div class="cbg" data-close></div>
   <div class="cpanel">
     <div class="chead"><b>更新日志</b><span class="cver">V 22.4.0 <i class="cn">(437)</i> <i class="vst">正式版</i> · data 26.12.17(32)</span><div class="sp"></div>
@@ -983,14 +985,14 @@
       <button class="cok" data-close>知道了</button></div>
   </div>
 </div>
-<script type="application/json" id="clogReleaseNotes">{"title": "热度趋势补上逐日数值", "date": "2026-12-18", "items": ["全域索引的热度曲线下方直接显示每位艺人每天的热度分数和较上期变化。", "可点日期或滑过曲线看当日快照；最新热度榜补上实际分数、最佳名次与覆盖榜数。", "归档热度分数不等于播放量，缺数据不补成 0。"]}</script>
-<script type="application/json" id="clogReleaseHistory">[{"title": "重做艺人和曲目走势", "date": "2026-12-18", "items": ["艺人页和曲目页的走势图新增名次刻度、日期读数和清晰的平台切换；手机不再把折线压扁。", "未上榜或没有连续快照时断线，原始名次不改写、不插值。", "艺人页“同世代”名单也统一已核实的中英韩别名。"]}, {"title": "首页同团异名统一", "date": "2026-12-18", "items": ["逐块核对首页艺人入口和列表。代际、跨榜矩阵、分榜、百科年表、对比与音源趋势使用同一份中英韩艺名规则。", "同一团体的重复条目不再重复计数；不同歌曲、子团、合作署名和同名不同人分开保留。", "保留原始榜位；已知别名仍可搜索。"]}, {"title": "艺人资料与首页导航", "date": "2026-12-18", "items": ["首页艺人入口按身份跳转。合作演出打开合作资料，不再误跳到单个成员。", "首页已核实的中、英、韩艺人别名合并显示；同名不同人和原始榜位保留。", "资料库新增 83 份公开成员档案，可往返个人档案与所属团体。", "恢复艺人月历，支持筛选生日、出道纪念、回归发行和公开行程。", "每次正式版更新后，用户首次打开首页会看到更新日志；刷新当前版本不会重复弹出。"]}]</script>
+<script type="application/json" id="clogReleaseNotes">{"title": "巡检修正搜索与栏目入口", "date": "2026-12-18", "items": ["修复全站和榜单搜索选中成员却打不开、或按同名艺人跳转的问题，按所属团体和成员记录定位。", "导航新增常驻「全部栏目」入口，手机不用横滑整条导航找月历、资料库和成员档案。", "门户注明热度使用的快照日期，Circle 原刊周榜旁补上已复核周榜入口。"]}</script>
+<script type="application/json" id="clogReleaseHistory">[{"title": "热度趋势补上逐日数值", "date": "2026-12-18", "items": ["全域索引的热度曲线下方直接显示每位艺人每天的热度分数和较上期变化。", "可点日期或滑过曲线看当日快照；最新热度榜补上实际分数、最佳名次与覆盖榜数。", "归档热度分数不等于播放量，缺数据不补成 0。"]}, {"title": "重做艺人和曲目走势", "date": "2026-12-18", "items": ["艺人页和曲目页的走势图新增名次刻度、日期读数和清晰的平台切换；手机不再把折线压扁。", "未上榜或没有连续快照时断线，原始名次不改写、不插值。", "艺人页“同世代”名单也统一已核实的中英韩别名。"]}, {"title": "首页同团异名统一", "date": "2026-12-18", "items": ["逐块核对首页艺人入口和列表。代际、跨榜矩阵、分榜、百科年表、对比与音源趋势使用同一份中英韩艺名规则。", "同一团体的重复条目不再重复计数；不同歌曲、子团、合作署名和同名不同人分开保留。", "保留原始榜位；已知别名仍可搜索。"]}, {"title": "艺人资料与首页导航", "date": "2026-12-18", "items": ["首页艺人入口按身份跳转。合作演出打开合作资料，不再误跳到单个成员。", "首页已核实的中、英、韩艺人别名合并显示；同名不同人和原始榜位保留。", "资料库新增 83 份公开成员档案，可往返个人档案与所属团体。", "恢复艺人月历，支持筛选生日、出道纪念、回归发行和公开行程。", "每次正式版更新后，用户首次打开首页会看到更新日志；刷新当前版本不会重复弹出。"]}]</script>
 <script src="./siteassets/kp/home-changelog-v2.js"></script>
 
 <script src="./siteassets/kp/k857f4e3563.js"></script>
 <script src="./siteassets/kp/artist-public-v4.js"></script>
 
-<script src="./siteassets/kp/home-follow-v1.js"></script>
+<script src="./siteassets/kp/home-follow-v2.js"></script>
 
 <script src="./siteassets/kp/home-library-v1.js"></script>
 
@@ -1016,8 +1018,9 @@
 <script src="./siteassets/kp/home-index-v4.js"></script>
 <script src="./siteassets/kp/home-radar-v3.js"></script>
 <script src="./siteassets/kp/home-compare-v3.js"></script>
-<script src="./siteassets/kp/home-portal-v1.js"></script>
+<script src="./siteassets/kp/home-portal-v2.js"></script>
 <script src="./siteassets/kp/home-timeline-v3.js"></script>
+<script src="./siteassets/kp/section-menu-v1.js"></script>
 </body>
 
 </html>

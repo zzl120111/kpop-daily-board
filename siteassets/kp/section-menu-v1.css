@@ -1,0 +1,14 @@
+#kpSectionsButton{position:relative;z-index:2;flex:none;display:inline-flex;gap:5px;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:13px;font:700 13px system-ui,sans-serif;white-space:nowrap;color:var(--tx);background:var(--surf2);cursor:pointer}
+#kpSectionsButton svg{width:15px;height:15px;stroke:currentColor;fill:none}
+#kpSections{color:#f1efff;background:#191c2d;border:1px solid #454861;border-radius:20px;box-shadow:0 22px 90px #0008;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 30px);box-sizing:border-box;padding:16px}
+#kpSections::backdrop{background:#0b0b16a6}
+#kpSections .kp-sections-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+#kpSections .kp-sections-head h2{font-size:17px;margin:0}
+#kpSections .kp-sections-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(119px,1fr));gap:7px}
+#kpSections :is(button,a){cursor:pointer;display:flex;align-items:center;min-height:42px;padding:3px 10px;text-decoration:none;border:1px solid #454861;border-radius:10px;color:inherit;background:#24283d;font:inherit;font-size:13px;font-weight:650;box-sizing:border-box}
+#kpSections :is(button,a):is(:hover,:focus-visible){color:#fff;border-color:#c0aaff;background:#3f385c}
+html[data-theme="light"] #kpSections{color:#201b37;background:#fbfaff;border-color:#d4cfe6}
+html[data-theme="light"] #kpSections :is(button,a){background:#f1edfc;border-color:#dad3eb}
+html[data-theme="light"] #kpSections :is(button,a):is(:hover,:focus-visible){color:#2e176b;border-color:#8e76d8}
+#wrapmain>section[id]{scroll-margin-top:82px}
+@media (max-width:520px){#kpSectionsButton{padding:0 8px;font-size:12px}nav .navshell>.stamp{display:none}#kpSections{padding:12px}}
