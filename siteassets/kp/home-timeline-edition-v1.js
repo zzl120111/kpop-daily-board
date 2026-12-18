@@ -173,11 +173,25 @@ const GSTAT=window.GSTAT=(window.KPReport.GSTAT||{});
     var B=(CALP||{}).bdays||[], DD=window.KPHomeArtists.unique((CALP||{}).debuts||[],'name'), CB=(CALP||{}).cbs||[];
     var now0=new Date(), viewY=now0.getFullYear(), viewM=now0.getMonth(),
         selISO=KPT.key(now0), lastLocal=KPT.key(now0), lastKst=KPT.kstKey(now0);
-    var DOW=['日','一','二','三','四','五','六'];
+    const reportDay=document.documentElement.dataset.reportDate;
+    const copy={"zh-CN":{"birthday":"生日","comeback":"回归","debut":"出道纪念","release":"新歌发行","teaser":"预告","schedule":"我的日程","live":"未来 14 天的关注艺人日程，不计入本期日报","korean":"韩国时间","local":"本地时间","member":"查看成员","group":"查看团体","news":"查看新闻","sources":"来源","noEvent":"当天没有已核实的行程。","koreaCalendar":"行程按韩国日期显示","report":"本期日刊"},"zh-TW":{"birthday":"生日","comeback":"回歸","debut":"出道紀念","release":"新歌發行","teaser":"預告","schedule":"我的行程","live":"未來 14 天的追蹤藝人行程，與本期日報分開","korean":"韓國時間","local":"本地時間","member":"查看成員","group":"查看團體","news":"查看新聞","sources":"資料來源","noEvent":"這天沒有已查核的行程。","koreaCalendar":"行程以韓國日期為準","report":"本期日刊"},"zh-HK":{"birthday":"生日","comeback":"回歸","debut":"出道周年","release":"推出新歌","teaser":"預告","schedule":"我的日程","live":"未來 14 日的關注藝人日程，不屬本期日報","korean":"韓國時間","local":"本地時間","member":"查看成員","group":"查看組合","news":"查看新聞","sources":"資料來源","noEvent":"當日未有已核實的日程。","koreaCalendar":"日程按韓國日期顯示","report":"本期日報"},"zh-MO":{"birthday":"生日","comeback":"回歸","debut":"出道周年","release":"推出新歌","teaser":"預告","schedule":"我的行程","live":"未來 14 日的關注藝人行程，不列入本期日報","korean":"韓國時間","local":"本地時間","member":"查閱成員","group":"查閱組合","news":"查閱新聞","sources":"資料來源","noEvent":"當日暫無已核實的行程。","koreaCalendar":"行程按韓國日期編排","report":"本期日報"},"en":{"birthday":"Birthday","comeback":"Comeback","debut":"Debut anniversary","release":"New music","teaser":"Teaser","schedule":"My upcoming events","live":"Followed artists · next 14 days · not part of this issue","korean":"Korea time","local":"Local time","member":"View member","group":"View group","news":"View news","sources":"Sources","noEvent":"No verified events for this date.","koreaCalendar":"Events use the date in Korea","report":"This issue"},"ko":{"birthday":"생일","comeback":"컴백","debut":"데뷔 기념일","release":"신곡 발매","teaser":"예고","schedule":"내 일정","live":"팔로우한 아티스트의 향후 14일 일정 · 이 호에 포함되지 않음","korean":"한국 시간","local":"현지 시간","member":"멤버 보기","group":"그룹 보기","news":"뉴스 보기","sources":"출처","noEvent":"확인된 일정이 없습니다.","koreaCalendar":"일정은 한국 날짜 기준입니다","report":"이번 호"}};
+    const locale=()=>copy[document.documentElement.lang]?document.documentElement.lang:'zh-CN';
+    const tr=k=>copy[locale()][k];
+    const fmt=(d,options)=>new Intl.DateTimeFormat(locale(),options).format(d);
+    const day=d=>new Date(d+'T00:00:00');
+    const age=n=>locale()==='en'?'Age '+n:locale()==='ko'?n+'세':n+(locale()==='zh-CN'?' 岁':' 歲');
+    const year=n=>locale()==='en'?'Born '+n:locale()==='ko'?n+'년생':n+' 年生';
+    const anniversary=n=>locale()==='en'?n+' years since debut':locale()==='ko'?'데뷔 '+n+'주년':locale()==='zh-TW'?'出道 '+n+' 週年':'出道 '+n+' 周年';
+    const kind=e=>tr(({发歌:'release',回归:'comeback',预告:'teaser'})[e.kind]||'comeback');
+    const workTitle=e=>locale()==='zh-CN'?e.title:(e.title?.match(/《([^》]+)》/)?.[1]||kind(e));
+    for(const id of ['specialHome','mySchedule','mcDetail','mcTz','mcTitle','mcal']){
+      const el=document.getElementById(id);if(el)el.dataset.kpCopyOwned='yes';
+    }
 
     function _blk(nm){ try{ return !!(window.__followAPI && window.__followAPI.hasBlack(nm||'')); }catch(e){ return false; } }
-    function buildMap(){
-      var start=new Date(viewY,viewM-1,1), stop=new Date(viewY,viewM+2,0), map={};
+    function buildMap(base){
+      var y=base?base.getFullYear():viewY,m=base?base.getMonth():viewM;
+      var start=new Date(y,m-1,1), stop=new Date(y,m+2,0), map={};
       function add(iso,ev){ (map[iso]=map[iso]||[]).push(ev); }
       B.forEach(function(b){
         if(_blk(b.name)) return;
@@ -209,7 +223,7 @@ const GSTAT=window.GSTAT=(window.KPReport.GSTAT||{});
       var map=buildMap(), first=new Date(viewY,viewM,1), lead=(first.getDay()+7)%7;
       var begin=new Date(viewY,viewM,1-lead), cur=KPT.key(new Date()), kst=KPT.kstKey(new Date());
       var html='';
-      for(var w=0;w<7;w++) html+='<span class="dow">'+DOW[w]+'</span>';
+      for(var w=0;w<7;w++) html+='<span class="dow">'+E(fmt(new Date(2026,0,4+w),{weekday:'short'}))+'</span>';
       for(var i=0;i<42;i++){
         var d=new Date(begin.getFullYear(),begin.getMonth(),begin.getDate()+i),
             iso=KPT.key(d), inM=d.getMonth()===viewM, evs=map[iso]||[];
@@ -220,34 +234,32 @@ const GSTAT=window.GSTAT=(window.KPReport.GSTAT||{});
               +'<span class="dots">'+dots+'</span></div>';
       }
       grid.innerHTML=html;
-      mtitle.textContent=viewY+' 年 '+(viewM+1)+' 月';
-      tz.innerHTML='本地 '+KPT.utc()+' · '+KPT.kstDiff()
-        +' · 金框＝KST 今天（'+KPT.kstKey(new Date()).slice(5)+'），事件按韩国日期排期';
+      mtitle.textContent=fmt(new Date(viewY,viewM,1),{year:'numeric',month:'long'});
+      tz.textContent=tr('local')+' '+KPT.utc()+' · '+tr('korean')+' '+KPT.kstKey(new Date())+' · '+tr('koreaCalendar');
     }
 
     function evHtml(e){
       var pin='<i class="pin" style="background:'+(e.type==='b'?'#ff5c96':e.type==='c'?'#5c8cff':'#f5b942')+'"></i>';
       if(e.type==='b'){
-        var btn=e.id?'<button data-m="'+E(e.id)+'">查看成员页</button>':'';
-        return '<div class="ev">'+pin+'<div><b>'+E(_evDisp(e))+'</b> 生日 · '+E(window.KPHomeArtists.display(e.g))
-          +'<em>'+e.by+' 年生 · 当日满 '+e.age+' 岁</em>'+btn+'</div></div>';
+        var btn=e.id?'<button data-m="'+E(e.id)+'">'+E(tr('member'))+'</button>':'';
+        return '<div class="ev">'+pin+'<div><b>'+E(_evDisp(e))+'</b> '+E(tr('birthday'))+' · '+E(window.KPHomeArtists.display(e.g))
+          +'<em>'+E(year(e.by))+' · '+E(age(e.age))+'</em>'+btn+'</div></div>';
       }
       if(e.type==='d'){
-        return '<div class="ev">'+pin+'<div><b>'+E(e.name)+'</b> 出道纪念 · 第 '+e.ann+' 周年'
-          +'<em>'+E(e.co||'')+' · '+e.deb+' 年出道</em>'
-          +'<button data-a="'+E(e.name)+'">查看团体</button></div></div>';
+        return '<div class="ev">'+pin+'<div><b>'+E(e.name)+'</b> '+E(anniversary(e.ann))
+          +'<em>'+E(e.co||'')+' · '+e.deb+'</em><button data-a="'+E(e.name)+'">'+E(tr('group'))+'</button></div></div>';
       }
-      var src=(e.sources||[]).map(function(s){return E(s.name);}).join('、');
-      return '<div class="ev">'+pin+'<div><b>'+E(e.title)+'</b>'
-        +'<em>'+E(e.kind)+(src?' · 信源 '+src:'')+'</em><button data-news>查看新闻区</button></div></div>';
+      var src=(e.sources||[]).map(function(s){return E(s.name);}).join(' · ');
+      return '<div class="ev">'+pin+'<div><b>'+E(workTitle(e))+'</b>'
+        +'<em>'+E(kind(e))+(src?' · '+E(tr('sources'))+' '+src:'')+'</em><button data-news>'+E(tr('news'))+'</button></div></div>';
     }
 
     function renderDetail(){
-      var map=buildMap(), evs=map[selISO]||[], d=new Date(selISO+'T00:00:00');
-      var head='<h4>'+selISO+' 星期'+DOW[d.getDay()]
-        +' <small>（KST 同日 '+selISO+'；若你与韩国有时差，金框日为韩国口径）</small></h4>';
+      var map=buildMap(), evs=map[selISO]||[], d=day(selISO);
+      var head='<h4>'+E(fmt(d,{year:'numeric',month:'long',day:'numeric',weekday:'long'}))
+        +' <small>'+E(tr('koreaCalendar'))+'</small></h4>';
       detail.innerHTML=head+(evs.length?evs.map(evHtml).join('')
-        :'<div class="ev"><div><em>该日暂无已核验事件；回归/预告排期以官方公告为准，不预填</em></div></div>');
+        :'<div class="ev"><div><em>'+E(tr('noEvent'))+'</em></div></div>');
     }
 
     function renderAll(){ renderGrid(); renderDetail(); }
@@ -276,6 +288,8 @@ const GSTAT=window.GSTAT=(window.KPReport.GSTAT||{});
 
     /* 事件条目统一显示名：成员条目按 id 取官方外名，团体/回归保留原名 */
     function _evDisp(e){
+      const verified=e.id?window.KPMemberFacts?.get(e.id):null;
+      if(verified && !['zh-CN'].includes(locale()))return locale()==='ko'?(verified.native||verified.stage):(verified.stage||verified.native||e.name);
       if(e.id && window.dispMemName){
         var mb=(window.__MEMBK||{})[e.id];
         if(mb){ var d=window.dispMemName(null,mb); if(d) return d; }
@@ -286,35 +300,33 @@ const GSTAT=window.GSTAT=(window.KPReport.GSTAT||{});
       return e.name||'';
     }
 
-    /* ---------- 专题首页：KST 当天的生日/回归/出道纪念 ---------- */
+    /* Spotlight is tied to the published issue, not the viewer's current day. */
     function special(){
-      var wrap=document.getElementById('specialHome'), kst=KPT.kstKey(new Date()),
-          map=buildMap(), all=map[kst]||[];
-      /* 黑名单：被拉黑艺人/团体的生日·回归·出道纪念专题卡不展出 */
-      var evs=all.filter(function(e){
-        var nm=e.type==='c'?(e.title||''):(e.name||'');
-        return !(window.__followAPI&&window.__followAPI.hasBlack(nm));
-      });
+      var wrap=document.getElementById('specialHome'), kst=reportDay;
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(kst||''))return;
+      var map=buildMap(day(kst)), all=map[kst]||[];
+      var evs=all.filter(function(e){return e.type!=='c'&&!_blk(e.name);});
       var html='';
       evs.forEach(function(e){
+        var short=tr('report')+' · '+tr('korean')+' '+kst;
         if(e.type==='b'){
-          html+='<div class="spcard birth"><div class="kicker">Birthday · 生日首页</div>'
-            +'<h3>'+E(_evDisp(e))+' 的 '+e.age+' 岁生日</h3>'
-            +'<p>'+E(e.g)+' · '+e.by+' 年生 · 韩国时间 '+kst+'（你的本地 '+KPT.key(new Date())+'）</p>'
-            +'<div class="row">'+(e.id?'<button data-sm="'+E(e.id)+'">打开成员页</button>':'')+'</div></div>';
+          html+='<div class="spcard birth"><div class="kicker">'+E(tr('birthday'))+'</div>'
+            +'<h3>'+E(_evDisp(e))+' · '+E(age(e.age))+'</h3>'
+            +'<p>'+E(e.g)+' · '+E(year(e.by))+' · '+E(short)+'</p>'
+            +'<div class="row">'+(e.id?'<button data-sm="'+E(e.id)+'">'+E(tr('member'))+'</button>':'')+'</div></div>';
         }else if(e.type==='c'){
-          html+='<div class="spcard cb"><div class="kicker">Comeback · 回归首页</div>'
-            +'<h3>'+E(e.title)+'</h3><p>'+E(e.kind)+' · 韩国时间 '+kst+'</p>'
-            +'<div class="row"><button data-sn>查看新闻区</button></div></div>';
+          html+='<div class="spcard cb"><div class="kicker">'+E(kind(e))+'</div>'
+            +'<h3>'+E(e.title)+'</h3><p>'+E(short)+'</p>'
+            +'<div class="row"><button data-sn>'+E(tr('news'))+'</button></div></div>';
         }else{
-          html+='<div class="spcard ann"><div class="kicker">Debut Anniversary · 出道纪念首页</div>'
-            +'<h3>'+E(e.name)+' 出道 '+e.ann+' 周年</h3>'
-            +'<p>'+E(e.co||'')+' · '+e.deb+' 年出道 · 韩国时间 '+kst+'</p>'
-            +'<div class="row"><button data-sa="'+E(e.name)+'">打开团体页</button></div></div>';
+          html+='<div class="spcard ann"><div class="kicker">'+E(tr('debut'))+'</div>'
+            +'<h3>'+E(e.name)+' · '+E(anniversary(e.ann))+'</h3>'
+            +'<p>'+E(e.co||'')+' · '+e.deb+' · '+E(short)+'</p>'
+            +'<div class="row"><button data-sa="'+E(e.name)+'">'+E(tr('group'))+'</button></div></div>';
         }
       });
-      if(html){ wrap.innerHTML=html; wrap.style.display='block'; }
-      else wrap.style.display='none';
+      wrap.dataset.issueDate=kst;
+      wrap.innerHTML=html;wrap.style.display=html?'block':'none';
     }
     document.getElementById('specialHome').addEventListener('click',function(e){
       var sm=e.target.closest('button[data-sm]'), sa=e.target.closest('button[data-sa]'),
@@ -338,8 +350,8 @@ const GSTAT=window.GSTAT=(window.KPReport.GSTAT||{});
     function mineSchedule(){
       var wrap=document.getElementById('mySchedule'); if(!wrap) return;
       var fkeys=_followKeys();
-      var map=buildMap(), today=KPT.key(new Date());
-      var end=new Date(); end.setDate(end.getDate()+13); var endISO=KPT.key(end);
+      var today=KPT.kstKey(new Date()), base=day(today), map=buildMap(base);
+      var end=day(today); end.setDate(end.getDate()+13); var endISO=KPT.key(end);
       var items=[];
       Object.keys(map).forEach(function(iso){
         if(iso<today||iso>endISO) return;
@@ -355,17 +367,17 @@ const GSTAT=window.GSTAT=(window.KPReport.GSTAT||{});
       var rows=items.slice(0,8).map(function(it){
         var e=it.ev, iso=it.iso, d=new Date(iso+'T00:00:00'), md=iso.slice(5);
         var tag=e.type==='b'?'b':e.type==='c'?'c':'d';
-        var tagTxt=e.type==='b'?'生日':e.type==='c'?'回归':'出道';
-        var name=e.type==='c'?e.title:_evDisp(e), detail='';
+        var tagTxt=e.type==='b'?tr('birthday'):e.type==='c'?kind(e):tr('debut');
+        var name=e.type==='c'?workTitle(e):_evDisp(e), detail='';
         var btn='';
-        if(e.type==='b'){ detail=(e.g||'')+' · 满 '+e.age+' 岁'; btn=e.id?'<button data-m="'+E(e.id)+'">成员页</button>':''; }
-        else if(e.type==='d'){ detail=(e.co||'')+' · 出道 '+e.ann+' 周年'; btn='<button data-a="'+E(e.name)+'">团体页</button>'; }
-        else { detail=E(e.kind||'回归'); btn='<button data-sn>新闻</button>'; }
-        return '<div class="ms-row"><div class="ms-date"><b>'+md.slice(3)+'</b><i>'+DOW[d.getDay()]+'</i></div>'
+        if(e.type==='b'){ detail=(e.g||'')+' · '+age(e.age)+''; btn=e.id?'<button data-m="'+E(e.id)+'">'+E(tr('member'))+'</button>':''; }
+        else if(e.type==='d'){ detail=(e.co||'')+' · '+anniversary(e.ann)+''; btn='<button data-a="'+E(e.name)+'">'+E(tr('group'))+'</button>'; }
+        else { detail=kind(e); btn='<button data-sn>'+E(tr('news'))+'</button>'; }
+        return '<div class="ms-row"><div class="ms-date"><b>'+md.slice(3)+'</b><i>'+E(fmt(d,{weekday:'short'}))+'</i></div>'
           +'<div class="ms-main"><b>'+E(name)+'</b><i>'+E(detail)+'</i></div>'
           +'<span class="ms-tag '+tag+'">'+tagTxt+'</span>'+btn+'</div>';
       }).join('');
-      wrap.innerHTML='<div class="ms-head"><b>我的日程</b><span>关注艺人未来 14 天 · 已屏蔽不感兴趣</span></div>'+rows;
+      wrap.innerHTML='<div class="ms-head"><b>'+E(tr('schedule'))+'</b><span>'+E(tr('live'))+'</span></div>'+rows;
       wrap.style.display='block';
     }
     window.__refreshSchedule=function(){ mineSchedule(); };
@@ -377,7 +389,9 @@ const GSTAT=window.GSTAT=(window.KPReport.GSTAT||{});
       else if(sn){ var ns=document.getElementById('news'); if(ns) ns.scrollIntoView({behavior:'smooth'}); }
     });
 
-    renderAll(); special(); mineSchedule();
+    function refreshLocale(){renderAll();special();mineSchedule();}
+    document.addEventListener('kp:locale',refreshLocale);
+    refreshLocale();
     /* 跨零点：本地日或 KST 日变化即重算，页面不刷新也不过期 */
     setInterval(function(){
       var l=KPT.key(new Date()), k=KPT.kstKey(new Date());

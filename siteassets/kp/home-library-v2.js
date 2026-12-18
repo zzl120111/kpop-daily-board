@@ -30,7 +30,18 @@
     cur.status=p.status||cur.status||'';
     BASE.g.set(key,cur);
   });
-  MEML.forEach(m=>{ if(!BASE.m.has(m.id)) BASE.m.set(m.id,{id:m.id,name:(window.dispMemName?window.dispMemName(m):(m.cn||m.zh||m.en)),en:m.en||'',zh:m.zh||'',g:m.group||'',src:'百科'}); });
+  const memberLookup=window.__MEMBK||{};
+  const sameId=new Map(Object.entries(memberLookup).map(([id,v])=>[id.toLowerCase(),v]));
+  MEML.forEach(m=>{
+    if(BASE.m.has(m.id))return;
+    // Only use explicit fields from the same member ID, not surname or close-string guesses.
+    const meta=sameId.get(String(m.id).toLowerCase())||{}, info=meta.info||{};
+    const split=n=>String(n||'').split(/[、,，／/;；（()）]+/).map(a=>a.trim()).filter(Boolean);
+    const originals=[info['本名'],info['外文名'],info['艺名']].flatMap(split);
+    const hangul=originals.flatMap(n=>n.match(/[\p{Script=Hangul}]+/gu)||[]).filter(n=>n.length>1);
+    const keys=[m.cn,m.zh,m.en,m.name,meta.disp,...originals,...hangul].filter(Boolean);
+    BASE.m.set(m.id,{id:m.id,name:(window.dispMemName?window.dispMemName(m,meta):(m.cn||m.zh||m.en)),en:m.en||'',zh:m.zh||'',g:m.group||'',keys,src:'百科'});
+  });
 
   const TYPEHINT={uniq:'男团','15&':'混声',bestie:'女团',wham:'乐队','back number':'乐队','official hige dandism':'乐队','epik high':'男团','dynamicduo':'男团',akmu:'混声',melomance:'混声',davichi:'女团'};
   (function stubGroups(){
@@ -93,14 +104,14 @@
     q=String(q||'').trim(); if(!q) return [];
     const out=[], query=window.KPSearch.query(q), S=window.KPSearch.score;
     groups().forEach(g=>{
-      const names=[g.name,g.en,...(g.keys||[]),...window.KPHomeArtists.aliases(g.name)];
+      const names=localNames(g);
       const info=[g.co,g.mem,g.type,g.status,g.style,g.sub];
       const sc=S(query,names,info);
       if(sc)out.push({name:g.name,key:g.key,type:window.KPArtistLabels.type(g.type),status:g.status||'',why:sc>=60?'名称':sc>=45?'资料':'近似名称',score:sc});
     });
     members().forEach(m=>{
-      const sc=S(query,[m.name,m.en,m.zh],[m.g]);
-      if(sc)out.push({name:m.name,key:artistKey(m.g||m.name),mid:String(m.id),type:'成员',status:m.g||'',why:'成员 '+(m.name||m.en),score:sc});
+      const sc=S(query,localNames(m),[m.g]);
+      if(sc)out.push({name:m.name,key:artistKey(m.g||m.name),mid:String(m.id),type:'成员',status:m.g||'',why:sc<45?'近似名称':sc<60?'所属团体':'成员名',score:sc});
     });
     return out.sort((a,b)=>b.score-a.score).slice(0,lim||12);
   };
@@ -110,7 +121,8 @@
 
   const _hay=x=>Object.keys(x).map(k=>x[k]).filter(v=>typeof v==='string').join(' ');
   const _nm=x=>[x.name,x.en,x.aka,x.fan,x.co,window.KPArtistLabels.type(x.type),x.members,x.g,x.zh,x.cn,x.type,x.status,x.style,x.lead].filter(Boolean).join(' ');
-  const libraryScore=(x,kw)=>window.KPSearch.score(kw,[x.name,x.en,x.zh,x.cn,...(x.keys||[])],[_nm(x)]);
+  const localNames=x=>[x.name,x.en,x.zh,x.cn,...(x.keys||[]),...(x.id?[]:(window.KPHomeArtists?.aliases(x.name)||[]))];
+  const libraryScore=(x,kw)=>window.KPSearch.score(kw,localNames(x),[_nm(x)]);
   const _hit=(x,kw)=>!kw||libraryScore(x,kw)>0;
   const lib=document.getElementById('lib');
   const grid=lib.querySelector('#libGrid'), cnt=lib.querySelector('#libCnt'), q=lib.querySelector('#libQ');

@@ -37,18 +37,31 @@
   const writeSeen=a=>{try{localStorage.setItem(NKEY,JSON.stringify(a))}catch(e){}};
 
   /* ---- 索引 ---- */
-  const ARTS=new Map(), SONGS=[], SKEY=new Set();
+  const ARTS=new Map(), SONGS=[], keyedSongs=new Map();
+  const songText=v=>String(v??'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
+  const verifiedCollab=(title,artist)=>{
+    const work=window.KPTrackCredits?.find(title,artist);
+    return work&&/[,×&]/.test(artist)?work:null;
+  };
   (S.tabs||[]).forEach(t=>{
     (t.rows||[]).forEach(r=>{
-      const rk=Number(r.rank)||9999, ak=artistKey(r.artist);
+      const rk=Number(r.rank)||9999;
+      const work=window.KPTrackCredits?.find(r.title,r.artist), collab=verifiedCollab(r.title,r.artist);
+      const label=collab?collab.names.join(' × '):(window.KPHomeArtists.known(r.artist)||r.artist);
+      const route=collab?collab.names.join(', '):label;
+      const ak=artistKey(route);
       let a=ARTS.get(ak);
-      if(!a){ a={key:ak,name:r.artist,best:rk,charts:new Set(),songs:0}; ARTS.set(ak,a); }
+      if(!a){ a={key:ak,name:label,route,best:rk,charts:new Set(),songs:0}; ARTS.set(ak,a); }
       if(rk<a.best) a.best=rk;
       a.charts.add(t.id);
       a.songs++;
-      const sk=r.title+'|'+r.artist;
-      if(!SKEY.has(sk)){ SKEY.add(sk); SONGS.push({t:r.title,a:r.artist,rk,aKey:ak,tab:t.id}); }
-      else { const o=SONGS.find(x=>x.t===r.title&&x.a===r.artist); if(o&&rk<o.rk) o.rk=rk; }
+      // Consolidate an attested recording only by its release ID. Otherwise require the same
+      // precise title and whole officially registered credit (never fuzzy keys or a similar artist).
+      const sk=work?'verified:'+work.id:JSON.stringify([songText(r.title),window.KPHomeArtists.known(r.artist)||r.artist]);
+      const old=keyedSongs.get(sk);
+      const item={t:r.title,a:work?work.names.join(', '):r.artist,rk,aKey:ak,tab:t.id};
+      if(!old){keyedSongs.set(sk,item);SONGS.push(item);}
+      else if(rk<old.rk)Object.assign(old,item);
     });
   });
 
@@ -162,7 +175,7 @@
     ['pointerup','pointercancel','pointerleave'].forEach(ev=>mic.addEventListener(ev,()=>{ if(ptrDown){ ptrDown=false; stop(); } }));
     mic.addEventListener('contextmenu',e=>e.preventDefault());
   })();
-  let rows=[], cur=-1;
+  let rows=[], cur=-1, ambiguous=false, moved=false;
 
   const FZ=(h,q)=>window.KPSearch.score(q,h,[],false);
   function hl(txt,q){
@@ -180,13 +193,12 @@
     q=(q||'').trim();
     let art=[], song=[], news=[];
     if(q){
-      const _ah=a=>{try{return [a.name].concat(artistAliases(a.name)).join(' ');}catch(e){return a.name;}};
       art=[...ARTS.values()].map(a=>({a,s:window.KPSearch.score(q,artistAliases(a.name))})).filter(x=>x.s>0)
-        .sort((x,y)=>y.s-x.s||x.a.best-y.a.best).slice(0,6).map(x=>x.a);
+        .sort((x,y)=>y.s-x.s||x.a.best-y.a.best).slice(0,6).map(x=>({...x.a,searchScore:x.s}));
       const seen=new Set();
       const _sh=x=>{try{return songAliases(x.t).join(' ')+' '+_fold(x.a);}catch(e){return x.t+' '+x.a;}};
       song=SONGS.map(x=>({x,s:rowScore({title:x.t,artist:x.a},q)})).filter(o=>o.s>0&&!seen.has(o.x.t+o.x.a)&&seen.add(o.x.t+o.x.a))
-        .sort((x,y)=>y.s-x.s||x.x.rk-y.x.rk).slice(0,8).map(o=>o.x);
+        .sort((x,y)=>y.s-x.s||x.x.rk-y.x.rk).slice(0,8).map(o=>({...o.x,searchScore:o.s}));
       news=NEWSIDX.map((n,gi)=>({n,gi,s:Math.max(FZ(n.t,q),FZ(n.k,q))})).filter(o=>o.s>0)
         .sort((x,y)=>y.s-x.s).slice(0,6);
       /* 日程：生日 / 回归 / 出道纪念事件检索（含事件类型关键词） */
@@ -207,33 +219,44 @@
       const followed=readF().map(n=>artistKey(n));
       let h='';
       if(art.length){ h+='<div class="sgrp">艺人</div>'+art.map(a=>
-        `<div class="srow" data-artist="${esc(a.name)}"><span class="si">A</span><span class="st"><b>${hl(a.name,q)}</b><i>${a.charts.size} 个榜单 · ${a.songs} 首在榜</i></span><span class="sr">#${a.best}</span><span class="star ${followed.includes(a.key)?'on':''}" data-star="${esc(a.name)}">★</span></div>`).join(''); }
+        `<div class="srow" data-score="${a.searchScore}" data-artist="${esc(a.route||a.name)}"><span class="si">A</span><span class="st"><b>${hl(a.name,q)}</b><i>${a.searchScore<45?'近似名称 · ':''}${a.charts.size} 个榜单 · ${a.songs} 首在榜</i></span><span class="sr">#${a.best}</span><span class="star ${followed.includes(a.key)?'on':''}" data-star="${esc(a.name)}">★</span></div>`).join(''); }
       const dbArt=[], seenMembers=new Set(), seenArtists=new Set(art.map(a=>artistKey(a.name)));
       _dbAll.forEach(x=>{
         if(x.mid){
           const k=String(x.mid); if(seenMembers.has(k))return; seenMembers.add(k);
-          dbArt.push({name:x.name,tag:'成员 · '+(x.status||'所属团体待核'),mid:k}); return;
+          dbArt.push({name:x.name,tag:'成员 · '+(x.status||'所属团体待核')+(x.score<45?' · 近似名称':''),mid:k,score:x.score}); return;
         }
         if(x.why==='简介'&&q.length<5)return;
         const key=artistKey(x.name); if(seenArtists.has(key))return; seenArtists.add(key);
-        dbArt.push({name:x.name,tag:[x.type,x.status,x.why].filter(Boolean).join(' · ')});
+        dbArt.push({name:x.name,tag:[x.type,x.status,x.why].filter(Boolean).join(' · '),score:x.score});
       });
-      if(dbArt.length){ h+='<div class="sgrp">资料库</div>'+dbArt.sort((a,b)=>Boolean(b.mid)-Boolean(a.mid)).slice(0,12).map(x=>
-        `<div class="srow"${x.mid?' data-member="'+esc(x.mid)+'"':' data-artist="'+esc(x.name)+'"'}><span class="si">D</span><span class="st"><b>${hl(x.name,q)}</b><i>${esc(x.tag||'')}</i></span><span class="sr">›</span></div>`).join(''); }
+      if(dbArt.length){ h+='<div class="sgrp">资料库</div>'+dbArt.sort((a,b)=>b.score-a.score).slice(0,12).map(x=>
+        `<div class="srow" data-score="${x.score}"${x.mid?' data-member="'+esc(x.mid)+'"':' data-artist="'+esc(x.name)+'"'}><span class="si">D</span><span class="st"><b>${hl(x.name,q)}</b><i>${esc(x.tag||'')}</i></span><span class="sr">›</span></div>`).join(''); }
       if(song.length){ h+='<div class="sgrp">歌曲</div>'+song.map(x=>
-        `<div class="srow" data-song2="${esc(x.t)}" data-sa="${esc(x.a)}"><span class="si">♪</span><span class="st"><b>${hl(x.t,q)}</b><i>${hl(x.a,q)}</i></span><span class="sr">#${x.rk}</span></div>`).join(''); }
+        `<div class="srow" data-score="${x.searchScore}" data-song2="${esc(x.t)}" data-sa="${esc(x.a)}"><span class="si">♪</span><span class="st"><b>${hl(x.t,q)}</b><i>${hl(x.a,q)}</i></span><span class="sr">#${x.rk}</span></div>`).join(''); }
       if(news.length){ h+='<div class="sgrp">新闻</div>'+news.map(o=>{const n=o.n;
         return `<div class="srow" data-news="${o.gi}"><span class="si">N</span><span class="st"><b>${hl(n.t,q)}</b><i>${esc(n.tm)} · ${hl(n.k,q)}</i></span></div>`;}).join(''); }
       if(cal.length){ h+='<div class="sgrp">日程</div>'+cal.map(e=>
         `<div class="srow" ${e.type==='c'?'data-jump="news"':e.id?'data-member="'+esc(e.id)+'"':'data-artist="'+esc(e.name)+'"'}><span class="si">▦</span><span class="st"><b>${hl(e.name,q)}</b><i>${hl(e.label,q)}</i></span><span class="sr">${e.md||''}</span></div>`).join(''); }
       res.innerHTML=h;
+      // Exact names first across categories. Keep stable original IDs and separate homonyms.
+      const exact=[...res.querySelectorAll('.srow[data-score="100"]')];
+      if(exact.length){
+        const head=document.createElement('div');
+        head.className='sgrp';head.textContent='精确匹配';
+        res.prepend(head,...exact);
+        for(const group of [...res.querySelectorAll('.sgrp')]){
+          if(!group.nextElementSibling||group.nextElementSibling.classList.contains('sgrp'))group.remove();
+        }
+      }
     } else {
       const hot=[...ARTS.values()].sort((a,b)=>a.best-b.best).slice(0,6);
       res.innerHTML='<div class="sgrp">今日最强</div>'+hot.map(a=>
-        `<div class="srow" data-artist="${esc(a.name)}"><span class="si">A</span><span class="st"><b>${esc(a.name)}</b><i>${a.charts.size} 个榜单在榜</i></span><span class="sr">#${a.best}</span></div>`).join('')
+        `<div class="srow" data-artist="${esc(a.route||a.name)}"><span class="si">A</span><span class="st"><b>${esc(a.name)}</b><i>${a.charts.size} 个榜单在榜</i></span><span class="sr">#${a.best}</span></div>`).join('')
         +'<div class="sgrp">快捷</div><div class="srow" data-jump="boards"><span class="si">→</span><span class="st"><b>分榜明细</b><i>逐榜 100 位</i></span></div><div class="srow" data-jump="news"><span class="si">→</span><span class="st"><b>新闻列表</b><i>多源核验</i></span></div>';
     }
     rows=[...res.querySelectorAll('.srow')]; cur=rows.length?0:-1;
+    ambiguous=Boolean(q)&&rows.filter(r=>r.dataset.score==='100').length>1; moved=false;
     const ce=sf.querySelector('#sCnt'); if(q&&ce)ce.textContent=rows.length?rows.length+' 条结果':'无结果';
     if(q&&!rows.length)res.innerHTML='<div class="semp">没有匹配结果 · 试试艺人英文名或韩文名</div>';
     rows.forEach((r,i)=>r.classList.toggle('on',i===cur));
@@ -260,14 +283,16 @@
     if(r.dataset.jump){ const el=document.getElementById(r.dataset.jump); hide();
       if(el) window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-84,behavior:'smooth'}); }
   }
-  inp.addEventListener('input',()=>build(inp.value));
+  inp.addEventListener('input',e=>{if(!e.isComposing)build(inp.value);});
+  inp.addEventListener('compositionend',()=>build(inp.value));
   inp.addEventListener('keydown',e=>{
+    if(e.isComposing||e.keyCode===229)return;
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){
       e.preventDefault(); if(!rows.length) return;
-      cur=(cur+(e.key==='ArrowDown'?1:-1)+rows.length)%rows.length;
+      moved=true; cur=(cur+(e.key==='ArrowDown'?1:-1)+rows.length)%rows.length;
       rows.forEach((r,i)=>r.classList.toggle('on',i===cur)); rows[cur].scrollIntoView({block:'nearest'}); return;
     }
-    if(e.key==='Enter'){ e.preventDefault(); pick(rows[cur]); return; }
+    if(e.key==='Enter'){ e.preventDefault(); if(ambiguous&&!moved){sf.querySelector('#sCnt').textContent='有多条精确匹配，请点选或用方向键选择';return;} pick(rows[cur]); return; }
     if(e.key==='Escape'){ hide(); }
   });
   sf.addEventListener('click',e=>{

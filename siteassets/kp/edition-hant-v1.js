@@ -1603,6 +1603,8 @@
  Object.assign(curatedUI,{"资料来源":["Profile source","프로필 출처","資料來源"],"团体发行资料":["Group release history","그룹 발매 자료","團體發行資料"],"成员详情":["Member details","멤버 정보","成員詳細資料"],"团体成员":["Group member","그룹 멤버","團體成員"],"所属团体":["Group","소속 그룹","所屬團體"],"基本资料":["Profile details","기본 정보","基本資料"],"生日":["Birthday","생일","生日"],"暂未核实":["Not verified","미확인","尚未查證"]});
  Object.assign(curatedUI,{"新进快照": ["Entered the snapshot", "스냅샷 신규 진입", "新進快照"], "掉出快照": ["Left the snapshot", "스냅샷 이탈", "退出快照"], "上升曲目": ["Tracks up", "상승곡", "排名上升"], "下降曲目": ["Tracks down", "하락곡", "排名下降"], "不变": ["Unchanged", "변동 없음", "未變動"], "持平": ["Unchanged", "변동 없음", "持平"], "变化": ["Change", "변동", "變動"], "查看全部进退 →": ["View all moves →", "전체 변동 보기 →", "查看完整變動 →"], "查看快照对比数据 →": ["View comparison data →", "비교 자료 보기 →", "查看快照比較資料 →"], "查看 17 → 18 日快照对比 →": ["Compare the Dec 17 → 18 snapshots →", "17일 → 18일 스냅샷 비교 →", "比較 17 → 18 日快照 →"], "17、18 日同平台留存快照对比；采样时刻不详，不代表正式日榜涨跌。": ["Same-platform snapshots in the Dec 17 and 18 archives. Exact capture times are unknown; these are not official daily chart changes.", "17일과 18일 보관본의 동일 플랫폼 스냅샷을 비교했습니다. 정확한 수집 시각은 확인되지 않아 공식 일간 차트 변동과 구분합니다.", "比較 17、18 日同平台留存快照。確切取樣時間不詳，不代表正式日榜升跌。"], "只对比同来源、同收录深度的快照；按原曲名和署名匹配。新进、掉出均指这两次截取，不代表首次上榜或正式退榜。": ["Only snapshots with the same provider and chart depth are compared, using original titles and credits. Entries and exits are relative to these two snapshots, not first-ever entries or official dropouts.", "출처와 수록 범위가 같은 스냅샷만 원곡명과 아티스트 표기로 비교했습니다. 신규 진입과 이탈은 두 스냅샷 사이의 변화이며 최초 진입이나 공식 이탈을 뜻하지 않습니다.", "只比較同來源、同榜單深度的快照，以原始曲名和署名配對。進出僅指這兩次取樣，不等於首次上榜或正式退榜。"], "五个平台有 17 → 18 日的留存快照变化；其他榜仍不显示涨跌。箭头不是正式日榜涨跌。": ["Five platforms have Dec 17 → 18 snapshot comparisons. Charts without comparable snapshots have no change markers. Arrows do not represent official daily chart changes.", "5개 플랫폼의 17일 → 18일 보관 스냅샷을 비교했습니다. 비교 자료가 없는 차트는 변동을 표시하지 않습니다. 화살표는 공식 일간 변동이 아닙니다.", "五個平台有 17 → 18 日快照可比較。其他榜單不標升跌；箭頭不是正式日榜變動。"], "正式日榜不做跨日涨跌；同平台、同深度的留存变化可到跨日变化区查看。": ["Official daily moves are not available; see the snapshot comparison for changes on the same platform and at the same chart depth.", "공식 일간 순위 변동은 없습니다. 같은 플랫폼과 수록 범위의 스냅샷 비교를 확인하세요.", "暫無正式日榜的跨日升跌。同平台、同榜單深度的變動可在跨日比較中查看。"]});
  Object.assign(curatedUI,{"已核实时间线":["Verified timeline","검증된 타임라인","已查核時間軸"],"个人单曲发行":["Solo single release","솔로 싱글 발매","個人單曲發行"],"团体出道作品":["Group debut release","그룹 데뷔 음반","團體出道作品"],"出道发行名单":["Debut-release lineup","데뷔 음반 참여 멤버","出道發行名單"],"合作单曲发行，不作为团体出道":["Collaborative single release, not a group debut","협업 싱글 발매(그룹 데뷔 아님)","合作單曲發行，不計為團體出道"],"打开对应艺人页":["Open the artist page","아티스트 페이지 열기","開啟藝人頁"],"同名资料核查":["Shared-name review","동명이인 기록 검토","同名資料查核"],"旧同名记录待逐条核验；不会仅凭名字相同合并档案。":["Older records need individual review. Matching names do not merge profiles.","이전 기록은 개별 검토가 필요합니다. 이름만 같다고 해서 프로필을 통합하지 않습니다.","舊同名紀錄仍待逐筆查核；不會僅因名稱相同就合併檔案。"],"不自动合并":["No automatic merges","자동 병합 없음","不自動合併"]});
+ Object.assign(curatedUI,{"生日 · 回归 · 出道纪念":["Birthdays · Comebacks · Debut anniversaries","생일 · 컴백 · 데뷔 기념일","生日・回歸・出道紀念"],"回到今天":["Back to today","오늘로 돌아가기","回到今天"],"还没有关注任何艺人 · 按 ⌘K / Ctrl+K 搜索后点 ☆ 添加":["No artists followed yet. Press ⌘K / Ctrl+K, then select ☆ beside an artist.","아직 팔로우한 아티스트가 없습니다. ⌘K / Ctrl+K로 검색한 뒤 ☆를 누르세요.","還沒有追蹤任何藝人。按 ⌘K / Ctrl+K 搜尋，再點選星號。"],"单曲发行":["Single release","싱글 발매","單曲發行"],"迷你专辑":["Mini album","미니 앨범","迷你專輯"],"粉丝内容":["Fan content","팬 콘텐츠","粉絲內容"],"先行曲":["Pre-release single","선공개곡","先行曲"],"音乐节":["Music festival","음악 축제","音樂節"],"演唱会":["Concert","콘서트","演唱會"],"历史统计截至前次快照；本期没有合并不可比的平台周期。":["Historical figures run through the previous snapshot. This issue does not combine incompatible chart periods.","과거 통계는 직전 스냅샷까지입니다. 이 호는 비교할 수 없는 집계 기간을 합치지 않습니다.","歷史統計截至上一次快照。本期不合併統計期間不同、無法比較的榜單。"],"全部艺人…":["All artists…","모든 아티스트…","所有藝人…"],"综合分 = 各榜位次均值（未上榜按 101 计）":["Composite score: mean chart rank, with unranked entries assigned 101.","종합 점수: 차트 순위 평균이며, 미진입은 101위로 계산합니다.","綜合分數為各榜名次的平均，未上榜以第 101 名計算。"],"艺人 / 最高位曲目":["Artist / highest-ranked track","아티스트 / 최고 순위 곡","藝人／排名最高的歌曲"],"按最新单日播放排序":["Ranked by the latest archived daily views","최신 보관 일일 조회수순","依存檔中最新單日觀看次數排序"],"热度指标尚未核实，不把历史分数当本期结果。":["Activity metrics are unverified for this issue. Historical scores are not current results.","이번 호의 인기도 지표는 확인되지 않았으며, 과거 점수로 대신하지 않습니다.","本期熱度指標尚未查證，不以歷史分數代替。"],"艺人资料库核验 · 查看已核验艺人、成员与作品":["Artist catalog audit · verified artists, members and releases","아티스트 자료실 점검 · 확인된 아티스트·멤버·작품 보기","藝人資料庫查核・查看已查證的藝人、成員和作品"],"公开艺人资料暂时无法读取，原刊榜单不受影响。":["The public artist catalog is temporarily unavailable. The published charts are unaffected.","공개 아티스트 자료실을 불러올 수 없습니다. 발행된 차트는 그대로 제공됩니다.","暫時無法載入公開藝人資料庫，不影響原刊榜單。"],"查看逐笔来源与修订":["View sources and corrections","기록별 출처와 수정 내역 보기","查看各筆來源與修訂"],"历史长线数据不冒充当日音源记录。":["Long-term history is not presented as daily chart data.","장기 기록은 당일 차트 기록과 구분합니다.","長期存檔與當日音源紀錄分開呈現。"],"可查艺人资料；同日跨团音源对比尚未核实。":["Artist profiles are available. Same-day chart comparisons between groups are not verified.","아티스트 프로필을 볼 수 있습니다. 같은 날 그룹 간 차트 비교는 확인되지 않았습니다.","可查閱藝人資料。同一天的團體音源比較尚未查證。"],"旧同名记录待逐条核验；不会仅凭名字相同合并档案。":["Legacy name matches are pending verification. A matching name alone does not merge profiles.","이전 동명이인 기록은 확인 중이며, 이름만 같다고 프로필을 합치지 않습니다.","舊有同名紀錄仍待逐筆查核，不會只因同名而合併檔案。"],"不自动合并":["No automatic merges","자동 병합 안 함","不自動合併"],"打开对应艺人页":["Open artist profile","아티스트 프로필 열기","開啟對應藝人頁"],"编辑意见":["Editorial note","편집자 메모","編輯說明"]});
+ Object.assign(curatedUI,{"精确匹配": ["Exact matches", "정확히 일치하는 결과", "完全相符"], "近似名称": ["Approximate name", "유사한 이름", "近似名稱"], "有多条精确匹配，请点选或用方向键选择": ["Several exact matches. Select one or use the arrow keys.", "일치하는 항목이 여러 개입니다. 직접 선택하거나 방향키를 사용하세요.", "有多個完全相符的結果，請點選或使用方向鍵。"], "没有匹配结果 · 试试艺人英文名或韩文名": ["No matches. Try the artist’s English or Korean name.", "검색 결과가 없습니다. 영문 또는 한국어 이름으로 검색해 보세요.", "沒有相符結果，試試用英文或韓文藝名搜尋。"]});
  const labels=Object.keys(names).sort((a,b)=>b.length-a.length);
  const escRE=x=>[...x].map(c=>'.?*+^$()[]{}|\\'.includes(c)?'\\'+c:c).join('');
  const table=new Map(labels.flatMap(k=>[[k,names[k]],[tw(k),names[k]]]));
@@ -1661,6 +1663,20 @@
   [/^\d+ 条 · 按发布时间$/,()=> "依發布時間排列"],
   [/^([\u4e00-\u9fff]+)世代( \d+| · 预留)?$/,(g,n)=>g+"世代"+(n===" · 预留"?"・預留":(n||""))],
  ];
+ const archivedChart=/^(?:实时榜|原榜|最常播放榜)存档 · (\d{2}\/\d{2}) 档案分区；原始文件未附具体统计日期和采样时分$/;
+ fmt.push(
+  [archivedChart,d=>["Archived snapshot · "+d+" archive; capture time and chart date unknown",d+" 보관 스냅샷 · 차트 날짜와 수집 시각 미확인"]],
+  [/^统计 (\d{2}\/\d{2})；韩国时间 (\d{2}\/\d{2} \d{2}:\d{2}) 榜期标记$/,(d,r)=>["Chart date "+d+" · Label "+r+" KST",d+" 집계 · 한국 시간 "+r+" 표기"]],
+  [/^(\d+) 个艺人 · 均有事件出处$/,n=>[n+" artists · sourced events",n+"명의 아티스트 · 일정 출처 확인"]]
+ );
+ twUI.push(
+  [archivedChart,d=>d+" 留存快照，原始資料未標示統計日期與擷取時間"],
+  [/^统计 (\d{2}\/\d{2})；韩国时间 (\d{2}\/\d{2} \d{2}:\d{2}) 榜期标记$/,(d,r)=>"統計 "+d+"；榜期標示為韓國時間 "+r],
+  [/^本榜收录 (\d+) 位 · 可看 (.+)$/,(n,m)=>"本榜收錄 "+n+" 個名次・可顯示 "+m],
+  [/^K-pop 团体档案 (\d+) 条；出道、公司、成员三项都有填 (\d+\/\d+)。这只是字段覆盖，不代表三项都重新查过。$/,(n,m)=>"共 "+n+" 份 K-pop 團體檔案，其中 "+m+" 份填寫了出道、公司和成員。已填寫不等於已查核。"],
+  [/^(出道日期或年份|公司原始字段|成员名单或成员链接|曲风|本轮有来源的团体复核|已发布成员档案带来源)：(\d+\/\d+)。(?:(\d+) 份尚未填写。)$/,(k,n,m)=>({"出道日期或年份":"出道日期或年份","公司原始字段":"原始公司欄位","成员名单或成员链接":"成員名單或成員連結","曲风":"曲風","本轮有来源的团体复核":"本次附來源的團體查核","已发布成员档案带来源":"發布的成員檔案附來源"}[k])+"："+n+"。"+m+" 份尚未填寫。"],
+  [/^(\d+) 个艺人 · 均有事件出处$/,n=>n+" 組或位藝人・事件均附來源"]
+ );
  const ui=(s,code=lang)=>{
   if(code==="zh-HK"||code==="zh-MO")code="zh-TW";
   const t=String(s??""), m=t.match(/^(\s*)([\s\S]*?)(\s*)$/), src=cn(m[2]);
@@ -1732,9 +1748,16 @@
  let selectedNews=null;
  function translateNewsLinks(root){
    if(!root||!selectedNews)return;
-   const sels="#tl .ttn, #portal .ttt, #newsenh a[data-kp-insight-target]";
+   const sels="#tl .ttn, #portal .ttt, #newsenh a[data-kp-insight-target], #pNews .prow[data-i] .tt";
    const all=root.nodeType===1?[...(root.matches(sels)?[root]:[]),...root.querySelectorAll(sels)]:[];
    for(const el of all){
+     const row=el.closest("#pNews .prow[data-i]");
+     const portal=Object.hasOwn(selectedNews.news,row?.dataset.i)?selectedNews.news[row.dataset.i]:null;
+     if(portal){
+       const tag=el.querySelector(".ptag");if(tag&&tag.textContent!==portal.tag)tag.textContent=portal.tag;
+       for(const node of el.childNodes)if(node.nodeType===3&&node.data.trim()&&node.data!==portal.headline)node.data=portal.headline;
+       if(el.title!==portal.headline)el.title=portal.headline;if(!el.hasAttribute("data-kp-copy-owned"))el.dataset.kpCopyOwned="yes";continue;
+     }
      if(!headlines.has(el))headlines.set(el,el.textContent);
      const original=headlines.get(el);
      const pos=el.dataset.kpInsightTarget??selectedNews.byHeadline.get(original);

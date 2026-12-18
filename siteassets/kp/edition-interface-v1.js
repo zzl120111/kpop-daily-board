@@ -91,7 +91,13 @@
      const e=document.querySelector(selector);if(e&&strings[key]){mark(e);e.setAttribute(attr,strings[key]);}
     }
     document.documentElement.dataset.kpInterfaceLanguage=lang;
-    if(regionNote&&note){regionNote.textContent=note;regionNote.hidden=false;}
+    const regionNote=document.querySelector("#kpRegionalNote");
+    if(regionNote){
+      if(note){
+        const a=document.createElement("a");a.href="docs/zh-regional-editorial.html";a.textContent="三地用語與譯名規範";
+        regionNote.replaceChildren(document.createTextNode(note+" "),a);regionNote.hidden=false;
+      }else regionNote.hidden=true;
+    }
   }).catch(()=>{/* Keep existing readable UI if this path or older template cannot load. */});
  }
  function start(){

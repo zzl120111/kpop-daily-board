@@ -16,6 +16,20 @@
       try{ window[name].setItem(storageKey,release); return; }catch(e){}
     }
   }
+  // Modal copy is rendered from independent authored notes. Never translate
+  // historical notes by replacing arbitrary substrings in the DOM.
+  const copy={
+    'zh-CN':{latest:'最新', summary:'译文摘要', original:'展开查看原文', unavailable:'暂无此语言译文', more:'加载更多版本', loading:'加载中…', retry:'加载失败，点此重试', loaded:n=>'已加载 '+n+' 版', done:'已载入全部版本', total:n=>'共 '+n+' 个版本', stages:['开发版','前置版','测试版','正式版']},
+    'zh-TW':{latest:'最新', summary:'譯文摘要', original:'展開查看原文', unavailable:'暫無此語言譯文', more:'載入更多版本', loading:'載入中…', retry:'載入失敗，按此重試', loaded:n=>'已載入 '+n+' 個版本', done:'已載入全部版本', total:n=>'共 '+n+' 個版本', stages:['開發版','前置版','測試版','正式版']},
+    en:{latest:'Latest', summary:'Translated summary', original:'View original notes', unavailable:'No translation in this language', more:'Load more versions', loading:'Loading…', retry:'Could not load; retry', loaded:n=>n+' versions loaded', done:'All versions loaded', total:n=>n+' versions in total', stages:['Development','Preview','Beta','Production']},
+    ko:{latest:'최신', summary:'번역 요약', original:'원문 보기', unavailable:'이 언어의 번역 없음', more:'이전 버전 더 보기', loading:'불러오는 중…', retry:'불러오지 못했습니다. 다시 시도', loaded:n=>n+'개 버전을 불러왔습니다', done:'모든 버전을 불러왔습니다', total:n=>'총 '+n+'개 버전', stages:['개발판','미리 보기','테스트판','정식판']}
+  };
+  const getLocale=()=>{
+    const x=window.KPTW?.language||document.documentElement.lang;
+    return x==='zh-HK'||x==='zh-MO'||Object.hasOwn(copy,x)?x:'zh-CN';
+  };
+  const strings=()=>copy[getLocale()]||copy['zh-TW'];
+  body.dataset.kpCopyOwned='yes';
   let latest=null;
   try{ latest=JSON.parse(document.getElementById('clogReleaseNotes').textContent); }catch(e){}
   let history=[];
@@ -47,28 +61,55 @@
   /* 更早版本：历史库直连（主通道 raw，备用 jsDelivr），不占主库体积 */
   const ARCH=['https://raw.githubusercontent.com/zzl120111/kpop-daily-log/main/log.json',
               'https://cdn.jsdelivr.net/gh/zzl120111/kpop-daily-log@main/log.json'];
-  let ARC=[], arcing=0;
-  async function loadArc(btn){
-    if(arcing) return; arcing=1;
-    if(btn){ btn.disabled=true; btn.textContent='加载中…'; }
+  let ARC=[], arcing=0, loadedTotal=null, archiveFailed=false;
+  const versionOf=v=>v?.ver||v?.v;
+  const olderButton=()=>document.getElementById('clogMore');
+  function paintMore(){
+    const btn=olderButton(), t=strings();
+    if(!btn)return;
+    btn.dataset.kpCopyOwned='yes';
+    btn.disabled=Boolean(arcing||loadedTotal!==null);
+    btn.textContent=arcing?t.loading:archiveFailed?t.retry:loadedTotal===null?t.more:ARC.length?t.loaded(ARC.length):t.done;
+    if(loadedTotal!==null)btn.title=t.total(loadedTotal);
+  }
+  async function loadArc(){
+    if(arcing||loadedTotal!==null) return;
+    arcing=1;archiveFailed=false;paintMore();
     let data=null;
     for(const u of ARCH){
       try{ const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'}); if(r.ok){ data=await r.json(); break; } }catch(e){}
     }
     arcing=0;
-    if(!data||!data.versions){
-      if(btn){ btn.disabled=false; btn.textContent='加载失败，点此重试'; }
-      return;
-    }
-    const have=new Set([latest,...history,...CLOG].filter(Boolean).map(v=>v.ver));
-    ARC=data.versions.filter(v=>!have.has(v.v)).map(v=>({ver:v.v,date:v.date,time:v.time,items:v.items||[]}));
-    if(btn){ btn.textContent=ARC.length?('已加载 '+ARC.length+' 版'):'已是最全'; btn.title='共 '+data.versions.length+' 个版本'; btn.disabled=true; }
-    render();
+    if(!Array.isArray(data?.versions)){archiveFailed=true;paintMore();return;}
+    const have=new Set([latest,...history,...CLOG].filter(Boolean).map(versionOf));
+    ARC=data.versions.filter(v=>versionOf(v)&&!have.has(versionOf(v))).map(v=>({
+      ver:versionOf(v),title:v.title,stage:v.status,date:v.date,time:v.time,counter:v.chk,
+      items:v.items||[],localizations:v.localizations||{}
+    }));
+    loadedTotal=data.versions.length;
+    paintMore();render();
   }
   function render(){
+    const code=getLocale(), t=strings();
     const all=hasRelease ? [latest,...history,...CLOG,...ARC] : CLOG.concat(ARC);
-    body.innerHTML = all.map((v,i)=>`<div class="cv"><div class="cvt"><b>${esc(v.title || ("v"+v.ver))}</b>${v.title&&v.ver?'<span class="tag-version">'+esc("v"+v.ver+(v.counter?"("+v.counter+")":""))+'</span>':""}<span class="vstg ${STGC[stageOf(v)]||'rel'}">${esc(stageOf(v))}</span><i>${esc(v.date)}</i>${i===0?'<span class="tag">最新</span>':''}</div>
-      <ul>${(v.items||[]).map(x=>`<li>${md(x)}</li>`).join('')}</ul>${chkHtml(v.chk)}</div>`).join('');
+    const openOriginals=new Set([...body.querySelectorAll('details[data-clog-original][open]')].map(e=>e.dataset.clogOriginal));
+    const scroll=body.scrollTop;
+    const bullets=items=>'<ul>'+items.map(x=>`<li>${md(x)}</li>`).join('')+'</ul>';
+    body.innerHTML = all.map((v,i)=>{
+      const ver=versionOf(v)||'', rawTitle=v.title||"v"+ver, srcItems=Array.isArray(v.items)?v.items:[];
+      const loc=code==="zh-CN"?null:(v.localizations?.[code] || ((code==="zh-HK"||code==="zh-MO")?v.localizations?.["zh-TW"]:null));
+      const translated=typeof loc?.title==='string'&&loc.title&&Array.isArray(loc.items)&&loc.items.length;
+      const summary=Boolean(translated&&loc.items.length!==srcItems.length);
+      const title=code==="zh-CN"?rawTitle:translated?loc.title:"v"+ver;
+      const showOriginal=code!=="zh-CN"&&(!translated||summary);
+      const original=showOriginal?`<details class="kp-original-details" data-clog-original="${esc(ver)}" ${openOriginals.has(ver)?'open':''}><summary>${esc(t.original)}</summary><div lang="zh"><strong>${esc(rawTitle)}</strong>${bullets(srcItems)}</div></details>`:'';
+      const label=summary?t.summary:(showOriginal?t.unavailable:'');
+      const grade=stageOf(v), stage=t.stages[['开发版','前置版','测试版','正式版'].indexOf(grade)]||grade;
+      return `<div class="cv" data-clog-version="${esc(ver)}"><div class="cvt"><b>${esc(title)}</b>${title!=="v"+ver&&ver?'<span class="tag-version">'+esc("v"+ver+(v.counter?"("+v.counter+")":""))+'</span>':""}<span class="vstg ${STGC[grade]||'rel'}">${esc(stage)}</span><i>${esc(v.date||'')}</i>${i===0?'<span class="tag">'+esc(t.latest)+'</span>':''}</div>
+      ${label?'<p class="cnote">'+esc(label)+'</p>':''}${code==="zh-CN"?bullets(srcItems):(translated?bullets(loc.items):'')}${original}${code==="zh-CN"?chkHtml(v.chk):''}</div>`;
+    }).join('');
+    body.scrollTop=scroll;
+    paintMore();
   }
   let previousFocus=null, previousOverflow='';
   function open(){
@@ -103,8 +144,13 @@
       }).join('')+'</div></details>';
     box.classList.add('show');
   })();
-  const _more=document.getElementById('clogMore');
-  if(_more) _more.addEventListener('click',()=>loadArc(_more));
+  const _more=olderButton();
+  if(_more) _more.addEventListener('click',loadArc);
+  paintMore();
+  document.addEventListener('kp:locale',()=>{
+    if(box.classList.contains('on'))render();
+    else paintMore();
+  });
   window.openChangelog = open;
   trigger.addEventListener('click',open);
   box.addEventListener('click',e=>{ if(e.target.closest('[data-close]')) close(); });

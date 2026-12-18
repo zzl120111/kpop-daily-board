@@ -69,7 +69,7 @@ def render(version, cfg, artists, count, stamp, provisional):
             if old.get("ver")!=version and not prior.get("provisional"):
                 history=[old,*history]
             html=script_value(html,"clogReleaseHistory",history)
-            html=script_value(html,"clogReleaseNotes",{"title":cfg["title"],"date":day,"ver":version,"counter":count,"items":cfg["notes"]})
+            html=script_value(html,"clogReleaseNotes",{"title":cfg["title"],"date":day,"ver":version,"counter":count,"items":cfg["notes"],"localizations":cfg.get("localized_notes",{})})
             html=re.sub(r'data-release="[^"]+"',f'data-release="{version}-{count}"',html,count=1)
         path.write_text(html,encoding="utf-8")
         if i==0:
