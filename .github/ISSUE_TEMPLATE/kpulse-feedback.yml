@@ -1,7 +1,6 @@
 name: K-PULSE 用户反馈 / 数据纠错
 description: 上报页面 Bug、榜单数据错误、新闻问题或功能建议
 title: "[反馈] "
-labels: ["user-report"]
 body:
   - type: dropdown
     id: category
