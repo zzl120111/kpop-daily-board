@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
   "platform": "x",
-  "status": "not_configured",
-  "mode": "Official X API",
-  "scope": "Use only with approved credentials and applicable access tier.",
+  "status": "ready_when_token_added",
+  "mode": "Official X API v2 users/by/username and users/:id/tweets",
+  "scope": "Configured public account profile metrics and recent public posts only.",
   "required_secrets": [
     "X_BEARER_TOKEN"
   ],
-  "limitations": "Do not scrape logged-in pages or bypass rate limits."
+  "limitations": "Developer credentials and API usage limits/billing apply; only mapped directory-verified accounts are queried."
 }
