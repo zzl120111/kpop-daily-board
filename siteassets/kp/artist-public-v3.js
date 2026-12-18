@@ -1,0 +1,180 @@
+(function (scope) {
+  "use strict";
+  const REF = "de0d899a902ccc8e8fffa069b61b91e4f82c5015";
+  const BASES = [
+    `https://raw.githubusercontent.com/zzl120111/kpop-daily-data/${REF}`,
+    `https://cdn.jsdelivr.net/gh/zzl120111/kpop-daily-data@${REF}`,
+  ];
+  const TABLES = ["bio", "prof", "ex", "memx", "bk", "naver", "membk", "mchg", "songs", "ambig", "alias"];
+  const object = v => !!v && typeof v === "object" && !Array.isArray(v);
+  const names = v => Array.isArray(v) ? v.filter(x => typeof x === "string" && x.trim()) : [];
+  const distinct = list => [...new Set(list)];
+  const safe = k => typeof k === "string" && !!k.trim() && !["__proto__", "constructor", "prototype"].includes(k);
+  const norm = k => String(k||"").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"");
+  const prefixOnly = name => norm(String(name||"").replace(/[（(].*?[)）]/g,""));
+  const same = (a,b) => {
+    const k = o => Object.keys(o).filter(x=>x!=="keys").sort();
+    return JSON.stringify(k(a)) === JSON.stringify(k(b)) && k(a).every(x=>JSON.stringify(a[x])===JSON.stringify(b[x]));
+  };
+  const cleanUrl = s => {
+    try {const u=new URL(s);return u.protocol==="https:"&&!u.username&&!u.password?u.href:"";} catch (_) {return "";}
+  };
+  function apply(db, overlay) {
+    if(!object(db.bk)||!object(db.prof)||!Array.isArray(db.bio)||!object(db.songs?.s)
+       ||overlay?.schema!=="k-pulse-verified-artist-upgrades.v1"||!Array.isArray(overlay.records)) {
+      throw Error("公开艺人资料格式不符");
+    }
+    const generation = [];
+    let dedup = 0, upgraded = 0;
+    // Hide only rows proven identical; the immutable source remains available.
+    for (const set of overlay.duplicate_profiles||[]) {
+      if (!safe(set.keep)||!object(db.bk[set.keep])||!cleanUrl(set.source)) continue;
+      const keep=db.bk[set.keep];
+      for (const key of names(set.aliases)) {
+        if(key===set.keep||!safe(key)||!object(db.bk[key])||!same(keep,db.bk[key])) continue;
+        keep.keys=distinct([...names(keep.keys),set.keep,...names(db.bk[key].keys),key]);
+        delete db.bk[key];
+        dedup++;
+      }
+      generation.push({display_name:set.keep,aliases:names(set.aliases),generation:null});
+    }
+    for (const rec of overlay.records) {
+      if(!safe(rec.profile_key)||!safe(rec.bk_key)||!safe(rec.display_name)
+         ||!/^\d{4}(?:-\d{2}-\d{2})?$/.test(rec.date)||typeof rec.note!=="string"
+         ||typeof rec.type!=="string"||typeof rec.verified_work!=="string") continue;
+      const links=names(rec.sources).map(cleanUrl).filter(Boolean);
+      if(!links.length) continue;
+      const prior=db.prof[rec.profile_key]||{}, old=db.bk[rec.bk_key]||{};
+      const label=["", "一代", "二代", "三代", "四代", "五代"][rec.generation]
+        ||(rec.gen_scope==="individual_artist"?"不适用":"待核实");
+      const keys=distinct([rec.display_name, ...names(rec.aliases), ...names(old.keys)]);
+      const roster=names(rec.official_roster).join(" · ");
+      const isDated=rec.date_precision==="day";
+      const debit=rec.date_precision==="release"?rec.date+"（发行）":rec.date;
+      const fields={deb:debit,debT:rec.verified_work,type:rec.type,verified_source_urls:links,verified_debut_note:rec.note,date_precision:rec.date_precision,gen_scope:rec.gen_scope,gen:label,generation_label:label};
+      if(isDated)fields.official_debut_date=rec.date;
+      if(rec.company_credit&&!prior.co)fields.co=rec.company_credit;
+      const prof={...prior,...fields,site:prior.site||links[0], aka:distinct([...names(prior.aka), ...keys]),src:"官方可核对（出道／作品栏）"};
+      if(roster&&!prof.mem)prof.mem=roster;
+      const lead=rec.id==="kiiikiii"?"Starship Entertainment 旗下女团。"+rec.note:
+        (old.lead?old.lead+" "+rec.note:rec.note);
+      db.bk[rec.bk_key]={...old,...fields,keys,lead,en:rec.display_name,site:old.site||links[0]};
+      if(roster&&!db.bk[rec.bk_key].members) db.bk[rec.bk_key].members=roster;
+      db.prof[rec.profile_key]=prof;
+      generation.push(rec);
+      upgraded++;
+    }
+    if(!upgraded)throw Error("公开勘误未通過验证");
+    return {db,generation,dedup,upgraded};
+  }
+  function memberNames(db, config) {
+    if(config?.schema!=="k-pulse-member-fix.v1"||!object(config.fix)
+       ||!object(config.group_rosters)||!object(db.membk)) throw Error("成员勘误格式不符");
+    const seen=new Set();
+    const byGroup=Object.create(null);
+    for(const [id,f] of Object.entries(config.fix)) {
+      if (!safe(id)||!safe(f?.group)||!id.endsWith("@"+f.group)
+          ||!safe(f?.stage_name)||!/^[A-Za-z][A-Za-z0-9 .'-]*$/.test(f.stage_name)||!cleanUrl(f.source)) continue;
+      const old=db.membk[id]||{id,name:id.split("@")[0],g:f.group};
+      if(old.g!==f.group)continue;
+      const w={...(old.info||{}),"艺名":f.stage_name,"外文名":f.stage_name,"姓名来源":f.source};
+      // Legacy Chinese spellings still resolve via stable ID and aliases but are not promoted to verified names.
+      delete w["本名"]; delete w["中文名"]; delete w["别名"];
+      if(f.native_stage_name)w["原文艺名"]=f.native_stage_name;
+      const k=norm(f.stage_name)+"@"+f.group;
+      if(seen.has(k))throw Error("同团官方艺名重复");
+      seen.add(k);
+      (byGroup[f.group]||(byGroup[f.group]=[])).push(f);
+      db.membk[id]={...old, id:old.id||id, g:f.group, title:f.stage_name,disp:f.stage_name,
+        name_verified:true, lead:f.stage_name+"是 "+f.group.toUpperCase()+" 的成员。", info:w,
+        legacy_aliases:distinct([old.name,...names(f.legacy_lookup_aliases)].filter(Boolean))};
+    }
+    const verifiedGroups=Object.keys(config.group_rosters);
+    for(const [group,r] of Object.entries(config.group_rosters)){
+      if(!safe(group)||!cleanUrl(r.source))continue;
+      const roster=names(r.names);
+      if(!roster.length||roster.some(n=>!seen.has(norm(n)+"@"+group)))throw Error("官方名单未通过团体内核对");
+      const p=db.prof[group],list=roster.join(" · ");
+      if(p){p.mem=list;p.roster_source=r.source;}
+      for(const [key,bk] of Object.entries(db.bk)){
+        if([key,bk.en,...names(bk.keys)].some(n=>prefixOnly(n)===norm(group))){
+          bk.members=list;bk.roster_source=r.source;
+        }
+      }
+      const former=(config.former?.[group]||[]).filter(f=>safe(f.id)&&f.id.endsWith("@"+group)&&cleanUrl(f.source));
+      for(const f of former)if(object(db.membk[f.id])&&db.membk[f.id].g===group){
+        const m=db.membk[f.id];m.former_verified=true;m.disp=f.stage_name;
+        m.info={...(m.info||{}),"艺名":f.stage_name,"原文艺名":f.native_stage_name,"曾属团队":group.toUpperCase(),"离队公告":f.source};
+        delete m.info["所属组合"];
+      }
+    }
+    if(!seen.size||!verifiedGroups.length)throw Error("未载入任何成员勘误");
+    return {names:seen.size,groups:verifiedGroups.length};
+  }
+  function setGeneration(map, records) {
+    if (!object(map)) return;
+    for (const r of records) {
+      const key=prefixOnly(r.display_name), aliases=[key,...names(r.aliases).map(prefixOnly)];
+      if(!key)continue;
+      if(!Number.isInteger(r.generation)) {
+        for(const alias of aliases) if(alias) delete map[alias];
+        continue;
+      }
+      const cur={g:"gen"+r.generation,n:r.display_name};
+      for(const alias of aliases) if(alias&&Object.hasOwn(map,alias)) map[alias]=cur;
+      map[key]=cur;
+    }
+  }
+  async function get(path) {
+    let fail;
+    for(const base of BASES) {
+      try {
+        const timer=new AbortController();
+        const id=setTimeout(()=>timer.abort(),6500);
+        try {
+          const r=await scope.fetch(base+"/"+path,{signal:timer.signal,credentials:"omit"});
+          if(!r.ok)throw Error("公开资料 HTTP "+r.status);
+          return await r.json();
+        } finally { clearTimeout(id); }
+      }catch(e){fail=e;}
+    }
+    throw fail||Error("公开艺人资料无法读取");
+  }
+  async function pull() {
+    // The revision and paths are fixed, so start both public request groups at once.
+    // Nothing reaches the renderer until the manifest and all primary counts agree.
+    const pairsPending=Promise.all(TABLES.map(async table=>[table,await get("public/artist-library/"+table+".json")]));
+    const [manifest,overlay,nameFix,pairs]=await Promise.all([
+      get("public/artist-library.json"),get("public/artist-library/verified-artist-upgrades.json"),
+      get("baike/member_fix.json"),pairsPending
+    ]);
+    if(manifest?.schema_version!==2||manifest.visibility!=="public")throw Error("公开资料清单不符");
+    if(TABLES.some(table=>manifest.shards?.[table]!=="public/artist-library/"+table+".json"))
+      throw Error("未登记的资料分片");
+    const db=Object.fromEntries(pairs);
+    const counts={bio:db.bio?.length,prof:Object.keys(db.prof||{}).length,bk:Object.keys(db.bk||{}).length,
+       membk:Object.keys(db.membk||{}).length,songs:Object.keys(db.songs?.s||{}).length};
+    if(Object.entries(counts).some(([k,n])=>!n||n!==manifest.tables[k]))throw Error("资料分片缺漏或版本不一致");
+    db.v=Number(manifest.source_version)||1;
+    const result=apply(db,overlay);
+    const memberResult=memberNames(result.db,nameFix);
+    return {meta:{...manifest,verified_commit:REF,upgraded:result.upgraded,duplicate_profiles_removed:result.dedup,member_names:memberResult.names,member_groups:memberResult.groups},data:result.db,generation:result.generation};
+  }
+  if(typeof module!=="undefined"&&module.exports)module.exports={apply,pull,setGeneration,memberNames,REF};
+  if(!scope?.KPData)return;
+  let ready;
+  scope.KPData.loadArtDB=function() {
+    if(!ready)ready=pull().then(pack=>{
+      setGeneration(scope.GENM,pack.generation);
+      const badge=scope.document?.getElementById("artist-public-status");
+      if(badge)badge.textContent="已加载公开艺人库｜"+pack.meta.upgraded+" 条资料修订，"+pack.meta.member_names+" 个成员姓名已核对";
+      return pack;
+    }).catch(e=>{
+      ready=null;
+      const badge=scope.document?.getElementById("artist-public-status");
+      if(badge)badge.textContent="公开艺人资料暂时无法读取，原刊榜单不受影响。";
+      throw e;
+    });
+    return ready;
+  };
+})(typeof window==="object"?window:globalThis);
