@@ -32,6 +32,8 @@ try:
                 assert metrics["documentWidth"] <= width+1, f"Horizontal page overflow at {width}: {metrics}"
                 assert metrics["bodyWidth"] <= width+1, f"Body overflow at {width}: {metrics}"
                 for view in ["charts","groups","songs","social","news","quality","overview"]:
+                    if width <= 700:
+                        await page.locator("#mobile-menu").click()
                     await page.locator(f'.nav-item[data-view="{view}"]').click()
                     await page.wait_for_timeout(30)
                     assert await page.locator("#page-title").inner_text()
