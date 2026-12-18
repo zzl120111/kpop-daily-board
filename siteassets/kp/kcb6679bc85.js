@@ -95,17 +95,17 @@
   fab.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4"/><line x1="12.8" y1="12.8" x2="17" y2="17"/></svg><span>搜索</span><kbd>⌘K</kbd>';
   document.body.appendChild(fab);
   const sf=document.createElement('div'); sf.id='sf';
-  sf.innerHTML='<div class="sbg" data-sclose></div><div class="spanel"><div class="srow-in"><input id="sInput" placeholder="搜艺人 / 歌曲 / 新闻 / 日程…" autocomplete="off"><button type="button" id="sMic" class="smic" title="语音输入（受浏览器语音识别能力限制，支持中·英·韩等常用语种）" aria-label="语音输入"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="8" y="2" width="4" height="9" rx="2"/><path d="M4.5 10.5a5.5 5.5 0 0 0 11 0M10 16v2.5"/></svg></button></div><div class="scnt" id="sCnt" aria-live="polite"></div><div class="sres" id="sRes"></div></div>';
+  sf.innerHTML='<div class="sbg" data-sclose></div><div class="spanel"><div class="srow-in"><input id="sInput" placeholder="搜艺人 / 歌曲 / 新闻 / 日程…" autocomplete="off"><button type="button" id="sMic" class="smic" title="长按说话，松开结束（受浏览器语音识别能力限制，支持中·英·韩等常用语种）" aria-label="长按语音输入"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="8" y="2" width="4" height="9" rx="2"/><path d="M4.5 10.5a5.5 5.5 0 0 0 11 0M10 16v2.5"/></svg></button></div><div class="scnt" id="sCnt" aria-live="polite"></div><div class="sres" id="sRes"></div></div>';
   document.body.appendChild(sf);
   const inp=sf.querySelector('#sInput'), res=sf.querySelector('#sRes');
-  /* 语音输入：浏览器原生 SpeechRecognition；不支持则隐藏麦克风。语种跟随系统，中/英/韩等常用语种可识别，方言与小语种准确率以浏览器能力为准 */
+  /* 语音输入：浏览器原生 SpeechRecognition，长按麦克风说话、松开结束；不支持则隐藏。语种跟随系统，中/英/韩等常用语种可识别，方言与小语种准确率以浏览器能力为准 */
   (function(){
     const mic=sf.querySelector('#sMic');
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
     if(!SR){ mic.classList.add('hide'); return; }
-    let recog=null, recognizing=false;
-    mic.addEventListener('click',()=>{
-      if(recognizing){ try{recog.stop();}catch(e){} return; }
+    let recog=null, recognizing=false, ptrDown=false;
+    function start(){
+      if(recognizing) return;
       try{
         recog=new SR();
         recog.lang=navigator.language||'zh-CN';
@@ -118,7 +118,11 @@
         recog.onend=()=>{ recognizing=false; mic.classList.remove('on'); };
         recog.start(); recognizing=true; mic.classList.add('on');
       }catch(e){ mic.classList.add('hide'); }
-    });
+    }
+    function stop(){ if(recognizing){ try{recog.stop();}catch(e){} } recognizing=false; mic.classList.remove('on'); }
+    mic.addEventListener('pointerdown',e=>{ e.preventDefault(); ptrDown=true; start(); });
+    ['pointerup','pointercancel','pointerleave'].forEach(ev=>mic.addEventListener(ev,()=>{ if(ptrDown){ ptrDown=false; stop(); } }));
+    mic.addEventListener('contextmenu',e=>e.preventDefault());
   })();
   let rows=[], cur=-1;
 
@@ -240,6 +244,8 @@
     document.body.appendChild(nf);
     const body=nf.querySelector('#nfBody');
     const LAB={b:'生日',c:'回归',d:'出道纪念'};
+    const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const _fa=()=>window.__followAPI||{};
 
     function todayEvents(){
       const KP=window.KPTime; if(!KP) return [];
@@ -256,8 +262,8 @@
       CB.forEach(c=>{ if(c.date===kst) evs.push({type:'c',name:c.title,kind:c.kind,detail:c.kind||'回归排期'}); });
       return evs;
     }
-    const blk=nm=>readB().some(x=>artistKey(x)===artistKey(nm));
-    const fol=nm=>readF().some(x=>artistKey(x)===artistKey(nm));
+    const blk=nm=>{const f=_fa();const l=f.black?f.black():[];return l.some(x=>artistKey(x)===artistKey(nm));};
+    const fol=nm=>{const f=_fa();const l=f.list?f.list():[];return l.some(x=>artistKey(x)===artistKey(nm));};
 
     function render(){
       const evs=todayEvents();
