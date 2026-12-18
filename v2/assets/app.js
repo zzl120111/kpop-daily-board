@@ -115,6 +115,20 @@ function entityGeneration(e){if(!["group","band"].includes(e.kind))return {label
 function buildEncyclopedia(db){
  const map=new Map(),seen=new Set(),aliasIndex=new Map(),registry=Array.isArray(db?.entity_registry?.records)?db.entity_registry.records:[],links=Array.isArray(db?.entity_registry?.links)?db.entity_registry.links:[],linkMap=new Map();
  const norm=x=>String(x||"").normalize("NFKC").toLowerCase().replace(/[^0-9a-z\u3400-\u9fff\uac00-\ud7a3]/g,"");
+ const overrides=Array.isArray(db?.group_overrides?.overrides)?db.group_overrides.overrides:[];
+ for(const tableName of ["prof","bk"]){
+  for(const [key,record] of Object.entries(db?.[tableName]||{})){
+   const names=new Set([key,record?.name,record?.zh,record?.en,record?.aka,...(Array.isArray(record?.keys)?record.keys:[])].map(norm).filter(Boolean));
+   for(const o of overrides){
+    const targets=new Set([norm(o.entity_id),...(o.aliases||[]).map(norm)].filter(Boolean));
+    if(![...names].some(n=>targets.has(n)))continue;
+    record.gen_scope=o.gen_scope||"unverified";record.gen=o.generation||"待核实";record.generation_label=record.gen;
+    record.generation_status=record.gen_scope==="kpop_group"&&record.gen!=="待核实"?"assigned":"unverified";
+    record.deb=o.official_debut_date||record.deb;record.gen_note=o.reason||"";record.gen_override_status=o.status||"review_required";
+   }
+  }
+ }
+
  const owners=new Map();
  for(const t of ["bk","prof"]){for(const [k,r] of Object.entries(db?.[t]||{})){const values=new Set([k,r?.zh,r?.name,r?.en,r?.aka,...(Array.isArray(r?.keys)?r.keys:[])].map(norm).filter(Boolean));for(const v of values){if(!owners.has(v))owners.set(v,{bk:new Set(),prof:new Set()});owners.get(v)[t].add(k);}}}
  const ambiguous=new Set(Object.keys(db?.ambig||{}).map(norm));
