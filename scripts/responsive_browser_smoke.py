@@ -202,7 +202,8 @@ def main() -> int:
                   })()
                 })""")
                 overflow = max(dims["root"], dims["body"], dims["section"]) - width
-                home_social_viewports.append({"width": width, "overflow_px": max(0, overflow)})
+                home_social_viewports.append({"width": width, "overflow_px": max(0, overflow), "section_client": dims["sectionClient"], "offenders": dims["offenders"]})
+                print(json.dumps({"responsive_diagnostics": {"width": width, "page_overflow_px": max(0, overflow), "section_client": dims["sectionClient"], "section_scroll": dims["section"], "offenders": dims["offenders"]}}, ensure_ascii=False))
                 if overflow > 2:
                     failures.append(f"homepage social section {width}px viewport overflow: {overflow}px")
                 if width == 375:
