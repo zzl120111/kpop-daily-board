@@ -2,7 +2,7 @@ const DATA_BASE="https://raw.githubusercontent.com/zzl120111/kpop-daily-data/mai
 const $=s=>document.querySelector(s);
 const state={manifest:null,policy:null,db:null,view:"overview",groups:[],groupFilter:"all",query:"",registries:null,obsManifest:null,observations:[],chartLoaded:false,chartPlatform:"",chartMetric:"rank",chartEntity:""};
 const titles={overview:"数据总览",charts:"榜单与趋势",groups:"团体数据库",songs:"歌曲与发行",social:"社交数据",news:"新闻与事件",quality:"数据质量"};
-const fmt=n=>new Intl.NumberFormat("zh-CN").format(n||0);
+const fmt=n=>new Intl.NumberFormat("zh-CN").format(n||0);\nconst metricLabel=m=>({rank:"排名",views:"每日播放量",cumulative_streams:"累计播放量",streams:"播放量",chart_score:"榜单指数",likes:"点赞",comments:"评论",followers:"粉丝数",popularity:"平台热度指数"}[m]||m);
 const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function setStatus(t,ok=false){$("#connection-label").textContent=t;$(".pulse").style.background=ok?"var(--green)":"var(--yellow)";}
 async function getJson(url){const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status+" "+url);return r.json();}
@@ -52,7 +52,7 @@ function bindChartControls(){
   const metricsFor=platform=>[...new Set(state.observations.filter(x=>x.platform_id===platform).map(x=>x.metric))];
   const entitiesFor=(platform,metric)=>[...new Set(state.observations.filter(x=>x.platform_id===platform&&x.metric===metric).map(x=>x.entity_id))];
   function refreshMetrics(){
-    const metrics=metricsFor(p.value);m.innerHTML=metrics.map(x=>'<option value="'+escapeHtml(x)+'">'+escapeHtml(x)+'</option>').join("");
+    const metrics=metricsFor(p.value);m.innerHTML=metrics.map(x=>'<option value="'+escapeHtml(x)+'">'+escapeHtml(metricLabel(x))+'</option>').join("");
     if(metrics.includes(state.chartMetric))m.value=state.chartMetric;else state.chartMetric=metrics[0]||"rank";
     refreshEntities();
   }
@@ -83,7 +83,7 @@ function renderChartPanel(){
   const ticks=[pts[0],pts[Math.floor((pts.length-1)/2)],pts[pts.length-1]].filter((x,i,a)=>a.findIndex(y=>y.event_date===x.event_date)===i);
   const labels=ticks.map(x=>{const p=xy.find(z=>z.r.event_date===x.event_date);return '<text x="'+p.x+'" y="'+(H-13)+'" text-anchor="middle" fill="#91a0b8" font-size="10">'+escapeHtml(x.event_date.slice(5))+'</text>';}).join("");
   root.innerHTML='<div class="chart-head"><div><b>'+escapeHtml(e||p)+'</b><div class="panel-sub">'+escapeHtml(p)+' · '+escapeHtml(m)+' · '+pts.length+' 个日期点</div></div><span class="tag ok">真实观测</span></div><svg class="chart-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+escapeHtml(p)+' '+escapeHtml(m)+' history chart">'+grid+'<polyline points="'+line+'" fill="none" stroke="#9b8cff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+circles+labels+'</svg><div class="chart-legend"><span>最新值：<b>'+fmt(pts.at(-1).value)+'</b></span><span>最小值：'+fmt(min)+'</span><span>最大值：'+fmt(max)+'</span></div>';
-  if(table)table.innerHTML='<div class="table-wrap"><table><thead><tr><th>日期</th><th>平台</th><th>指标</th><th>数值</th><th>状态</th><th>采集时间</th><th>来源</th></tr></thead><tbody>'+pts.slice().reverse().slice(0,100).map(x=>'<tr><td>'+escapeHtml(x.event_date)+'</td><td>'+escapeHtml(x.platform_id)+'</td><td>'+escapeHtml(x.metric)+'</td><td>'+fmt(x.value)+'</td><td><span class="tag '+(x.status==="verified"?"ok":"warn")+'">'+escapeHtml(x.status)+'</span></td><td>'+escapeHtml(x.collected_at)+'</td><td>'+(x.source_url&&(x.source_url.startsWith("http://")||x.source_url.startsWith("https://"))?'<a href="'+escapeHtml(x.source_url)+'" target="_blank" rel="noopener">来源</a>':escapeHtml(x.source||"未记录"))+'</td></tr>').join("")+'</tbody></table></div>';
+  if(table)table.innerHTML='<div class="table-wrap"><table><thead><tr><th>日期</th><th>平台</th><th>指标</th><th>单位/口径</th><th>数值</th><th>状态</th><th>采集时间</th><th>来源</th></tr></thead><tbody>'+pts.slice().reverse().slice(0,100).map(x=>'<tr><td>'+escapeHtml(x.event_date)+'</td><td>'+escapeHtml(x.platform_id)+'</td><td>'+escapeHtml(x.metric)+'</td><td>'+fmt(x.value)+'</td><td><span class="tag '+(x.status==="verified"?"ok":"warn")+'">'+escapeHtml(x.status)+'</span></td><td>'+escapeHtml(x.collected_at)+'</td><td>'+(x.source_url&&(x.source_url.startsWith("http://")||x.source_url.startsWith("https://"))?'<a href="'+escapeHtml(x.source_url)+'" target="_blank" rel="noopener">来源</a>':escapeHtml(x.source||"未记录"))+'</td></tr>').join("")+'</tbody></table></div>';
 }
 
 function placeholder(name,desc){return section(name,desc)+'<div class="empty"><b>该模块尚未接入真实数据</b>重构过程中不会使用静态示例、随机数字或虚构曲线冒充平台数据。下一步将建立独立数据表和采集接口。</div>';}
