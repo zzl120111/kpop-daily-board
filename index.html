@@ -333,7 +333,7 @@ main.wrap{width:100%;max-width:1180px;min-width:0;margin-inline:auto}
   </div>
   <div class="hs-grid" style="margin-top:12px">
     <div class="glass panel"><h3>近期艺人新闻线索 <small>RSS发现结果，需回到原始来源核验</small></h3><div id="hsNews">等待采集结果…</div></div>
-    <div class="glass panel"><h3>自动采集与接口状态 <small id="hsRunTime">最近运行：未记录</small></h3><div id="hsStatus"></div></div>
+    <div class="glass panel"><h3>自动采集与接口状态 <small id="hsRunTime">最近运行：未记录</small></h3><div id="hsStatus"></div><div id="hsFallback" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"></div></div>
   </div>
   <details class="glass panel hs-architecture" style="margin-top:12px">
     <summary>资料库分块结构与更新规则</summary>
@@ -7181,6 +7181,15 @@ const GSTAT=window.GSTAT=({"day": "2026-12-17", "generated": "2026-12-18 12:12:2
  function renderNews(){
   $('hsNews').innerHTML=news.slice(0,12).map(n=>'<div class="hs-news-row"><a href="'+esc(n.url)+'" target="_blank" rel="noopener">'+esc(n.title)+'</a><small>'+esc(n.entity_name)+' · '+esc(n.source)+' · '+esc(n.published_at||'时间未提供')+'</small></div>').join('')||'<p class="hs-note">当前没有 RSS 线索。新闻线索只是发现入口，正式引用前仍需核验原始报道或官方公告。</p>';
  }
+
+ function renderFallback(data){
+  const rows=(data&&data.sources)||[];
+  $('hsFallback').innerHTML='<div class="hs-note" style="font-weight:700;margin-bottom:7px">备用采集路径</div>'+rows.map(x=>{
+   const state=x.id==='google_news_rss'?'可直接运行':x.id==='x_api_v2'?'需 X_BEARER_TOKEN':x.id==='youtube_data_api_v3'?'需 YOUTUBE_API_KEY':x.id==='pandorlabs_public_social_api'?'付费候选 · 暂未启用':'需平台授权 / 审批';
+   const note=x.id==='pandorlabs_public_social_api'?'公开展示授权尚未确认，禁止写入公开看板。':x.id==='google_news_rss'?'无需密钥；仅作新闻线索，需核验原始来源。':(x.limitations||'');
+   return '<div class="hs-status-row"><b>'+esc(x.id.replaceAll('_',' '))+'</b><span>'+esc(state)+'</span></div><p class="hs-note" style="margin:3px 0 8px">'+esc(note)+'</p>';
+  }).join('');
+ }
  function renderChunks(){
   const entityChunks=manifest.entities||[];
   $('hsChunks').innerHTML='<p><b>分块不是把页面拆成多个独立网站。</b>它是把同一资料库按数据类型、平台和月份拆成多个小 JSON 文件；主页先读取 manifest，再按需加载对应块。这样新增一个月的数据只写入该月文件，不必重写全部历史。</p>'+
@@ -7199,6 +7208,7 @@ const GSTAT=window.GSTAT=({"day": "2026-12-17", "generated": "2026-12-18 12:12:2
     accounts[p]=a.records||[]; metrics.push(...ms.flatMap(x=>x.records||[]));
    }));
    try{const st=await get('social/data/collection-status.json');renderStatus(st);}catch(e){renderStatus(null);}
+   try{renderFallback(await get('social/config/fallback-sources.json'));}catch(e){$('hsFallback').textContent='备用来源配置暂不可用。';}
    if(manifest.news&&manifest.news.latest_path){try{const n=await get(manifest.news.latest_path);news=n.records||[];}catch(e){}}
    renderKpis();renderCoverage();renderTrend();renderDirectory();renderNews();renderChunks();
    const socialTile=document.querySelector('.ptile[href="#homeSocial"] .pt-v');if(socialTile)socialTile.textContent=String(entities.length);
