@@ -1,0 +1,132 @@
+(function (scope) {
+  "use strict";
+  const REF = "7466cb0bda9a6b3a11fa0481ae4d302dc3a484fb";
+  const BASES = [
+    `https://raw.githubusercontent.com/zzl120111/kpop-daily-data/${REF}`,
+    `https://cdn.jsdelivr.net/gh/zzl120111/kpop-daily-data@${REF}`,
+  ];
+  const TABLES = ["bio", "prof", "ex", "memx", "bk", "naver", "membk", "mchg", "songs", "ambig", "alias"];
+  const object = v => !!v && typeof v === "object" && !Array.isArray(v);
+  const names = v => Array.isArray(v) ? v.filter(x => typeof x === "string" && x.trim()) : [];
+  const distinct = list => [...new Set(list)];
+  const safe = k => typeof k === "string" && !!k.trim() && !["__proto__", "constructor", "prototype"].includes(k);
+  const norm = k => String(k||"").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"");
+  const prefixOnly = name => norm(String(name||"").replace(/[（(].*?[)）]/g,""));
+  const same = (a,b) => {
+    const k = o => Object.keys(o).filter(x=>x!=="keys").sort();
+    return JSON.stringify(k(a)) === JSON.stringify(k(b)) && k(a).every(x=>JSON.stringify(a[x])===JSON.stringify(b[x]));
+  };
+  const cleanUrl = s => {
+    try {const u=new URL(s);return u.protocol==="https:"&&!u.username&&!u.password?u.href:"";} catch (_) {return "";}
+  };
+  function apply(db, overlay) {
+    if(!object(db.bk)||!object(db.prof)||!Array.isArray(db.bio)||!object(db.songs?.s)
+       ||overlay?.schema!=="k-pulse-verified-artist-upgrades.v1"||!Array.isArray(overlay.records)) {
+      throw Error("公開藝人資料格式不符");
+    }
+    const generation = [];
+    let dedup = 0, upgraded = 0;
+    // Hide only rows proven identical; the immutable source remains available.
+    for (const set of overlay.duplicate_profiles||[]) {
+      if (!safe(set.keep)||!object(db.bk[set.keep])||!cleanUrl(set.source)) continue;
+      const keep=db.bk[set.keep];
+      for (const key of names(set.aliases)) {
+        if(key===set.keep||!safe(key)||!object(db.bk[key])||!same(keep,db.bk[key])) continue;
+        keep.keys=distinct([...names(keep.keys),set.keep,...names(db.bk[key].keys),key]);
+        delete db.bk[key];
+        dedup++;
+      }
+      generation.push({display_name:set.keep,aliases:names(set.aliases),generation:null});
+    }
+    for (const rec of overlay.records) {
+      if(!safe(rec.profile_key)||!safe(rec.bk_key)||!safe(rec.display_name)
+         ||!/^\d{4}(?:-\d{2}-\d{2})?$/.test(rec.date)||typeof rec.note!=="string"
+         ||typeof rec.type!=="string"||typeof rec.verified_work!=="string") continue;
+      const links=names(rec.sources).map(cleanUrl).filter(Boolean);
+      if(!links.length) continue;
+      const prior=db.prof[rec.profile_key]||{}, old=db.bk[rec.bk_key]||{};
+      const label=["", "一代", "二代", "三代", "四代", "五代"][rec.generation]
+        ||(rec.gen_scope==="individual_artist"?"不適用":"待核實");
+      const keys=distinct([rec.display_name, ...names(rec.aliases), ...names(old.keys)]);
+      const roster=names(rec.official_roster).join(" · ");
+      const isDated=rec.date_precision==="day";
+      const debit=rec.date_precision==="release"?rec.date+"（發行）":rec.date;
+      const fields={deb:debit,debT:rec.verified_work,type:rec.type,verified_source_urls:links,verified_debut_note:rec.note,date_precision:rec.date_precision,gen_scope:rec.gen_scope,gen:label,generation_label:label};
+      if(isDated)fields.official_debut_date=rec.date;
+      if(rec.company_credit&&!prior.co)fields.co=rec.company_credit;
+      const prof={...prior,...fields,site:prior.site||links[0], aka:distinct([...names(prior.aka), ...keys]),src:"官方可核對（出道／作品欄）"};
+      if(roster&&!prof.mem)prof.mem=roster;
+      const lead=rec.id==="kiiikiii"?"Starship Entertainment 旗下女團。"+rec.note:
+        (old.lead?old.lead+" "+rec.note:rec.note);
+      db.bk[rec.bk_key]={...old,...fields,keys,lead,en:rec.display_name,site:old.site||links[0]};
+      if(roster&&!db.bk[rec.bk_key].members) db.bk[rec.bk_key].members=roster;
+      db.prof[rec.profile_key]=prof;
+      generation.push(rec);
+      upgraded++;
+    }
+    if(!upgraded)throw Error("公開勘誤未通過驗證");
+    return {db,generation,dedup,upgraded};
+  }
+  function setGeneration(map, records) {
+    if (!object(map)) return;
+    for (const r of records) {
+      const key=prefixOnly(r.display_name), aliases=[key,...names(r.aliases).map(prefixOnly)];
+      if(!key)continue;
+      if(!Number.isInteger(r.generation)) {
+        for(const alias of aliases) if(alias) delete map[alias];
+        continue;
+      }
+      const cur={g:"gen"+r.generation,n:r.display_name};
+      for(const alias of aliases) if(alias&&Object.hasOwn(map,alias)) map[alias]=cur;
+      map[key]=cur;
+    }
+  }
+  async function get(path) {
+    let fail;
+    for(const base of BASES) {
+      try {
+        const timer=new AbortController();
+        const id=setTimeout(()=>timer.abort(),6500);
+        try {
+          const r=await scope.fetch(base+"/"+path,{signal:timer.signal,credentials:"omit"});
+          if(!r.ok)throw Error("公開資料 HTTP "+r.status);
+          return await r.json();
+        } finally { clearTimeout(id); }
+      }catch(e){fail=e;}
+    }
+    throw fail||Error("公開藝人資料無法讀取");
+  }
+  async function pull() {
+    const [manifest,overlay]=await Promise.all([get("public/artist-library.json"),get("public/artist-library/verified-artist-upgrades.json")]);
+    if(manifest?.schema_version!==2||manifest.visibility!=="public")throw Error("公開資料清單不符");
+    const pairs=await Promise.all(TABLES.map(async table=>{
+      const path="public/artist-library/"+table+".json";
+      if(manifest.shards?.[table]!==path)throw Error("未登記的資料分片");
+      return [table, await get(path)];
+    }));
+    const db=Object.fromEntries(pairs);
+    const counts={bio:db.bio?.length,prof:Object.keys(db.prof||{}).length,bk:Object.keys(db.bk||{}).length,
+       membk:Object.keys(db.membk||{}).length,songs:Object.keys(db.songs?.s||{}).length};
+    if(Object.entries(counts).some(([k,n])=>!n||n!==manifest.tables[k]))throw Error("資料分片缺漏或版本不一致");
+    db.v=Number(manifest.source_version)||1;
+    const result=apply(db,overlay);
+    return {meta:{...manifest,verified_commit:REF,upgraded:result.upgraded,duplicate_profiles_removed:result.dedup},data:result.db,generation:result.generation};
+  }
+  if(typeof module!=="undefined"&&module.exports)module.exports={apply,pull,setGeneration,REF};
+  if(!scope?.KPData)return;
+  let ready;
+  scope.KPData.loadArtDB=function() {
+    if(!ready)ready=pull().then(pack=>{
+      setGeneration(scope.GENM,pack.generation);
+      const badge=scope.document?.getElementById("artist-public-status");
+      if(badge)badge.textContent="已載入公開藝人庫｜"+pack.meta.upgraded+" 筆核驗修訂";
+      return pack;
+    }).catch(e=>{
+      ready=null;
+      const badge=scope.document?.getElementById("artist-public-status");
+      if(badge)badge.textContent="公開藝人資料暫時無法讀取，原刊榜單不受影響。";
+      throw e;
+    });
+    return ready;
+  };
+})(typeof window==="object"?window:globalThis);
