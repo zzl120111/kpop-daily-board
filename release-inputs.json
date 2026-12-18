@@ -1,31 +1,34 @@
 {
-  "title": "四语成员档案和日刊增加同源校验",
+  "title": "成员资料并回艺人页",
   "published_scope": "formal-pages",
   "daily_snapshot": {
     "date": "2026-12-18",
     "version": "26.12.18(1)"
   },
   "notes": [
-    "成员的艺名、生日、所属团体、担当证据和来源链接共用同一条记录，四种语言只切换显示文案。",
-    "发布检查逐个核对四语新闻的条目 ID 和时间；译稿不另外存一套事实。带锚点进入资料档案时也传递当前语言。"
+    "取消独立成员档案入口，艺人资料库、团体成员列表和月历统一打开艺人页中的成员详情。旧书签会转到同一位成员。",
+    "核实过的姓名、生日、队内担当和出处并回个人；阵容与团体发行留在团体，旧档案不覆盖有出处的事实。"
   ],
   "localized_notes": {
     "zh-TW": {
-      "title": "四語檔案增加共用資料校驗",
+      "title": "成員資料併入藝人頁",
       "items": [
-        "成員身分、日期和關係使用共用資料；只切換顯示文字。"
+        "統一從藝人頁查看成員資料。舊連結會開啟同一位成員。",
+        "團體發行資料留在團體頁；已查核的個人資料與來源併入成員頁。"
       ]
     },
     "en": {
-      "title": "Locale checks now enforce one shared source of facts",
+      "title": "Member information now lives in the artist area",
       "items": [
-        "Member identity and source links are unchanged when the interface language switches."
+        "Member links and old bookmarks open the same artist-area member view.",
+        "Verified individual facts stay with the member, while group releases stay with the group."
       ]
     },
     "ko": {
-      "title": "4개 언어에서 원본 자료 일치 여부 검증",
+      "title": "멤버 정보를 아티스트 영역으로 통합",
       "items": [
-        "언어를 바꿔도 멤버 식별자·날짜·소속과 출처는 동일합니다."
+        "기존 링크를 열어도 같은 아티스트 영역의 멤버 정보로 이동합니다.",
+        "개인 자료는 멤버, 그룹 발매 자료는 그룹에 표시합니다."
       ]
     }
   }

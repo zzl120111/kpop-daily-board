@@ -123,7 +123,7 @@ def test(base, args):
             phase = "open member browser with reduced motion enabled"
             page.emulate_media(reduced_motion="reduce")
             page.goto(base + "/artists/member.html?id=nmixx-sullyoon", wait_until="domcontentloaded")
-            expect(page.get_by_role("heading", name="SULLYOON", exact=True)).to_be_visible()
+            expect(page.locator("#dpane.on .wtitle")).to_have_text("SULLYOON")
             assert not errors, errors
         finally:
             (output / "results.json").write_text(json.dumps({"viewports": metrics, "page_errors": errors}, ensure_ascii=False, indent=2), encoding="utf-8")

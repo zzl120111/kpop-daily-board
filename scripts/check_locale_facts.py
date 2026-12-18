@@ -28,3 +28,13 @@ for loc in locales:
     assert findall(r'\b\d{1,2}:\d{2}\b',when)==findall(r'\b\d{1,2}:\d{2}\b',copy['time']),(loc,key,when,copy['time'])
   assert all(x.get('source','').startswith('https://') for x in master['news']),"missing canonical source"
 print(f'PASS: four locale packs share the {len(expect)} canonical story IDs, verified clocks, and one source per story')
+
+# This generated lookup is the same canonical member record, not an authored copy.
+from re import search
+roster=read('artists/member-profiles.json')
+compiled=(ROOT/'artists/shared-member-facts-v1.js').read_text()
+shared=json.loads(search(r'const rows=(.+?);const groups=',compiled).group(1))
+assert set(shared)=={r['id'] for r in roster['records']}
+for r in roster['records']:
+ for key,value in shared[r['id']].items():assert value==r.get(key),(r['id'],key)
+print(f'PASS: all {len(shared)} in-drawer member facts match the one published catalog')

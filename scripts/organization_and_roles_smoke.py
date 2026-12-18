@@ -1,3 +1,4 @@
+import re
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from threading import Thread
 from functools import partial
@@ -20,27 +21,27 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=Path(__file__).
   p.locator('#org-q').fill('BABYMONSTER');expect(p.locator('#yg')).to_be_visible()
   assert p.locator('#yg a[href*="artist-babymonster"]').count()==1
   p.goto(base+'artists/member.html?id=nmixx-haewon&lang=zh-CN',wait_until='domcontentloaded')
-  expect(p.locator('.profile h1')).to_have_text('HAEWON')
-  expect(p.locator('dd').filter(has_text="维基百科记载")).to_contain_text("队长")
-  expect(p.locator('dd a[href*=wikipedia]')).to_have_count(1)
-  p.goto(base+'artists/member.html?id=enhypen-jungwon&lang=en',wait_until='domcontentloaded')
-  expect(p.locator(".profile h1")).to_have_text('JUNGWON')
-  expect(p.locator('dd').filter(has_text='Artist interview')).to_contain_text('Leader')
-  def facts():
-   return p.locator(".profile").evaluate("""e=>{
-    const row=k=>e.querySelector('dd[data-fact='+k+']');
-    return [e.dataset.memberId,e.dataset.groupId,...['stage','native','birthday','publisher'].map(k=>row(k)?.textContent),
-     row('group')?.querySelector('a')?.hash, row('position')?.querySelector('[data-role-kind]')?.dataset.roleKind,
-     row('position')?.querySelector('a')?.getAttribute('href')];
-   }""")
-  master=facts()
-  assert master[0:2]==['enhypen-jungwon','enhypen'] and master[4]=='2004-02-09'
-  for locale in ('zh-CN','zh-TW','ko','en'):
-   p.goto(base+'artists/member.html?id=enhypen-jungwon&lang='+locale,wait_until='domcontentloaded')
-   expect(p.locator('.profile h1')).to_have_text('JUNGWON')
-   assert facts()==master,(locale,facts(),master)
-  p.goto(base+'artists/member.html?id=nmixx-lily&lang=zh-CN',wait_until='domcontentloaded')
-  expect(p.locator('dd').filter(has_text='不等于没有分工')).to_have_count(1)
+  expect(p).to_have_url(re.compile(r"[?]view=dashboard&member=nmixx-haewon&lang=zh-CN"))
+  expect(p.locator('#dpane.on .wtitle[data-member-id="nmixx-haewon"]')).to_have_text('HAEWON',timeout=12000)
+  expect(p.locator('#dpBody a[href*=wikipedia]')).to_have_count(1)
+  expect(p.locator('#dpBody')).to_contain_text('维基百科记载')
+  assert p.locator('#dpBody a[href*="member.html"]').count()==0
+  for loc in ('zh-CN','zh-TW','ko','en'):
+   p.goto(base+'?view=dashboard&member=enhypen-jungwon&lang='+loc,wait_until='domcontentloaded')
+   expect(p.locator('#dpane.on h1[data-member-id="enhypen-jungwon"]')).to_have_text('JUNGWON',timeout=12000)
+   expect(p.locator('#dpBody')).to_contain_text('2004-02-09')
+   expect(p.locator("#dpBody a[href*='459']")).to_have_count(1)
+   expect(p.locator('html')).to_have_attribute('lang',loc)
+  p.goto(base+'?view=dashboard&member=nmixx-lily&lang=zh-CN',wait_until='domcontentloaded')
+  expect(p.locator('#dpane.on .wtitle')).to_have_text('LILY',timeout=12000)
+  expect(p.locator('#dpBody')).to_contain_text('不等于没有分工')
+  assert p.locator("nav a[href*='member.html']").count()==0
+  p.goto(base+'artists/',wait_until='domcontentloaded')
+  expect(p.locator('a[href*="member=nmixx-haewon"]').first).to_have_count(1)
+  expect(p.locator('a[href*="member.html"]')).to_have_count(0)
+  p.goto(base+'artists/member.html?id=does-not-exist&lang=zh-TW',wait_until='domcontentloaded')
+  expect(p).to_have_url(re.compile(r"/artists/[?]lang=zh-TW$"))
+  expect(p.locator('h1').first).to_contain_text('藝人')
   p.goto(base+'?lang=en#news',wait_until='domcontentloaded')
   expect(p.locator('#news .nttl').nth(13)).to_have_text('ADOR updates NewJeans-related legal proceedings')
   expect(p.locator('#news .nttl').first).to_have_text('ILLIT releases “Pop (Holiday Ver.)”')

@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent
 COUNTER = ROOT / "health/counter.txt"
 AUDIT = ROOT / "health/release-check.json"
 MANIFEST = ROOT / "ver.json"
-FILES = ["index.html", "daily/2026-12-17.html", "artists/index.html", "artists/member.html", "artists/calendar.html"]
+FILES = ["index.html", "daily/2026-12-17.html", "artists/index.html", "artists/calendar.html"]
 
 
 def get(path):

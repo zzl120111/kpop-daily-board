@@ -14,7 +14,7 @@
     wiki:{n:'维基百科',c:'#c9d1e6',k:'W',u:q=>'https://zh.wikipedia.org/w/index.php?search='+encodeURIComponent(q)},
     baike:{n:'百度百科',c:'#2b6ef2',k:'百',u:q=>'https://baike.baidu.com/search?word='+encodeURIComponent(q)}
   };
-  const ORDER=['melon','genie','bugs','flo','vibe','spotify_kr','apple_kr','youtube','baike','wiki'];
+  const ORDER=['melon','genie','bugs','flo','vibe','spotify_kr','apple_kr','youtube','wiki'];
   const pane=document.createElement('aside');pane.className='dpane';pane.id='dpane';
   pane.innerHTML='<div class="dhead"><button id="dpBack" type="button" aria-label="返回" style="display:none">←</button>'+
     '<div class="dt" id="dpCrumb">详情</div><button id="dpFav" type="button" title="关注此艺人" aria-pressed="false"><span class="sv">☆</span><em>关注</em></button><button id="dpBlack" type="button" title="不感兴趣：拉黑后不再出现在专题首页与提醒" aria-pressed="false"><em>不感兴趣</em></button><button id="dpClose" type="button" aria-label="关闭" title="关闭"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.9 2.9l6.2 6.2M9.1 2.9L2.9 9.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div><div class="dbody" id="dpBody"></div>';
@@ -616,7 +616,7 @@ function buildFormer(src){const m={};((src&&src.items)||[]).forEach(it=>{
     document.getElementById('tp-'+id)?.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
   });
   const SHAREABLE_MEMBERS=[{"a":["NMIXX","엔믹스","nmixx"],"r":[["nmixx-lily","LILY","릴리"],["nmixx-haewon","HAEWON","해원"],["nmixx-sullyoon","SULLYOON","설윤"],["nmixx-bae","BAE","배이"],["nmixx-jiwoo","JIWOO","지우"],["nmixx-kyujin","KYUJIN","규진"]]},{"a":["IVE","아이브","ive"],"r":[["ive-anyujin","ANYUJIN","안유진"],["ive-gaeul","GAEUL","가을"],["ive-rei","REI","레이"],["ive-jangwonyoung","JANGWONYOUNG","장원영"],["ive-liz","LIZ","리즈"],["ive-leeseo","LEESEO","이서"]]},{"a":["ILLIT","아일릿","illit"],"r":[["illit-yunah","YUNAH","윤아"],["illit-minju","MINJU","민주"],["illit-moka","MOKA","모카"],["illit-wonhee","WONHEE","원희"],["illit-iroha","IROHA","이로하"]]},{"a":["KiiiKiii","키키","KiiKii","kiiikiii"],"r":[["kiiikiii-jiyu","JIYU","지유"],["kiiikiii-leesol","LEESOL","이솔"],["kiiikiii-sui","SUI","수이"],["kiiikiii-haum","HAUM","하음"],["kiiikiii-kya","KYA","키야"]]},{"a":["AHOF","아홉","ahof"],"r":[["ahof-steven","STEVEN","스티븐"],["ahof-jeongwoo","JEONGWOO","서정우"],["ahof-woongki","WOONGKI","차웅기"],["ahof-shuaibo","SHUAIBO","장슈아이보"],["ahof-han","HAN","박한"],["ahof-jl","JL","제이엘"],["ahof-juwon","JUWON","박주원"],["ahof-chihen","CHIHEN","즈언"],["ahof-daisuke","DAISUKE","다이스케"]]},{"a":["xikers","싸이커스","xikers"],"r":[["xikers-minjae","MINJAE","민재"],["xikers-junmin","JUNMIN","준민"],["xikers-sumin","SUMIN","수민"],["xikers-jinsik","JINSIK","진식"],["xikers-hyunwoo","HYUNWOO","현우"],["xikers-junghoon","JUNGHOON","정훈"],["xikers-seeun","SEEUN","세은"],["xikers-yujun","YUJUN","유준"],["xikers-hunter","HUNTER","헌터"],["xikers-yechan","YECHAN","예찬"]]},{"a":["Baby DONT Cry","베이비돈크라이","Baby Don't Cry","baby-dont-cry"],"r":[["baby-dont-cry-yihyun","Yihyun","이현"],["baby-dont-cry-kumi","Kumi","쿠미"],["baby-dont-cry-mia","Mia","미아"],["baby-dont-cry-beni","Beni","베니"]]},{"a":["WJSN","우주소녀","Cosmic Girls","宇宙少女","wjsn"],"r":[["wjsn-exy","엑시","엑시"],["wjsn-seola","설아","설아"],["wjsn-bona","보나","보나"],["wjsn-soobin","수빈","수빈"],["wjsn-eunseo","은서","은서"],["wjsn-yeoreum","여름","여름"],["wjsn-dayoung","다영","다영"],["wjsn-yeonjung","연정","연정"]]},{"a":["KickFlip","킥플립","kickflip"],"r":[["kickflip-kyehoon","Kyehoon","계훈"],["kickflip-amaru","Amaru","아마루"],["kickflip-donghwa","Donghwa","동화"],["kickflip-juwang","Juwang","주왕"],["kickflip-minje","Minje","민제"],["kickflip-keiju","Keiju","케이주"],["kickflip-donghyeon","Donghyeon","동현"]]},{"a":["ENHYPEN","엔하이픈","enhypen"],"r":[["enhypen-jungwon","JUNGWON","정원"],["enhypen-jay","JAY","제이"],["enhypen-jake","JAKE","제이크"],["enhypen-sunghoon","SUNGHOON","성훈"],["enhypen-sunoo","SUNOO","선우"],["enhypen-ni-ki","NI-KI","니키"]]},{"a":["BABYMONSTER","베이비몬스터","babymonster"],"r":[["babymonster-ruka","RUKA",""],["babymonster-pharita","PHARITA",""],["babymonster-asa","ASA",""],["babymonster-ahyeon","AHYEON",""],["babymonster-rami","RAMI",""],["babymonster-rora","RORA",""],["babymonster-chiquita","CHIQUITA",""]]},{"a":["CORTIS","코르티스","cortis"],"r":[["cortis-martin","MARTIN",""],["cortis-james","JAMES",""],["cortis-juhoon","JUHOON",""],["cortis-seonghyeon","SEONGHYEON",""],["cortis-keonho","KEONHO",""]]},{"a":["RESCENE","리센느","rescene"],"r":[["rescene-woni","Woni","원이"],["rescene-liv","Liv","리브"],["rescene-minami","Minami","미나미"],["rescene-may","May","메이"],["rescene-zena","Zena","제나"]]}];
-  const SHAREABLE_MEMBER_PAGE=new URL('../../artists/member.html',document.currentScript?.src||location.href);
+  const BOARD_HOME=new URL('../../',document.currentScript?.src||location.href);
   const shareKey=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
   const shareGroup=(...names)=>{const keys=new Set(names.map(shareKey).filter(Boolean));return SHAREABLE_MEMBERS.find(g=>g.a.some(n=>keys.has(shareKey(n))));};
   const shareMemberRecord=m=>{
@@ -625,7 +625,14 @@ function buildFormer(src){const m={};((src&&src.items)||[]).forEach(it=>{
     return row?.r.find(p=>p.slice(1).some(n=>n&&candidate.has(shareKey(n))));
   };
   const roleRef=(e)=>esc(e.position)+' · <a href="'+esc(e.source)+'" target="_blank" rel="noopener noreferrer">'+esc(e.label)+'</a>';
-  const shareHref=id=>SHAREABLE_MEMBER_PAGE.href+'?id='+encodeURIComponent(id);
+  const shareHref=id=>{
+    const url=new URL(BOARD_HOME);
+    url.searchParams.set('view','dashboard');
+    url.searchParams.set('member',id);
+    const language=document.documentElement.lang;
+    if(['zh-CN','zh-TW','en','ko'].includes(language))url.searchParams.set('lang',language);
+    return url.href;
+  };
 
 function artistView(name){
     const _cn=/^a2o(?:[. ]|$)/i.test(name)?null:CANON.get(_exk(name)); if(_cn) name=_cn;
@@ -709,8 +716,13 @@ function artistView(name){
     }
     const publicMembers=shareGroup(name,AK,bk&&bk.en);
     if(publicMembers){
+      const mainGroup=window.KPMemberFacts?.group(window.KPMemberFacts?.get(publicMembers.r[0]?.[0])?.group_id);
+      if(mainGroup?.works?.length){
+        const refs=mainGroup.works.filter(w=>w&&/^https:\/\//.test(w.source||''));
+        if(refs.length)add('group-editions','团体发行资料','<ul>'+refs.map(w=>'<li>'+esc(w.date||'')+' · <a href="'+esc(w.source)+'" target="_blank" rel="noopener noreferrer">'+esc(w.title)+'</a></li>').join('')+'</ul>');
+      }
       add('member-links','成员个人档案','<div class="mlist">'
-        +publicMembers.r.map(([id,stage])=>'<a class="public-member-card" data-public-member="1" style="display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;text-decoration:underline;color:inherit" href="'+esc(shareHref(id))+'">'+esc(stage)+'</a>').join('')
+        +publicMembers.r.map(([id,stage])=>'<a class="public-member-card" data-member-route="'+esc(id)+'" style="display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;text-decoration:underline;color:inherit" href="'+esc(shareHref(id))+'">'+esc(stage)+'</a>').join('')
         +'</div><p class="wnote">点成员进入独立公开档案。只列有可靠来源的成员资料。</p>');
     }
     if(p&&p.up){
@@ -922,6 +934,8 @@ function artistView(name){
     if(!m) return artistView(id);
     const gk=m.gkey, gbio=bioOf(m.group), gp=profOf(m.group), x=memxOf(m)||{}, mbk=mbkOf(m)||{};
     const mi=window.KPArtistLabels.fields(mbk.info);
+    const preProfile=shareMemberRecord(m);
+    const shared=window.KPMemberFacts?.get(preProfile?.[0]);
     const gsongs=[...songMapOf(gk).values()].sort((a,b)=>Math.min(...Object.values(a.rk))-Math.min(...Object.values(b.rk)));
     const gbest=bestOf(gsongs);
     const gks=new Set([gk]); if(gbio&&gbio.keys) gbio.keys.forEach(k=>gks.add(artistKey(k)));
@@ -941,7 +955,7 @@ function artistView(name){
     const TOC=[],SEC=[];let idx=0;
     const add=(sid,label,html)=>{idx++;TOC.push('<a data-toc="w-'+sid+'">'+label+'</a>');SEC.push('<section class="wsec" id="w-'+sid+'"><h3><i>'+idx+'</i>'+label+'</h3>'+html+'</section>');};
     const ir=(k,v)=>v?'<div class="ir"><b>'+k+'</b><span>'+v+'</span></div>':'';
-    const disp=dispMemName(m, mbk);
+    const disp=shared?.stage||dispMemName(m, mbk);
     /* 跨团履历：主档案挂载的前团体/限定团经历，与「退团」(FORMER) 区分 */
     const _careerRaw=mbk.career||(Array.isArray(mi['过往团体'])?mi['过往团体']:[]);
     const career=Array.isArray(_careerRaw)?_careerRaw.filter(c=>c&&(c.group||c)):[];
@@ -956,10 +970,9 @@ function artistView(name){
 
     const shares=shareGroup(m.group,m.gkey);
     const titles=[disp,m.en,m.zh,mi['原文艺名']].map(shareKey).filter(Boolean);
-    const profile=shares?.r.find(p=>p.slice(1).some(n=>n&&titles.includes(shareKey(n))));
+    const profile=preProfile||shares?.r.find(p=>p.slice(1).some(n=>n&&titles.includes(shareKey(n))));
     const sourcedRole=window.KPRoleEvidence?.get(profile?.[0]);
     const oldRole=(mi['队内职务']||x.pos||'');
-    if(profile)add('public-profile','独立个人档案','<p><a data-public-member="1" href="'+esc(shareHref(profile[0]))+'">打开 '+esc(profile[1])+' 的公开档案</a></p>');
     add('gstat','团体今日成绩','<div class="dstats"><div>团体在榜曲目<b>'+gsongs.length+'</b></div><div>最好名次<b>'+(gbest?'#'+gbest:'—')+'</b></div>'
       +'<div>MV 累计<b>'+fN(gmvs.reduce((a,v)=>a+(+v.total||0),0))+'</b></div></div>'
       +'<div class="rgrid" style="margin-top:12px">'+S.tabs.map(t=>{
@@ -1037,22 +1050,25 @@ function artistView(name){
     add('rel','关联入口','<div class="wrel">'+rel.join('')+'</div>'
       +'<div class="lgs" style="margin-top:10px">'+lgRow(prettyName(m.group)+' '+disp)+'</div>');
 
-    return '<h1 class="wtitle">'+esc(disp)+((m.zh||m.cn)&&m.en&&disp!==m.en?'<em>'+esc(m.en)+'</em>':'')+'</h1>'
-      +'<div class="wmeta">'+esc(_fmo?'前成员（'+(_fmo.to||'')+' 退团）':(gp&&gp.type?gp.type+' 成员':'团体成员'))+' · '+esc(prettyName(m.group))+(sourcedRole?' · '+esc(sourcedRole.position):'')+'</div>'
-      +'<div class="wlead">'+(mbk.lead
+    return '<h1 class="wtitle"'+(shared?' data-member-id="'+esc(shared.id)+'"':'')+'>'+esc(disp)+(!shared&&(m.zh||m.cn)&&m.en&&shareKey(disp)!==shareKey(m.en)?'<em>'+esc(m.en)+'</em>':'')+'</h1>'
+      +'<div class="wmeta">'+esc(_fmo?'前成员（'+(_fmo.to||'')+' 退团）':(gp&&gp.type?gp.type+' 成员':'团体成员'))+' · '+esc(shared?.group||prettyName(m.group))+(sourcedRole?' · '+esc(sourcedRole.position):'')+'</div>'
+      +'<div class="wlead">'+(!shared&&mbk.lead
           ? esc(String(mbk.lead).split('。')[0])+'。'+' 下方为该成员的百科档案与所属团体当日打榜表现。'
           : esc(disp)+' 是 '+esc(prettyName(m.group))+' 的成员'+'。本页汇集个人档案、团体当日打榜表现与同团跳转；团体成绩按团体口径统计，个人作品单独标注。')
           +(career.length?'<div class="wlead" style="margin-top:6px;color:var(--tx2)"><b>演艺履历：</b>'+esc(careerTxt)+'</div>':'')+'</div>'
       +'<nav class="wtoc">'+TOC.join('')+'</nav>'
       +'<div class="wgrid"><div class="winfobox"><div class="ih">基本资料</div>'
       +ir('类型',_fmo?'团体前成员':'团体成员')
-      +ir('艺名',esc(mbk.name_verified?disp:(m.en||'')))
+      +ir('艺名',esc(shared?.stage||(mbk.name_verified?disp:(m.en||''))))
       +ir('中文名',mbk.name_verified?'':(m.zh?esc(m.zh):(x.zh?esc(x.zh):'')))
       +ir('本名',mi['本名']?esc(mi['本名']):esc(mi['本名备注']||((String(mi['职业']||'')+String(mbk.lead||'')+String(m.lead||'')).indexOf('虚拟')>=0?'虚拟偶像 · 无公开本名':'暂无可靠公开来源')))
       +ir('外文名',mi['外文名']?esc(mbk.name_verified||!(/[A-Za-z]/.test(mi['外文名'])&&/[\u3040-\u9fff\uac00-\ud7af]/u.test(mi['外文名']))?mi['外文名']:'旧记录混写，未核对'):'')
-      +ir('生日',(mi['出生日期']||x.b)?esc(mi['出生日期']||x.b):'')
+      +ir('生日',shared?esc(shared.birthday||'暂未核实'):(mi['出生日期']||x.b)?esc(mi['出生日期']||x.b)+' · 旧档案待复核':'')
       +ir('国籍',(mi['国籍']||x.nat)?esc(mi['国籍']||x.nat):'')
       +ir('出生地',mi['出生地']?esc(mi['出生地']):'')
+      +(shared?.public_skill?ir('官网列出的特长',esc(shared.public_skill)):'')
+      +(shared?.native?ir('原文艺名',esc(shared.native)):'')
+      +(shared?.source?ir('资料来源','<a href="'+esc(shared.source)+'" target="_blank" rel="noopener noreferrer">'+esc(shared.publisher||'查看原始出处')+'</a>'):'')
       +ir('队内担当',sourcedRole?roleRef(sourcedRole):oldRole?esc(oldRole)+' · 旧档案待复核':'公开资料暂未收录；不等于没有分工')
       +ir('经纪公司',mi['经纪公司']?esc(mi['经纪公司']):'')
       +ir('出道',mi['出道时间']?esc(mi['出道时间']):'')
@@ -1257,10 +1273,10 @@ function artistView(name){
   },true);
 
   pane.addEventListener('click',e=>{
-    const direct=e.target.closest('a[data-public-member]');
+    const direct=e.target.closest('a[data-member-route]');
     if(!direct||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     e.preventDefault();e.stopImmediatePropagation();
-    window.location.assign(direct.href);
+    window.__openMemberRoute?.(direct.dataset.memberRoute,true);
   },true);
   pane.addEventListener('click',e=>{
     if(e.target.closest('#dpClose')){ close(); return; }
@@ -1418,6 +1434,44 @@ function artistView(name){
   });
   window.__openSong=_withLib((t,a)=>open(songView(t,a),`单曲 · ${t}`));
   window.__openMember=_withLib(id=>{ try{ window.__memSync&&window.__memSync(); window.__MEMMV=window.__LIBV; }catch(e){} return open(memberView(id),`成员 · ${id.split('@')[0]}`); });
+  // Bookmarks and list links open the existing artist drawer, not a parallel profile.
+  const compactMemberView=p=>{
+    const a=window.KPRoleEvidence?.get(p.id);
+    const role=a?roleRef(a):(p.role&&p.role_source?esc(p.role)+' · <a href="'+esc(p.role_source)+'" target="_blank" rel="noopener noreferrer">队内担当来源</a>':'公开资料暂未收录；不等于没有分工');
+    const row=(label,value)=>'<div class="ir"><b>'+label+'</b><span>'+value+'</span></div>';
+    return '<h1 class="wtitle" data-member-id="'+esc(p.id)+'">'+esc(p.stage)+'</h1><div class="wmeta">'+esc(p.group)+'</div>'
+      +'<div class="wgrid"><div class="winfobox"><div class="ih">基本资料</div>'
+      +row('艺名',esc(p.stage))+row('原文艺名',esc(p.native||'暂未核实'))+row('生日',esc(p.birthday||'暂未核实'))
+      +row('队内担当',role)+(p.public_skill?row('官网列出的特长',esc(p.public_skill)):'')
+      +row('所属团体','<a data-artist="'+esc(p.group)+'">'+esc(p.group)+'</a>')
+      +row('资料来源','<a href="'+esc(p.source)+'" target="_blank" rel="noopener noreferrer">'+esc(p.publisher||'查看原始出处')+'</a>')
+      +'</div></div>';
+  };
+  window.__openMemberRoute=async(id,fromArtist=false)=>{
+    const data=window.KPMemberFacts?.get(id);
+    if(!data)return;
+    const loading=Promise.resolve().then(()=>window.__ensureLib?.()).catch(()=>null);
+    await Promise.race([loading,new Promise(resolve=>setTimeout(resolve,1800))]);
+    const richer=()=>{
+      try{
+        window.__memSync?.();
+        const matched=MEML.filter(m=>shareMemberRecord(m)?.[0]===id);
+        return matched.length===1?memberView(matched[0].id):'';
+      }catch(_){return '';}
+    };
+    const crumb='成员 · '+data.stage, full=richer();
+    (fromArtist?push:open)(full||compactMemberView(data),crumb);
+    if(!full)loading.then(()=>{
+      if(!pane.classList.contains('on')||BODY.querySelector('.wtitle')?.dataset.memberId!==id)return;
+      const html=richer();
+      if(html){const y=BODY.scrollTop;render(html,crumb);BODY.scrollTop=y;}
+    });
+  };
+  const linkedMember=new URLSearchParams(location.search).get('member');
+  if(linkedMember&&window.KPMemberFacts?.get(linkedMember)){
+    const launch=()=>window.__openMemberRoute(linkedMember);
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',launch,{once:true});else launch();
+  }
   window.__wiki={artistView,memberView,members:()=>MEML.map(m=>m.id),memList:()=>MEML.map(m=>({id:m.id,en:m.en,zh:m.zh,g:m.group})),byName:n=>memberByName(n),aliasKeys:()=>[..._memAliasMap().keys()]};
   window.__gen={genOf:genOf,genPeers:genPeers,lab:GENG_LAB,m:GENM};
   window.__LIB={BK,PROF,MEML};

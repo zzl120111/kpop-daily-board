@@ -74,7 +74,7 @@ function spanEvents(y,mo){
   const date=y+p.birthday.slice(4);
   if(!date.startsWith(prefix)||!realDate(date)||date<p.birthday)continue;
   const group=p.group||groups[p.group_id]?.name||'';
-  out.push({id:'birth:'+p.id+':'+date,date,kind:'birthday',artist:group,title:p.stage+' 的生日',source:goodUrl(p.source),href:'./member.html?id='+encodeURIComponent(p.id),hrefLabel:'成员资料',groupHref:groupLink(p.group_id,groups[p.group_id])});
+  out.push({id:'birth:'+p.id+':'+date,date,kind:'birthday',artist:group,title:p.stage+' 的生日',source:goodUrl(p.source),href:'../?view=dashboard&member='+encodeURIComponent(p.id),hrefLabel:'成员页',groupHref:groupLink(p.group_id,groups[p.group_id])});
  }
  for(const [key,g] of Object.entries(groups)){
   const day=g?.date;
