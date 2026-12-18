@@ -64,6 +64,23 @@
       "auth": "Approved TikTok Research API project or licensed provider credential",
       "mode": "Research API for eligible approved researchers; otherwise evaluate a provider contract",
       "limitations": "Display API is consent-based; no general open public-profile API. Do not use browser scraping or unofficial endpoints."
+    },
+    {
+      "id": "pandorlabs_public_social_api",
+      "data": [
+        "instagram_public_profiles_posts_comments",
+        "tiktok_public_profiles_videos_comments",
+        "youtube_public_content",
+        "x_public_profiles_posts"
+      ],
+      "auth": "PANDORLABS_KEY",
+      "mode": "Third-party public social data API; profile endpoints documented for Instagram and TikTok",
+      "pricing": "Provider documentation states a USD 10 minimum top-up and approximately 3 credits per ordinary request; confirm endpoint-specific charge before use.",
+      "status": "evaluation_required_not_enabled",
+      "terms": "Provider terms dated 2026-11-16 grant use under its license but require contacting the provider for redistribution rights. Because K-POP DAILY is publicly viewable, do not publish returned data until the required redistribution license and platform compatibility are confirmed.",
+      "docs_url": "https://www.pandorlabs.com/docs/social",
+      "terms_url": "https://www.pandorlabs.com/terms-and-conditions",
+      "limitations": "Not enabled and no API calls made. Confirm vendor data provenance, platform terms, privacy rules, freshness, rate limits and public-display license first."
     }
   ]
 }
