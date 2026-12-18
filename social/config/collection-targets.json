@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "tiktok_days": 7,
+  "tiktok_max_videos_per_account": 10,
+  "comment_limit_per_video": 50,
+  "instagram_media_limit": 20,
+  "youtube_video_ids": [
+    "FyS5dAywkEo",
+    "V2V9-9VhYJo",
+    "bMhDJ0S0OBA",
+    "m7k9UMcHbr0",
+    "_gyultVTesk",
+    "27C4pfRsf9g",
+    "is8UDe2PhKQ",
+    "D968qfUZMUE",
+    "-bC4iak3kxg",
+    "-q_S27LbNKU",
+    "-5ZXrO_lYSA",
+    "sVTy_wmn5SU",
+    "6ZUIwj3FgUY",
+    "ArmDp-zijuc",
+    "wXFLzODIdUI"
+  ],
+  "youtube_video_map": {
+    "FyS5dAywkEo": "social:lisa",
+    "V2V9-9VhYJo": "social:illit",
+    "bMhDJ0S0OBA": "social:illit",
+    "m7k9UMcHbr0": "social:katseye",
+    "_gyultVTesk": "social:bts",
+    "27C4pfRsf9g": "social:le-sserafim",
+    "is8UDe2PhKQ": "social:katseye",
+    "D968qfUZMUE": "social:a2o-lite",
+    "-bC4iak3kxg": "social:katseye",
+    "-q_S27LbNKU": "social:ateez",
+    "-5ZXrO_lYSA": "social:lisa",
+    "sVTy_wmn5SU": "social:newjeans",
+    "6ZUIwj3FgUY": "social:ive",
+    "ArmDp-zijuc": "social:newjeans",
+    "wXFLzODIdUI": "social:enhypen"
+  }
+}
