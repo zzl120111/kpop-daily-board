@@ -17,7 +17,7 @@ try:
             page.on("pageerror",lambda exc:errors.append(str(exc)))
             for width,height in [(320,640),(360,800),(390,844),(768,1024),(1024,768),(1440,900)]:
                 await page.set_viewport_size({"width":width,"height":height})
-                response=await page.goto("http://127.0.0.1:8765/v2/",wait_until="networkidle",timeout=45000)
+                response=await page.goto("http://127.0.0.1:8765/v2/",wait_until="domcontentloaded",timeout=45000)
                 assert response and response.status==200, f"HTTP failure at {width}"
                 await page.wait_for_function("document.querySelector('#connection-label').textContent.includes('数据中心已连接')",timeout=30000)
                 await page.wait_for_timeout(250)
