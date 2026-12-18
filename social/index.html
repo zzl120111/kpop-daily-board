@@ -48,7 +48,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 </nav>
 <section id="overview" class="section active">
 <div class="grid">
-<article class="panel glass"><h2>平台数据分布</h2><p class="desc">选择平台后只加载该平台的账号与历史指标分块。</p><div id="platformCards" class="platforms"></div><div id="overviewNote" class="notice" style="margin-top:12px">正在读取数据清单……</div></article>
+<article class="panel glass"><h2>平台数据分布</h2><p class="desc">平台账号、历史指标和评论分别按平台分块；选择平台查看对应观测记录。</p><div id="platformCards" class="platforms"></div><div id="overviewNote" class="notice" style="margin-top:12px">正在读取数据清单……</div></article>
 <article class="panel glass"><h2>数据质量与口径</h2><p class="desc">数据集的限制必须与数字同时展示。</p>
 <div class="connector"><b>实体映射</b><span class="pill warn">部分待消歧</span><p>当前保留临时 social: ID；未与正式艺人主库完成匹配的记录不会自动合并。</p></div>
 <div class="connector"><b>历史快照</b><span class="pill">第三方来源</span><p>现有粉丝数记录来自第三方目录观察，不是平台实时 API 拉取。</p></div>
@@ -86,19 +86,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 (function(){
 "use strict";
 const $=id=>document.getElementById(id),PLATFORMS=["instagram","tiktok","youtube","x"],NAMES={instagram:"Instagram",tiktok:"TikTok",youtube:"YouTube",x:"X"};
-let manifest=null,entities=[],accountCache={},platformCache={},activePlatform="instagram";
+let manifest=null,entities=[],accountCache={},platformCache={},connectorCache={},activePlatform="instagram";
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>Number(n||0).toLocaleString("en-US");
 async function json(path){const r=await fetch(path,{cache:"no-store"});if(!r.ok)throw Error("读取失败："+path+" ("+r.status+")");return r.json();}
 function typeName(t){return t==="group"?"团体":t==="solo"?"个人艺人":t==="member"?"成员":"未分类";}
 function statusPill(s){const good=s==="official_link_verified"||s==="directory_verified";return '<span class="pill '+(good?"good":"warn")+'">'+(s==="directory_verified"?"目录交叉核验":s==="official_link_verified"?"官方链接核验":s==="needs_review"?"待复核":"未核验")+'</span>';}
-async function loadEntities(){const chunks=await Promise.all(manifest.entities.map(x=>json("../"+x.path.replace(/^social\//,""))));entities=chunks.flatMap(x=>x.records||[]);}
-async function loadAccounts(){const vals=await Promise.all(PLATFORMS.map(async p=>{const x=await json("../"+manifest.platforms[p].accountPath.replace(/^social\//,""));accountCache[p]=x.records||[];return x;}));}
+async function loadEntities(){const chunks=await Promise.all(manifest.entities.map(x=>json("./"+x.path.replace(/^social\//,""))));entities=chunks.flatMap(x=>x.records||[]);}
+async function loadAccounts(){const vals=await Promise.all(PLATFORMS.map(async p=>{const x=await json("./"+manifest.platforms[p].accountPath.replace(/^social\//,""));accountCache[p]=x.records||[];return x;}));}
 async function loadPlatform(p){
  if(platformCache[p])return platformCache[p];
- const meta=manifest.platforms[p],chunks=await Promise.all(meta.metrics.map(x=>json("../"+x.path.replace(/^social\//,""))));
- const comments=await json("../"+meta.commentsPath.replace(/^social\//,""));
- const connector=await json("../"+meta.connectorPath.replace(/^social\//,""));
+ const meta=manifest.platforms[p],chunks=await Promise.all(meta.metrics.map(x=>json("./"+x.path.replace(/^social\//,""))));
+ const comments=await json("./"+meta.commentsPath.replace(/^social\//,""));
+ const connector=connectorCache[p]||await json("./"+meta.connectorPath.replace(/^social\//,""));
  const metrics=chunks.flatMap(x=>x.records||[]).sort((a,b)=>String(a.observed_at).localeCompare(String(b.observed_at)));
  platformCache[p]={metrics,comments:comments.records||[],connector,accountCount:meta.accountCount,chunkCount:meta.metrics.length};
  return platformCache[p];
@@ -121,7 +121,7 @@ function renderOverview(){const total=entities.length,accounts=PLATFORMS.reduce(
  renderEntityTable("quickRows",$("quickSearch").value,$("quickType").value,12);
 }
 function renderArtists(){const n=renderEntityTable("artistRows",$("artistSearch").value,$("artistType").value,0);$("artistCount").textContent="显示 "+n+" / "+entities.length+" 个实体。";}
-function renderConnectorRows(){const rows=PLATFORMS.map(p=>{const x=platformCache[p]?.connector||null;return x;});$("connectorRows").innerHTML=rows.map(x=>'<div class="connector"><b>'+NAMES[x.platform]+'</b><span class="pill '+(x.status==="ready_when_key_added"?"good":"warn")+'">'+esc(x.status)+'</span><p>'+esc(x.mode)+" · "+esc(x.scope)+"</p><p>"+esc(x.limitations)+"</p></div>").join("");}
+function renderConnectorRows(){const rows=PLATFORMS.map(p=>connectorCache[p]||null).filter(Boolean);$("connectorRows").innerHTML=rows.map(x=>'<div class="connector"><b>'+NAMES[x.platform]+'</b><span class="pill '+(x.status==="ready_when_key_added"?"good":"warn")+'">'+esc(x.status)+'</span><p>'+esc(x.mode)+" · "+esc(x.scope)+"</p><p>"+esc(x.limitations)+"</p></div>").join("");}
 function renderManifest(){const rows=[];for(const p of PLATFORMS){const m=manifest.platforms[p];rows.push({name:NAMES[p]+" / 账号",path:m.accountPath,count:m.accountCount});m.metrics.forEach(c=>rows.push({name:NAMES[p]+" / "+c.month,path:c.path,count:c.count}));rows.push({name:NAMES[p]+" / 评论",path:m.commentsPath,count:m.commentCount});rows.push({name:NAMES[p]+" / 接入",path:m.connectorPath,count:"—"});}
  $("manifestRows").innerHTML='<table><thead><tr><th>数据块</th><th>文件路径</th><th>记录数</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+esc(x.name)+'</td><td><small>'+esc(x.path)+'</small></td><td>'+esc(x.count)+'</td></tr>').join("")+'</tbody></table>';}
 function drawChart(rows){
@@ -167,7 +167,8 @@ async function init(){
  try{
  manifest=await json("./data/manifest.json");await loadEntities();await loadAccounts();
  renderPlatformCards();renderOverview();renderArtists();renderManifest();
- await Promise.all(PLATFORMS.map(p=>loadPlatform(p)));
+ await Promise.all(PLATFORMS.map(async p=>{connectorCache[p]=await json("./"+manifest.platforms[p].connectorPath.replace(/^social\//,""));}));
+ await loadPlatform("instagram");
  renderConnectorRows();renderComments("instagram");bind();selectPlatform("instagram","metrics");
  }catch(e){$("overviewNote").textContent="数据加载失败："+e.message;}
 }
