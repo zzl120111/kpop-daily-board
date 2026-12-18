@@ -101,3 +101,25 @@ main.wrap{width:100%;max-width:1180px;min-width:0;margin-inline:auto}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* 22.5.7: viewport-safe overlays and independent modal scroll regions */
+#sf,#nf{overflow-y:auto;overscroll-behavior:contain;padding:0 12px max(14px,env(safe-area-inset-bottom,0px))}
+#sf .spanel{width:min(600px,100%);max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);margin:clamp(14px,7vh,70px) auto 14px;display:flex;flex-direction:column;min-height:0}
+#sf .sres{flex:1 1 auto;min-height:0;max-height:none;overscroll-behavior:contain}
+#nf .npanel{width:min(560px,100%);max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);margin:clamp(14px,7vh,64px) auto 14px;display:flex;flex-direction:column;min-height:0}
+#nf .nbody{flex:1 1 auto;min-height:0;max-height:none;overscroll-behavior:contain}
+#lib .lwrap{min-height:0;height:100dvh}
+#lib .lgrid{min-height:0;overscroll-behavior:contain}
+#lib .lchk{flex:0 1 auto}
+#clog .cpanel{box-sizing:border-box;width:min(760px,calc(100vw - 24px));max-height:calc(100vh - clamp(12px,5vh,48px) - 14px);max-height:calc(100dvh - clamp(12px,5vh,48px) - 14px);margin:clamp(12px,5vh,48px) auto 14px}
+#clog .cbody{flex:1 1 auto;min-height:0}
+@media(max-width:640px){
+  #sf,#nf{padding-left:8px;padding-right:8px}
+  #sf .spanel{margin-top:max(10px,env(safe-area-inset-top,0px));border-radius:18px}
+  #nf .npanel{margin-top:max(10px,env(safe-area-inset-top,0px));border-radius:18px}
+  #clog .cpanel{width:100%;max-height:calc(100dvh - env(safe-area-inset-top,0px));margin:env(safe-area-inset-top,0px) auto 0}
+}
+@media(max-height:520px) and (orientation:landscape){
+  #sf .spanel,#nf .npanel{margin-top:8px;margin-bottom:8px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}
+  #clog .cpanel{margin-top:8px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}
+}
