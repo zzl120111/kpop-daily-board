@@ -4044,7 +4044,7 @@ function artistView(name){
     db=db||{};
     /* Generation policy comes from the independent encrypted artist-library manifest.
        Do not inherit the old media-generation labels from the hard-coded legacy map. */
-    const gp=(dbMeta&&dbMeta.generation_policy)||{fifth_start:'2018-01-01',fifth_end:'2022-12-31',sixth_start:'2023-01-01'};
+    const gp=(dbMeta&&dbMeta.generation_policy)||db.generation_policy||{fifth_start:'2018-01-01',fifth_end:'2022-12-31',sixth_start:'2023-01-01'};
     window.__GEN_POLICY=gp;
     Object.keys(GENM).forEach(k=>delete GENM[k]);
     const genAudit={groups:0,fifth:0,sixth:0,preFifth:0,missingDate:0,aliasCollisions:[]};
