@@ -1,0 +1,11 @@
+{
+  "schema_version": 2,
+  "platform": "tiktok",
+  "status": "approval_required",
+  "mode": "TikTok Research API / Display API",
+  "scope": "Research API requires approved eligible non-commercial research project; Display API is for the consenting TikTok user.",
+  "required_secrets": [
+    "TIKTOK_RESEARCH_TOKEN"
+  ],
+  "limitations": "Ordinary developer registration is not Research API approval; archive metrics may lag live counts."
+}
