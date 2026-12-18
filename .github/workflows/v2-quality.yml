@@ -1,0 +1,38 @@
+name: K-POP DAILY Next validation
+on:
+  push:
+    branches: [rebuild/2026-12-18]
+    paths:
+      - "v2/**"
+      - ".github/workflows/v2-quality.yml"
+  pull_request:
+    paths:
+      - "v2/**"
+      - ".github/workflows/v2-quality.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        run: node --check v2/assets/app.js
+      - name: Validate HTML and asset references
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Check(HTMLParser):
+              def error(self, message): raise RuntimeError(message)
+          html=Path("v2/index.html").read_text("utf-8")
+          Check().feed(html)
+          for asset in ("assets/app.css","assets/app.js"):
+              assert Path("v2",asset).is_file(), f"Missing asset: {asset}"
+          assert 'viewport' in html and 'type="module"' in html
+          print("HTML parsed; assets and mobile viewport found.")
+          PY
