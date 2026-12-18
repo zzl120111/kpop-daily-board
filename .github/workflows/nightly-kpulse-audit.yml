@@ -12,7 +12,6 @@ on:
 
 permissions:
   contents: read
-  issues: read
 
 concurrency:
   group: kpulse-nightly-audit
@@ -49,7 +48,6 @@ jobs:
 
       - name: Run nightly audit
         env:
-          GH_TOKEN: ${{ github.token }}
           AUDIT_REPORT_PATH: ${{ runner.temp }}/kpulse-audit.md
         run: python scripts/nightly_audit.py
 
