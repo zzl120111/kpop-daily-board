@@ -4070,27 +4070,6 @@ function artistView(name){
     Object.assign(BK,db.bk||{}); Object.assign(NAVER,db.naver||{}); Object.assign(MEMBK,db.membk||{});
     window.__MEMBK=MEMBK;
     Object.assign(PROF,db.prof||{}); Object.assign(EX,db.ex||{}); Object.assign(MEMX,db.memx||{});
-    /* 代际唯一依据：团体官方出道日期；清除旧的 2018+ 静态映射后从独立资料库重建 */
-    Object.keys(GENM).forEach(k=>{if(GENM[k]&&['gen4','gen5','gen6'].includes(GENM[k].g))delete GENM[k];});
-    const _genYear=v=>{const m=String(v&&v.deb||'').match(/(?:19|20)\\d{2}/);return m?Number(m[0]):0;};
-    const _genPut=(name,v)=>{
-      if(!name||!v)return;
-      const typ=String(v.type||'');
-      const isGroup=/(男团|女团|混声|乐队|组合|团体|企划|二人组|group|band|duo)/i.test(typ)|| (!!v.members&&String(v.members).split(/[、·,，\\/]/).filter(Boolean).length>=2);
-      if(!isGroup||/个人歌手|solo/i.test(typ))return;
-      const y=_genYear(v);if(!y)return;
-      const g=y>=2023?'gen6':(y>=2018&&y<=2022?'gen5':'');
-      if(!g)return;
-      [name,v.zh,v.en].concat(v.keys||[]).filter(Boolean).forEach(a=>{GENM[_gnk(a)]={g,n:String(v.en||name)};});
-    };
-    Object.keys(BK).forEach(k=>_genPut(k,BK[k]));
-    Object.keys(PROF).forEach(k=>_genPut(k,Object.assign({},BK[k]||{},PROF[k]||{})));
-    GENPAGES.cfg.forEach(g=>{
-      if(g.code==='gen4'){g.start=null;g.end=2017;g.status='historical';g.note='按 K-PULSE 固定日期规则：五代自 2018 年开始。';}
-      if(g.code==='gen5'){g.start=2018;g.end=2022;g.status='settled';g.note='官方团体出道日期 2018-01-01 至 2022-12-31。';}
-      if(g.code==='gen6'){g.start=2023;g.end=2099;g.status='open';g.note='官方团体出道日期 2023-01-01 起。';}
-    });
-
     /* 兼容旧密文包：dict 格式专辑行归一为 [日期,类型,曲名,备注]，防止作品年表渲染空白 */
     Object.keys(PROF).forEach(k=>{ const v=PROF[k]; if(!v||!Array.isArray(v.al)) return;
       v.al=v.al.map(a=>a&&typeof a==='object'&&!Array.isArray(a)
