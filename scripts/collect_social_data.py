@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Collect social snapshots only through official APIs and explicitly configured access."""
 from __future__ import annotations
-import json, os, sys, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+import json, os, sys, time, urllib.parse, urllib.request, urllib.error, xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -129,7 +129,20 @@ def get_news_rss(entities,errors):
         try:
             q=urllib.parse.urlencode({"q":'"'+name+'" K-pop',"hl":"en","gl":"US","ceid":"US:en"})
             req=urllib.request.Request("https://news.google.com/rss/search?"+q,headers={"User-Agent":"K-POP-DAILY-NewsCollector/1.0"})
-            with urllib.request.urlopen(req,timeout=15) as response: raw=response.read(1_500_000)
+            raw=None
+            for attempt in range(3):
+                try:
+                    with urllib.request.urlopen(req,timeout=15) as response: raw=response.read(1_500_000)
+                    break
+                except urllib.error.HTTPError as exc:
+                    if exc.code==429 and attempt<2:
+                        retry=exc.headers.get("Retry-After","")
+                        try: delay=max(1,min(10,int(retry)))
+                        except (TypeError,ValueError): delay=2*(attempt+1)
+                        time.sleep(delay)
+                        continue
+                    raise
+            if raw is None: raise RuntimeError("RSS request exhausted retries")
             root=ET.fromstring(raw)
             for item in root.findall(".//item")[:5]:
                 title=item.findtext("title") or ""
@@ -140,7 +153,7 @@ def get_news_rss(entities,errors):
                     rows.append({"entity_id":entity["entity_id"],"entity_name":name,"title":safe_text(title,300),
                         "url":link,"published_at":pub,"source":safe_text(source.text if source is not None else "Google News",100),
                         "collected_at":NOW.isoformat(timespec="seconds"),"method":"Google News RSS search; discovery only, verify primary source before factual use"})
-            time.sleep(0.15)
+            time.sleep(0.35)
         except Exception as exc:
             errors.append({"platform":"news_rss","entity_id":entity["entity_id"],"error":str(exc)[:180]})
     seen=set(); unique=[]
