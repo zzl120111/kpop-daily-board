@@ -195,12 +195,15 @@ function entityDetailView(e){
 function lockedEncyclopedia(){return section("K-POP 艺人百科","公开艺人数据库尚未加载。")+"<div class='empty'><b>艺人百科数据尚未加载</b>请刷新数据中心；访问者不需要解密口令。</div>";}
 
 function quality(){
- const all=state.entities||[],groups=all.filter(e=>["group","band"].includes(e.kind)&&e.genScope==="kpop_group"),counts={};
- for(const e of groups){const k=e.generation.label;counts[k]=(counts[k]||0)+1;}
- const audit=state.db?.audit||{};
- return section("数据质量审计","基于公开实体库和来源审计；非 K-pop 实体不参与代际统计。")+
- '<div class="grid stats">'+card("百科实体",fmt(all.length),"跨表别名聚合后的实体")+card("K-pop 团体",fmt(groups.length),"排除个人与非 K-pop 项目")+card("待核实代际",fmt(groups.filter(e=>e.generation.status==="unverified").length),"缺少可靠出道日期")+card("不适用代际",fmt(all.filter(e=>e.generation.status==="not_applicable").length),"个人艺人 / 非 K-pop / 企划母体")+'</div>'+
- '<div class="grid two-col"><article class="card"><div class="panel-title">粉丝圈常见代际划分</div><div class="data-list">'+Object.entries(counts).map(([k,v])=>'<div class="data-item"><span>'+escapeHtml(k)+'</span><b>'+fmt(v)+' 个团体</b></div>').join("")+'</div><p class="panel-sub">一代约 1996–2002；二代约 2003–2011；三代约 2012–2017；四代约 2018–2022；五代自 2023 年起。边界并非官方统一规定。</p></article><article class="card"><div class="panel-title">数据来源审计</div><p class="panel-sub">资料库版本：'+escapeHtml(state.artistManifest?.source_version||"—")+' · 更新时间：'+escapeHtml(state.artistManifest?.source_updated||"—")+'</p><p class="panel-sub">源数据审计更新时间：'+escapeHtml(audit.updated||"—")+'</p><p class="callout">代际只对明确标记为 K-pop 团体的记录计算；非 K-pop 艺人、个人艺人、企划母体均显示「不适用」。缺失日期显示「待核实」，不按歌曲年份推断。</p></article></div>';
+ const all=state.entities||[],profiles=Object.values(state.db?.prof||{}),kpopProfiles=profiles.filter(r=>r.gen_scope==="kpop_group"),nonKpopProfiles=profiles.filter(r=>r.gen_scope==="non_kpop"),groups=all.filter(e=>["group","band"].includes(e.kind)&&e.genScope==="kpop_group"),counts={};
+ for(const r of kpopProfiles){const k=r.gen||"待核实";counts[k]=(counts[k]||0)+1;}
+ const audit=state.db?.audit||{},warnings=audit.warnings||[],conflicts=all.reduce((n,e)=>n+e.conflicts.length,0),ambiguous=Object.keys(state.db?.ambig||{}).length;
+ return section("数据质量审计","原始资料表与去重后实体分开统计；代际只适用于明确标记的 K-pop 团体。")+
+ '<div class="grid stats">'+card("百科实体",fmt(all.length),"跨表别名安全合并后")+card("K-pop 团体档案",fmt(kpopProfiles.length),"PROF 原始档案数")+card("非 K-pop 档案",fmt(nonKpopProfiles.length),"不参与代际判定")+card("跨表字段冲突",fmt(conflicts),"保留原值并列，不静默覆盖")+'</div>'+
+ '<div class="grid two-col"><article class="card"><div class="panel-title">K-pop 团体原始代际分布</div><div class="data-list">'+Object.entries(counts).map(([k,v])=>'<div class="data-item"><span>'+escapeHtml(k)+'</span><b>'+fmt(v)+' 个档案</b></div>').join("")+'</div><p class="panel-sub">一代约 1996–2002；二代约 2003–2011；三代约 2012–2017；四代约 2018–2022；五代自 2023 年起。粉丝圈常见范围，非官方统一标准。</p></article><article class="card"><div class="panel-title">数据质量与边界</div><div class="data-list"><div class="data-item"><span>实体级 K-pop 团体</span><b>'+fmt(groups.length)+'</b></div><div class="data-item"><span>待核实原始档案</span><b>'+fmt(kpopProfiles.filter(r=>r.gen==="待核实").length)+'</b></div><div class="data-item"><span>歧义别名保留</span><b>'+fmt(ambiguous)+'</b></div><div class="data-item"><span>已合并简介重复项</span><b>'+fmt(audit.bio_duplicate_records_merged?.length||0)+'</b></div></div><p class="panel-sub">资料库版本：'+escapeHtml(state.artistManifest?.source_version||"—")+' · 更新时间：'+escapeHtml(state.artistManifest?.source_updated||"—")+'</p></article></div>'+
+ '<div class="section-head"><div><h2>来源审计提示</h2><p>保留存在争议或需要人工复核的事项，不自动强行归类。</p></div></div>'+
+ '<div class="data-list">'+warnings.map(x=>'<article class="card" style="margin:8px 0"><p>'+escapeHtml(x)+'</p></article>').join("")+'</div>'+
+ '<p class="callout">非 K-pop 艺人、个人歌手、企划母体均标记为「不适用」。无法确认的 K-pop 团体显示「待核实」。第六代尚未形成稳定共识，因此不建立第六代分类。</p>';
 }
 async function fetchText(url){const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status+" "+url);return r.text();}
 function parseJsonl(t){return t.split(/\r?\n/).filter(Boolean).map(line=>{try{return JSON.parse(line)}catch(e){return null}}).filter(Boolean);}
