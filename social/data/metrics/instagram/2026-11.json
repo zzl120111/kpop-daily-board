@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "platform": "instagram",
+  "month": "2026-11",
+  "count": 5,
+  "records": [
+    {
+      "entity_id": "social:blackpink",
+      "display_name": "BLACKPINK",
+      "platform": "instagram",
+      "metric": "followers",
+      "value": 57400447,
+      "observed_at": "2026-11-26T12:00:00",
+      "timezone": "Asia/Seoul",
+      "precision": "exact",
+      "source_url": "https://handledex.com/en/person/blackpink/",
+      "method": "Handledex public profile observation; third-party snapshot, not a live API pull."
+    },
+    {
+      "entity_id": "social:bts",
+      "display_name": "BTS",
+      "platform": "instagram",
+      "metric": "followers",
+      "value": 82042064,
+      "observed_at": "2026-11-12T12:00:00",
+      "timezone": "Asia/Seoul",
+      "precision": "exact",
+      "source_url": "https://handledex.com/en/person/bts/",
+      "method": "Handledex public profile observation; third-party snapshot, not a live API pull."
+    },
+    {
+      "entity_id": "social:bts",
+      "display_name": "BTS",
+      "platform": "instagram",
+      "metric": "followers",
+      "value": 81932959,
+      "observed_at": "2026-11-26T12:00:00",
+      "timezone": "Asia/Seoul",
+      "precision": "exact",
+      "source_url": "https://handledex.com/en/person/bts/",
+      "method": "Handledex public profile observation; third-party snapshot, not a live API pull."
+    },
+    {
+      "entity_id": "social:twice",
+      "display_name": "TWICE",
+      "platform": "instagram",
+      "metric": "followers",
+      "value": 29901057,
+      "observed_at": "2026-11-12T12:00:00",
+      "timezone": "Asia/Seoul",
+      "precision": "exact",
+      "source_url": "https://handledex.com/en/person/twice/",
+      "method": "Handledex public profile observation; third-party snapshot, not a live API pull."
+    },
+    {
+      "entity_id": "social:twice",
+      "display_name": "TWICE",
+      "platform": "instagram",
+      "metric": "followers",
+      "value": 29830325,
+      "observed_at": "2026-11-26T12:00:00",
+      "timezone": "Asia/Seoul",
+      "precision": "exact",
+      "source_url": "https://handledex.com/en/person/twice/",
+      "method": "Handledex public profile observation; third-party snapshot, not a live API pull."
+    }
+  ]
+}
