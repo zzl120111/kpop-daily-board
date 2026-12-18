@@ -1,54 +1,48 @@
 {
-  "title": "分离 MV 当日与跨日数据，统一艺人页翻译",
+  "title": "多语言别名检索与 AI 辅助译文",
   "published_scope": "formal-pages",
   "daily_snapshot": {
     "date": "2026-12-18",
     "version": "26.12.18(1)"
   },
   "notes": [
-    "18 日 MV 当日统计按韩国时间 00:00 至次日 00:00；缺测不补零。跨日参考单独折叠，提供可选择数据点与显示条数的条形图。",
-    "团体、Solo 与成员共用同一套详情翻译规则；还没译完的旧履历单独注明原文，保留原始艺名、作品和出处。",
-    "补齐繁中首页概览短标签，并修复手机收起设置后仍露出省电开关的问题。"
+    "站内搜索支持跨语言已核实别名、韩文初声、轻微错拼，以及按艺人、成员、歌曲、新闻、日程或厂牌查找。精确命中优先，模糊建议不自动跳转。",
+    "补译重复出现的艺人资料说明，加入以 SOURCE MUSIC 官方档案为依据的 LE SSERAFIM 六语简介。译文、事实来源和搜索别名分开保存，不把粉丝昵称冒充官方艺名。"
   ],
   "localized_notes": {
     "en": {
-      "title": "Separate MV windows and unify artist-detail translations",
+      "title": "Cross-language aliases and AI-assisted translations",
       "items": [
-        "Dec 18 uses midnight-to-midnight Korea time; missing counts stay missing. The separate rolling reference has an interactive bar chart.",
-        "Group, solo, and member views share the same translation rules. Untranslated legacy text is labelled as original.",
-        "Translated overview shortcuts and fixed a power control that stayed visible when phone settings were collapsed."
+        "Search verified aliases across languages, Korean initials, minor typos, and content categories. Exact results lead; suggestions never redirect without selection.",
+        "Added source-checked artist copy and a six-language LE SSERAFIM profile summary. Fan nicknames remain distinct from official names."
       ]
     },
     "ko": {
-      "title": "뮤직비디오 집계 구분 및 아티스트 상세 번역 통일",
+      "title": "다국어 별칭 검색과 AI 번역 보완",
       "items": [
-        "12월 18일 집계는 한국 시간 자정부터 다음 자정까지입니다. 별도의 24시간 참고 자료는 대화형 막대 차트로 표시합니다.",
-        "그룹·솔로·멤버 상세에 같은 번역 규칙을 적용하고 미번역 자료는 원문으로 표시합니다.",
-        "요약 화면의 누락 번역과 모바일 설정을 접어도 절전 스위치가 남는 오류를 수정했습니다."
+        "검증된 다국어 이름, 한글 초성, 철자 오류 및 콘텐츠별 검색을 지원합니다. 유사 결과는 자동으로 열지 않습니다.",
+        "출처를 확인한 아티스트 문구와 LE SSERAFIM의 6개 언어 소개를 추가했습니다. 팬 별칭은 공식 이름과 구분합니다."
       ]
     },
     "zh-TW": {
-      "title": "分開 MV 當日與跨日統計，統一藝人詳情譯文",
+      "title": "跨語別名搜尋與 AI 輔助翻譯",
       "items": [
-        "18 日依韓國時間午夜至次日午夜統計；跨日參考另以互動長條圖呈現。",
-        "團體、個人與成員使用同一套譯文規則，未翻譯的舊資料清楚標為原文。",
-        "補上首頁總覽短標籤，修正手機收合設定後仍顯示省電開關。"
+        "支援查證別名、韓文初聲、輕微錯字與分類搜尋；近似結果不會自動開啟。",
+        "補譯藝人資料常見說明，並依官方資料撰寫 LE SSERAFIM 六語簡介。"
       ]
     },
     "zh-HK": {
-      "title": "區分 MV 全日及跨日數據，統一藝人詳情譯文",
+      "title": "跨語別名搜尋及 AI 輔助譯文",
       "items": [
-        "18 日按韓國時間午夜至翌日午夜計算，缺測不補零；跨日參考另設互動橫條圖。",
-        "組合、個人及成員共用翻譯規則，未有譯文的舊資料列明為原文。",
-        "補回首頁總覽標籤，修正手機收起設定後仍顯示慳電開關。"
+        "可按已核實別名、韓文初聲、串錯字及類別搜尋；近似建議不會自動開啟。",
+        "補回藝人常用說明的譯文，以及按官方資料整理的 LE SSERAFIM 六語簡介。"
       ]
     },
     "zh-MO": {
-      "title": "區分 MV 當日及跨日數據，統一藝人詳情譯文",
+      "title": "多語別名搜尋與 AI 輔助譯文",
       "items": [
-        "18 日以韓國時間午夜至翌日午夜為統計時段；跨日參考另以互動條形圖展示。",
-        "團體、個人與成員使用同一套翻譯規則，未譯舊資料另標為原文。",
-        "增補首頁總覽標籤，修正手機收合設定後仍顯示省電開關。"
+        "支援已核實別名、韓文初聲、輕微拼寫錯誤及分類查找，近似結果不會自動跳轉。",
+        "增補藝人資料說明譯文，並依據官方資料撰寫 LE SSERAFIM 六語簡介。"
       ]
     }
   }

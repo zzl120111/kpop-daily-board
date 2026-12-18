@@ -5,30 +5,86 @@
   const fold=s=>String(s??'').normalize('NFKC').replace(/\p{Script=Han}/gu,c=>trad[c]??c);
   const words=s=>fold(s).toLowerCase().normalize('NFD')
     .replace(/([a-z])\p{M}+/gu,'$1').normalize('NFC').match(/[\p{L}\p{N}]+/gu)||[];
-  const compact=s=>words(s).join('');
-  const query=s=>{const ts=words(String(s??'').slice(0,120));return {ts,key:ts.join('')};};
+  // Search normalization must never be used as an entity ID or rewrite a source credit.
+  const initials=[...'ᄀᄁᄂᄃᄄᄅᄆᄇᄈᄉᄊᄋᄌᄍᄎᄏᄐᄑᄒ'];
+  const jamo=new Set(initials);
+  const byteCache=new Map();
+  function analyze(value){
+    const raw=String(value??'').slice(0,320);
+    if(byteCache.has(raw))return byteCache.get(raw);
+    const ts=words(raw),key=ts.join('');
+    const ko=/^[가-힣]+$/u.test(key)?[...key].map(c=>initials[Math.floor((c.charCodeAt(0)-0xAC00)/588)]).join(''):'';
+    const latin=ts.length>=3&&ts.every(t=>/^[a-z0-9]/.test(t))?ts.map(t=>t[0]).join(''):'';
+    const x={ts,key,ko,latin};
+    if(byteCache.size>=7200)byteCache.clear();
+    byteCache.set(raw,x);return x;
+  }
+  // AI-assisted, reviewed query-intent patterns. They are bounded and run locally.
+  // Do not add broad substring rewrites: many tracks contain "News", "Profile", etc.
+  const scopes={
+    artist:['artist','group','艺人','藝人','团体','團體','아티스트','그룹'],
+    member:['member','成员','成員','멤버'],song:['song','track','歌曲','曲目','곡','노래'],
+    news:['news','新闻','新聞','消息','뉴스','소식'],event:['event','schedule','日程','行程','일정'],
+    company:['company','label','公司','厂牌','廠牌','기획사','레이블']
+  };
+  const scoped=new Map(Object.entries(scopes).flatMap(([k,vals])=>vals.map(v=>[v,k])));
+  function intent(value){
+    const raw=String(value??'').slice(0,120).trim();
+    let m=raw.match(/^([\p{L}]+)\s*[:：]\s*(.+)$/u);
+    if(m&&scoped.has(m[1].toLowerCase()))return {text:m[2].trim(),scope:scoped.get(m[1].toLowerCase())};
+    m=raw.match(/^(?:who is|tell me about)\s+(.+?)[?？]?$/iu)
+      ||raw.match(/^(?:查一下|查找|查看|幫我找|帮我找)?\s*(.+?)(?:的)?(?:艺人资料|藝人資料|團體資料|团体资料|プロフィール|프로필)[?？]?$/u)
+      ||raw.match(/^(.+?)\s+(?:artist profile|group profile)[?？]?$/iu);
+    if(m&&m[1].trim())return {text:m[1].trim(),scope:'artist'};
+    m=raw.match(/^(.+?)(?:的)?(?:成员|成員)$/u)||raw.match(/^(.+?)\s+(?:members|멤버)$/iu);
+    if(m&&m[1].trim())return {text:m[1].trim(),scope:'member'};
+    return {text:raw,scope:''};
+  }
+  const query=s=>{
+    const parsed=intent(s),x=analyze(parsed.text);
+    return {...x,...parsed,koInitial:x.key.length>=2&&[...x.key].every(k=>jamo.has(k)),long:x.ts.length>10};
+  };
+  const kind=s=>/^[a-z0-9]+$/.test(s)?'latin':/^[가-힣]+$/u.test(s)?'hangul':'';
   const close=(a,b)=>{
-    if(!/^[a-z0-9]{4,40}$/.test(a)||!/^[a-z0-9]{3,41}$/.test(b)||Math.abs(a.length-b.length)>1)return false;
-    const i=[...a].findIndex((c,j)=>c!==b[j]);
-    if(i<0)return Math.abs(a.length-b.length)===1;
+    // At most one discrete edit. No guesses for short Latin or Han names.
+    const script=kind(a), min=script==='hangul'?3:4, max=script==='hangul'?14:40;
+    if(!script||script!==kind(b)||a.length<min||a.length>max||Math.abs(a.length-b.length)>1||a[0]!==b[0])return false;
+    let i=0;while(i<Math.min(a.length,b.length)&&a[i]===b[i])i++;
+    if(i===Math.min(a.length,b.length))return Math.abs(a.length-b.length)===1;
     if(a.length===b.length)return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
     return a.length>b.length?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1);
   };
   function score(s,primary,context=[],typos=true){
     const q=typeof s==='object'?s:query(s);if(!q.key)return 0;
-    const names=[primary].flat().filter(Boolean).map(x=>[words(x),compact(x)]);
+    const names=[primary].flat().filter(Boolean).map(analyze);
+    const extra=[context].flat().filter(Boolean).map(analyze);
     let best=0;
-    for(const [w,k] of names){
-      if(k===q.key)return 100;
-      if(w.includes(q.key))best=Math.max(best,85);
-      if(k.startsWith(q.key))best=Math.max(best,70);
-      else if(k.includes(q.key))best=Math.max(best,60);
-      else if(typos&&(close(q.key,k)||w.some(x=>close(q.key,x))))best=Math.max(best,24);
+    for(const h of names){
+      if(h.key===q.key)return 100;
+      if(h.ts.includes(q.key))best=Math.max(best,85);
+      if(h.key.startsWith(q.key))best=Math.max(best,70);
+      else if(h.key.includes(q.key))best=Math.max(best,60);
+      if(q.koInitial&&h.ko){
+        if(h.ko===q.key)best=Math.max(best,59);
+        else if(q.key.length>=3&&h.ko.startsWith(q.key))best=Math.max(best,44);
+      }
+      if(!q.koInitial&&q.key.length>=3&&h.latin===q.key)best=Math.max(best,44);
+      if(typos&&(close(q.key,h.key)||h.ts.some(x=>close(q.key,x))))best=Math.max(best,24);
     }
-    const extra=[context].flat().filter(Boolean).map(compact);
-    if(extra.some(k=>k.includes(q.key)))best=Math.max(best,45);
-    if(q.ts.length>1&&q.ts.every(t=>[...names.map(n=>n[1]),...extra].some(k=>k.includes(t))))best=Math.max(best,55);
+    if(extra.some(h=>h.key.includes(q.key)))best=Math.max(best,45);
+    // A phrase may span track, artist and other known context. Bound the work and allow
+    // at most one typo only when the query also contains a meaningful exact anchor.
+    if(q.ts.length>1&&!q.long){
+      const all=[...names,...extra], matched=t=>all.some(h=>h.key.includes(t));
+      const miss=q.ts.filter(t=>!matched(t));
+      if(!miss.length)best=Math.max(best,55);
+      else if(typos&&miss.length===1&&q.ts.some(t=>t!==miss[0]&&t.length>=2&&matched(t))&&all.some(h=>h.ts.some(w=>close(miss[0],w))||close(miss[0],h.key)))best=Math.max(best,32);
+    }
     return best;
+  }
+  const distinct=values=>[...new Set(values.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()))];
+  function memberAliases(member,regional={}){
+    return distinct([member?.stage,member?.native,...(Array.isArray(member?.aliases)?member.aliases:[]),...Object.values(regional||{}).filter(x=>x?.source&&/^https:\/\//.test(x.source)).map(x=>x.name)]);
   }
   function filterCards(input,rows,eligible,fields,report){
     const locate=rows[0]?.parentElement;
@@ -48,5 +104,5 @@
     input.addEventListener('compositionend',refresh);
     return refresh;
   }
-  window.KPSearch=Object.freeze({query,score,filterCards});
+  window.KPSearch=Object.freeze({query,score,filterCards,memberAliases,intent});
 })();

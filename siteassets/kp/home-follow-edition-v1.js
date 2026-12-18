@@ -175,7 +175,7 @@
     ['pointerup','pointercancel','pointerleave'].forEach(ev=>mic.addEventListener(ev,()=>{ if(ptrDown){ ptrDown=false; stop(); } }));
     mic.addEventListener('contextmenu',e=>e.preventDefault());
   })();
-  let rows=[], cur=-1, ambiguous=false, moved=false;
+  let rows=[], cur=-1, ambiguous=false, moved=false, scopedQuery=false;
 
   const FZ=(h,q)=>window.KPSearch.score(q,h,[],false);
   function hl(txt,q){
@@ -192,34 +192,49 @@
   function build(q){
     q=(q||'').trim();
     let art=[], song=[], news=[];
+    const parsed=window.KPSearch.query(q), allow=type=>!parsed.scope||parsed.scope===type;
+    scopedQuery=Boolean(q);
     if(q){
-      art=[...ARTS.values()].map(a=>({a,s:window.KPSearch.score(q,artistAliases(a.name))})).filter(x=>x.s>0)
+      if(allow('artist'))art=[...ARTS.values()].map(a=>({a,s:Math.max(window.KPSearch.score(parsed,artistAliases(a.name)),a.key===artistKey('ENHYPEN')&&/^(符|小符|符人)$/u.test(parsed.key)?43:0)})).filter(x=>x.s>0)
         .sort((x,y)=>y.s-x.s||x.a.best-y.a.best).slice(0,6).map(x=>({...x.a,searchScore:x.s}));
       const seen=new Set();
-      const _sh=x=>{try{return songAliases(x.t).join(' ')+' '+_fold(x.a);}catch(e){return x.t+' '+x.a;}};
-      song=SONGS.map(x=>({x,s:rowScore({title:x.t,artist:x.a},q)})).filter(o=>o.s>0&&!seen.has(o.x.t+o.x.a)&&seen.add(o.x.t+o.x.a))
+      if(allow('song'))song=SONGS.map(x=>({x,s:rowScore({title:x.t,artist:x.a},parsed)})).filter(o=>o.s>0&&!seen.has(o.x.t+o.x.a)&&seen.add(o.x.t+o.x.a))
         .sort((x,y)=>y.s-x.s||x.x.rk-y.x.rk).slice(0,8).map(o=>({...o.x,searchScore:o.s}));
-      news=NEWSIDX.map((n,gi)=>({n,gi,s:Math.max(FZ(n.t,q),FZ(n.k,q))})).filter(o=>o.s>0)
-        .sort((x,y)=>y.s-x.s).slice(0,6);
+      if(allow('news'))news=NEWSIDX.map((n,gi)=>{
+        const article=document.getElementById('kp-news-'+gi), headline=article?.querySelector('.nttl')?.textContent||n.t;
+        return {n,gi,headline,s:window.KPSearch.score(parsed,[headline,n.t],[n.k,article?.querySelector('.nsum')?.textContent],false)};
+      }).filter(o=>o.s>0).sort((x,y)=>y.s-x.s).slice(0,6);
       /* 日程：生日 / 回归 / 出道纪念事件检索（含事件类型关键词） */
       let cal=[];
-      {
+      if(allow('event')){
         const B=(CALP||{}).bdays||[], DD=(CALP||{}).debuts||[], CB=(CALP||{}).cbs||[], evs=[];
         B.forEach(b=>evs.push({type:'b',id:b.id,name:b.name,label:'生日 · '+(b.g||''),md:b.md}));
         DD.forEach(d=>evs.push({type:'d',name:d.name,label:'出道纪念 · '+(d.co||''),md:d.date}));
         CB.forEach(c=>evs.push({type:'c',name:c.title,label:c.kind||'回归',md:c.date}));
-        const typeKw=/生日|birthday|생일/i.test(q)?'b':/回归|comeback|컴백/i.test(q)?'c':/出道|debut|데뷔|周年|anniv/i.test(q)?'d':'';
-        cal=evs.map(e=>({e,s:window.KPSearch.score(q,e.name,[e.label,e.md],false)||(typeKw&&e.type===typeKw&&/^(生日|birthday|생일|回归|comeback|컴백|出道|debut|데뷔|周年|anniv)$/i.test(q)?1:0)}))
+        const types={b:['生日','birthday','생일'],c:['回归','回歸','comeback','컴백'],d:['出道','周年','週年','debut','anniversary','데뷔','기념일']};
+        cal=evs.map(e=>{
+          const m=e.id?window.KPMemberFacts?.get(e.id):null;
+          const names=m?[e.name,...window.KPSearch.memberAliases(m,window.KPDisplayNames?.aliases(m.id))]:[e.name,...(e.type==='d'?artistAliases(e.name):[])];
+          return {e,s:window.KPSearch.score(parsed,names,[e.label,e.md,...types[e.type]],false)};
+        })
           .filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,6).map(x=>x.e);
       }
-      const _dbAll=window.__dbFuzzy?window.__dbFuzzy(q,40):[];
+      const dbScope=parsed.scope==='artist'||parsed.scope==='member';
+      const _dbAll=(allow('artist')||allow('member'))&&window.__dbFuzzy?window.__dbFuzzy(q,dbScope?50:35):[];
+      if(parsed.scope==='company'&&parsed.text){
+        const url=new URL('artists/organizations.html',document.baseURI);
+        url.searchParams.set('q',parsed.text);url.searchParams.set('lang',document.documentElement.lang);
+        res.innerHTML='<div class="sgrp">公司与厂牌</div><a class="srow" data-score="100" href="'+esc(url.href)+'"><span class="si">→</span><span class="st"><b>'+esc(parsed.text)+'</b><i>打开公司与厂牌搜索</i></span></a>';
+        rows=[...res.querySelectorAll('.srow')];cur=0;ambiguous=false;moved=false;rows[0].classList.add('on');
+        sf.querySelector('#sCnt').textContent='';return;
+      }
       if(!window.__LIBV&&window.__ensureLib)warmSearchLibrary();
       if(!art.length&&!song.length&&!news.length&&!cal.length&&!_dbAll.length){ const ce0=sf.querySelector('#sCnt'); if(ce0) ce0.textContent='无结果';
       res.innerHTML='<div class="semp">'+(!window.__LIBV&&!warmFailed?'正在读取公开资料…':'没有匹配结果 · 试试艺人英文名、韩文名或少打几个字母')+'</div>'; rows=[]; cur=-1; return; }
       const followed=readF().map(n=>artistKey(n));
       let h='';
       if(art.length){ h+='<div class="sgrp">艺人</div>'+art.map(a=>
-        `<div class="srow" data-score="${a.searchScore}" data-artist="${esc(a.route||a.name)}"><span class="si">A</span><span class="st"><b>${hl(a.name,q)}</b><i>${a.searchScore<45?'近似名称 · ':''}${a.charts.size} 个榜单 · ${a.songs} 首在榜</i></span><span class="sr">#${a.best}</span><span class="star ${followed.includes(a.key)?'on':''}" data-star="${esc(a.name)}">★</span></div>`).join(''); }
+        `<div class="srow" data-score="${a.searchScore}" data-artist="${esc(a.route||a.name)}"><span class="si">A</span><span class="st"><b>${hl(a.name,parsed.text)}</b><i>${a.key===artistKey('ENHYPEN')&&/^(符|小符|符人)$/u.test(parsed.key)?'粉丝昵称 · ':a.searchScore<45?'近似名称 · ':''}${a.charts.size} 个榜单 · ${a.songs} 首在榜</i></span><span class="sr">#${a.best}</span><span class="star ${followed.includes(a.key)?'on':''}" data-star="${esc(a.name)}">★</span></div>`).join(''); }
       const dbArt=[], seenMembers=new Set(), seenArtists=new Set(art.map(a=>a.key));
       _dbAll.forEach(x=>{
         if(x.mid){
@@ -231,13 +246,13 @@
         dbArt.push({name:x.name,tag:[x.type,x.status,x.why].filter(Boolean).join(' · '),score:x.score});
       });
       if(dbArt.length){ h+='<div class="sgrp">资料库</div>'+dbArt.sort((a,b)=>b.score-a.score).slice(0,12).map(x=>
-        `<div class="srow" data-score="${x.score}"${x.mid?' data-member="'+esc(x.mid)+'"':' data-artist="'+esc(x.name)+'"'}><span class="si">D</span><span class="st"><b>${hl(x.name,q)}</b><i>${esc(x.tag||'')}</i></span><span class="sr">›</span></div>`).join(''); }
+        `<div class="srow" data-score="${x.score}"${x.mid?' data-member="'+esc(x.mid)+'"':' data-artist="'+esc(x.name)+'"'}><span class="si">D</span><span class="st"><b>${hl(x.name,parsed.text)}</b><i>${esc(x.tag||'')}</i></span><span class="sr">›</span></div>`).join(''); }
       if(song.length){ h+='<div class="sgrp">歌曲</div>'+song.map(x=>
-        `<div class="srow" data-score="${x.searchScore}" data-song2="${esc(x.t)}" data-sa="${esc(x.a)}"><span class="si">♪</span><span class="st"><b>${hl(x.t,q)}</b><i>${hl(x.a,q)}</i></span><span class="sr">#${x.rk}</span></div>`).join(''); }
+        `<div class="srow" data-score="${x.searchScore}" data-song2="${esc(x.t)}" data-sa="${esc(x.a)}"><span class="si">♪</span><span class="st"><b>${hl(x.t,parsed.text)}</b><i>${hl(x.a,parsed.text)}</i></span><span class="sr">#${x.rk}</span></div>`).join(''); }
       if(news.length){ h+='<div class="sgrp">新闻</div>'+news.map(o=>{const n=o.n;
-        return `<div class="srow" data-news="${o.gi}"><span class="si">N</span><span class="st"><b>${hl(n.t,q)}</b><i>${esc(n.tm)} · ${hl(n.k,q)}</i></span></div>`;}).join(''); }
+        return `<div class="srow" data-news="${o.gi}" data-score="${o.s}"><span class="si">N</span><span class="st"><b>${hl(o.headline,parsed.text)}</b><i>${esc(n.tm)} · ${hl(n.k,parsed.text)}</i></span></div>`;}).join(''); }
       if(cal.length){ h+='<div class="sgrp">日程</div>'+cal.map(e=>
-        `<div class="srow" ${e.type==='c'?'data-jump="news"':e.id?'data-member="'+esc(e.id)+'"':'data-artist="'+esc(e.name)+'"'}><span class="si">▦</span><span class="st"><b>${hl(e.name,q)}</b><i>${hl(e.label,q)}</i></span><span class="sr">${e.md||''}</span></div>`).join(''); }
+        `<div class="srow" ${e.type==='c'?'data-jump="news"':e.id?'data-member="'+esc(e.id)+'"':'data-artist="'+esc(e.name)+'"'}><span class="si">▦</span><span class="st"><b>${hl(e.name,parsed.text)}</b><i>${hl(e.label,parsed.text)}</i></span><span class="sr">${e.md||''}</span></div>`).join(''); }
       res.innerHTML=h;
       // Exact names first across categories. Keep stable original IDs and separate homonyms.
       const exact=[...res.querySelectorAll('.srow[data-score="100"]')];
@@ -274,17 +289,20 @@
   function hide(){ sf.classList.remove('on'); document.documentElement.style.overflow=''; }
   function pick(r){
     if(!r) return;
+    if(r.matches('a[href]')){location.assign(r.href);return;}
     if(r.dataset.member){ hide(); if(window.KPMemberFacts?.get(r.dataset.member))window.__openMemberRoute?.(r.dataset.member);else window.__openMember?.(r.dataset.member);return; }
     if(r.dataset.artist){ hide(); window.__openHomeArtist?.(r.dataset.artist); return; }
     if(r.dataset.song2){ hide(); window.__openSong(r.dataset.song2, r.dataset.sa); return; }
-    if(r.dataset.news){ const n=NEWSIDX[+r.dataset.news]; hide();
-      document.querySelectorAll('#news .news').forEach(el=>{ if(n && el.innerText.includes(n.t.slice(0,14))) el.scrollIntoView({behavior:'smooth',block:'center'}); });
+    if(r.dataset.news){ const gi=Number(r.dataset.news);hide();
+      const article=document.getElementById('kp-news-'+gi);
+      article?.scrollIntoView({behavior:document.documentElement.classList.contains('kp-mobile-saver')?'auto':'smooth',block:'center'});
       return; }
     if(r.dataset.jump){ const el=document.getElementById(r.dataset.jump); hide();
       if(el) window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-84,behavior:'smooth'}); }
   }
   inp.addEventListener('input',e=>{if(!e.isComposing)build(inp.value);});
   inp.addEventListener('compositionend',()=>build(inp.value));
+  for(const e of ['kp:names-ready','kp:locale','kp:editorial-ready'])document.addEventListener(e,()=>{if(sf.classList.contains('on')&&inp.value.trim())build(inp.value);});
   inp.addEventListener('keydown',e=>{
     if(e.isComposing||e.keyCode===229)return;
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){
@@ -292,14 +310,20 @@
       moved=true; cur=(cur+(e.key==='ArrowDown'?1:-1)+rows.length)%rows.length;
       rows.forEach((r,i)=>r.classList.toggle('on',i===cur)); rows[cur].scrollIntoView({block:'nearest'}); return;
     }
-    if(e.key==='Enter'){ e.preventDefault(); if(ambiguous&&!moved){sf.querySelector('#sCnt').textContent='有多条精确匹配，请点选或用方向键选择';return;} pick(rows[cur]); return; }
+    if(e.key==='Enter'){ e.preventDefault();
+      if(!moved&&scopedQuery&&(ambiguous||rows[cur]?.dataset.score!=='100')){
+        if(rows.length)sf.querySelector('#sCnt').textContent=ambiguous?'有多条精确匹配，请点选或用方向键选择':'请点选结果，或用方向键确认建议';
+        return;
+      }
+      pick(rows[cur]);return;
+    }
     if(e.key==='Escape'){ hide(); }
   });
   sf.addEventListener('click',e=>{
     if(e.target.closest('[data-sclose]')){ hide(); return; }
     const st=e.target.closest('[data-star]');
     if(st){ e.stopPropagation(); toggleFollow(st.dataset.star); return; }
-    const r=e.target.closest('.srow'); if(r){e.stopPropagation();pick(r);}
+    const r=e.target.closest('.srow'); if(r){e.stopPropagation();if(!r.matches('a[href]'))pick(r);}
   });
   fab.addEventListener('click',show);
   fab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show();}});

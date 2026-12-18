@@ -6,6 +6,13 @@ const caption={
  'zh-CN':['查看原文','原文'],'zh-TW':['展開查看原文','原始文字'],
  'zh-HK':['展開查閱原文','原文'],'zh-MO':['展開查閱原文','原文']};
 const known={
+ '上报说明仅用于区分同名，档案内容取自榜单与官方资料。':['Reader reports distinguish artists with the same name. This profile uses chart data and official sources.','독자 제보는 동명이인 구분에만 쓰며, 프로필은 차트와 공식 자료를 따릅니다.','讀者回報只用於區分同名藝人，檔案內容取自榜單及官方資料。','讀者通報只用作區分同名藝人，檔案採用排行榜及官方資料。','讀者回報只用於區分同名藝人，檔案採用排行榜及官方資料。'],
+ '代际按出道年份闭区间判定，规则存于数据配置并可迭代重算；无法确认出道年份的团体不参与，不做推测。':['Generations use inclusive debut-year ranges defined by the current catalog rules. Groups without a confirmed debut year are not classified.','세대는 자료실 규칙에 따라 양 끝 연도를 포함한 데뷔 연도 범위로 분류합니다. 데뷔 연도가 확인되지 않은 그룹은 분류하지 않습니다.','世代依資料庫規則，按包含起訖年的出道年份區間分類；無法確認出道年份的團體不分類。','世代按資料庫所定的出道年份範圍分類，包含首尾兩年；未能確認出道年份的組合不作分類。','世代按資料庫的出道年份區間分類，包含起訖年份；未能確認出道年份的團體不分類。'],
+ '按公开资料归集，仅列可核实的颁奖机构与奖项名；条目按原始资料顺序排列，不等同于完整获奖史。':['This list follows the public sources’ original order and includes only verifiable award organizers and award names. It is not a complete awards history.','확인 가능한 시상 기관과 상만 원자료 순서대로 나열합니다. 전체 수상 이력은 아닙니다.','依公開資料原始順序，只列可查證的頒獎機構與獎項；並非完整得獎紀錄。','按公開資料原有次序，只列可核實的頒獎機構及獎項；並非完整得獎紀錄。','按公開資料原有次序，只列可核實的頒獎機構與獎項；並非完整獲獎紀錄。'],
+ '该成员暂无独立的百度百科词条可引用，此处给出所属团体的公开资料；成员个人档案待补。':['No separate Baidu Baike entry is available for this member. This section shows public information about their group instead.','인용할 수 있는 바이두백과 개인 항목이 없어 소속 그룹의 공개 자료를 표시합니다.','暫無可引用的百度百科個人條目，此處先列出所屬團體的公開資料。','暫無可引用的百度百科個人條目，此處先列出所屬組合的公開資料。','暫無可引用的百度百科個人條目，此處先列出所屬團體的公開資料。'],
+ '点击艺名进入成员页；生日与担当以公开资料为准，未核实项以「—」标注。':['Select a stage name to open the member profile. Birthdays and roles use public sources; unverified fields show “—”.','활동명을 누르면 멤버 프로필이 열립니다. 생일과 역할은 공개 자료를 따르며, 미확인 항목은 “—”로 표시합니다.','點選藝名開啟成員檔案。生日與團內定位依公開資料；未確認欄位標為「—」。','按藝名開啟成員檔案。生日及隊內角色以公開資料為準；未核實欄位以「—」標示。','點擊藝名開啟成員檔案。生日與隊內角色以公開資料為準；未核實欄位標為「—」。'],
+ '上表仅列现役阵容，已退团成员单列于下方并以「退团」标注，不计入现役人数。':['The table above lists current members only. Former members are marked and listed separately below, and are not included in the current count.','위 표에는 현재 멤버만 표시합니다. 이전 멤버는 아래에 별도로 표시하며 현재 인원에 포함하지 않습니다.','上表只列現任成員；離團成員在下方另列並標記，不計入現任人數。','上表只列現任成員；離隊成員在下方另列並標示，不計入現任人數。','上表只列現任成員；離團成員在下方另列並標示，不計入現任人數。'],
+ '该团体成员的生平与队内担当暂未取得可靠公开来源，仅列出署名；点击名字可进入成员页查看团体成绩与同团跳转。':['Reliable public biographies and group roles are not available for these members. Their credited names are listed; select one to see group performance and other member profiles.','멤버 약력과 역할을 확인할 공개 출처가 없어 표기된 이름만 나열합니다. 이름을 누르면 그룹 성적과 다른 멤버 프로필을 볼 수 있습니다.','成員生平及團內定位尚無可靠公開來源，僅列署名。點選姓名可查看團體成績及同團成員。','成員生平及隊內角色尚無可靠公開來源，僅列署名。按姓名可查看組合成績及同隊成員。','成員生平及隊內角色尚無可靠公開來源，僅列署名。點擊姓名可查看團體成績及同團成員。'],
  '基本资料':['Basic profile','기본 프로필','基本資料'],
  '小档案':['Profile summary','프로필 요약','小檔案'],
  '艺人简介':['Artist biography','아티스트 소개','藝人簡介'],
@@ -50,10 +57,19 @@ const order={en:0,ko:1,'zh-TW':2,'zh-HK':3,'zh-MO':4};
 function tx(s,code){
  if(code==='zh-CN')return s;
  const i=order[code];
+ const tr=a=>a[i]??a[2];
+ const exact=known[s];if(exact)return tr(exact);
+ const rows=[
+  [/^时序口径：按曲目档案库中该艺人在同一平台的在榜曲目按日取最好名次；未在榜的日期留空不插值。共 (\d+) 个快照日。$/, n=>[`For each day and platform, the trend uses the artist’s best chart position. Missing days stay blank. This series uses ${n} snapshot dates.`,`날짜·플랫폼별로 이 아티스트의 최고 순위를 표시합니다. 차트 기록이 없는 날은 비워 둡니다. 스냅샷은 ${n}일입니다.`,`每個平台按日取該藝人的最佳名次；未上榜日期留白，不做插值。共 ${n} 個快照日。`,`各平台按日採用該藝人的最高排名；未上榜日留空，不作插值。共 ${n} 個快照日。`,`各平台按日採用該藝人的最佳名次；未上榜日留空，不作插值。共 ${n} 個快照日。`]],
+  [/^另有 (\d+) 条相关新闻，可在新闻区检索。$/,n=>[`${n} more related news items are available in the News section.`,`관련 뉴스 ${n}건을 뉴스에서 더 찾아볼 수 있습니다.`,`另有 ${n} 則相關新聞，可在新聞區搜尋。`,`另有 ${n} 則相關新聞，可於新聞欄搜尋。`,`另有 ${n} 則相關消息，可在新聞欄搜尋。`]],
+  [/^仅列出前 16 首，其余 (\d+) 首可在分榜明细中检索。$/,n=>[`The first 16 tracks are listed here. Find the other ${n} in the chart breakdown.`,`처음 16곡만 표시합니다. 나머지 ${n}곡은 차트별 목록에서 검색할 수 있습니다.`,`此處只列前 16 首，其餘 ${n} 首可在分榜明細搜尋。`]],
+  [/^年龄按 (\d{4}-\d{2}-\d{2}) 当日周岁计算，仅采用有公开出生日期的成员；未公开生日者不计入平均与区间。$/,d=>[`Ages are in completed years as of ${d}. The average and range include only members with publicly listed birth dates.`,`나이는 ${d} 기준 만 나이입니다. 평균과 범위에는 생년월일이 공개된 멤버만 포함합니다.`,`年齡按 ${d} 當日的足歲計算。平均與區間只納入出生日期已公開的成員。`]],
+  [/^此处保留平台列出的 (\d+) 个原始署名。点击名称打开对应档案；共同署名不代表同一团体。$/,n=>[`The ${n} original platform credits are preserved. Select a name for its profile; a joint credit does not make the artists one group.`,`플랫폼의 원래 표기 ${n}개를 그대로 표시합니다. 이름을 누르면 해당 프로필이 열립니다. 공동 표기가 같은 그룹을 뜻하지는 않습니다.`,`保留平台上的 ${n} 筆原始署名。點選名稱開啟檔案；共同署名不代表同一團體。`]]
+ ];
+ if(s.startsWith('点击艺名进入成员页；')&&s.endsWith('不计入现役人数。'))return tr(known['点击艺名进入成员页；生日与担当以公开资料为准，未核实项以「—」标注。'])+' '+tr(known['上表仅列现役阵容，已退团成员单列于下方并以「退团」标注，不计入现役人数。']);
+ for(const [rule,render] of rows){const hit=s.match(rule);if(hit)return tr(render(...hit.slice(1)));}
  const shared=window.KPTW?.ui?.(s,code);
  if(typeof shared==='string'&&shared!==s)return shared;
- const a=known[s];
- if(a)return a[i]??a[2];
  let m=s.match(/^(.+?) 是 (.+?) 的成员。本页汇集个人档案、团体当日打榜表现与同团跳转；团体成绩按团体口径统计，个人作品单独标注。$/);
  if(m)return [m[1]+' is a member of '+m[2]+'. Group chart performance and solo releases are listed separately.',m[1]+'은(는) '+m[2]+'의 멤버입니다. 그룹 순위와 개인 발매작은 구분해서 표시합니다.',m[1]+' 是 '+m[2]+' 的成員。團體榜單成績與個人作品分開列出。'][Math.min(i,2)];
  m=s.match(/^队内担当标明具体出处；旧档案记载与正式来源分开显示。团体成绩为 (\d{4}-\d{2}-\d{2}) 当日七榜快照。$/);
@@ -103,8 +119,30 @@ function update(el,code){
  const content=orig.replace(stripped,()=>translated);
  if(val.textContent!==content)val.textContent=content;
 }
+const officialBio=[
+ 'LE SSERAFIM debuted on May 2, 2022. SOURCE MUSIC, a HYBE label, lists SAKURA, KIM CHAEWON, HUH YUNJIN, KAZUHA and HONG EUNCHAE in the group.',
+ 'LE SSERAFIM은 2022년 5월 2일 데뷔했습니다. HYBE 산하 레이블 SOURCE MUSIC의 공식 프로필에는 SAKURA, KIM CHAEWON, HUH YUNJIN, KAZUHA, HONG EUNCHAE가 멤버로 소개됩니다.',
+ 'LE SSERAFIM 於 2022 年 5 月 2 日出道。HYBE 旗下廠牌 SOURCE MUSIC 的官方檔案列出五位成員：SAKURA、KIM CHAEWON、HUH YUNJIN、KAZUHA、HONG EUNCHAE。',
+ 'LE SSERAFIM 於 2022 年 5 月 2 日出道。HYBE 旗下廠牌 SOURCE MUSIC 的官方檔案列有五名成員：SAKURA、KIM CHAEWON、HUH YUNJIN、KAZUHA、HONG EUNCHAE。',
+ 'LE SSERAFIM 於 2022 年 5 月 2 日出道。HYBE 旗下廠牌 SOURCE MUSIC 在官方檔案中列出五名成員：SAKURA、KIM CHAEWON、HUH YUNJIN、KAZUHA、HONG EUNCHAE。',
+ 'LE SSERAFIM 于 2022 年 5 月 2 日出道。HYBE 旗下厂牌 SOURCE MUSIC 的官方档案列出五位成员：SAKURA、KIM CHAEWON、HUH YUNJIN、KAZUHA、HONG EUNCHAE。'
+];
+const profileSource=['SOURCE MUSIC official profile','SOURCE MUSIC 공식 프로필','SOURCE MUSIC 官方檔案','SOURCE MUSIC 官方檔案','SOURCE MUSIC 官方檔案','SOURCE MUSIC 官方档案'];
+function addOfficialBio(body,code){
+ const title=body.querySelector('.wtitle'),name=title?.firstChild?.textContent?.trim();
+ let p=body.querySelector('[data-kp-drawer-official-bio]');
+ if(name!=='LE SSERAFIM'||title.hasAttribute('data-member-id')){p?.remove();return;}
+ if(!p){p=document.createElement('p');p.className='wnote';p.dataset.kpCopyOwned='yes';p.dataset.kpDrawerOfficialBio='yes';
+  const text=document.createElement('span'),link=document.createElement('a');link.href='https://sourcemusic.com/en/lesserafim/profile/';link.target='_blank';link.rel='noopener noreferrer';
+  p.append(text,' ',link);title.after(p);
+ }
+ const i=order[code]??5;const [txt,link]=p.children;
+ if(txt.textContent!==officialBio[i])txt.textContent=officialBio[i];
+ if(link.textContent!==profileSource[i])link.textContent=profileSource[i];
+}
 function run(body){
  const code=document.documentElement.lang||'zh-CN';
+ addOfficialBio(body,code);
  const walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT);
  const items=[];
  for(let n=walker.nextNode();n;n=walker.nextNode()){

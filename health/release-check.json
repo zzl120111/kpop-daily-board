@@ -1,8 +1,8 @@
 {
-  "version": "23.0.29",
-  "counter": 478,
+  "version": "23.0.30",
+  "counter": 479,
   "status": "PASS",
-  "checked_at": "2026-12-19 03:20:00",
+  "checked_at": "2026-12-19 03:28:53",
   "scope": "formal-pages / public artist data, not daily ingestion",
   "checks": [
     {
@@ -27,6 +27,10 @@
     },
     {
       "name": "首页与 18 日同一日刊、旧刊版式、来源及交互",
+      "status": "PASS"
+    },
+    {
+      "name": "多语言别名与站内搜索",
       "status": "PASS"
     },
     {

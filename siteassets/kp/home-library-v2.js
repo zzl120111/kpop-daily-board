@@ -123,15 +123,30 @@
   window.__dbFuzzy=(q,lim)=>{
     q=String(q||'').trim(); if(!q) return [];
     const out=[], query=window.KPSearch.query(q), S=window.KPSearch.score;
-    groups().forEach(g=>{
+    if(query.scope!=='member')groups().forEach(g=>{
       const names=localNames(g);
       const info=[g.co,g.mem,g.type,g.status,g.style,g.sub];
-      const sc=S(query,names,info);
-      if(sc)out.push({name:g.name,key:g.key,type:window.KPArtistLabels.type(g.type),status:g.status||'',why:sc>=60?'名称':sc>=45?'资料':'近似名称',score:sc});
+      const fan=artistKey(g.name)===artistKey('ENHYPEN')&&/^(符|小符|符人)$/u.test(query.key);
+      const sc=Math.max(S(query,names,info),fan?43:0);
+      if(sc)out.push({name:g.name,key:g.key,type:window.KPArtistLabels.type(g.type),status:g.status||'',why:fan?'粉丝昵称':sc>=60?'名称':sc>=45?'资料':'近似名称',score:sc});
     });
-    members().forEach(m=>{
-      const sc=S(query,localNames(m),[m.g]);
-      if(sc)out.push({name:m.name,key:artistKey(m.g||m.name),mid:String(m.id),type:'成员',status:m.g||'',why:sc<45?'近似名称':sc<60?'所属团体':'成员名',score:sc});
+    const registered=query.scope==='artist'?[]:window.KPMemberFacts?.all?.()||[];
+    const hitByGroup=new Map();
+    const aliasIdentity=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+    for(const m of registered){
+      const aliases=window.KPSearch.memberAliases(m,window.KPDisplayNames?.aliases(m.id));
+      const exact=aliases.map(aliasIdentity);
+      const family=artistKey(m.group), map=hitByGroup.get(family)||new Map();
+      for(const k of exact){if(!k)continue;map.set(k,new Set([...(map.get(k)||[]),m.id]));}
+      hitByGroup.set(family,map);
+      const sc=S(query,aliases,[m.group,...(window.KPHomeArtists?.aliases(m.group)||[])]);
+      if(sc)out.push({name:window.KPDisplayNames?.get(m.id,document.documentElement.lang)?.name||m.stage,key:family,mid:m.id,type:'成员',status:m.group,why:sc<45?'近似名称':'成员名',score:sc});
+    }
+    if(query.scope!=='artist')members().forEach(m=>{
+      const aliases=localNames(m), group=artistKey(m.g||''), map=hitByGroup.get(group);
+      if(map){const ids=new Set(aliases.flatMap(a=>[...(map.get(aliasIdentity(a))||[])]));if(ids.size===1)return;}
+      const sc=S(query,aliases,[m.g,...(window.KPHomeArtists?.aliases(m.g||'')||[])]);
+      if(sc)out.push({name:m.name,key:group,mid:String(m.id),type:'成员',status:m.g||'',why:sc<45?'近似名称':sc<60?'所属团体':'成员名',score:sc});
     });
     return out.sort((a,b)=>b.score-a.score).slice(0,lim||12);
   };
@@ -142,7 +157,10 @@
   const _hay=x=>Object.keys(x).map(k=>x[k]).filter(v=>typeof v==='string').join(' ');
   const _nm=x=>[x.name,x.en,x.aka,x.fan,x.co,window.KPArtistLabels.type(x.type),x.members,x.g,x.zh,x.cn,x.type,x.status,x.style,x.lead].filter(Boolean).join(' ');
   const localNames=x=>[x.name,x.en,x.zh,x.cn,...(x.keys||[]),...(x.id?[]:(window.KPHomeArtists?.aliases(x.name)||[]))];
-  const libraryScore=(x,kw)=>window.KPSearch.score(kw,localNames(x),[_nm(x)]);
+  const libraryScore=(x,kw)=>{
+    const part=window.KPSearch.query(kw), fan=!x.id&&artistKey(x.name)===artistKey('ENHYPEN')&&/^(符|小符|符人)$/u.test(part.key);
+    return Math.max(window.KPSearch.score(part,localNames(x),[_nm(x)]),fan?43:0);
+  };
   const _hit=(x,kw)=>!kw||libraryScore(x,kw)>0;
   const lib=document.getElementById('lib');
   const grid=lib.querySelector('#libGrid'), cnt=lib.querySelector('#libCnt'), q=lib.querySelector('#libQ');

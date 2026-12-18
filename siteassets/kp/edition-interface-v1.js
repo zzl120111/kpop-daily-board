@@ -48,6 +48,7 @@
    if(lang==="ko"&&p.native)return {name:p.native,source:p.source};
    return p.stage?{name:p.stage,source:p.source}:null;
  }
+ window.KPDisplayNames=Object.freeze({get:localName,aliases:id=>names?.members?.[id]||{}});
  function localizeNames(lang){
   for(const el of document.querySelectorAll(".wtitle[data-member-id],a[data-member-route]")){
    const id=el.dataset.memberId||el.dataset.memberRoute;
@@ -105,7 +106,7 @@
    if(document.documentElement.dataset.kpInterface!=="v1")return;
    document.addEventListener("kp:locale",e=>load(e.detail.code));
    fetch(new URL("artists/member-display-names-v1.json",document.baseURI),{credentials:"omit"})
-    .then(res=>res.ok?res.json():null).then(d=>{if(d?.schema==="kpulse-member-display-names.v1"){names=d;localizeNames(document.documentElement.lang);}}).catch(()=>{});
+    .then(res=>res.ok?res.json():null).then(d=>{if(d?.schema==="kpulse-member-display-names.v1"){names=d;localizeNames(document.documentElement.lang);document.dispatchEvent(new Event("kp:names-ready"));}}).catch(()=>{});
    load(document.documentElement.lang);
    const drawer=document.getElementById("dpBody");
    if(drawer)new MutationObserver(()=>localizeNames(document.documentElement.lang)).observe(drawer,{childList:true,subtree:true});

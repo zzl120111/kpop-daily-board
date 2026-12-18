@@ -172,6 +172,7 @@ def main():
         ("午夜口径与跨日参考图隔离",["scripts/mv_window_scope_smoke.py",*flags]),
         ("四语译稿事实一致性",["scripts/check_locale_facts.py"]),
         ("首页与 18 日同一日刊、旧刊版式、来源及交互",["scripts/daily_same_shell_smoke.py",*flags]),
+        ("多语言别名与站内搜索",["scripts/multilingual_search_smoke.py",*flags]),
         ("艺人详情原文边界与六种语言",["scripts/artist_drawer_locale_smoke.py",*flags]),
         ("日期目录六种语言与新窗口",["scripts/archive_locales_smoke.py",*flags]),
         ("触屏设置收起与首页短标签",["scripts/home_details_smoke.py",*flags]),

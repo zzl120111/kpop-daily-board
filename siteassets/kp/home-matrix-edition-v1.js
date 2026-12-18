@@ -127,12 +127,17 @@ function nameVariants(name){
     for(const c of cands){ const v=FANX.get(_fold(c))||FANX.get(String(c).toLowerCase()); if(v) return v; } return ''; }
   const _ALC=new Map();
   function songAliases(t){
-    const k=_fold(String(t||'').replace(/[（(][^)）]*[)）]/g,''));
-    if(_ALC.has(k)) return _ALC.get(k);
-    const out=[String(t||''), String(t||'').replace(/[（(][^)）]*[)）]/g,'')];
-    if(SONG_AL[k]) out.push(...SONG_AL[k]);
-    _ALC.set(k,out); return out;
+    const text=String(t||'');
+    const cacheKey=text.normalize('NFKC').toLowerCase().trim();
+    if(_ALC.has(cacheKey)) return _ALC.get(cacheKey);
+    const base=text.replace(/[（(][^)）]*[)）]/g,'').trim(), k=_fold(base);
+    const nonRelease=/[（(][^）)]*(?:version|ver\.|remix|remaster|live|acoustic|instrumental|리믹스|라이브|混音|重制|重製|现场|現場)[^）)]*[）)]/iu.test(text);
+    const out=[text];
+    if(!nonRelease&&base!==text)out.push(base);
+    if(!nonRelease&&SONG_AL[k])out.push(...SONG_AL[k]);
+    _ALC.set(cacheKey,out); return out;
   }
+
   const _scr=(aliases,q)=>window.KPSearch.score(q,aliases);
   function artistAliases(name){ return [name,cleanArtist(name),...window.KPHomeArtists.aliases(name),...aliasesOf(name),...nameVariants(name)]; }
   function rowScore(r,qRaw){
@@ -480,7 +485,9 @@ document.addEventListener('click',e=>{
   if(c.dataset.memberId)window.__openMember?.(c.dataset.memberId);
   else if(c.dataset.artist)window.__openHomeArtist?.(c.dataset.artist);
 });
-document.getElementById('q').addEventListener('input',()=>{ renderMatrix(); dbHint(document.getElementById('q').value,'mxNote'); });
+const mq=document.getElementById('q');
+const onMatrixQuery=()=>{renderMatrix();dbHint(mq.value,'mxNote');};
+mq.addEventListener('input',e=>{if(!e.isComposing)onMatrixQuery();});mq.addEventListener('compositionend',onMatrixQuery);
 document.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('[data-n]').forEach(x=>x.classList.remove('on'));
   b.classList.add('on'); limit=+b.dataset.n; renderMatrix();
@@ -656,7 +663,7 @@ document.addEventListener('click',e=>{
   const i=+a.dataset.xb; if(typeof switchBoard==='function'){ switchBoard(i); }
 });
 const bqi=document.getElementById('bq2');
-if(bqi) bqi.addEventListener('input',()=>{ bq=bqi.value.trim().toLowerCase(); renderBoard(curBoard); if(window.__dbHint) window.__dbHint(bqi.value,'bqNote'); });
+if(bqi){const refreshQuery=()=>{bq=bqi.value.trim();renderBoard(curBoard);window.__dbHint?.(bqi.value,'bqNote');};bqi.addEventListener('input',e=>{if(!e.isComposing)refreshQuery();});bqi.addEventListener('compositionend',refreshQuery);}
 function dice(){
   const bi=Math.floor(Math.random()*S.tabs.length); switchBoard(bi);
   const rows=rowsFor(bi).slice(0,20); if(!rows.length) return;

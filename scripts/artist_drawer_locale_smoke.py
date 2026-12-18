@@ -42,6 +42,24 @@ with sync_playwright() as pw:
             assert page.locator('a[data-artist]').get_attribute('data-artist') == '独立艺人名'
             if lang!='zh-CN':
                 assert page.locator('.wlead [data-marked]>span').get_attribute('lang')=='zh'
+    page.eval_on_selector("#dpBody", """e=>e.innerHTML='<h1 class="wtitle">LE SSERAFIM</h1><p id="award" class="wnote">按公开资料归集，仅列可核实的颁奖机构与奖项名；条目按原始资料顺序排列，不等同于完整获奖史。</p><p id="count" class="wnote">另有 7 条相关新闻，可在新闻区检索。</p>'""")
+    chunks = {
+       "en": ("complete awards history", "7 more related news items"),
+       "ko": ("전체 수상 이력", "관련 뉴스 7건"),
+       "zh-TW": ("可查證的頒獎機構", "7 則相關新聞"),
+       "zh-HK": ("可核實的頒獎機構及獎項", "7 則相關新聞"),
+       "zh-MO": ("可核實的頒獎機構與獎項", "7 則相關消息"),
+    }
+    for lang, (first, second) in chunks.items():
+       page.evaluate("(lang)=>document.documentElement.lang=lang", lang)
+       page.wait_for_function("([a,b])=>document.querySelector('#award').textContent.includes(a)&&document.querySelector('#count').textContent.includes(b)", arg=[first,second],timeout=2500)
+       bio=page.locator("[data-kp-drawer-official-bio]")
+       assert bio.count()==1
+       assert "SAKURA" in bio.text_content() and "HONG EUNCHAE" in bio.text_content()
+       assert bio.locator("a").get_attribute("href")=="https://sourcemusic.com/en/lesserafim/profile/"
+       assert page.locator("#award [data-marked],#count [data-marked]").count()==0
+    page.eval_on_selector("#dpBody", """e=>e.innerHTML='<h1 class="wtitle" data-member-id="other">LE SSERAFIM</h1>'""")
+    assert page.locator("[data-kp-drawer-official-bio]").count()==0
     assert not errors, errors
     browser.close()
 print("PASS drawer group/solo/member: six locales; preserved names, source prose, localized role and preserved artist link")

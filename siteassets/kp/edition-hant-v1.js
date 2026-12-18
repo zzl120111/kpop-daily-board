@@ -1694,6 +1694,9 @@
  Object.assign(regionLive["zh-HK"],{"今日榜单成绩":"本期排行榜成績","成员个人档案":"成員資料","完整度":"資料完整度","暂无可靠公开来源":"暫未找到可靠公開來源","相关新闻（页内直达）":"本期相關新聞","位次取各平台已收录的最高名次；平台缺数据与收录范围内未见分开显示。":"各平台顯示收錄的最高排名。未核實數據與榜單收錄範圍內未見，會分開標示。"});
  Object.assign(regionLive["zh-MO"],{"今日榜单成绩":"本期排行榜成績","成员个人档案":"成員資料","完整度":"資料完整度","暂无可靠公开来源":"暫無可靠的公開資料來源","相关新闻（页内直达）":"本期相關消息","位次取各平台已收录的最高名次；平台缺数据与收录范围内未见分开显示。":"各平台列出已收錄的最高名次。未核實數據與收錄範圍內未見，分開標示。"});
  const auditUI={
+  "请点选结果，或用方向键确认建议":["Select a result or use the arrow keys to confirm a suggestion.","결과를 선택하거나 방향키로 추천 항목을 지정하세요.","請點選結果，或以方向鍵選取建議。","請點選結果，或用方向鍵揀選建議。","請選取結果，或使用方向鍵確認建議。"],
+  "粉丝昵称":["Fan nickname","팬 별칭","粉絲暱稱","歌迷暱稱","粉絲暱稱"],
+  "打开公司与厂牌搜索":["Search the company and label directory","기획사·레이블 목록에서 검색","開啟公司與廠牌搜尋","開啟公司及唱片廠牌搜尋","開啟公司及唱片廠牌搜尋"],
   "状态":["Status", "상태", "狀態", "狀態", "狀態"],
   "荣誉":["Honors", "수상 및 성과", "榮譽", "榮譽", "榮譽"],
   "成员构成":["Lineup", "멤버 구성", "成員組成", "成員組合", "成員組成"],
@@ -2055,6 +2058,7 @@
     for(const el of insightCopy)assign(el,d.news_insights?.[el.dataset.kpInsightCopy]??missing);
     for(const el of document.querySelectorAll("[data-kp-insight-meter]"))el.setAttribute("aria-label",d.news_insights?.[el.dataset.kpInsightMeter]??missing);
     if(state){state.hidden=true;state.textContent="";}
+    document.dispatchEvent(new Event("kp:editorial-ready"));
    }).catch(()=>{
     if(ticket!==copySequence)return;
     owned.forEach(e=>e.textContent=e.matches(".srcs a")?source:missing);
