@@ -5,6 +5,8 @@ on:
     paths:
       - "index.html"
       - "styles.css"
+      - "social/index.html"
+      - "social/data/**"
       - "scripts/responsive_browser_smoke.py"
       - ".github/workflows/responsive-browser.yml"
   push:
@@ -12,6 +14,8 @@ on:
     paths:
       - "index.html"
       - "styles.css"
+      - "social/index.html"
+      - "social/data/**"
       - "scripts/responsive_browser_smoke.py"
       - ".github/workflows/responsive-browser.yml"
   workflow_dispatch:

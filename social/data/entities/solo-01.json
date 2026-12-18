@@ -1,0 +1,148 @@
+{
+  "schema_version": 2,
+  "entity_type": "solo",
+  "chunk": "01",
+  "count": 10,
+  "records": [
+    {
+      "entity_id": "social:big-naughty",
+      "display_name": "Big Naughty",
+      "entity_type": "solo",
+      "generation": null,
+      "agency": null,
+      "source": {
+        "url": "https://handledex.com/en/category/idols/tiktok/",
+        "method": "Directory listing only; listed handle is retained as an unresolved candidate and is NOT assigned to any platform until its profile page is checked.",
+        "checked_at": "2026-12-13"
+      },
+      "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
+      "candidate_handle": "bignaughtyboi"
+    },
+    {
+      "entity_id": "social:crush",
+      "display_name": "CRUSH",
+      "entity_type": "solo",
+      "generation": null,
+      "agency": null,
+      "source": {
+        "url": "https://handledex.com/en/category/idols/tiktok/",
+        "method": "Directory listing only; listed handle is retained as an unresolved candidate and is NOT assigned to any platform until its profile page is checked.",
+        "checked_at": "2026-12-13"
+      },
+      "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
+      "candidate_handle": "crush9244"
+    },
+    {
+      "entity_id": "social:j-hope",
+      "display_name": "j-hope",
+      "entity_type": "solo",
+      "generation": null,
+      "agency": null,
+      "source": {
+        "url": "https://handledex.com/en/category/idols/tiktok/",
+        "method": "Directory listing only; listed handle is retained as an unresolved candidate and is NOT assigned to any platform until its profile page is checked.",
+        "checked_at": "2026-12-13"
+      },
+      "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
+      "candidate_handle": "uarmyhope"
+    },
+    {
+      "entity_id": "social:jennie",
+      "display_name": "JENNIE",
+      "entity_type": "solo",
+      "generation": null,
+      "agency": null,
+      "source": {
+        "url": "https://handledex.com/en/category/idols/tiktok/",
+        "method": "Directory listing only; listed handle is retained as an unresolved candidate and is NOT assigned to any platform until its profile page is checked.",
+        "checked_at": "2026-12-13"
+      },
+      "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
+      "candidate_handle": "jennierubyjane"
+    },
+    {
+      "entity_id": "social:jeon-somi",
+      "display_name": "JEON SOMI",
+      "entity_type": "solo",
+      "generation": null,
+      "agency": null,
+      "source": {
+        "url": "https://handledex.com/en/category/idols/tiktok/",
+        "method": "Directory listing only; listed handle is retained as an unresolved candidate and is NOT assigned to any platform until its profile page is checked.",
+        "checked_at": "2026-12-13"
+      },
+      "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
+      "candidate_handle": "somsomi0309"
+    },
+    {
+      "entity_id": "social:jisoo",
+      "display_name": "JISOO",
+      "entity_type": "solo",
+      "generation": null,
+      "agency": null,
+      "source": {
+        "url": "https://handledex.com/en/category/idols/tiktok/",
+        "method": "Directory listing only; listed handle is retained as an unresolved candidate and is NOT assigned to any platform until its profile page is checked.",
+        "checked_at": "2026-12-13"
+      },
+      "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
+      "candidate_handle": "sooyaaa__"
+    },
+    {
+      "entity_id": "social:jung-kook",
+      "display_name": "Jung Kook",
+      "entity_type": "solo",
+      "generation": null,
+      "agency": null,
+      "source": {
+        "url": "https://handledex.com/en/category/idols/tiktok/",
+        "method": "Directory listing only; listed handle is retained as an unresolved candidate and is NOT assigned to any platform until its profile page is checked.",
+        "checked_at": "2026-12-13"
+      },
+      "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
+      "candidate_handle": "mnijungkook"
+    },
+    {
+      "entity_id": "social:lisa",
+      "display_name": "LISA",
+      "entity_type": "solo",
+      "generation": null,
+      "agency": null,
+      "source": {
+        "url": "https://handledex.com/en/category/idols/tiktok/",
+        "method": "Directory listing only; listed handle is retained as an unresolved candidate and is NOT assigned to any platform until its profile page is checked.",
+        "checked_at": "2026-12-13"
+      },
+      "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
+      "candidate_handle": "lalalalisa_m"
+    },
+    {
+      "entity_id": "social:ros",
+      "display_name": "ROSÉ",
+      "entity_type": "solo",
+      "generation": null,
+      "agency": null,
+      "source": {
+        "url": "https://handledex.com/en/category/idols/tiktok/",
+        "method": "Directory listing only; listed handle is retained as an unresolved candidate and is NOT assigned to any platform until its profile page is checked.",
+        "checked_at": "2026-12-13"
+      },
+      "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
+      "candidate_handle": "roses_are_rosie"
+    },
+    {
+      "entity_id": "social:v",
+      "display_name": "V",
+      "entity_type": "solo",
+      "generation": null,
+      "agency": null,
+      "source": {
+        "url": "https://handledex.com/en/category/idols/tiktok/",
+        "method": "Directory listing only; listed handle is retained as an unresolved candidate and is NOT assigned to any platform until its profile page is checked.",
+        "checked_at": "2026-12-13"
+      },
+      "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
+      "candidate_handle": "thv"
+    }
+  ]
+}

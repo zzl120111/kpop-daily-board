@@ -1,0 +1,11 @@
+{
+  "schema_version": 2,
+  "platform": "youtube_comments",
+  "status": "ready_when_key_added",
+  "mode": "YouTube Data API v3 commentThreads.list",
+  "scope": "Published public comments on configured public videos/channels.",
+  "required_secrets": [
+    "YOUTUBE_API_KEY"
+  ],
+  "limitations": "Comments may be disabled, unavailable, moderated, or limited by quota."
+}

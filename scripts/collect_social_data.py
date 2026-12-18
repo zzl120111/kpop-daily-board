@@ -11,7 +11,7 @@ NOW=datetime.now(timezone.utc)
 TODAY=NOW.date().isoformat()
 OUT=SOCIAL/"collected"/(TODAY+".json")
 def req_json(url,token=None,body=None,method=None):
-    headers={"User-Agent":"K-PULSE-Stage-SocialCollector/1.0","Accept":"application/json"}
+    headers={"User-Agent":"K-POP-DAILY-SocialCollector/2.0","Accept":"application/json"}
     data=None
     if body is not None:
         data=json.dumps(body).encode()
@@ -94,12 +94,23 @@ def get_youtube(api_key,video_ids,video_map,metrics,comments,errors):
             for item in data.get("items",[]):
                 sn=item.get("snippet",{}); top=sn.get("topLevelComment",{}); cs=top.get("snippet",{})
                 entity=video_map.get(vid)
-            if entity:
-                comments.append(comment(entity,"youtube",vid,top.get("id"),cs.get("textDisplay"),cs.get("publishedAt"),cs.get("likeCount"),sn.get("totalReplyCount"),source))
+                if entity:
+                    comments.append(comment(entity,"youtube",vid,top.get("id"),cs.get("textDisplay"),cs.get("publishedAt"),cs.get("likeCount"),sn.get("totalReplyCount"),source))
         except Exception as exc: errors.append({"platform":"youtube_comments","video_id":vid,"error":str(exc)[:240]})
 def main():
-    targets=json.loads((SOCIAL/"targets.json").read_text(encoding="utf-8"))
-    accounts=json.loads((SOCIAL/"accounts.json").read_text(encoding="utf-8"))["records"]
+    manifest=json.loads((SOCIAL/"data/manifest.json").read_text(encoding="utf-8"))
+    entities=[]
+    for chunk in manifest["entities"]:
+        entities.extend(json.loads((ROOT/chunk["path"]).read_text(encoding="utf-8"))["records"])
+    by_id={x["entity_id"]:x for x in entities}
+    for platform,meta in manifest["platforms"].items():
+        block=json.loads((ROOT/meta["accountPath"]).read_text(encoding="utf-8"))
+        for acct in block["records"]:
+            entity=by_id.get(acct["entity_id"])
+            if entity:
+                entity.setdefault("platforms",{})[platform]={k:v for k,v in acct.items() if k not in {"entity_id","platform","provenance"}}
+    accounts=entities
+    targets=json.loads((ROOT/manifest["collection_targets"]).read_text(encoding="utf-8"))
     metrics=[]; comments=[]; errors=[]; readiness=[]
     tt=os.getenv("TIKTOK_RESEARCH_TOKEN")
     if tt:
@@ -108,7 +119,7 @@ def main():
     mt=os.getenv("META_ACCESS_TOKEN"); mi=os.getenv("META_IG_USER_ID")
     me=os.getenv("META_IG_ENTITY_ID")
     if mt and mi and me and any(x["entity_id"]==me for x in accounts): get_instagram(mt,mi,me,int(targets["instagram_media_limit"]),metrics,comments,errors); readiness.append("Instagram Graph API attempted for the authorized professional account only")
-    else: readiness.append("Instagram skipped: META_ACCESS_TOKEN / META_IG_USER_ID / META_IG_ENTITY_ID (canonical Stage entity) not configured")
+    else: readiness.append("Instagram skipped: META_ACCESS_TOKEN / META_IG_USER_ID / META_IG_ENTITY_ID (canonical Production entity) not configured")
     yt=os.getenv("YOUTUBE_API_KEY")
     if yt: get_youtube(yt,targets.get("youtube_video_ids",[]),targets.get("youtube_video_map",{}),metrics,comments,errors); readiness.append("YouTube public comments API attempted")
     else: readiness.append("YouTube skipped: YOUTUBE_API_KEY not configured")

@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "platform": "tiktok",
+  "count": 3,
+  "records": [
+    {
+      "entity_id": "social:bts",
+      "platform": "tiktok",
+      "handle": "bts_official_bighit",
+      "url": "https://www.tiktok.com/@bts_official_bighit",
+      "verification": "directory_verified",
+      "provenance": {
+        "url": "https://handledex.com/en/person/bts/",
+        "method": "Platform-specific handles cross-checked on profile page; profile states verification against official artist/agency/label sources.",
+        "checked_at": "2026-12-12"
+      }
+    },
+    {
+      "entity_id": "social:blackpink",
+      "platform": "tiktok",
+      "handle": "bp_tiktok",
+      "url": "https://www.tiktok.com/@bp_tiktok",
+      "verification": "directory_verified",
+      "provenance": {
+        "url": "https://handledex.com/en/person/blackpink/",
+        "method": "Platform-specific handles cross-checked on profile page; profile states verification against official artist/agency/label sources.",
+        "checked_at": "2026-11-26"
+      }
+    },
+    {
+      "entity_id": "social:twice",
+      "platform": "tiktok",
+      "handle": "twice_tiktok_official",
+      "url": "https://www.tiktok.com/@twice_tiktok_official",
+      "verification": "directory_verified",
+      "provenance": {
+        "url": "https://handledex.com/en/person/twice/",
+        "method": "Platform-specific handles cross-checked on profile page; profile states verification against official artist/agency/label sources.",
+        "checked_at": "2026-11-26"
+      }
+    }
+  ]
+}

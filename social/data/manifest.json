@@ -1,0 +1,126 @@
+{
+  "schema_version": 2,
+  "data_version": "2.0",
+  "generated_at": "2026-12-18",
+  "timezone": "UTC",
+  "description": "Chunked Production social intelligence dataset; load platform and month chunks independently.",
+  "entities": [
+    {
+      "path": "social/data/entities/groups-01.json",
+      "entity_type": "group",
+      "count": 25
+    },
+    {
+      "path": "social/data/entities/groups-02.json",
+      "entity_type": "group",
+      "count": 25
+    },
+    {
+      "path": "social/data/entities/solo-01.json",
+      "entity_type": "solo",
+      "count": 10
+    },
+    {
+      "path": "social/data/entities/groups-03.json",
+      "entity_type": "group",
+      "count": 1
+    }
+  ],
+  "platforms": {
+    "instagram": {
+      "accountPath": "social/data/accounts/instagram.json",
+      "accountCount": 3,
+      "metricCount": 12,
+      "metrics": [
+        {
+          "month": "2026-10",
+          "path": "social/data/metrics/instagram/2026-10.json",
+          "count": 3
+        },
+        {
+          "month": "2026-11",
+          "path": "social/data/metrics/instagram/2026-11.json",
+          "count": 5
+        },
+        {
+          "month": "2026-12",
+          "path": "social/data/metrics/instagram/2026-12.json",
+          "count": 4
+        }
+      ],
+      "commentsPath": "social/data/comments/instagram.json",
+      "commentCount": 0,
+      "connectorPath": "social/data/connectors/instagram.json",
+      "connectorStatus": "authorization_required"
+    },
+    "tiktok": {
+      "accountPath": "social/data/accounts/tiktok.json",
+      "accountCount": 3,
+      "metricCount": 8,
+      "metrics": [
+        {
+          "month": "2026-10",
+          "path": "social/data/metrics/tiktok/2026-10.json",
+          "count": 2
+        },
+        {
+          "month": "2026-11",
+          "path": "social/data/metrics/tiktok/2026-11.json",
+          "count": 5
+        },
+        {
+          "month": "2026-12",
+          "path": "social/data/metrics/tiktok/2026-12.json",
+          "count": 1
+        }
+      ],
+      "commentsPath": "social/data/comments/tiktok.json",
+      "commentCount": 0,
+      "connectorPath": "social/data/connectors/tiktok.json",
+      "connectorStatus": "approval_required"
+    },
+    "youtube": {
+      "accountPath": "social/data/accounts/youtube.json",
+      "accountCount": 3,
+      "metricCount": 4,
+      "metrics": [
+        {
+          "month": "2026-11",
+          "path": "social/data/metrics/youtube/2026-11.json",
+          "count": 3
+        },
+        {
+          "month": "2026-12",
+          "path": "social/data/metrics/youtube/2026-12.json",
+          "count": 1
+        }
+      ],
+      "commentsPath": "social/data/comments/youtube.json",
+      "commentCount": 0,
+      "connectorPath": "social/data/connectors/youtube.json",
+      "connectorStatus": "ready_when_key_added"
+    },
+    "x": {
+      "accountPath": "social/data/accounts/x.json",
+      "accountCount": 3,
+      "metricCount": 1,
+      "metrics": [
+        {
+          "month": "2026-12",
+          "path": "social/data/metrics/x/2026-12.json",
+          "count": 1
+        }
+      ],
+      "commentsPath": "social/data/comments/x.json",
+      "commentCount": 0,
+      "connectorPath": "social/data/connectors/x.json",
+      "connectorStatus": "not_configured"
+    }
+  },
+  "collection_targets": "social/config/collection-targets.json",
+  "privacy": {
+    "store_commenter_identity": false,
+    "private_messages": false,
+    "missing_data_is_zero": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "entity_type": "group",
+  "chunk": "03",
+  "count": 1,
+  "records": [
+    {
+      "entity_id": "social:illit",
+      "display_name": "ILLIT",
+      "entity_type": "group",
+      "generation": null,
+      "agency": null,
+      "source": {
+        "url": "https://www.youtube.com/watch?v=V2V9-9VhYJo",
+        "method": "Artist name associated with a configured public YouTube comment target; official account mapping remains unverified.",
+        "checked_at": "2026-12-18"
+      },
+      "notes": "Entity placeholder for comment attribution only. No platform handle or generation has been assigned."
+    }
+  ]
+}

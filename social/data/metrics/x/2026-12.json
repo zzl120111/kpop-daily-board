@@ -1,0 +1,20 @@
+{
+  "schema_version": 2,
+  "platform": "x",
+  "month": "2026-12",
+  "count": 1,
+  "records": [
+    {
+      "entity_id": "social:bts",
+      "display_name": "BTS",
+      "platform": "x",
+      "metric": "followers",
+      "value": 45348000,
+      "observed_at": "2026-12-12T12:00:00",
+      "timezone": "Asia/Seoul",
+      "precision": "rounded",
+      "source_url": "https://handledex.com/en/person/bts/",
+      "method": "Handledex public profile observation; third-party snapshot, not a live API pull."
+    }
+  ]
+}

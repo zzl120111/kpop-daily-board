@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "tiktok_days": 7,
   "tiktok_max_videos_per_account": 10,
   "comment_limit_per_video": 50,

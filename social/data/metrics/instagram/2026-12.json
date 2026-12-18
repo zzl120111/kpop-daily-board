@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "platform": "instagram",
+  "month": "2026-12",
+  "count": 4,
+  "records": [
+    {
+      "entity_id": "social:bts",
+      "display_name": "BTS",
+      "platform": "instagram",
+      "metric": "followers",
+      "value": 82001891,
+      "observed_at": "2026-12-12T12:00:00",
+      "timezone": "Asia/Seoul",
+      "precision": "exact",
+      "source_url": "https://handledex.com/en/person/bts/",
+      "method": "Handledex public profile observation; third-party snapshot, not a live API pull."
+    },
+    {
+      "entity_id": "social:bts",
+      "display_name": "BTS",
+      "platform": "instagram",
+      "metric": "avg_likes_latest_12_posts",
+      "value": 3450029,
+      "observed_at": "2026-12-12T12:00:00",
+      "timezone": "Asia/Seoul",
+      "precision": "average",
+      "source_url": "https://handledex.com/en/person/bts/",
+      "method": "Handledex public profile observation; third-party snapshot, not a live API pull."
+    },
+    {
+      "entity_id": "social:bts",
+      "display_name": "BTS",
+      "platform": "instagram",
+      "metric": "avg_comments_latest_12_posts",
+      "value": 20161,
+      "observed_at": "2026-12-12T12:00:00",
+      "timezone": "Asia/Seoul",
+      "precision": "average",
+      "source_url": "https://handledex.com/en/person/bts/",
+      "method": "Handledex public profile observation; third-party snapshot, not a live API pull."
+    },
+    {
+      "entity_id": "social:bts",
+      "display_name": "BTS",
+      "platform": "instagram",
+      "metric": "engagement_rate_latest_12_posts_pct",
+      "value": 4.23,
+      "observed_at": "2026-12-12T12:00:00",
+      "timezone": "Asia/Seoul",
+      "precision": "calculated_by_source",
+      "source_url": "https://handledex.com/en/person/bts/",
+      "method": "Handledex public profile observation; third-party snapshot, not a live API pull."
+    }
+  ]
+}

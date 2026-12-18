@@ -2,9 +2,9 @@ name: Production social data validation
 on:
   push:
     branches: [main, "release/**"]
-    paths: ["social/**", "scripts/validate_social_data.py", ".github/workflows/social-validation.yml"]
+    paths: ["social/**", "scripts/validate_social_data.py", "scripts/collect_social_data.py", ".github/workflows/social-validation.yml"]
   pull_request:
-    paths: ["social/**", "scripts/validate_social_data.py", ".github/workflows/social-validation.yml"]
+    paths: ["social/**", "scripts/validate_social_data.py", "scripts/collect_social_data.py", ".github/workflows/social-validation.yml"]
   schedule:
     - cron: "20 15 * * *"
   workflow_dispatch:
@@ -18,5 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate social registry and provenance
+      - name: Compile social data scripts
+        run: python -m py_compile scripts/collect_social_data.py scripts/validate_social_data.py
+      - name: Validate Production social data chunks
         run: python scripts/validate_social_data.py
