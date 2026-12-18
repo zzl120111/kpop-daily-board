@@ -52,6 +52,15 @@ def test(base, args):
             log = page.get_by_role("dialog", name="更新日志")
             expect(log).to_be_visible()
             log.get_by_role("button", name="知道了").click()
+            assert page.evaluate("document.querySelector('#portal').nextElementSibling.id")=="artist-calendar"
+            assert page.locator("nav .navin > a").nth(1).inner_text()=="艺人月历"
+            embedded=page.locator("#artist-calendar")
+            expect(embedded.locator("#mcal [data-iso]").first).to_be_attached()
+            initial=embedded.locator("#mcTitle").inner_text()
+            embedded.locator("#mcNext").evaluate("e=>e.click()")
+            expect(embedded.locator("#mcTitle")).not_to_have_text(initial)
+            embedded.locator("#mcToday").evaluate("e=>e.click()")
+            expect(embedded.locator("#mcTitle")).to_have_text(initial)
             for width in WIDTHS:
                 page.set_viewport_size({"width": width, "height": 844})
                 button = page.get_by_role("button", name="全部栏目")

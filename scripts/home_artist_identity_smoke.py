@@ -69,6 +69,24 @@ def test(url, executable):
               creditsOf('A2O & A2O LITE').length===2 &&
               S.yt.find(v=>v.vid==='D968qfUZMUE').group==='A2O LITE';
         }""")
+        assert page.evaluate("""() => {
+            const resolve=window.KPTrackCredits.find;
+            return resolve('NEON','A2O')?.id === resolve('NEON','A2O LITE')?.id &&
+                resolve('NEON','A2O, A2O LITE')?.names.length===2 &&
+                resolve('NEON','A2O.')===null && resolve('NEON (English)','A2O')===null &&
+                resolve('NEON','Unrelated Group')===null;
+        }""")
+        page.locator("#boards").evaluate("e=>e.classList.add('in')")
+        page.locator("#tabbar button").first.evaluate("e=>e.click()")
+        chart_song=page.locator("#boardBox .brow").filter(has_text="NEON").filter(has=page.locator(".kp-recording-credit")).first
+        expect(chart_song.locator(".kp-recording-credit")).to_contain_text("A2O（音乐企划）× A2O LITE（团体）")
+        chart_song.locator(".t").evaluate("e=>e.click()")
+        credit=page.locator("#dpane .kp-work-credit")
+        expect(credit.get_by_role("link",name="A2O",exact=True)).to_be_visible()
+        expect(credit.get_by_role("link",name="A2O LITE",exact=True)).to_be_visible()
+        platform_credits=page.locator("#dpane .kp-platform-credit").all_text_contents()
+        assert {"A2O","A2O, A2O LITE","A2O LITE"}.issubset(platform_credits), platform_credits
+        page.locator("#dpClose").evaluate("e=>e.click()")
         for i in range(page.locator("#tabbar button").count()):
             page.locator("#tabbar button").nth(i).evaluate("e=>e.click()")
             # Board is songs, not an artist ranking. Do not delete any of those song slots.
