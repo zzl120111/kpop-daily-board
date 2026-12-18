@@ -1,0 +1,19 @@
+{
+  "generated_at": null,
+  "timezone": "UTC",
+  "state": "not_run",
+  "metrics_added": 0,
+  "comments_added": 0,
+  "news_items": 0,
+  "errors": [],
+  "readiness": [
+    "自动采集工作流已配置，等待首次运行及所需平台凭证。校验工作流本身不采集数据。"
+  ],
+  "platforms": {
+    "instagram": "authorization_required",
+    "tiktok": "approval_required",
+    "youtube": "key_required",
+    "x": "token_required",
+    "news_rss": "ready_no_key"
+  }
+}
