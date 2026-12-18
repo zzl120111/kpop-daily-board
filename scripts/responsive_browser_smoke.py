@@ -70,6 +70,16 @@ def main() -> int:
                     bodyWidth: body.scrollWidth,
                     mainClientWidth: main ? main.clientWidth : null,
                     mainScrollWidth: main ? main.scrollWidth : null,
+                    contentOverflow: (() => {
+                      const root = main || body;
+                      const selectors = 'h1,h2,h3,h4,h5,p,li,dt,dd,label,small,strong,b,em,a,span,button,input,select,textarea';
+                      return [...root.querySelectorAll(selectors)].map(el => {
+                        if (el.closest('.scroll,.twrap,.navin,pre')) return null;
+                        if (getComputedStyle(el).display === 'none' || el.clientWidth === 0) return null;
+                        const delta = el.scrollWidth - el.clientWidth;
+                        return delta > 4 ? {tag:el.tagName,id:el.id,cls:String(el.className||'').slice(0,70),delta,text:(el.innerText||el.value||'').slice(0,70)} : null;
+                      }).filter(Boolean).slice(0,20);
+                    })(),
                     navClientWidth: document.querySelector('.navin')?.clientWidth ?? null,
                     navScrollWidth: document.querySelector('.navin')?.scrollWidth ?? null,
                     tableScroller: (() => {
@@ -90,6 +100,8 @@ def main() -> int:
                 print(json.dumps(result, ensure_ascii=False))
                 if overflow > 2:
                     failures.append(f"{width}px viewport: main/page horizontal overflow {overflow}px")
+                if metrics["contentOverflow"]:
+                    failures.append(f"{width}px viewport: clipped/overflowing content: {metrics['contentOverflow'][:5]}")
 
             modal_viewports = [{"width": 320, "height": 568}, {"width": 390, "height": 844}, {"width": 844, "height": 390}, {"width": 667, "height": 375}]
             for viewport in modal_viewports:
