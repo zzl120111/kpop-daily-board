@@ -7,6 +7,31 @@ const metricLabel=m=>({rank:"排名",views:"每日播放量",cumulative_streams:
 const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function setStatus(t,ok=false){$("#connection-label").textContent=t;$(".pulse").style.background=ok?"var(--green)":"var(--yellow)";}
 async function getJson(url){const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status+" "+url);return r.json();}
+
+async function unlockArtistDatabase(pass){
+ const idx=state.artistManifest;if(!idx?.latest)throw new Error("艺人数据库索引缺少 latest 文件名");
+ const filename=idx.latest,res=await fetch(DATA_BASE+"/db/"+encodeURIComponent(filename),{cache:"no-store"});
+ if(!res.ok)throw new Error("加密包读取失败：HTTP "+res.status);
+ const bytes=new Uint8Array(await res.arrayBuffer());
+ if(bytes.length<48)throw new Error("加密包长度异常");
+ const magic=new TextDecoder().decode(bytes.slice(0,4));if(magic!=="KPD1"&&magic!=="KPD2")throw new Error("不支持的加密包格式："+magic);
+ const salt=Uint8Array.from(String(idx.salt||"").match(/../g)||[],x=>parseInt(x,16));
+ if(salt.length!==16)throw new Error("数据库索引中的 salt 格式异常");
+ const material=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);
+ const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:Number(idx.iter||200000),hash:"SHA-256"},material,{name:"AES-GCM",length:256},false,["decrypt"]);
+ const aad=new TextEncoder().encode(filename.replace(/\.enc$/,""));
+ let plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes.slice(20,32),additionalData:aad},key,bytes.slice(32));
+ let payload=new Uint8Array(plain);
+ if(payload[0]===0x1f&&payload[1]===0x8b){
+  if(!("DecompressionStream" in window))throw new Error("当前浏览器不支持 gzip 解压");
+  payload=new Uint8Array(await new Response(new Blob([payload]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
+ }
+ const db=JSON.parse(new TextDecoder().decode(payload));if(!db||typeof db!=="object")throw new Error("解密结果不是有效数据库");
+ return db;
+}
+function openArtistUnlock(){const m=$("#unlock-modal");m.hidden=false;$("#passphrase").focus();}
+function closeArtistUnlock(){const m=$("#unlock-modal");m.hidden=true;$("#passphrase").value="";$("#unlock-error").textContent="";}
+
 async function refresh(){
  setStatus("正在读取数据索引");
  try{
@@ -165,5 +190,5 @@ function render(){
 }
 
 document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>{state.view=b.dataset.view;state.query="";$("#sidebar").classList.remove("open");render();}));
-$("#refresh").addEventListener("click",refresh);$("#mobile-menu").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
+$("#refresh").addEventListener("click",refresh);$("#unlock").addEventListener("click",openArtistUnlock);$("#close-modal").addEventListener("click",closeArtistUnlock);$("#cancel-unlock").addEventListener("click",closeArtistUnlock);$("#confirm-unlock").addEventListener("click",async()=>{const pass=$("#passphrase").value,btn=$("#confirm-unlock");if(!pass){$("#unlock-error").textContent="请输入原数据库口令。";return;}btn.disabled=true;btn.textContent="正在本地解密…";try{const db=await unlockArtistDatabase(pass);state.db=db;state.entities=buildEncyclopedia(db);state.groups=loadGroups(db);state.selectedEntity=null;closeArtistUnlock();$("#unlock").textContent="百科已解锁";$("#system-notice").innerHTML="<b>艺人百科已在当前浏览器解密</b><span>口令和解密后的数据库均未上传；刷新页面后需重新解锁。</span>";if(state.view!=="groups")state.view="groups";render();}catch(e){$("#unlock-error").textContent=e.name==="OperationError"?"解密失败：口令不正确，或当前索引与加密包不匹配。":"解密失败："+e.message;}finally{btn.disabled=false;btn.textContent="开始解密";}});$("#mobile-menu").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
 $("#today").textContent=new Intl.DateTimeFormat("zh-CN",{year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());refresh();
