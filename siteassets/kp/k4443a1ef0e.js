@@ -2,11 +2,25 @@
 /* ================= 2.0 · 全局搜索 / 我的关注 / 今日时间轴 ================= */
 (function(){
   const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const NEWSIDX = [{"t": "Stray Kids《SKZ-REPLAY 2026 Pt.2》14 时发行，21 曲冬日精选主打《Irreplaceable》", "k": "发歌", "tm": "12-17 14:00 KST", "tag": "JYP", "a": "Stray Kids", "i": 0}, {"t": "CODE KUNST x 田柾国《Love Is Blind》登顶 Billboard 数字曲销榜，Global 200 第 34", "k": "榜单", "tm": "12-17 08:00 KST", "tag": "Billboard", "a": "CODE KUNST", "i": 1}, {"t": "Circle 第 50 周：BESTie 全球 K-pop 榜四连冠，CORTIS、Mark 分夺专辑榜双冠", "k": "榜单", "tm": "12-17 08:30 KST", "tag": "Circle", "a": "BESTie", "i": 2}, {"t": "Melon 周中榜：머무르 守一位，圣诞曲升温，《Love Is Blind》跻身前十", "k": "榜单", "tm": "12-17 20:30 KST", "tag": "Melon", "a": "머무르", "i": 3}, {"t": "NewJeans《Ditto》Spotify 流媒突破 10 亿，组合 2027 年回归在即", "k": "纪录", "tm": "12-17 05:00 KST", "tag": "Spotify", "a": "NewJeans", "i": 4}, {"t": "RESCENE 再夺 Idol Chart Acha 排名榜首，首尔演唱会 5 分钟售罄", "k": "纪录", "tm": "12-17 21:00 KST", "tag": "Idol Chart", "a": "RESCENE", "i": 5}, {"t": "BTS 新加坡演唱会预计带动 3,104 亿韩元效应，周边酒店预订涨 137%", "k": "纪录", "tm": "12-17 20:00 KST", "tag": "BTS", "a": "BTS", "i": 6}, {"t": "泰容宣布 2027 亚洲个人巡演《TY TRACK II - PA:JANG》，共 9 场", "k": "预告", "tm": "12-17 20:00 KST", "tag": "NCT", "a": "", "i": 7}, {"t": "TXT 高雄场售罄后追加第三场，首个高雄单独演唱会反响热烈", "k": "纪录", "tm": "12-17 19:00 KST", "tag": "TXT", "a": "", "i": 8}, {"t": "BABYMONSTER《CHOOM》巡演圣保罗加开场次开票即售罄", "k": "纪录", "tm": "12-17 17:00 KST", "tag": "BABYMONSTER", "a": "BABYMONSTER", "i": 9}, {"t": "Tim 时隔 7 年回归，重唱 2007 年名曲《사랑한 만큼 (Re:Tim)》", "k": "回归", "tm": "12-17 18:00 KST", "tag": "Ballad", "a": "Tim", "i": 10}, {"t": "KM Chart 12 月月度榜候选公开，投票至 24 日，六部门共 50 曲角逐音源部门", "k": "预告", "tm": "12-17 08:35 KST", "tag": "KM Chart", "a": "BIGBANG", "i": 11}, {"t": "Baby DONT Cry 日本出道主打《DAYBREAK》18 日 18 时先行公开，明年 1 月 20 日发片", "k": "预告", "tm": "12-16 16:00 KST", "tag": "P NATION", "a": "", "i": 12}, {"t": "AmbiO 发行冬日单曲《Bitter Winter》，日本、台湾演唱会在即", "k": "发歌", "tm": "12-17 22:00 KST", "tag": "Indie", "a": "", "i": 13}, {"t": "UNCHILD《TiNG TiNG》入选 Billboard 年度 K-pop 25 曲（第 25）与 DAZED 年度 20 曲", "k": "纪录", "tm": "12-17 13:00 KST", "tag": "Year-End", "a": "", "i": 14}, {"t": "AEN 出道年内登上 COUNTDOWN JAPAN，12 月 30 日演出", "k": "预告", "tm": "12-17 13:00 KST", "tag": "AEN", "a": "", "i": 15}, {"t": "NewJeans《How Sweet》版权诉讼部分和解，对五名成员的诉讼继续、明年 1 月再开庭", "k": "法务", "tm": "12-16 17:28 KST", "tag": "NewJeans", "a": "NewJeans", "i": 16}, {"t": "朴有天与前公司 Logbook 互告，诈欺 vs 诬告双方刑事控诉均已立案", "k": "法务", "tm": "12-17 16:00 KST", "tag": "朴有天", "a": "", "i": 17}, {"t": "BOYNEXTDOOR 工作人员争议持续发酵，Sungho 发文间接回应，KOZ 仍未正式表态", "k": "争议", "tm": "12-17 08:27 KST", "tag": "BOYNEXTDOOR", "a": "BOYNEXTDOOR", "i": 18}];
+  const NEWSIDX = [{"t": "Stray Kids《SKZ-REPLAY 2026 Pt.2》14 时发行，21 曲冬日精选主打《Irreplaceable》", "k": "发歌", "tm": "12-17 14:00 KST", "tag": "JYP", "a": "Stray Kids", "i": 0}, {"t": "CODE KUNST x 田柾国《Love Is Blind》登顶 Billboard 数字曲销榜，Global 200 第 34", "k": "榜单", "tm": "12-17 08:00 KST", "tag": "Billboard", "a": "CODE KUNST", "i": 1}, {"t": "Circle 第 50 周：BESTie 全球 K-pop 榜四连冠，CORTIS、Mark 分夺专辑榜双冠", "k": "榜单", "tm": "12-17 08:30 KST", "tag": "Circle", "a": "CORTIS", "i": 2}, {"t": "Melon 周中榜：머무르 守一位，圣诞曲升温，《Love Is Blind》跻身前十", "k": "榜单", "tm": "12-17 20:30 KST", "tag": "Melon", "a": "머무르", "i": 3}, {"t": "NewJeans《Ditto》Spotify 流媒突破 10 亿，组合 2027 年回归在即", "k": "纪录", "tm": "12-17 05:00 KST", "tag": "Spotify", "a": "NewJeans", "i": 4}, {"t": "RESCENE 再夺 Idol Chart Acha 排名榜首，首尔演唱会 5 分钟售罄", "k": "纪录", "tm": "12-17 21:00 KST", "tag": "Idol Chart", "a": "RESCENE", "i": 5}, {"t": "BTS 新加坡演唱会预计带动 3,104 亿韩元效应，周边酒店预订涨 137%", "k": "纪录", "tm": "12-17 20:00 KST", "tag": "BTS", "a": "BTS", "i": 6}, {"t": "泰容宣布 2027 亚洲个人巡演《TY TRACK II - PA:JANG》，共 9 场", "k": "预告", "tm": "12-17 20:00 KST", "tag": "NCT", "a": "", "i": 7}, {"t": "TXT 高雄场售罄后追加第三场，首个高雄单独演唱会反响热烈", "k": "纪录", "tm": "12-17 19:00 KST", "tag": "TXT", "a": "", "i": 8}, {"t": "BABYMONSTER《CHOOM》巡演圣保罗加开场次开票即售罄", "k": "纪录", "tm": "12-17 17:00 KST", "tag": "BABYMONSTER", "a": "BABYMONSTER", "i": 9}, {"t": "Tim 时隔 7 年回归，重唱 2007 年名曲《사랑한 만큼 (Re:Tim)》", "k": "回归", "tm": "12-17 18:00 KST", "tag": "Ballad", "a": "Tim", "i": 10}, {"t": "KM Chart 12 月月度榜候选公开，投票至 24 日，六部门共 50 曲角逐音源部门", "k": "预告", "tm": "12-17 08:35 KST", "tag": "KM Chart", "a": "BIGBANG", "i": 11}, {"t": "Baby DONT Cry 日本出道主打《DAYBREAK》18 日 18 时先行公开，明年 1 月 20 日发片", "k": "预告", "tm": "12-16 16:00 KST", "tag": "P NATION", "a": "", "i": 12}, {"t": "AmbiO 发行冬日单曲《Bitter Winter》，日本、台湾演唱会在即", "k": "发歌", "tm": "12-17 22:00 KST", "tag": "Indie", "a": "", "i": 13}, {"t": "UNCHILD《TiNG TiNG》入选 Billboard 年度 K-pop 25 曲（第 25）与 DAZED 年度 20 曲", "k": "纪录", "tm": "12-17 13:00 KST", "tag": "Year-End", "a": "", "i": 14}, {"t": "AEN 出道年内登上 COUNTDOWN JAPAN，12 月 30 日演出", "k": "预告", "tm": "12-17 13:00 KST", "tag": "AEN", "a": "", "i": 15}, {"t": "NewJeans《How Sweet》版权诉讼部分和解，对五名成员的诉讼继续、明年 1 月再开庭", "k": "法务", "tm": "12-16 17:28 KST", "tag": "NewJeans", "a": "NewJeans", "i": 16}, {"t": "朴有天与前公司 Logbook 互告，诈欺 vs 诬告双方刑事控诉均已立案", "k": "法务", "tm": "12-17 16:00 KST", "tag": "朴有天", "a": "", "i": 17}, {"t": "BOYNEXTDOOR 工作人员争议持续发酵，Sungho 发文间接回应，KOZ 仍未正式表态", "k": "争议", "tm": "12-17 08:27 KST", "tag": "BOYNEXTDOOR", "a": "BOYNEXTDOOR", "i": 18}];
   window.NEWSIDX=NEWSIDX;
   const KEY='kpulse.follow';
   const readF=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}};
   const writeF=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+  /* ---- 黑名单（不感兴趣）：拉黑后不进专题首页、不在关注/提醒中出现 ---- */
+  const BKEY='kpulse.blacklist';
+  const readB=()=>{try{return JSON.parse(localStorage.getItem(BKEY)||'[]')}catch(e){return[]}};
+  const writeB=a=>{try{localStorage.setItem(BKEY,JSON.stringify(a))}catch(e){}};
+  const inBlack=n=>readB().some(x=>artistKey(x)===artistKey(n));
+  function toggleBlack(n){
+    const list=readB(), k=artistKey(n), i=list.findIndex(x=>artistKey(x)===k);
+    if(i>=0) list.splice(i,1); else list.push(n);
+    writeB(list); return i<0;
+  }
+  /* ---- 提醒已读（本地） ---- */
+  const NKEY='kpulse.notice.seen';
+  const readSeen=()=>{try{return JSON.parse(localStorage.getItem(NKEY)||'[]')}catch(e){return[]}};
+  const writeSeen=a=>{try{localStorage.setItem(NKEY,JSON.stringify(a))}catch(e){}};
 
   /* ---- 索引 ---- */
   const ARTS=new Map(), SONGS=[], SKEY=new Set();
@@ -29,7 +43,7 @@
   function renderMine(){
     const list=readF();
     if(!list.length){ const _t=(matchMedia('(hover:none)').matches||innerWidth<=720)?'点右下角「搜索」找人，点结果右侧 ☆ 关注':'按 ⌘K / Ctrl+K 搜索后点 ☆ 添加';
-      bar.innerHTML='<div class="mempty">还没有关注任何艺人 · '+_t+'</div>'; return; }
+      bar.innerHTML='<div class="mempty">还没有关注任何艺人 · '+_t+'</div>'; renderBlack(); return; }
     bar.innerHTML=list.map(n=>{
       const a=ARTS.get(artistKey(n));
       const best=a?a.best:null, ch=a?a.charts.size:0;
@@ -39,11 +53,22 @@
         <div class="mr">${best?('#'+best):'—'}<small>${best?'今日最佳':'—'}</small></div>
       </div>`;
     }).join('');
+    renderBlack();
+  }
+  function renderBlack(){
+    const box=document.getElementById('mineBlack'); if(!box) return;
+    const list=readB();
+    if(!list.length){ box.innerHTML=''; return; }
+    box.innerHTML='<span class="bklabel">不感兴趣（已屏蔽专题首页与提醒）：</span>'+list.map(n=>
+      `<span class="bkchip">${esc(n)}<span class="bx" data-unblack="${esc(n)}" title="移出黑名单">✕</span></span>`).join('');
   }
   window.__followAPI={
     list:()=>readF(),
     has:n=>readF().some(x=>artistKey(x)===artistKey(n)),
-    toggle:n=>{const r=toggleFollow(n); window.__syncFav&&window.__syncFav(); return r;}
+    toggle:n=>{const r=toggleFollow(n); window.__syncFav&&window.__syncFav(); return r;},
+    black:()=>readB(),
+    hasBlack:inBlack,
+    toggleBlack:n=>{const on=toggleBlack(n); window.__syncFav&&window.__syncFav(); return on;}
   };
   function toggleFollow(name){
     const list=readF(), k=artistKey(name);
@@ -58,6 +83,8 @@
   document.addEventListener('click',e=>{
     const un=e.target.closest('[data-unfollow]');
     if(un){ e.stopPropagation(); toggleFollow(un.dataset.unfollow); return; }
+    const ub=e.target.closest('[data-unblack]');
+    if(ub){ e.stopPropagation(); toggleBlack(ub.dataset.unblack); renderBlack(); return; }
     const card=e.target.closest('#mineBar .mcard');
     if(card){ window.openArtist(card.dataset.artist); }
   });
@@ -68,9 +95,31 @@
   fab.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4"/><line x1="12.8" y1="12.8" x2="17" y2="17"/></svg><span>搜索</span><kbd>⌘K</kbd>';
   document.body.appendChild(fab);
   const sf=document.createElement('div'); sf.id='sf';
-  sf.innerHTML='<div class="sbg" data-sclose></div><div class="spanel"><input id="sInput" placeholder="搜艺人 / 歌曲 / 新闻…" autocomplete="off"><div class="scnt" id="sCnt" aria-live="polite"></div><div class="sres" id="sRes"></div></div>';
+  sf.innerHTML='<div class="sbg" data-sclose></div><div class="spanel"><div class="srow-in"><input id="sInput" placeholder="搜艺人 / 歌曲 / 新闻 / 日程…" autocomplete="off"><button type="button" id="sMic" class="smic" title="语音输入（受浏览器语音识别能力限制，支持中·英·韩等常用语种）" aria-label="语音输入"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="8" y="2" width="4" height="9" rx="2"/><path d="M4.5 10.5a5.5 5.5 0 0 0 11 0M10 16v2.5"/></svg></button></div><div class="scnt" id="sCnt" aria-live="polite"></div><div class="sres" id="sRes"></div></div>';
   document.body.appendChild(sf);
   const inp=sf.querySelector('#sInput'), res=sf.querySelector('#sRes');
+  /* 语音输入：浏览器原生 SpeechRecognition；不支持则隐藏麦克风。语种跟随系统，中/英/韩等常用语种可识别，方言与小语种准确率以浏览器能力为准 */
+  (function(){
+    const mic=sf.querySelector('#sMic');
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){ mic.classList.add('hide'); return; }
+    let recog=null, recognizing=false;
+    mic.addEventListener('click',()=>{
+      if(recognizing){ try{recog.stop();}catch(e){} return; }
+      try{
+        recog=new SR();
+        recog.lang=navigator.language||'zh-CN';
+        recog.interimResults=true; recog.maxAlternatives=1;
+        recog.onresult=ev=>{
+          let txt=''; for(let i=0;i<ev.results.length;i++){ txt+=ev.results[i][0].transcript; }
+          inp.value=txt.trim(); build(inp.value);
+        };
+        recog.onerror=()=>{ recognizing=false; mic.classList.remove('on'); };
+        recog.onend=()=>{ recognizing=false; mic.classList.remove('on'); };
+        recog.start(); recognizing=true; mic.classList.add('on');
+      }catch(e){ mic.classList.add('hide'); }
+    });
+  })();
   let rows=[], cur=-1;
 
   const FZ=(h,q)=>window.__fz(h,q);
@@ -98,10 +147,21 @@
         .sort((x,y)=>y.s-x.s||x.x.rk-y.x.rk).slice(0,8).map(o=>o.x);
       news=NEWSIDX.map((n,gi)=>({n,gi,s:Math.max(FZ(n.t,q),FZ(n.k,q))})).filter(o=>o.s>0)
         .sort((x,y)=>y.s-x.s).slice(0,6);
+      /* 日程：生日 / 回归 / 出道纪念事件检索（含事件类型关键词） */
+      let cal=[];
+      {
+        const B=(CALP||{}).bdays||[], DD=(CALP||{}).debuts||[], CB=(CALP||{}).cbs||[], evs=[];
+        B.forEach(b=>evs.push({type:'b',name:b.name,label:'生日 · '+(b.g||''),md:b.md}));
+        DD.forEach(d=>evs.push({type:'d',name:d.name,label:'出道纪念 · '+(d.co||''),md:d.date}));
+        CB.forEach(c=>evs.push({type:'c',name:c.title,label:c.kind||'回归',md:c.date}));
+        const typeKw=/生日|birthday|생일/i.test(q)?'b':/回归|comeback|컴백/i.test(q)?'c':/出道|debut|데뷔|周年|anniv/i.test(q)?'d':'';
+        cal=evs.map(e=>({e,s:Math.max(FZ(e.name,q),typeKw&&e.type===typeKw?1:0)}))
+          .filter(x=>x.s>0).slice(0,6).map(x=>x.e);
+      }
       const _dbAll=window.__dbFuzzy?window.__dbFuzzy(q,40):[];
-      const cnt=art.length+song.length+news.length+Math.max(0,_dbAll.length-art.length);
+      const cnt=art.length+song.length+news.length+cal.length+Math.max(0,_dbAll.length-art.length);
       const ce=sf.querySelector('#sCnt'); if(ce) ce.textContent=cnt+' 条结果';
-      if(!art.length&&!song.length&&!news.length){ const ce0=sf.querySelector('#sCnt'); if(ce0) ce0.textContent='无结果';
+      if(!art.length&&!song.length&&!news.length&&!cal.length){ const ce0=sf.querySelector('#sCnt'); if(ce0) ce0.textContent='无结果';
       res.innerHTML='<div class="semp">没有匹配结果 · 试试艺人英文名、韩文名或少打几个字母</div>'; rows=[]; cur=-1; return; }
       const followed=readF().map(n=>artistKey(n));
       let h='';
@@ -126,6 +186,8 @@
         `<div class="srow" data-song2="${esc(x.t)}" data-sa="${esc(x.a)}"><span class="si">♪</span><span class="st"><b>${hl(x.t,q)}</b><i>${hl(x.a,q)}</i></span><span class="sr">#${x.rk}</span></div>`).join(''); }
       if(news.length){ h+='<div class="sgrp">新闻</div>'+news.map(o=>{const n=o.n;
         return `<div class="srow" data-news="${o.gi}"><span class="si">N</span><span class="st"><b>${hl(n.t,q)}</b><i>${esc(n.tm)} · ${hl(n.k,q)}</i></span></div>`;}).join(''); }
+      if(cal.length){ h+='<div class="sgrp">日程</div>'+cal.map(e=>
+        `<div class="srow" ${e.type==='c'?'data-jump="news"':'data-artist="'+esc(e.name)+'"'}><span class="si">▦</span><span class="st"><b>${hl(e.name,q)}</b><i>${hl(e.label,q)}</i></span><span class="sr">${e.md||''}</span></div>`).join(''); }
       res.innerHTML=h;
     } else {
       const hot=[...ARTS.values()].sort((a,b)=>a.best-b.best).slice(0,6);
@@ -170,6 +232,61 @@
   document.addEventListener('keydown',e=>{
     if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){ e.preventDefault(); sf.classList.contains('on')?hide():show(); }
   });
+
+  /* ===== 提醒中心：关注动态 · 日报更新 · 桌面通知授权（本地存储，不上传） ===== */
+  (function(){
+    const nf=document.createElement('div'); nf.id='nf';
+    nf.innerHTML='<div class="sbg" data-nclose></div><div class="npanel"><div class="nhead"><b>提醒中心</b><button type="button" data-nclose aria-label="关闭">✕</button></div><div class="nbody" id="nfBody"></div></div>';
+    document.body.appendChild(nf);
+    const body=nf.querySelector('#nfBody');
+    const LAB={b:'生日',c:'回归',d:'出道纪念'};
+
+    function todayEvents(){
+      const KP=window.KPTime; if(!KP) return [];
+      const kst=KP.kstKey(new Date()), now=new Date(), evs=[];
+      const B=(CALP||{}).bdays||[], DD=(CALP||{}).debuts||[], CB=(CALP||{}).cbs||[];
+      B.forEach(b=>{
+        const p=String(b.md||'').split('-'); if(!p[0]||!p[1]) return;
+        const dt=new Date(now.getFullYear(),+p[0]-1,+p[1]);
+        if(KP.key(dt)===kst) evs.push({type:'b',name:b.name,g:b.g,id:b.id,detail:b.by+' 年生 · 当日满 '+(dt.getFullYear()-b.by)+' 岁'});
+      });
+      DD.forEach(d=>{
+        if(d.date===kst) evs.push({type:'d',name:d.name,co:d.co,detail:d.deb+' 年出道 · 第 '+(kst.slice(0,4)-d.deb)+' 周年'});
+      });
+      CB.forEach(c=>{ if(c.date===kst) evs.push({type:'c',name:c.title,kind:c.kind,detail:c.kind||'回归排期'}); });
+      return evs;
+    }
+    const blk=nm=>readB().some(x=>artistKey(x)===artistKey(nm));
+    const fol=nm=>readF().some(x=>artistKey(x)===artistKey(nm));
+
+    function render(){
+      const evs=todayEvents();
+      const mine=evs.filter(e=>!blk(e.name||'')&&fol(e.name||''));
+      const other=evs.filter(e=>!blk(e.name||''));
+      let h='<div class="nsec"><div class="nsec-t">日报更新</div><div class="nrow ok">今日快照已生成 · 数据日 2026-12-17</div></div>';
+      h+='<div class="nsec"><div class="nsec-t">关注艺人今日动态</div>';
+      h+=mine.length?mine.map(evRow).join(''):'<div class="nrow dim">今日关注列表暂无生日 / 回归 / 出道纪念</div>';
+      h+='</div>';
+      if(other.length){ h+='<div class="nsec"><div class="nsec-t">今日全站日程（已屏蔽不感兴趣）</div>'+other.map(evRow).join('')+'</div>'; }
+      h+='<div class="nsec"><div class="nsec-t">桌面通知</div>';
+      if('Notification' in window){
+        if(Notification.permission==='granted') h+='<div class="nrow ok">已开启桌面通知</div>';
+        else h+='<div class="nrow"><button type="button" id="nfNotify" class="nbtn">开启桌面通知</button></div>';
+      } else h+='<div class="nrow dim">当前浏览器不支持桌面通知，本地提醒仍在本面板内</div>';
+      h+='</div>';
+      body.innerHTML=h;
+      const nb=body.querySelector('#nfNotify');
+      if(nb) nb.onclick=()=>{ Notification.requestPermission().then(()=>render()); };
+    }
+    function evRow(e){
+      return '<div class="nrow"><span class="ntag '+e.type+'">'+LAB[e.type]+'</span><div><b>'+esc(e.name||'')+'</b><i>'+esc(e.detail||'')+'</i></div></div>';
+    }
+    function open(){ render(); nf.classList.add('on'); document.documentElement.style.overflow='hidden'; }
+    function close(){ nf.classList.remove('on'); document.documentElement.style.overflow=''; }
+    nf.addEventListener('click',e=>{ if(e.target.closest('[data-nclose]')) close(); });
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&nf.classList.contains('on')) close(); });
+    window.openNotice=open;
+  })();
 
   /* ---- 今日时间轴 ---- */
   const tlp=(s)=>{ const m=String(s||'').match(/(\d{1,2})-(\d{1,2})\s+(\d{1,2}):(\d{2})/); return m?(+m[1])*1e6+(+m[2])*1e4+(+m[3])*100+(+m[4]):0; };
