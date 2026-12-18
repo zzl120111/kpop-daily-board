@@ -21,6 +21,7 @@ TZ = ZoneInfo("Asia/Singapore")
 TODAY = datetime.now(TZ).date().isoformat()
 DATA_INDEX_URL = "https://raw.githubusercontent.com/zzl120111/kpop-daily-data/main/index.json"
 SUMMARY_PATH = os.environ.get("GITHUB_STEP_SUMMARY")
+ARTIFACT_PATH = os.environ.get("AUDIT_REPORT_PATH")
 checks: list[tuple[str, str, str]] = []
 issues: list[dict] = []
 
@@ -145,6 +146,8 @@ def main() -> int:
     report = "\n".join(lines) + "\n"
     if SUMMARY_PATH:
         Path(SUMMARY_PATH).write_text(report, encoding="utf-8")
+    if ARTIFACT_PATH:
+        Path(ARTIFACT_PATH).write_text(report, encoding="utf-8")
     print(report)
     return 1 if failures else 0
 
