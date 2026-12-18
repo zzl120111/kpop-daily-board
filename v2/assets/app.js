@@ -54,14 +54,14 @@ function bindChartControls(){
   p.value=platforms.includes(state.chartPlatform)?state.chartPlatform:(platforms[0]||"");
   state.chartPlatform=p.value;
   const metricsFor=platform=>[...new Set(state.observations.filter(x=>x.platform_id===platform).map(x=>x.metric))];
-  const entitiesFor=(platform,metric)=>[...new Set(state.observations.filter(x=>x.platform_id===platform&&x.metric===metric).map(x=>x.entity_id))];
+  const entitiesFor=(platform,metric)=>[...new Set(state.observations.filter(x=>x.platform_id===platform&&x.metric===metric).map(x=>x.entity_name||x.entity_id))];
   function refreshMetrics(){
     const metrics=metricsFor(p.value);m.innerHTML=metrics.map(x=>'<option value="'+escapeHtml(x)+'">'+escapeHtml(metricLabel(x))+'</option>').join("");
     if(metrics.includes(state.chartMetric))m.value=state.chartMetric;else state.chartMetric=metrics[0]||"rank";
     refreshEntities();
   }
   function refreshEntities(){
-    const entities=entitiesFor(p.value,m.value);e.innerHTML='<option value="">选择实体</option>'+entities.map(x=>{const row=state.observations.find(o=>o.entity_id===x&&o.entity_name);const label=row?.entity_name||x;return '<option value="'+escapeHtml(x)+'">'+escapeHtml(label)+'</option>';}).join("");
+    const entities=entitiesFor(p.value,m.value);e.innerHTML='<option value="">选择实体</option>'+entities.map(x=>'<option value="'+escapeHtml(x)+'">'+escapeHtml(x)+'</option>').join("");
     if(entities.includes(state.chartEntity))e.value=state.chartEntity;else state.chartEntity=entities[0]||"";
     renderChartPanel();
   }
@@ -73,7 +73,7 @@ function bindChartControls(){
 function renderChartPanel(){
   const root=$("#chart-stage"),table=$("#chart-table"),p=$("#chart-platform")?.value||state.chartPlatform,m=$("#chart-metric")?.value||state.chartMetric,e=$("#chart-entity")?.value||state.chartEntity;
   if(!root)return;
-  const rows=state.observations.filter(x=>x.platform_id===p&&x.metric===m&&(!e||x.entity_id===e)&&typeof x.value==="number").sort((a,b)=>a.event_date.localeCompare(b.event_date));
+  const rows=state.observations.filter(x=>x.platform_id===p&&x.metric===m&&(!e||(x.entity_name||x.entity_id)===e)&&typeof x.value==="number").sort((a,b)=>a.event_date.localeCompare(b.event_date));
   if(!rows.length){root.innerHTML='<div class="empty"><b>该筛选条件暂无数值记录</b>可能只有缺失状态记录，或当前实体尚未积累时间序列。</div>';if(table)table.innerHTML="";return;}
   const daily=new Map();for(const r of rows){const old=daily.get(r.event_date);if(!old||String(r.collected_at||"")>=String(old.collected_at||""))daily.set(r.event_date,r);}
   const pts=[...daily.values()].sort((a,b)=>a.event_date.localeCompare(b.event_date));
