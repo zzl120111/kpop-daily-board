@@ -1,60 +1,48 @@
 {
-  "title": "新增 TME 艺人榜、Circle 零售快照和成员原名搜索",
+  "title": "艺人资料库收录 AND2BLE 和五位成员",
   "published_scope": "formal-pages",
   "daily_snapshot": {
     "date": "2026-12-18",
     "version": "26.12.18(1)"
   },
   "notes": [
-    "12 月 18 日刊补入 QQ 音乐官方发布的 Global-K Chart TME 分榜前 10，另列热度，不当作单曲播放量。",
-    "收录 Circle 韩国时间 23:00 的实体零售专辑快照 50 条，保留并列；另链接独立 MV 增量榜，不扮成官方视频榜。",
-    "艺人搜索按已核实的原文艺名匹配，可用 이서 找到 IVE 的 LEESEO，联合署名仍与独立艺人分开。",
-    "首页生日及出道纪念按首尔日期切换，旧刊按刊期保留。提醒中心单独标明日报刊期和韩国实时行程。"
+    "公开艺人资料新增 AND2BLE，标明 2026-05-26 出道与《Sequence 01: Curiosity》来源。已发布成员档案由 83 增至 88。",
+    "章昊支持中文、英文和韩文艺名搜索；个人署名 OST 与团体作品分别显示。其余成员未经证实的生日留空。"
   ],
   "localized_notes": {
     "zh-TW": {
-      "title": "補充榜單與觀察",
+      "title": "藝人資料庫新增 AND2BLE 與五位成員",
       "items": [
-        "QQ 音樂於 12 月 18 日公布前十名。熱度綜合收聽、互動和推薦等，不是播放次數。",
-        "韓國時間 12 月 18 日 23:00，收錄 50 筆實體零售紀錄，保留並列名次。不是日榜結算。 12 月 17 日 06:00 至 18 日 06:00（韓國時間）；原站列出 50 支 MV，不是 YouTube 官方榜單。",
-        "以韓文藝名 이서 搜尋可找到 IVE 的 LEESEO。",
-        "首頁生日及出道紀念依首爾日期切換；舊刊保留該期日期，通知區分列日報刊期與即時行程。"
+        "新增 AND2BLE 出道與首張作品來源；公開成員檔案從 83 份增至 88 份。",
+        "可用章昊的中、英、韓文藝名搜尋。單列個人署名 OST；未核實的生日不填寫。"
       ]
     },
     "zh-HK": {
-      "title": "補充排行榜及觀察",
+      "title": "藝人資料庫收錄 AND2BLE 及五位成員",
       "items": [
-        "QQ 音樂於 12 月 18 日公布首十位。熱度綜合收聽、互動和推薦等，並非播放次數。",
-        "韓國時間 12 月 18 日 23:00 的 50 項實體零售紀錄，保留並列名次，並非全日結算。 12 月 17 日 06:00 至 18 日 06:00（韓國時間）；原網站列出 50 支 MV，並非 YouTube 官方排行榜。",
-        "搜尋韓文藝名 이서 可找到 IVE 的 LEESEO。",
-        "首頁生日及出道周年按韓國日期切換；舊刊保留原刊期，通知中心另列即時日程。"
+        "加入 AND2BLE 出道及首張作品來源；公開成員資料由 83 份增至 88 份。",
+        "可用章昊的中文、英文或韓文藝名搜尋；個人 OST 另列，未核實生日留空。"
       ]
     },
     "zh-MO": {
-      "title": "補充排行榜及觀察",
+      "title": "藝人資料庫收錄 AND2BLE 和五位成員",
       "items": [
-        "QQ 音樂於 12 月 18 日公佈首十位。熱度綜合收聽、互動及推薦等，不作播放次數。",
-        "韓國時間 12 月 18 日 23:00 的 50 項實體零售紀錄，保留並列，並非全日結算。 12 月 17 日 06:00 至 18 日 06:00（韓國時間）；原網站列出 50 支 MV，並非 YouTube 官方排行榜。",
-        "可用韓文藝名 이서 搜尋 IVE 的 LEESEO。",
-        "首頁生日及出道周年依韓國日期切換；舊刊維持原刊期，通知中心另列即時行程。"
+        "新增 AND2BLE 出道及首張作品的資料來源；公開成員檔案由 83 份增至 88 份。",
+        "可按章昊的中、英、韓文藝名搜尋。個人 OST 另列，未核實生日留空。"
       ]
     },
     "en": {
-      "title": "Additional charts and observations",
+      "title": "Added AND2BLE and its five members to the artist catalog",
       "items": [
-        "QQ Music published these top 10 acts on December 18. This composite reflects listening, engagement and recommendations; it is not a stream count.",
-        "50 retail album entries as reported at 23:00 KST on December 18, with ties preserved. This is not the finalized daily chart. The publisher lists 50 music videos for 06:00 KST December 17 to 06:00 December 18. This is not an official YouTube chart.",
-        "Search the official Korean stage name 이서 to find LEESEO of IVE.",
-        "Homepage birthdays and debut anniversaries follow Seoul midnight. Archives retain the issue date; notifications label live events separately."
+        "Added the group’s sourced debut and first release. Published member profiles increased from 83 to 88.",
+        "Search for Zhang Hao by Chinese, English or Korean name. His solo OST is listed separately; unverified birthdays remain blank."
       ]
     },
     "ko": {
-      "title": "추가 차트와 관측 자료",
+      "title": "AND2BLE과 멤버 5명의 프로필 추가",
       "items": [
-        "QQ뮤직이 12월 18일 공개한 상위 10팀입니다. 청취·참여·추천 등을 반영한 종합 순위로, 재생 횟수가 아닙니다.",
-        "한국 시간 12월 18일 23시 기준 실물 소매 앨범 기록 50건입니다. 공동 순위를 유지하며 일간 확정치가 아닙니다. 한국 시간 12월 17일 06시부터 18일 06시까지의 뮤직비디오 50편을 원문에서 확인할 수 있습니다. 유튜브 공식 차트가 아닙니다.",
-        "공식 활동명 이서로 IVE의 LEESEO를 검색할 수 있습니다.",
-        "홈의 생일과 데뷔 기념일은 한국 자정에 바뀝니다. 지난 호의 날짜는 유지되며 실시간 일정은 알림에서 따로 표시합니다."
+        "그룹 데뷔일과 첫 음반의 출처를 추가했습니다. 공개 멤버 프로필은 83개에서 88개로 늘었습니다.",
+        "장하오를 중국어·영어·한국어 이름으로 검색할 수 있습니다. 개인 OST는 따로 표시하고 미확인 생일은 비워 두었습니다."
       ]
     }
   }

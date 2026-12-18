@@ -274,7 +274,7 @@
   function hide(){ sf.classList.remove('on'); document.documentElement.style.overflow=''; }
   function pick(r){
     if(!r) return;
-    if(r.dataset.member){ hide(); window.__openMember?.(r.dataset.member); return; }
+    if(r.dataset.member){ hide(); if(window.KPMemberFacts?.get(r.dataset.member))window.__openMemberRoute?.(r.dataset.member);else window.__openMember?.(r.dataset.member);return; }
     if(r.dataset.artist){ hide(); window.__openHomeArtist?.(r.dataset.artist); return; }
     if(r.dataset.song2){ hide(); window.__openSong(r.dataset.song2, r.dataset.sa); return; }
     if(r.dataset.news){ const n=NEWSIDX[+r.dataset.news]; hide();

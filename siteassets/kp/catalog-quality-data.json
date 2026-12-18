@@ -1,24 +1,24 @@
 {
-  "source_version": "7.2.1",
-  "source_commit": "f8fd173cea5d2be7de4064e2d828641d6a915efa",
-  "artist_profiles": 551,
-  "groups": 128,
-  "member_cards": 83,
-  "sourced_member_cards": 83,
-  "curated_groups": 48,
-  "core_fields": 89,
+  "source_version": "7.2.2",
+  "source_commit": "7b6cda30f3be3506e41a2d83715efbe1db625818",
+  "artist_profiles": 552,
+  "groups": 129,
+  "member_cards": 88,
+  "sourced_member_cards": 88,
+  "curated_groups": 49,
+  "core_fields": 90,
   "fields": [
     {
       "label": "出道日期或年份",
-      "present": 128
+      "present": 129
     },
     {
       "label": "公司原始字段",
-      "present": 115
+      "present": 116
     },
     {
       "label": "成员名单或成员链接",
-      "present": 91
+      "present": 92
     },
     {
       "label": "曲风",
@@ -28,9 +28,9 @@
   "all_gaps": {
     "encyclopedia_link_not_found": 426,
     "no_curated_fact_source": 497,
-    "bio_link_not_found": 60,
+    "bio_link_not_found": 61,
     "debut_missing": 354,
-    "style_missing": 405,
+    "style_missing": 406,
     "company_missing": 351,
     "roster_missing": 41
   }

@@ -59,6 +59,10 @@
     BASE.m.set(m.id,{id:m.id,name:(window.dispMemName?window.dispMemName(m,meta):(m.cn||m.zh||m.en)),en:m.en||'',zh:m.zh||'',g:m.group||'',keys,src:'百科'});
   });
 
+  for(const p of window.KPMemberFacts?.membersOf?.('and2ble')||[]){
+    if(!BASE.m.has(p.id))BASE.m.set(p.id,{id:p.id,name:p.stage,en:p.stage,g:p.group,keys:[p.native,...(p.aliases||[])].filter(Boolean),src:'团体官网'});
+  }
+
   const TYPEHINT={uniq:'男团','15&':'混声',bestie:'女团',wham:'乐队','back number':'乐队','official hige dandism':'乐队','epik high':'男团','dynamicduo':'男团',akmu:'混声',melomance:'混声',davichi:'女团'};
   (function stubGroups(){
     const haveK=new Set(); BASE.g.forEach(v=>{ (v.keys||[]).forEach(x=>haveK.add(artistKey(x))); haveK.add(v.key); });
