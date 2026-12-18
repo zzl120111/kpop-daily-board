@@ -1,26 +1,10 @@
 {
-  "generated_at": "2026-12-18T06:46:10+00:00",
+  "generated_at": "2026-12-18T06:49:32+00:00",
   "timezone": "UTC",
   "metrics_added": 0,
   "comments_added": 0,
-  "news_items": 281,
-  "errors": [
-    {
-      "platform": "news_rss",
-      "entity_id": "social:blackpink",
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "platform": "news_rss",
-      "entity_id": "social:enhypen",
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "platform": "news_rss",
-      "entity_id": "social:meovv",
-      "error": "HTTP Error 429: Too Many Requests"
-    }
-  ],
+  "news_items": 293,
+  "errors": [],
   "readiness": [
     "TikTok skipped: approved Research API token not configured",
     "Instagram skipped: META_ACCESS_TOKEN / META_IG_USER_ID / META_IG_ENTITY_ID (canonical Production entity) not configured",
