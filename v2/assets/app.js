@@ -144,7 +144,24 @@ function buildEncyclopedia(db){
  for(const e of map.values()){e.aliases=[...e.aliases];e.kind=entityKind({type:e.type,mem:e.members});e.generation=entityGeneration(e);e.searchText=[e.name,e.type,e.company,e.debut,...e.aliases].join(" ").toLowerCase();e.bio=findBio(db,e);e.membersList=findMembers(db,e);e.songs=findSongs(db,e);e.conflicts=entityConflicts(e);e.image=entityImage(e);}
  return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name));}
 function findBio(db,e){const keys=new Set([e.name,...e.aliases].map(x=>String(x).toLowerCase())),rows=db?.bio;if(Array.isArray(rows))return rows.filter(x=>keys.has(String(x?.name||x?.artist||x?.key||"").toLowerCase()));if(rows&&typeof rows==="object")return Object.entries(rows).filter(([k,v])=>keys.has(k.toLowerCase())||keys.has(String(v?.name||v?.artist||"").toLowerCase())).map(([key,v])=>({key,...(v&&typeof v==="object"?v:{text:v})}));return [];}
-function findMembers(db,e){const names=String(e.members||"").split(/[、·,，;；\s]+/).filter(Boolean),tab=db?.memx||{};return names.map(name=>{const k=Object.keys(tab).find(k=>k.toLowerCase()===name.toLowerCase()||String(tab[k]?.name||tab[k]?.zh||"").toLowerCase()===name.toLowerCase());return {name,detail:k?tab[k]:null};});}
+function findMembers(db,e){
+ const names=new Map(),aliases=[e.name,...e.aliases,...e.records.map(x=>x.key)].filter(Boolean).map(x=>String(x).toLowerCase()),table=db?.memx||{},rel=db?.membk||{};
+ const add=(v)=>{if(v==null)return;if(typeof v==="string"){for(const n of v.split(/[、·,，;；\n]+/).map(x=>x.trim()).filter(Boolean))if(n.length>1)names.set(n.toLowerCase(),n);return;}if(Array.isArray(v)){v.forEach(add);return;}if(typeof v==="object"){const n=v.member_name||v.member||v.person||v.member_zh||v.name||v.zh||v.mem;if(n)add(n);}};
+ for(const raw of String(e.members||"").split(/[、·,，;；\n]+/).map(x=>x.trim()).filter(Boolean))add(raw);
+ const rows=Array.isArray(rel)?rel.map((v,i)=>[String(i),v]):Object.entries(rel);
+ for(const [key,val] of rows){
+  const obj=val&&typeof val==="object"&&!Array.isArray(val)?val:{};
+  const groupRef=String(obj.group||obj.group_name||obj.parent_group||obj.group_id||obj.bk||obj.team||"").toLowerCase();
+  const keyMatches=aliases.includes(String(key).toLowerCase());
+  const rowMatches=groupRef&&aliases.includes(groupRef);
+  if(keyMatches||rowMatches){
+   if(Array.isArray(val))add(val);
+   else if(typeof val==="object")add(obj.members||obj.member_list||obj.member_names||obj.member||obj.member_name||obj.mem);
+   else add(val);
+  }else if(typeof val==="string"&&aliases.includes(val.toLowerCase()))add(key);
+ }
+ return [...names.values()].map(name=>{const key=Object.keys(table).find(k=>k.toLowerCase()===name.toLowerCase()||String(table[k]?.name||table[k]?.zh||"").toLowerCase()===name.toLowerCase());return {name,detail:key?table[key]:null};});
+}
 function findSongs(db,e){const src=db?.songs,rows=Array.isArray(src)?src:Object.entries(src||{}).map(([key,v])=>({key,...(v&&typeof v==="object"?v:{title:v})})),ids=[e.id,e.name,...e.aliases].map(x=>String(x).toLowerCase());return rows.filter(r=>{const v=[r.group_id,r.group,r.artist,r.artist_name,r.entity_id,...(Array.isArray(r.artists)?r.artists:[])].map(x=>typeof x==="object"?x.name||x.entity_id||"":x).join("|").toLowerCase();return ids.some(id=>id&&v.includes(id));}).slice(0,100);}
 function entityConflicts(e){const out=[];for(const field of ["deb","type","co","mem","style","site","name","zh","en"]){const vals=e.records.map(x=>({table:x.table,key:x.key,value:x.rec[field]})).filter(x=>x.value!=null&&String(x.value).trim());if(new Set(vals.map(x=>String(x.value))).size>1)out.push({field,values:vals});}return out;}
 function entityImage(e){for(const x of e.records){const v=x.rec.img||x.rec.image||x.rec.photo||x.rec.pic||x.rec.avatar||x.rec.cover;if(typeof v==="string"&&(v.startsWith("https://")||v.startsWith("http://")))return v;}return "";}
