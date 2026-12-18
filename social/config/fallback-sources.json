@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "purpose": "Document compliant fallback routes when a native platform API is unavailable.",
+  "sources": [
+    {
+      "id": "google_news_rss",
+      "data": [
+        "artist_news_discovery",
+        "release_announcements",
+        "event_reports"
+      ],
+      "auth": "none",
+      "mode": "RSS search per artist entity",
+      "limitations": "Discovery only; verify facts against the linked publisher or official agency announcement. Not a follower-count substitute."
+    },
+    {
+      "id": "youtube_data_api_v3",
+      "data": [
+        "public_video_statistics",
+        "public_comments",
+        "channel_metadata"
+      ],
+      "auth": "YOUTUBE_API_KEY",
+      "mode": "Official Google API",
+      "limitations": "Quota applies; comments can be disabled; channel ownership and video-to-artist mapping must be checked."
+    },
+    {
+      "id": "x_api_v2",
+      "data": [
+        "public_account_metrics",
+        "recent_public_posts",
+        "post_engagement"
+      ],
+      "auth": "X_BEARER_TOKEN",
+      "mode": "Official X API v2",
+      "limitations": "Developer credentials and usage billing/limits apply; only configured verified account mappings are queried."
+    },
+    {
+      "id": "instagram_meta_graph",
+      "data": [
+        "authorized_professional_profile",
+        "owned_media",
+        "permitted_comments"
+      ],
+      "auth": "META_ACCESS_TOKEN + META_IG_USER_ID",
+      "mode": "Official Meta Graph API",
+      "limitations": "Not a general public celebrity-account API; use only authorized professional accounts."
+    },
+    {
+      "id": "instagram_research_or_licensed_provider",
+      "data": [
+        "eligible_public_content",
+        "public_profile_snapshots_if_contract_allows"
+      ],
+      "auth": "Eligibility approval or licensed provider credential",
+      "mode": "Meta Content Library for eligible researchers, or a provider with explicit data rights and API terms",
+      "limitations": "No free universal public profile endpoint; never scrape private web endpoints or bypass login."
+    },
+    {
+      "id": "tiktok_research_or_licensed_provider",
+      "data": [
+        "eligible_public_account_video_comment_data"
+      ],
+      "auth": "Approved TikTok Research API project or licensed provider credential",
+      "mode": "Research API for eligible approved researchers; otherwise evaluate a provider contract",
+      "limitations": "Display API is consent-based; no general open public-profile API. Do not use browser scraping or unofficial endpoints."
+    }
+  ]
+}
