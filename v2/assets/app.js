@@ -119,22 +119,26 @@ function buildEncyclopedia(db){
  return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name));}
 function findBio(db,e){const keys=new Set([e.name,...e.aliases].map(x=>String(x).toLowerCase())),rows=db?.bio;if(Array.isArray(rows))return rows.filter(x=>keys.has(String(x?.name||x?.artist||x?.key||"").toLowerCase())||(Array.isArray(x?.keys)&&x.keys.some(k=>keys.has(String(k).toLowerCase()))));if(rows&&typeof rows==="object")return Object.entries(rows).filter(([k,v])=>keys.has(k.toLowerCase())||keys.has(String(v?.name||v?.artist||"").toLowerCase())).map(([key,v])=>({key,...(v&&typeof v==="object"?v:{text:v})}));return [];}
 function findMembers(db,e){
- const names=new Map(),aliases=[e.name,...e.aliases,...e.records.map(x=>x.key)].filter(Boolean).map(x=>String(x).toLowerCase()),table=db?.memx||{},rel=db?.membk||{};
- const add=(v)=>{if(v==null)return;if(typeof v==="string"){for(const n of v.split(/[、·,，;；\n]+/).map(x=>x.trim()).filter(Boolean))if(n.length>1)names.set(n.toLowerCase(),n);return;}if(Array.isArray(v)){v.forEach(add);return;}if(typeof v==="object"){const n=v.member_name||v.member||v.person||v.member_zh||v.name||v.zh||v.mem;if(n)add(n);}};
- for(const raw of String(e.members||"").split(/[、·,，;；\n]+/).map(x=>x.trim()).filter(Boolean))add(raw);
+ const found=new Map(),norm=x=>String(x||"").normalize("NFKC").toLowerCase().replace(/[^0-9a-z\\u3400-\\u9fff\\uac00-\\ud7a3]/g,"");
+ const aliases=new Set([e.name,...e.aliases,...e.records.map(x=>x.key)].map(norm).filter(Boolean)),table=db?.memx||{},rel=db?.membk||{};
+ function add(name,detail){if(!name)return;const n=String(name).trim();if(n.length<2)return;const k=norm(n);if(!k)return;const old=found.get(k)||{};found.set(k,{name:n,detail:detail||old.detail||null});}
+ for(const raw of String(e.members||"").split(/[、·,，;；/\\n]+/).map(x=>x.trim()).filter(Boolean))add(raw,null);
  const rows=Array.isArray(rel)?rel.map((v,i)=>[String(i),v]):Object.entries(rel);
  for(const [key,val] of rows){
   const obj=val&&typeof val==="object"&&!Array.isArray(val)?val:{};
-  const groupRef=String(obj.group||obj.group_name||obj.parent_group||obj.group_id||obj.bk||obj.team||obj.g||"").toLowerCase();
-  const keyMatches=aliases.includes(String(key).toLowerCase());
-  const rowMatches=groupRef&&aliases.includes(groupRef);
-  if(keyMatches||rowMatches){
-   if(Array.isArray(val))add(val);
-   else if(typeof val==="object")add(obj.members||obj.member_list||obj.member_names||obj.member||obj.member_name||obj.mem);
-   else add(val);
-  }else if(typeof val==="string"&&aliases.includes(val.toLowerCase()))add(key);
+  const groupRef=norm(obj.group||obj.group_name||obj.parent_group||obj.group_id||obj.bk||obj.team||obj.g||"");
+  const suffix=norm(String(key).includes("@")?String(key).split("@").pop():"");
+  if((groupRef&&aliases.has(groupRef))||(suffix&&aliases.has(suffix))){
+   if(Array.isArray(val))val.forEach(v=>add(v?.name||v?.member_name||v,v));
+   else if(obj.name||obj.member_name||obj.member)add(obj.name||obj.member_name||obj.member,obj);
+   else if(typeof val==="string")add(val,null);
+  }
  }
- return [...names.values()].map(name=>{const key=Object.keys(table).find(k=>k.toLowerCase()===name.toLowerCase()||String(table[k]?.name||table[k]?.zh||"").toLowerCase()===name.toLowerCase());return {name,detail:key?table[key]:null};});
+ for(const [key,val] of Object.entries(table)){
+  const obj=val&&typeof val==="object"?val:{},name=obj.name||obj.zh||obj.member_name||key;
+  const k=norm(name);if(found.has(k))found.set(k,{...found.get(k),detail:{...(found.get(k).detail||{}),...obj}});
+ }
+ return [...found.values()].map(x=>({name:x.name,detail:x.detail}));
 }
 function findSongs(db,e){const src=db?.songs?.s||db?.songs,rows=Array.isArray(src)?src:Object.entries(src||{}).map(([key,v])=>({key,...(v&&typeof v==="object"?v:{title:v})})),ids=[e.id,e.name,...e.aliases].map(x=>String(x).toLowerCase());return rows.filter(r=>{const v=[r.group_id,r.group,r.artist,r.artist_name,r.entity_id,...(Array.isArray(r.artists)?r.artists:[]),...(Array.isArray(r.ar)?r.ar:[]),...(Array.isArray(r.al)?r.al:[])].map(x=>typeof x==="object"?x.name||x.entity_id||"":x).join("|").toLowerCase();return ids.some(id=>id&&v.includes(id));}).slice(0,100);}
 function entityConflicts(e){const out=[];for(const field of ["deb","type","co","mem","style","site","name","zh","en"]){const vals=e.records.map(x=>({table:x.table,key:x.key,value:x.rec[field]})).filter(x=>x.value!=null&&String(x.value).trim());if(new Set(vals.map(x=>String(x.value))).size>1)out.push({field,values:vals});}return out;}
@@ -155,7 +159,7 @@ function entityDetailView(e){
  const meta=[["所属公司",e.company],["出道日期",e.debut],["实体类型",e.type||kindLabel(e.kind)],["官方主页",e.site],["原始数据表",[...e.tables].join(" / ")],["别名数量",e.aliases.length]].map(([k,v])=>'<div class="entity-meta-item"><span>'+escapeHtml(k)+'</span><b>'+escapeHtml(v||"未记录")+'</b></div>').join("");
  const desc=entityField(e,["intro","description","bio","summary","profile","about","desc","lead","sub"]),bio=e.bio.map(x=>{const v=x.text||x.txt||x.bio||x.content||x.description||x.intro||x.summary||"";return v?'<p>'+escapeHtml(v)+'</p>':"";}).join("");
  const members=e.membersList.length?e.membersList.map(m=>'<article class="member-card"><b>'+escapeHtml(m.name)+'</b><span class="panel-sub">'+escapeHtml(m.detail?.birth||m.detail?.birth_date||m.detail?.dob||"生日未记录")+'</span><span class="panel-sub">'+escapeHtml(m.detail?.nationality||m.detail?.country||"国籍未记录")+'</span></article>').join(""):'<div class="empty">未能从当前数据库可靠解析成员关系。</div>';
- const songs=e.songs.length?'<div class="table-wrap"><table><thead><tr><th>作品</th><th>发行日期</th><th>类型</th></tr></thead><tbody>'+e.songs.map(x=>'<tr><td>'+escapeHtml(x.title||x.name||x.canonical_title||x.t||x.key||"未命名")+'</td><td>'+escapeHtml(x.release_date||x.date||"未记录")+'</td><td>'+escapeHtml(x.type||x.kind||"未标注")+'</td></tr>').join("")+'</tbody></table></div>':'<div class="empty">当前百科包没有足够的明确作品关联记录。</div>';
+ const songs=e.songs.length?'<div class="table-wrap"><table><thead><tr><th>作品</th><th>首次观测</th><th>类型</th></tr></thead><tbody>'+e.songs.map(x=>'<tr><td>'+escapeHtml(x.title||x.name||x.canonical_title||x.t||x.key||"未命名")+'</td><td>'+escapeHtml(x.release_date||x.date||x.f||"未记录")+'</td><td>'+escapeHtml(x.type||x.kind||"未标注")+'</td></tr>').join("")+'</tbody></table></div>':'<div class="empty">当前百科包没有足够的明确作品关联记录。</div>';
  const aliases=e.aliases.map(x=>'<span class="tag">'+escapeHtml(x)+'</span>').join(" ");
  const conflicts=e.conflicts.length?'<div class="table-wrap"><table><thead><tr><th>字段</th><th>原始表</th><th>保留值</th></tr></thead><tbody>'+e.conflicts.flatMap(c=>c.values.map(v=>'<tr><td>'+escapeHtml(c.field)+'</td><td>'+escapeHtml(v.table+":"+v.key)+'</td><td>'+escapeHtml(v.value)+'</td></tr>')).join("")+'</tbody></table></div>':'<span class="tag ok">未发现跨表字段冲突</span>';
  const hero=e.image?'<img class="entity-hero-image" src="'+escapeHtml(e.image)+'" alt="">':'<div class="entity-hero-image entity-avatar-fallback">'+escapeHtml(e.name.slice(0,1))+'</div>';
