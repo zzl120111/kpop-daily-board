@@ -6561,6 +6561,7 @@ document.addEventListener('click',async e=>{
     {i:'LIBRARY',h:'#quality',v:(Q.coverage||0)+'%',n:'字段完整率 · 溯源 '+(Q.trace_rate||0)+'%',b:(Q.coverage||0)/100},
     {i:'INDEX',h:'#index',v:(heat.covered||0),n:'热度覆盖 · 图谱 '+(G.nodes||0)+' 节点',b:(heat.covered||0)/(X.total||1)},
     {i:'NEWS',h:'#news',v:NI.length,n:'条要闻 · 多源核验分级',b:Math.min(1,NI.length/20)},
+    {i:'SOCIAL',h:'#homeSocial',v:'—',n:'艺人社交档案 · 账号 / 指标 / 动态',b:.5},
     {i:'FOLLOW',h:'#mine',v:follow,n:'本地关注 · 只在浏览器',b:Math.min(1,follow/10)}
   ];
   document.getElementById('pTile').innerHTML=tiles.map(t=>'<a class="ptile" href="'+t.h+'" data-go="'+t.h+'">'
@@ -7199,6 +7200,7 @@ const GSTAT=window.GSTAT=({"day": "2026-12-17", "generated": "2026-12-18 12:12:2
    try{const st=await get('social/data/collection-status.json');renderStatus(st);}catch(e){renderStatus(null);}
    if(manifest.news&&manifest.news.latest_path){try{const n=await get(manifest.news.latest_path);news=n.records||[];}catch(e){}}
    renderKpis();renderCoverage();renderTrend();renderDirectory();renderNews();renderChunks();
+   const socialTile=document.querySelector('.ptile[href="#homeSocial"] .pt-v');if(socialTile)socialTile.textContent=String(entities.length);
   }catch(e){$('hsKpis').innerHTML='<div class="glass panel">资料库读取失败：'+esc(e.message)+'</div>';}
  }
  $('hsSearch').addEventListener('input',renderDirectory);
