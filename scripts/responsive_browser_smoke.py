@@ -153,7 +153,7 @@ def main() -> int:
             # the collapsed "Artists & database" group. Open it before interacting.
             artists_group = page.locator("#kp-group-artists")
             if artists_group.count():
-                artists_group.locator("summary").click()
+                artists_group.locator("summary").first.click()
                 page.wait_for_timeout(180)
             home_social = page.evaluate("""() => ({
               entities: document.querySelectorAll('#hsDirectory .hs-entity').length,
