@@ -38,6 +38,8 @@ try:
                     await page.locator(f'.nav-item[data-view="{view}"]').evaluate("(el) => el.click()")
                     await page.wait_for_timeout(30)
                     assert await page.locator("#page-title").inner_text()
+                    view_widths=await page.evaluate("() => ({doc:document.documentElement.scrollWidth,body:document.body.scrollWidth})")
+                    assert view_widths["doc"] <= width+1 and view_widths["body"] <= width+1, f"Overflow in {view} at {width}: {view_widths}"
                 print("VIEWPORT_OK",metrics)
             assert not errors, "Browser JS errors: "+repr(errors)
             await browser.close()
