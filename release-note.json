@@ -1,32 +1,29 @@
 {
   "schema": "kpulse-release-note.v1",
-  "id": "23.0.20-469",
-  "title": "独立界面文案、地区繁中与可核实艺名",
+  "id": "23.0.21-470",
+  "title": "百科增强与艺人页共用核实时间线",
   "items": [
-    "日刊新增 50 个独立界面文案键，覆盖栏目、说明、分榜筛选和显示设置；简中与繁中用词分别核查。",
-    "有出处的成员显示名随语种变化，例如张员瑛、張員瑛、JANGWONYOUNG、장원영；同一成员 ID、生日和出处不变，榜单原始署名也不改。",
-    "繁中可选台湾、香港或澳门。地区用语和已核实的不同署名分别标注出处；未查到地区差异的内容不编造另一个版本。"
+    "首页和艺人详情用同一份有出处的事件记录：Jung Kook 的《Seven》为个人单曲，不是团体出道。",
+    "DAY6 出道名单、NMIXX 出道作品与 A2O LITE 合作单曲均附来源；合作发行不计作团体出道。",
+    "未逐条核实的旧同名资料不自动合并，旧时间线不冒充已证实事件。"
   ],
   "localizations": {
     "zh-TW": {
-      "title": "日刊介面與人名依目前語言獨立顯示",
+      "title": "百科與藝人頁共用已查核時間軸",
       "items": [
-        "欄目、說明與操作文字使用各語種獨立詞表。",
-        "有可追溯來源的顯示名隨目前語言切換；同一人與榜單原署名不變。"
+        "更正個人單曲被誤標為團體出道的問題，時間軸逐筆顯示來源。"
       ]
     },
     "en": {
-      "title": "Edition interface and member display names now follow the selected locale",
+      "title": "Artist pages and the encyclopedia share verified timeline entries",
       "items": [
-        "The current edition loads separately edited wording for headings, captions, and controls.",
-        "Sourced display names may change by locale; artist identity and original chart credits do not."
+        "Verified solo releases, group debuts and collaborations now use the same sourced timeline."
       ]
     },
     "ko": {
-      "title": "일보 화면과 멤버 표시 이름을 언어별로 적용",
+      "title": "백과와 아티스트 페이지에 검증된 타임라인 연동",
       "items": [
-        "제목·설명·조작 문구에 언어별 독립 원고를 적용했습니다.",
-        "출처가 있는 표시 이름만 언어에 맞추고, 인물 식별자 및 차트 원본 표기는 바꾸지 않습니다."
+        "솔로 발매, 그룹 데뷔, 협업 기록을 출처와 함께 구분했습니다."
       ]
     }
   }

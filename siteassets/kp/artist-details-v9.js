@@ -634,6 +634,11 @@ function buildFormer(src){const m={};((src&&src.items)||[]).forEach(it=>{
     return url.href;
   };
 
+function verifiedEventsOf(...names){
+ const chron=window.KPVerifiedChronology;
+ for(const name of names){if(chron?.get(name))return '<ul class="wxline kp-chronology">'+chron.list(name)+'</ul>';}
+ return "";
+}
 function artistView(name){
     const _cn=/^a2o(?:[. ]|$)/i.test(name)?null:CANON.get(_exk(name)); if(_cn) name=_cn;
     const _cr=creditsOf(name);
@@ -675,6 +680,8 @@ function artistView(name){
       +(mvs.length?`；MV 累计播放 ${fN(mvTot)} 次。`:'。');
     const TOC=[],SEC=[];let idx=0;
     const add=(id,label,html)=>{idx++;TOC.push('<a data-toc="w-'+id+'">'+label+'</a>');SEC.push('<section class="wsec" id="w-'+id+'"><h3><i>'+idx+'</i>'+label+'</h3>'+html+'</section>');};
+    const verifiedEvents=verifiedEventsOf(AK,name);
+    if(verifiedEvents)add('verified-timeline','已核实时间线',verifiedEvents);
     const addFold=(id,label,html,meta,open)=>{idx++;TOC.push('<a data-toc="w-'+id+'">'+label+'</a>');
       SEC.push('<section class="wsec fold'+(open?' open':'')+'" id="w-'+id+'"><h3 class="fh" data-fold><i>'+idx+'</i>'+label
         +(meta?'<em class="fmeta">'+meta+'</em>':'')+'<span class="fchev">›</span></h3><div class="fbody"><div class="finn">'+html+'</div></div></section>');};
@@ -956,6 +963,8 @@ function artistView(name){
     const add=(sid,label,html)=>{idx++;TOC.push('<a data-toc="w-'+sid+'">'+label+'</a>');SEC.push('<section class="wsec" id="w-'+sid+'"><h3><i>'+idx+'</i>'+label+'</h3>'+html+'</section>');};
     const ir=(k,v)=>v?'<div class="ir"><b>'+k+'</b><span>'+v+'</span></div>':'';
     const disp=shared?.stage||dispMemName(m, mbk);
+    const verifiedEvents=verifiedEventsOf(shared?.id,disp,m.en);
+    if(verifiedEvents)add('verified-timeline','已核实时间线',verifiedEvents);
     /* 跨团履历：主档案挂载的前团体/限定团经历，与「退团」(FORMER) 区分 */
     const _careerRaw=mbk.career||(Array.isArray(mi['过往团体'])?mi['过往团体']:[]);
     const career=Array.isArray(_careerRaw)?_careerRaw.filter(c=>c&&(c.group||c)):[];

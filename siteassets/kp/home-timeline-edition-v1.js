@@ -390,95 +390,30 @@ const GSTAT=window.GSTAT=(window.KPReport.GSTAT||{});
     });
   })();
 
-  /* ---------- 百科增强：时间线 ---------- */
+  /* Verified events are shared with the artist/member views; no legacy merge control. */
   (function(){
-  function artistChoices(rows,field){
-    const slots=new Map(), out=[];
-    for(const row of rows){
-      const display=window.KPHomeArtists.known(row[field]);
-      if(!display){out.push({row,display:row[field]});continue;}
-      if(!slots.has(display)){
-        const rec={row:{...row,ev:[...(row.ev||[])]},display};
-        slots.set(display,rec);out.push(rec);continue;
-      }
-      const rec=slots.get(display).row;
-      const seen=new Set(rec.ev.map(e=>JSON.stringify([e.y,e.t])));
-      for(const e of row.ev||[]){const key=JSON.stringify([e.y,e.t]);if(!seen.has(key)){rec.ev.push(e);seen.add(key);}}
+    const box=document.getElementById("wxChips"),list=document.getElementById("wxLine"),
+     status=document.getElementById("wxTsN"),audit=document.getElementById("wxDis"),an=document.getElementById("wxDbN");
+    const timeline=window.KPVerifiedChronology;
+    if(audit)audit.textContent="旧同名记录待逐条核验；不会仅凭名字相同合并档案。";
+    if(an)an.textContent="不自动合并";
+    if(!box||!list)return;
+    if(!timeline?.records?.length){box.textContent="";list.innerHTML="<li>暂无可靠来源可展示</li>";return;}
+    const mk=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el;};
+    function paint(id){
+      const v=timeline.get(id);if(!v)return;
+      for(const b of box.querySelectorAll("button[data-chronology-id]"))b.setAttribute("aria-pressed",String(b.dataset.chronologyId===id));
+      list.innerHTML=timeline.list(id);
+      const action=mk("button","打开对应艺人页");action.type="button";action.dataset.verifiedArtist=v.id;
+      action.addEventListener("click",()=>window.openArtist?.(v.name));
+      const last=mk("li","");last.append(action);list.append(last);
     }
-    return out;
-  }
-    const WT=artistChoices((WPLUS||{}).timeline||[],'name');
-
-    var chips=document.getElementById('wxChips'), line=document.getElementById('wxLine');
-    var N=document.getElementById('wxTsN');
-    var nb=WT.filter(function(t){return t.row.src==='bk';}).length;
-    if(N) N.textContent=WT.length+' 个实体（对比集 '+WT.filter(function(t){return t.row.src==='compare';}).length+' + 资料库补齐 '+nb+'）· 出道 / 成员变动 / 成员编制';
-    if(!chips||!line) return;
-    if(!WT.length){ chips.innerHTML=''; line.innerHTML='<li>无数据</li>'; return; }
-    chips.innerHTML=WT.map(function(t,i){return '<b data-i="'+i+'" class="'+(i===0?'on':'')+'">'+E(t.display)+'</b>';}).join('');
-    function paint(i){
-      var {row:t,display}=WT[i]||WT[0];
-      line.innerHTML=(t.ev||[]).map(function(e){
-        return '<li><b>'+E(e.y)+'</b>'+E(e.t)+'<em>'+E(e.s)+'</em></li>';
-      }).join('')||'<li>暂无事件</li>';
-      const currentGen=window.__gen?.genOf?.(display);
-      if(N) N.textContent=(display||'')+' · '+E(currentGen?(window.__gen?.lab?.[currentGen]||currentGen):(t.gen||(window.__LIBV?'未定世代':(window.__LIBERR?'資料未載入':'代際讀取中'))))+' · '+E(t.co||'公司待补')+' · 覆盖 '+WT.length+' 实体';
-    }
-    chips.addEventListener('click',function(e){
-      var b=e.target.closest('b[data-i]'); if(!b) return;
-      Array.prototype.forEach.call(chips.children,function(x){x.classList.remove('on');});
-      b.classList.add('on'); paint(+b.dataset.i);
-    });
-    paint(0);
+    box.replaceChildren(...timeline.records.map(r=>{
+      const b=mk("button",r.name);b.type="button";b.dataset.chronologyId=r.id;b.addEventListener("click",()=>paint(r.id));return b;
+    }));
+    if(status)status.textContent=timeline.records.length+" 个艺人 · 均有事件出处";
+    paint(timeline.records[0].id);
   })();
-
-  /* ---------- 同名消歧 ---------- */
-  (function(){
-    var box=document.getElementById('wxDis'); if(!box) return;
-    var D=(WPLUS||{}).disamb||[];
-    var RV=(DRV||{}).items||[];
-    var VLAB={same_person:'复核 · 同一人',split:'复核 · 不同人',same_writing:'复核 · 书写差异'};
-    var ALAB={merge:'建议归并',keep_split:'维持拆分',normalize:'自动归一'};
-    function reviewOf(d){
-      for(var i=0;i<RV.length;i++){
-        var r=RV[i];
-        if(r.kind===d.kind && String(d.k).indexOf(r.k)>=0) return r;
-      }
-      return null;
-    }
-    box.innerHTML = D.length ? D.map(function(d,i){
-      var cs=(d.cands||[]).map(function(c){return E(c.title||c.id)+'@'+E(c.g||'');}).join(' · ');
-      var r=reviewOf(d), c=r&&r.conclusion;
-      var tag;
-      if(r&&r.status==='reviewed'&&c){
-        var cls=c.verdict==='same_person'?'dok':(c.verdict==='same_writing'?'dok':'dwait');
-        tag='<i class="'+cls+'">'+VLAB[c.verdict]+' · '+ALAB[c.action]+'</i>';
-      } else tag=d.safe?'<i class="dok">可自动合并</i>':'<i class="dwait">待复核</i>';
-      var rec=d.rec?'<br><b>建议主条目</b> '+E(d.rec)+(d.merge&&d.merge.length?' <em class="dm">并入 '+d.merge.map(E).join('、')+'</em>':'')+'':'';
-      var rvTxt=(r&&c)?'<div class="drvbox"><b>复核结论</b> '+E(c.reason)
-        +'<br><em>证据：'+E((c.evidence||[]).join(' · '))+' · '+E(c.reviewed_at)+'</em></div>':'';
-      return '<div class="dr"><h4>'+E(d.k)+'<span>'+E(d.kind)+'</span>'+tag+'</h4>'
-        +'<p><b>候选</b> '+cs+rec+'<br>'+E(d.note||d.hint)+'</p>'
-        +rvTxt
-        +'<button class="dbtn" data-i="'+i+'">复制合并候选</button></div>';
-    }).join('') : '<div class="ixnote">未发现同名冲突</div>';
-    var N=document.getElementById('wxDbN');
-    if(N){
-      var pend=RV.filter(function(r){return r.status==='pending';}).length;
-      N.textContent=D.length+' 组冲突 · '+(D.length-pend)+' 组已复核 · 待复核 '+pend+' 组';
-    }
-    box.addEventListener('click',function(e){
-      var b=e.target.closest('.dbtn'); if(!b) return;
-      var d=D[+b.dataset.i]||{}; var txt=d.patch||'';
-      var done=function(ok){ b.textContent=ok?'已复制 · 运行 dbadm.py import':'复制失败，请手选'; setTimeout(function(){b.textContent='复制合并候选';},2200); };
-      try{
-        if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){done(1);},function(){done(0);}); }
-        else { var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
-               done(document.execCommand('copy')); document.body.removeChild(ta); }
-      }catch(err){ done(0); }
-    });
-  })();
-
   /* ---------- 版本回溯 ---------- */
   (function(){
     var box=document.getElementById('wxVer'); if(!box) return;
