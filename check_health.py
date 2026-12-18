@@ -143,6 +143,7 @@ def main():
     fixtures=["--fixtures",str(a.fixtures)] if a.fixtures else []
     tests=[
         ("正式网页静态检查",["scripts/responsive_audit.py"]),
+        ("12 月 18 日补刊、可搜榜单与排版",["scripts/daily_supplement_smoke.py",*flags]),
         ("正式站九屏宽与搜索导航",["scripts/responsive_browser_smoke.py",*flags,*fixtures,"--no-screens"]),
         ("更新日志及版本提醒",["scripts/home_changelog_smoke.py",*flags]),
         ("首页艺人身份及原始榜位",["scripts/home_artist_identity_smoke.py",*flags]),
