@@ -123,3 +123,33 @@ main.wrap{width:100%;max-width:1180px;min-width:0;margin-inline:auto}
   #sf .spanel,#nf .npanel{margin-top:8px;margin-bottom:8px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}
   #clog .cpanel{margin-top:8px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}
 }
+
+/* 22.5.10 · true content-fit pass: prevent card/column/text overflow instead of hiding page overflow */
+:where(.wrap,.wrapmain,main.wrap,main.wrapmain){
+  width:100%;max-width:100%;min-width:0;box-sizing:border-box
+}
+:where(.wrap,.wrapmain,main.wrap,main.wrapmain) *{box-sizing:border-box;min-width:0}
+:where(.panel,.glass,.reveal,.two,.insgrid,.cmpgrid,.hs-grid,.hs-kpis,.hs-directory,.hs-entity,.metagrid,.cgrid,.kpis,.hstats,.chgBoards,.chgRows){
+  min-width:0;max-width:100%
+}
+:where(.two,.insgrid,.cmpgrid,.hs-grid,.hs-kpis,.metagrid,.cgrid,.kpis,.hstats,.chgBoards,.chgRows)>*{
+  min-width:0;max-width:100%
+}
+:where(.wrap,.wrapmain,main.wrap,main.wrapmain) :where(h1,h2,h3,h4,h5,p,li,dt,dd,label,small,strong,b,em,a,span){
+  min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:normal
+}
+:where(.panel,.glass,.reveal) :where(h1,h2,h3,h4,h5,p,li,dt,dd,label,small,strong,b,em,a,span){
+  white-space:normal!important;overflow-wrap:anywhere;word-break:normal
+}
+:where(.panel,.glass,.reveal) :where(img,video,canvas,iframe,svg){max-width:100%;min-width:0}
+.glass{overflow-x:clip}
+@media(max-width:760px){
+  :where(.two,.insgrid,.cmpgrid,.hs-grid,.metagrid,.chgBoards,.chgRows){grid-template-columns:minmax(0,1fr)!important}
+  :where(.two,.insgrid,.cmpgrid,.hs-grid,.metagrid,.chgBoards,.chgRows)>*{grid-column:auto!important;width:100%;max-width:100%}
+  .hs-kpis,.kpis,.hstats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .hs-directory{grid-template-columns:minmax(0,1fr)!important}
+  :where(.wrap,.wrapmain,main.wrap,main.wrapmain) :where(.panel,.glass){padding-inline:clamp(10px,3vw,16px)}
+}
+@media(max-width:380px){
+  .hs-kpis,.kpis,.hstats{grid-template-columns:minmax(0,1fr)!important}
+}
