@@ -114,12 +114,30 @@ function entityDebut(r){return String(r?.official_debut_date||r?.deb||r?.debut||
 function entityGeneration(e){if(!["group","band"].includes(e.kind)||e.genScope!=="kpop_group")return {label:"不适用",number:null,status:"not_applicable"};const m=(e.debut||"").match(/(?:19|20)\d{2}/);if(!m)return {label:"待核实",number:null,status:"unverified"};const y=+m[0],a=[[1996,2002,1,"一代"],[2003,2011,2,"二代"],[2012,2017,3,"三代"],[2018,2022,4,"四代"],[2023,9999,5,"五代"]],g=a.find(x=>y>=x[0]&&y<=x[1]);return g?{label:g[3],number:g[2],status:/^\d{4}$/.test(e.debut)?"year_precision":"assigned"}:{label:"早期 / 待核实",number:null,status:"unverified"};}
 function buildEncyclopedia(db){
  const map=new Map(),seen=new Set(),aliasIndex=new Map(),registry=Array.isArray(db?.entity_registry?.records)?db.entity_registry.records:[],links=Array.isArray(db?.entity_registry?.links)?db.entity_registry.links:[],linkMap=new Map();
+ const norm=x=>String(x||"").normalize("NFKC").toLowerCase().replace(/[^0-9a-z\u3400-\u9fff\uac00-\ud7a3]/g,"");
+ const owners=new Map();
+ for(const t of ["bk","prof"]){for(const [k,r] of Object.entries(db?.[t]||{})){const values=new Set([k,r?.zh,r?.name,r?.en,r?.aka,...(Array.isArray(r?.keys)?r.keys:[])].map(norm).filter(Boolean));for(const v of values){if(!owners.has(v))owners.set(v,{bk:new Set(),prof:new Set()});owners.get(v)[t].add(k);}}}
+ const ambiguous=new Set(Object.keys(db?.ambig||{}).map(norm));
+ const aliasesByCanonical=new Map();for(const [alias,canonical] of Object.entries(db?.alias||{})){const c=norm(canonical),al=norm(alias);if(!c||!al||ambiguous.has(c)||ambiguous.has(al))continue;if(!aliasesByCanonical.has(c))aliasesByCanonical.set(c,[]);aliasesByCanonical.get(c).push(alias);}
+ const safeAlias=v=>{if(!v||ambiguous.has(v))return false;const o=owners.get(v);return !o||(o.bk.size<=1&&o.prof.size<=1);};
  for(const l of links)if(l.bk&&l.prof){linkMap.set("bk:"+l.bk,l.entity_id);linkMap.set("prof:"+l.prof,l.entity_id);}
- function add(id,t,k,r,meta={}){if(!r||typeof r!=="object")return;const raw=[k,r.zh,r.name,r.en,r.aka,...(Array.isArray(r.keys)?r.keys:[]),...(Array.isArray(meta.aliases)?meta.aliases:[])].filter(Boolean);const norm=x=>String(x).normalize("NFKC").toLowerCase().replace(/[^0-9a-z\u3400-\u9fff\uac00-\ud7a3]/g,"");if(!id){for(const v of raw){const hit=aliasIndex.get(norm(v));if(hit){id=hit;break;}}}id=String(id||"kp:"+t+":"+k);if(!map.has(id))map.set(id,{id,name:meta.name||r.zh||r.name||r.en||k,aliases:new Set(),records:[],tables:new Set(),debut:meta.debut||entityDebut(r),type:meta.type||r.type||"",company:"",members:"",site:"",kind:"artist",genScope:r.gen_scope||meta.gen_scope||"unverified"});const e=map.get(id);if(e.genScope==="unverified"&&r.gen_scope)e.genScope=r.gen_scope;e.records.push({table:t,key:k,rec:r});e.tables.add(t);for(const v of raw){e.aliases.add(String(v));const nk=norm(v);if(nk&&!aliasIndex.has(nk))aliasIndex.set(nk,id);}if(!e.debut)e.debut=entityDebut(r);if(!e.type)e.type=r.type||meta.type||"";if(!e.company)e.company=r.co||r.company||r.label||"";if(!e.members)e.members=r.mem||r.members||"";if(!e.site)e.site=r.site||r.website||r.url||"";if(!e.name||e.name===k)e.name=meta.name||r.zh||r.name||r.en||k;seen.add(t+":"+k);}
+ function add(id,t,k,r,meta={}){
+  if(!r||typeof r!=="object")return;
+  const raw=[k,r.zh,r.name,r.en,r.aka,...(Array.isArray(r.keys)?r.keys:[]),...(Array.isArray(meta.aliases)?meta.aliases:[])].filter(Boolean);
+  for(const v of [...raw]){const n=norm(v);if(n)for(const alias of aliasesByCanonical.get(n)||[])raw.push(alias);}
+  if(!id){for(const v of raw){const n=norm(v);if(safeAlias(n)&&aliasIndex.has(n)){id=aliasIndex.get(n);break;}}}
+  id=String(id||"kp:"+t+":"+k);
+  if(!map.has(id))map.set(id,{id,name:meta.name||r.zh||r.name||r.en||k,aliases:new Set(),records:[],tables:new Set(),debut:meta.debut||entityDebut(r),type:meta.type||r.type||"",company:"",members:"",site:"",kind:"artist",genScope:r.gen_scope||meta.gen_scope||"unverified"});
+  const e=map.get(id);if(e.genScope==="unverified"&&r.gen_scope)e.genScope=r.gen_scope;
+  e.records.push({table:t,key:k,rec:r});e.tables.add(t);
+  for(const v of raw){e.aliases.add(String(v));const n=norm(v);if(safeAlias(n)&&!aliasIndex.has(n))aliasIndex.set(n,id);}
+  if(!e.debut)e.debut=entityDebut(r);if(!e.type)e.type=r.type||meta.type||"";if(!e.company)e.company=r.co||r.company||r.label||"";if(!e.members)e.members=r.mem||r.members||"";if(!e.site)e.site=r.site||r.website||r.url||"";if(!e.name||e.name===k)e.name=meta.name||r.zh||r.name||r.en||k;seen.add(t+":"+k);
+ }
  for(const r of registry){const t=String(r.source_table||""),k=String(r.source_key||""),rec=db?.[t]?.[k];if(rec)add(r.entity_id,t,k,rec,r);else if(r.entity_id)add(r.entity_id,t||"registry",k||r.name,r,r);}
  for(const t of ["bk","prof"]){const table=db?.[t];if(table&&typeof table==="object")for(const [k,r] of Object.entries(table))if(!seen.has(t+":"+k))add(linkMap.get(t+":"+k),t,k,r);}
  for(const e of map.values()){e.aliases=[...e.aliases];e.kind=entityKind({type:e.type,mem:e.members});e.generation=entityGeneration(e);e.searchText=[e.name,e.type,e.company,e.debut,...e.aliases].join(" ").toLowerCase();e.bio=findBio(db,e);e.membersList=findMembers(db,e);e.songs=findSongs(db,e);e.conflicts=entityConflicts(e);e.image=entityImage(e);}
- return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name));}
+ return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name));
+}
 function findBio(db,e){const keys=new Set([e.name,...e.aliases].map(x=>String(x).toLowerCase())),rows=db?.bio;if(Array.isArray(rows))return rows.filter(x=>keys.has(String(x?.name||x?.artist||x?.key||"").toLowerCase())||(Array.isArray(x?.keys)&&x.keys.some(k=>keys.has(String(k).toLowerCase()))));if(rows&&typeof rows==="object")return Object.entries(rows).filter(([k,v])=>keys.has(k.toLowerCase())||keys.has(String(v?.name||v?.artist||"").toLowerCase())).map(([key,v])=>({key,...(v&&typeof v==="object"?v:{text:v})}));return [];}
 function findMembers(db,e){
  const found=new Map(),norm=x=>String(x||"").normalize("NFKC").toLowerCase().replace(/[^0-9a-z\u3400-\u9fff\uac00-\ud7a3]/g,"");
