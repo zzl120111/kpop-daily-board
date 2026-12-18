@@ -66,6 +66,40 @@ window.__fz=(function(){
   #clog .cfoot .cok{flex:1 1 100%;min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){#clog *,nav .navin a{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* 22.5.3 global overflow guards: preserve intentional horizontal scrolling */
+html{max-width:100%;overflow-x:clip}
+body{width:100%;max-width:100%;overflow-x:clip}
+main,section,article,aside,header,footer{min-width:0}
+main.wrapmain{width:100%;max-width:1180px;margin-inline:auto}
+:where(.wrapmain,.reveal,.panel,.glass,.two,.insgrid,.cmpgrid,.chgBoards,.chgRows,.kpis,.hstats,.pSnap,.pSongs,.pNews,.focuscard,.focusbar,.tabbar,.insPlat,.insArt,.insDates,.cmpNew,.cmpUp,.cmpOut){min-width:0;max-width:100%}
+:where(.two,.insgrid,.cmpgrid,.chgBoards,.chgRows,.kpis,.hstats,.pSnap,.pSongs,.pNews,.insPlat,.insArt,.insDates,.cmpNew,.cmpUp,.cmpOut)>*{min-width:0;max-width:100%}
+:where(.panel,.glass,.reveal,.focuscard,.inscard,.chartbox,.bigchart){min-width:0}
+img,video,canvas,iframe{max-width:100%}
+svg{max-width:100%}
+input,select,textarea,button{max-width:100%;min-width:0}
+:where(.panel,.glass,.reveal) :where(p,li,.desc,.summary,.subtitle,.sub,.note,.footnote,.src,.ttl,.nm,.name,.artist,.song,.headline){overflow-wrap:anywhere;word-break:normal}
+:where(.panel,.glass,.reveal) :where(h1,h2,h3,h4){min-width:0;overflow-wrap:anywhere}
+pre{max-width:100%;overflow-x:auto;white-space:pre}
+code{overflow-wrap:anywhere;word-break:break-word}
+.chartbox,.bigchart{width:100%;max-width:100%;min-width:0}
+.chartbox svg,.bigchart svg{max-width:100%;height:auto}
+.scroll{width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin}
+.scroll table{width:max-content;min-width:840px;max-width:none}
+.scroll:focus-visible{outline:2px solid var(--pink,#ff5c96);outline-offset:2px}
+@media(max-width:760px){
+  .wrapmain{padding-left:clamp(10px,3vw,18px);padding-right:clamp(10px,3vw,18px)}
+  .two,.insgrid,.cmpgrid{grid-template-columns:minmax(0,1fr)}
+  .panel.wide{grid-column:auto}
+  .focusbar{min-width:0;max-width:100%;flex-wrap:wrap}
+  .focusbar>*{min-width:0;max-width:100%}
+  .panel,.glass{border-radius:18px}
+}
+@media(max-width:380px){
+  .wrapmain{padding-left:9px;padding-right:9px}
+  .panel,.glass{padding-left:12px;padding-right:12px}
+  .hstats,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style></head>
 <body>
 <a class="skl" href="#wrapmain">跳到主要内容</a>
@@ -6923,7 +6957,7 @@ const GSTAT=window.GSTAT=({"day": "2026-12-17", "generated": "2026-12-18 12:12:2
     if(document.getElementById('cssheal'))return;
     var l=document.createElement('link');
     l.id='cssheal';l.rel='stylesheet';
-    l.href='styles.css?v='+encodeURIComponent('22.5.2')+'&t='+Date.now();
+    l.href='styles.css?v='+encodeURIComponent('22.5.3')+'&t='+Date.now();
     document.head.appendChild(l);
     document.documentElement.setAttribute('data-cssheal','1');
   }
