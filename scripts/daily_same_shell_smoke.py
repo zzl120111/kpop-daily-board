@@ -48,6 +48,8 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=ROOT)) as serve
   page.locator("#kp-edition-language").evaluate("(e)=>{e.value='zh-TW';e.dispatchEvent(new Event('change',{bubbles:true}));}")
   expect(page.locator("#boards .head h2")).to_contain_text("分榜完整明細")
   expect(page.locator("#news .head h2")).to_contain_text("新聞")
+  expect(page.locator("#official-evidence h2")).to_have_text("官方榜單查核")
+  expect(page.locator("#news article p").first).to_contain_text("下午 2 點")
   expect(page.locator("#lib .lhead b")).to_have_text("資料庫")
   assert page.evaluate("""() => KPTW.ui('男团／女团')==='男團／女團' &&
     KPSearch.score('防弹少年团',['防彈少年團']) === 100 &&
@@ -105,7 +107,7 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=ROOT)) as serve
   expect(new.locator("#boards .head h2")).to_contain_text("차트별 전체 순위")
   expect(new.locator("html")).to_have_attribute("lang","ko")
   expect(new.locator("#official-evidence h2")).to_have_text("공식 차트 검증")
-  expect(new.locator("#news article p").first).to_contain_text("발매 시각")
+  expect(new.locator("#news article p").first).to_contain_text("홀리데이 버전 발매")
   expect(new.locator("#quality")).to_contain_text("장르")
   expect(new.locator("#focus th").first).to_have_text("플랫폼")
   new.reload(wait_until="domcontentloaded")

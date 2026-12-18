@@ -1,0 +1,26 @@
+{
+  "schema": "kpulse-locale-packs.v1",
+  "default": "zh-CN",
+  "shared_facts": "../daily/",
+  "release_revision": "23.0.12",
+  "locales": {
+    "zh-CN": {
+      "edition_path": "zh-CN/daily/{date}.json",
+      "sha256": "3f99d7b155830b2382da76fa4799ca1abea7a3834a1c28e9769423d2fe6e5033"
+    },
+    "zh-TW": {
+      "edition_path": "zh-TW/daily/{date}.json",
+      "sha256": "8b58909a358e68d2e7a84c56678b23f5ca760ac1d655604b125e69e17540543a"
+    },
+    "en": {
+      "edition_path": "en/daily/{date}.json",
+      "sha256": "c2fb5a2e845d0e8e28dd6d173193e93723cc70a932185222e989ec9779e81d0a"
+    },
+    "ko": {
+      "edition_path": "ko/daily/{date}.json",
+      "sha256": "0c163804b558843f1f9b883146d48d5fbae17c1bdadd0bd0a29cc2f548e09817"
+    }
+  },
+  "publication": "Reviewed Pages copies only. Source repositories are private and browsers never fetch directly from them.",
+  "edition": "2026-12-18"
+}

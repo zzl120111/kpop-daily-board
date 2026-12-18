@@ -930,7 +930,7 @@
    "#edition-bar .chip","#edition-count","#open","#lab","[data-hub-schedule]","[data-hub-dashboard]",
    "footer button","footer>span>span[data-kp-version-line]"
  ].join(",");
- const protectedSelector=".nttl,.ttn,.ttt,.gv-mut,.drvbox,.dm,.wrel [data-artist],.wrel [data-member],.st,.lt>b,.aname,.lgw,.chart-provider-credit,script,style,textarea";
+ const protectedSelector="[data-kp-copy-owned],.nttl,.ttn,.ttt,.gv-mut,.drvbox,.dm,.wrel [data-artist],.wrel [data-member],.st,.lt>b,.aname,.lgw,.chart-provider-credit,script,style,textarea";
  function node(n){
   const e=n.parentElement;
   if(n.nodeType!==3||!e||e.closest(protectedSelector))return;
@@ -967,6 +967,56 @@
     u.searchParams.set("lang",lang);a.href=u.href;
   }catch(_){}
  }
+ const copyCache=new Map();
+ let copySequence=0;
+ function loadEditorial(code){
+   const root=document.documentElement;
+   if(root.dataset.kpLocales!=="packs")return;
+   const day=root.dataset.reportDate;
+   if(!/^\d{4}-\d\d-\d\d$/.test(day||""))return;
+   const ticket=++copySequence, key=day+"/"+code;
+   const cards=[...document.querySelectorAll("#news article[data-nid]")];
+   const els=(card)=>[".ntop .tag",".nsum",".ninner p",".srcs a"].map(q=>card.querySelector(q)).filter(Boolean);
+   const owned=[...document.querySelectorAll("#official-evidence h2,#official-evidence p"),...cards.flatMap(els)];
+   owned.forEach(e=>e.dataset.kpCopyOwned="yes");
+   const state=document.querySelector("#kp-copy-status");
+   const stateText={
+     "zh-CN":["正在读取简体中文版…","简体中文版暂不可用；可打开下方的官方出处。"],
+     "zh-TW":["正在載入繁體中文版…","暫時無法載入繁體中文版；可開啟下方的官方原文。"],
+     en:["Loading the English edition…","English copy is unavailable; the official sources are linked below."],
+     ko:["한국어 원고를 불러오는 중…","한국어 원고를 불러올 수 없습니다. 아래의 공식 출처를 확인하세요."]
+   }[code];
+   if(state){state.textContent=stateText[0];state.hidden=false;}
+   const missing={"zh-CN":"暂无译稿","zh-TW":"暫無譯稿",en:"Copy unavailable",ko:"번역 원고 없음"}[code];
+   const source={"zh-CN":"打开官方出处","zh-TW":"開啟官方原文",en:"Open original source",ko:"공식 원문 보기"}[code];
+   if(!copyCache.has(key))copyCache.set(key,fetch(new URL("locales/"+code+"/daily/"+day+".json?v=23.0.12",document.baseURI))
+      .then(res=>{if(!res.ok)throw Error(String(res.status));return res.json();})
+      .then(d=>{
+        if(d.schema!=="kpulse-edition-copy.v1"||d.edition!==day||d.locale!==code||
+           !d.chart_evidence||!d.news||cards.some(c=>!d.news[c.dataset.nid]))throw Error("edition or locale mismatch");
+        return d;
+      }).catch(err=>{copyCache.delete(key);throw err;}));
+   // Never flash the previous language or quietly fall back to another language.
+   if(code!=="zh-CN")owned.forEach(e=>e.textContent=e.matches(".srcs a")?source:"");
+   const assign=(node,value)=>{if(node)node.textContent=String(value??"");};
+   copyCache.get(key).then(d=>{
+    if(ticket!==copySequence)return;
+    assign(document.querySelector("#official-evidence h2"),d.chart_evidence.title);
+    assign(document.querySelector("#official-evidence p"),d.chart_evidence.summary);
+    for(const card of cards){
+      const n=d.news[card.dataset.nid];
+      assign(card.querySelector(".ntop .tag"),n.tag);
+      assign(card.querySelector(".nsum"),n.summary);
+      assign(card.querySelector(".ninner p"),n.summary);
+      assign(card.querySelector(".srcs a"),n.source_label);
+    }
+    if(state){state.hidden=true;state.textContent="";}
+   }).catch(()=>{
+    if(ticket!==copySequence)return;
+    owned.forEach(e=>e.textContent=e.matches(".srcs a")?source:missing);
+    if(state){state.hidden=false;state.textContent=stateText[1];}
+   });
+ }
  function set(code, persist=false){
    if(!valid(code))return; lang=code; document.documentElement.lang=code;
    if(persist){
@@ -976,7 +1026,7 @@
    const caption={"zh-CN":"语言","zh-TW":"語言",en:"Language",ko:"언어"}[code];
    document.querySelectorAll(".kp-edition-language select").forEach(picker=>{picker.value=code;picker.setAttribute("aria-label",caption);});
    document.querySelectorAll(".kp-edition-language>span").forEach(label=>{label.textContent=caption;});
-   if(document.body)scan(document.body);
+   if(document.body){loadEditorial(code);scan(document.body);}
  }
  function addPicker(target,id,settings=false){
    if(!target||document.getElementById(id))return;

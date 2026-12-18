@@ -1,0 +1,47 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-18",
+  "locale": "zh-TW",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "官方榜單查核",
+    "summary": "18 日存檔收錄 Melon、Bugs、FLO、Genie 和 Apple Music 韓國共 450 筆排名。資料沒有記下確切截取時間，不是已確認的 18 日結算榜。另有 VIBE 的 12 月 17 日日榜，以及 Circle 12 月 6 至 12 日的兩份週榜，共 500 筆。Spotify 與 YouTube 的 18 日數據尚未查證。"
+  },
+  "news": {
+    "0": {
+      "tag": "單曲發行",
+      "summary": "BELIFT LAB 公告指出，節日版單曲在韓國時間 18 日下午 2 點發行。這項消息不代表原曲的名次有變動。",
+      "source_label": "BELIFT LAB 發行公告"
+    },
+    "1": {
+      "tag": "迷你專輯",
+      "summary": "為紀念成軍滿一週年，H//PE Princess 在 12 月 18 日推出特別迷你專輯。華納音樂日本列出七首數位版曲目。",
+      "source_label": "華納音樂日本唱片資料"
+    },
+    "2": {
+      "tag": "影音內容",
+      "summary": "Weverse 於韓國時間 18 日上午 10 點上架 2027 SEASON’S GREETINGS 的數位影片。這是粉絲影音內容，不列入新歌成績。",
+      "source_label": "Weverse 觀看公告"
+    },
+    "3": {
+      "tag": "單曲發行",
+      "summary": "WONHO 的官方預告公布，這首數位單曲在韓國時間 18 日下午 2 點發行。",
+      "source_label": "WONHO 官方發行預告"
+    },
+    "4": {
+      "tag": "先行單曲",
+      "summary": "日本出道迷你專輯的主打歌和音樂錄影帶在 18 日率先上線；這不是整張專輯的發行日。",
+      "source_label": "P NATION 官方音樂錄影帶"
+    },
+    "5": {
+      "tag": "音樂節",
+      "summary": "KBS 2TV 公布在韓國時間 18 日晚間 7 點播出，由 izna 的 Bang Jee Min 和 Choo Young Woo 主持。",
+      "source_label": "KBS 官方節目資訊"
+    },
+    "6": {
+      "tag": "演唱會",
+      "summary": "Antenna 公布的首爾場次為 12 月 18 至 20 日，場地是獎忠體育館。18 日是首場。",
+      "source_label": "Antenna 官方演出資訊"
+    }
+  }
+}

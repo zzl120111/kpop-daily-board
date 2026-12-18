@@ -1,0 +1,47 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-18",
+  "locale": "en",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "Verified chart evidence",
+    "summary": "The Dec 18 archive contains 450 ranks from Melon, Bugs, FLO, Genie and Apple Music Korea. Exact capture times are unavailable; these are not verified Dec 18 closing charts. Another 500 ranks come from VIBE’s Dec 17 daily chart and Circle’s two Dec 6–12 weekly charts. Spotify and YouTube data for Dec 18 could not be verified."
+  },
+  "news": {
+    "0": {
+      "tag": "Single release",
+      "summary": "BELIFT LAB announced that the holiday version would be released at 2 p.m. KST on Dec 18. This is not a new chart result for the original track.",
+      "source_label": "BELIFT LAB release notice"
+    },
+    "1": {
+      "tag": "Mini album",
+      "summary": "The group marked a year since its formation with a special mini album on Dec 18. Warner Music Japan lists seven tracks in the digital edition.",
+      "source_label": "Warner Music Japan discography"
+    },
+    "2": {
+      "tag": "Fan video",
+      "summary": "Weverse scheduled the 2027 SEASON’S GREETINGS video for 10 a.m. KST on Dec 18. It is fan content, not a new song or chart result.",
+      "source_label": "Official Weverse viewing notice"
+    },
+    "3": {
+      "tag": "Single release",
+      "summary": "The artist’s official release teaser set the digital single for 2 p.m. KST on Dec 18.",
+      "source_label": "WONHO’s official release teaser"
+    },
+    "4": {
+      "tag": "Pre-release single",
+      "summary": "Baby DONT Cry released the lead single and music video ahead of its Japanese debut mini album on Dec 18.",
+      "source_label": "P NATION official music video"
+    },
+    "5": {
+      "tag": "Music festival",
+      "summary": "KBS scheduled the festival for 7 p.m. KST on KBS 2TV. Bang Jee Min of izna and Choo Young Woo hosted.",
+      "source_label": "Official KBS program information"
+    },
+    "6": {
+      "tag": "Concert",
+      "summary": "Antenna listed three Seoul dates, Dec 18–20, at Jangchung Gymnasium. Dec 18 was opening night.",
+      "source_label": "Official Antenna concert notice"
+    }
+  }
+}

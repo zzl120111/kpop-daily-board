@@ -1,0 +1,47 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-18",
+  "locale": "ko",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "공식 차트 검증",
+    "summary": "12월 18일 보관본에는 멜론·벅스·FLO·지니·Apple Music 한국의 순위 450건이 있습니다. 수집 시각이 남아 있지 않아 18일 마감 차트로 확정할 수 없습니다. 이와 별도로 VIBE의 12월 17일 일간 차트와 써클차트의 12월 6~12일 주간 차트 두 종류, 총 500건을 함께 실었습니다. 18일 Spotify·YouTube 자료는 확인하지 못했습니다."
+  },
+  "news": {
+    "0": {
+      "tag": "싱글 발매",
+      "summary": "BELIFT LAB은 18일 오후 2시(한국 시간) 홀리데이 버전 발매를 공지했습니다. 원곡의 새 차트 순위를 뜻하지는 않습니다.",
+      "source_label": "BELIFT LAB 발매 공지"
+    },
+    "1": {
+      "tag": "미니 앨범",
+      "summary": "결성 1주년을 맞아 12월 18일 스페셜 미니 앨범을 발매했습니다. Warner Music Japan은 디지털판 일곱 곡을 안내했습니다.",
+      "source_label": "Warner Music Japan 음반 정보"
+    },
+    "2": {
+      "tag": "팬 영상",
+      "summary": "Weverse는 18일 오전 10시(한국 시간)에 2027 SEASON’S GREETINGS 영상을 공개한다고 안내했습니다. 신곡 집계에는 포함되지 않습니다.",
+      "source_label": "Weverse 시청 안내"
+    },
+    "3": {
+      "tag": "싱글 발매",
+      "summary": "WONHO 공식 채널의 발매 예고에 따르면 디지털 싱글은 18일 오후 2시(한국 시간)에 공개됐습니다.",
+      "source_label": "WONHO 공식 발매 예고"
+    },
+    "4": {
+      "tag": "선공개곡",
+      "summary": "일본 데뷔 미니 앨범의 타이틀곡과 뮤직비디오를 12월 18일 먼저 공개했습니다.",
+      "source_label": "P NATION 공식 뮤직비디오"
+    },
+    "5": {
+      "tag": "음악 축제",
+      "summary": "KBS 2TV에서 18일 오후 7시(한국 시간) 방송을 편성했습니다. izna의 방지민과 배우 추영우가 진행했습니다.",
+      "source_label": "KBS 공식 방송 안내"
+    },
+    "6": {
+      "tag": "콘서트",
+      "summary": "안테나는 장충체육관 서울 공연을 12월 18~20일로 안내했습니다. 18일은 첫 공연일입니다.",
+      "source_label": "안테나 공식 공연 안내"
+    }
+  }
+}

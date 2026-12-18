@@ -1,0 +1,5 @@
+# Independent locale storage
+
+Public Pages serves four independent edition copy files under `locales/{locale}/daily/{date}.json`. Independently write each language from the same official source or checked facts. Do not translate through Chinese, transliterate official stage names, or change chart periods. Use news item IDs from the edition and keep official titles and source links in shared facts. The board publishes only reviewed public text.
+
+Each locale has a private authoring repository with a separate `daily/{date}.json` history. The cloud publisher reads the four reviewed files with authorized access, checks the edition, locale and item IDs, and copies only publishable text into the existing Pages repository. The browser loads those same-origin copies, never the private repositories, and does not receive credentials or draft history. Published digests are declared in the locale manifest. Translation repositories need no GitHub Pages or automated workflow. The shared artist and chart sources remain unchanged.

@@ -1,0 +1,47 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-18",
+  "locale": "zh-CN",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "官方榜单核验",
+    "summary": "18 日档案：Melon、Bugs、FLO、Genie、Apple Music 韩国共 450 个榜位，未记录精确采样时间，不能当作 18 日收盘榜。另附 VIBE 12/17 日榜和 Circle 12/06–12/12 周榜共 500 个榜位。Spotify 和 YouTube 的 18 日数据未核实。"
+  },
+  "news": {
+    "0": {
+      "tag": "单曲发行",
+      "summary": "BELIFT LAB 公布了节日版本的发行时间；这条是新版本发行，不代表原版榜位更新。",
+      "source_label": "BELIFT LAB 发行公告"
+    },
+    "1": {
+      "tag": "迷你专辑",
+      "summary": "结成一周年特别迷你专辑于 12 月 18 日发行。厂牌同时列出不同发行版本，选曲版不能当作完整曲目。",
+      "source_label": "Warner Music Japan 唱片页"
+    },
+    "2": {
+      "tag": "粉丝内容",
+      "summary": "官方公告列出数字内容上线时间，单独归入粉丝内容，不计为新歌或音源成绩。",
+      "source_label": "Weverse 官方公告"
+    },
+    "3": {
+      "tag": "单曲发行",
+      "summary": "官方频道确认数字单曲于韩国时间 14:00 发行。",
+      "source_label": "WONHO 官方发行预告"
+    },
+    "4": {
+      "tag": "先行曲",
+      "summary": "日本出道迷你专辑的先行曲与 MV 于 18 日公开。",
+      "source_label": "P NATION 官方 MV"
+    },
+    "5": {
+      "tag": "音乐节",
+      "summary": "KBS 2TV 公布韩国时间 19:00 播出，Bang Jee Min（izna）和 Choo Young Woo 担任主持。",
+      "source_label": "KBS 官方节目预告"
+    },
+    "6": {
+      "tag": "演唱会",
+      "summary": "经纪公司 Antenna 公布首尔场在奖忠体育馆于 12 月 18 日开演，演出安排为 18 至 20 日。",
+      "source_label": "Antenna 官方演出公告"
+    }
+  }
+}

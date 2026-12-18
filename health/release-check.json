@@ -1,8 +1,8 @@
 {
-  "version": "23.0.11",
-  "counter": 460,
+  "version": "23.0.12",
+  "counter": 461,
   "status": "PASS",
-  "checked_at": "2026-12-19 01:16:11",
+  "checked_at": "2026-12-19 01:21:11",
   "scope": "formal-pages / public artist data, not daily ingestion",
   "checks": [
     {

@@ -1,34 +1,34 @@
 {
-  "title": "18 日刊补录四条发行与演出动态",
+  "title": "日刊按当前语种读取独立译稿",
   "published_scope": "formal-pages",
   "daily_snapshot": {
     "date": "2026-12-18",
     "version": "26.12.18(1)"
   },
   "notes": [
-    "新闻区增补 WONHO、Baby DONT Cry 两条发行，以及 KBS 歌谣大祝祭、KYUHYUN 首尔场两条动态，合计七条，每条都有官方出处。",
-    "本版不改原版排版及榜位；缺少可信 18 日收盘数据的平台照旧标缺，不用 17 日或 19 日的榜位代填。"
+    "18 日新闻和榜期说明使用四份独立译稿，每种语言直接核对原始来源。切换时不会用简体译文再转译。",
+    "只拆分文案。榜单原始署名、艺名、歌名、名次、来源链接和日刊布局保持不动。"
   ],
   "localized_notes": {
     "zh-TW": {
-      "title": "18 日刊補錄四則發行與演出動態",
+      "title": "日刊依目前語言讀取獨立譯稿",
       "items": [
-        "新增 WONHO、Baby DONT Cry 發行及 KBS、KYUHYUN 演出消息，合計七則官方來源。",
-        "日刊版面與榜位不變，不能確認的 18 日榜單維持缺值。"
+        "18 日新聞和榜單期間說明使用四份獨立譯稿，各語言直接對照原始來源。",
+        "榜單排名、原始署名和日刊版面不變。"
       ]
     },
     "en": {
-      "title": "Four verified items added to the December 18 edition",
+      "title": "The edition loads copy written in the selected language",
       "items": [
-        "Added WONHO and Baby DONT Cry releases, the KBS Song Festival, and KYUHYUN’s Seoul concert. All seven news items link to official sources.",
-        "The layout and ranks are unchanged. Missing December 18 closing charts are not filled using other dates."
+        "The December 18 news and chart notes use four independently edited source-based language packs.",
+        "Ranks, source links, artist credits, and the original layout are unchanged."
       ]
     },
     "ko": {
-      "title": "12월 18일 일보에 발매·공연 소식 4건 추가",
+      "title": "현재 언어의 독립 원고로 일보 표시",
       "items": [
-        "WONHO와 Baby DONT Cry 발매, KBS 가요대축제, KYUHYUN 서울 공연을 추가했습니다. 소식 7건에 공식 출처를 달았습니다.",
-        "레이아웃과 순위는 유지했습니다. 18일 마감 차트가 없으면 다른 날짜의 순위를 넣지 않습니다."
+        "12월 18일 뉴스와 차트 설명은 원출처를 직접 확인한 4개 언어 원고를 사용합니다.",
+        "순위·출처·크레딧·레이아웃은 그대로 유지했습니다."
       ]
     }
   }
