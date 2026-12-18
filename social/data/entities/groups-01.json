@@ -126,7 +126,7 @@
       "entity_id": "social:blackpink",
       "display_name": "BLACKPINK",
       "entity_type": "group",
-      "generation": "待核实",
+      "generation": "非五/六代",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/person/blackpink/",
@@ -136,13 +136,14 @@
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
       "candidate_handle": null,
       "generation_rule": "official_group_debut_date",
-      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
+      "official_debut_date": "2016-08-08",
+      "generation_source": "https://kprofiles.com/kpop-groups-debut-dates/"
     },
     {
       "entity_id": "social:bts",
       "display_name": "BTS",
       "entity_type": "group",
-      "generation": "待核实",
+      "generation": "非五/六代",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/person/bts/",
@@ -152,7 +153,8 @@
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
       "candidate_handle": null,
       "generation_rule": "official_group_debut_date",
-      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
+      "official_debut_date": "2013-06-13",
+      "generation_source": "https://kprofiles.com/kpop-groups-debut-dates/"
     },
     {
       "entity_id": "social:cortis",
@@ -175,7 +177,7 @@
       "entity_id": "social:cravity",
       "display_name": "CRAVITY",
       "entity_type": "group",
-      "generation": "待核实",
+      "generation": "5代",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -185,13 +187,14 @@
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
       "candidate_handle": "cravity_official",
       "generation_rule": "official_group_debut_date",
-      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
+      "official_debut_date": "2020-04-14",
+      "generation_source": "https://kprofiles.com/kpop-groups-debut-dates/"
     },
     {
       "entity_id": "social:enhypen",
       "display_name": "ENHYPEN",
       "entity_type": "group",
-      "generation": "待核实",
+      "generation": "5代",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -201,13 +204,14 @@
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
       "candidate_handle": "enhypen",
       "generation_rule": "official_group_debut_date",
-      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
+      "official_debut_date": "2020-11-30",
+      "generation_source": "https://kprofiles.com/kpop-groups-debut-dates/"
     },
     {
       "entity_id": "social:girls-generation",
       "display_name": "Girls' Generation",
       "entity_type": "group",
-      "generation": "待核实",
+      "generation": "非五/六代",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -217,13 +221,14 @@
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
       "candidate_handle": "girlsgeneration",
       "generation_rule": "official_group_debut_date",
-      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
+      "official_debut_date": "2007-08-05",
+      "generation_source": "https://kprofiles.com/kpop-groups-debut-dates/"
     },
     {
       "entity_id": "social:girlset",
       "display_name": "GIRLSET",
       "entity_type": "group",
-      "generation": "待核实",
+      "generation": "6代",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -233,7 +238,8 @@
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
       "candidate_handle": "girlset",
       "generation_rule": "official_group_debut_date",
-      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
+      "official_debut_date": "2024-01-26",
+      "generation_source": "https://dbkpop.com/db/2023-k-pop-debuts-and-rookie-groups/"
     },
     {
       "entity_id": "social:hearts2hearts",
@@ -256,7 +262,7 @@
       "entity_id": "social:i-dle",
       "display_name": "i-dle",
       "entity_type": "group",
-      "generation": "待核实",
+      "generation": "5代",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -266,7 +272,8 @@
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
       "candidate_handle": "i_dle_official",
       "generation_rule": "official_group_debut_date",
-      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
+      "official_debut_date": "2018-05-02",
+      "generation_source": "https://kprofiles.com/kpop-groups-debut-dates/"
     },
     {
       "entity_id": "social:idid",
@@ -323,7 +330,7 @@
       "entity_id": "social:katseye",
       "display_name": "KATSEYE",
       "entity_type": "group",
-      "generation": "待核实",
+      "generation": "6代",
       "agency": null,
       "candidate_handle": null,
       "source": {
@@ -333,7 +340,8 @@
       },
       "notes": "Entity included for YouTube MV comment attribution; social profile mapping pending.",
       "generation_rule": "official_group_debut_date",
-      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
+      "official_debut_date": "2024-06-28",
+      "generation_source": "https://dbkpop.com/db/2023-k-pop-debuts-and-rookie-groups/"
     },
     {
       "entity_id": "social:kickflip",
@@ -390,7 +398,7 @@
       "entity_id": "social:lun8",
       "display_name": "LUN8",
       "entity_type": "group",
-      "generation": "待核实",
+      "generation": "6代",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -400,13 +408,14 @@
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
       "candidate_handle": "lun8_official",
       "generation_rule": "official_group_debut_date",
-      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
+      "official_debut_date": "2023-06-15",
+      "generation_source": "https://dbkpop.com/db/2023-k-pop-debuts-and-rookie-groups/"
     },
     {
       "entity_id": "social:mamamoo",
       "display_name": "MAMAMOO",
       "entity_type": "group",
-      "generation": "待核实",
+      "generation": "非五/六代",
       "agency": null,
       "source": {
         "url": "https://handledex.com/en/category/idols/tiktok/",
@@ -416,7 +425,8 @@
       "notes": "Temporary social ID; map to canonical K-PULSE entity ID after identity reconciliation.",
       "candidate_handle": "mamamoo_official",
       "generation_rule": "official_group_debut_date",
-      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
+      "official_debut_date": "2014-06-19",
+      "generation_source": "https://kprofiles.com/kpop-groups-debut-dates/"
     }
   ]
 }
