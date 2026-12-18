@@ -116,6 +116,30 @@
       "source": "https://www.newsen.com/news_view.php?code=999999&uid=202612181522392410",
       "source_text": "Newsen 原文",
       "source_tier": "reported"
+    },
+    {
+      "tag": "法务与争议",
+      "time": "12/18 · 官方声明",
+      "title": "NewJeans｜ADOR 公布艺人维权最新进展",
+      "summary": "ADOR 18 日表示，已就针对艺人的部分网络帖文提出追加投诉，部分案件已交警方调查，并计划继续定期提交投诉。这是公司公布的处理进展，不是法院裁决。",
+      "source": "https://weverse.io/newjeansofficial/notice/41958",
+      "source_text": "ADOR 官方公告",
+      "source_tier": "official",
+      "topic": "legal_dispute",
+      "secondary_sources": []
+    },
+    {
+      "tag": "法务与争议",
+      "time": "12/18 · 跟进 12/17 庭审",
+      "title": "HYBE / MIN HEE JIN｜Shareholder agreement appeal",
+      "summary": "IBTimes Singapore 18 日跟进报道了这宗股东协议纠纷。首尔高等法院于 17 日举行首次上诉庭审；双方对协议终止的理由意见相左。上诉案尚无新判决。",
+      "source": "https://www.ibtimes.sg/did-min-hee-jin-offer-newjeans-members-agency-shares-leave-ador-hybe-makes-major-allegation-court-97697",
+      "source_text": "IBTimes Singapore 18 日报道",
+      "source_tier": "reported",
+      "topic": "legal_dispute",
+      "secondary_sources": [
+        "https://www.yna.co.kr/view/AKR20261217155700004?section=society%2Fall"
+      ]
     }
   ],
   "platforms": [
@@ -4976,13 +5000,14 @@
     "VIBE 为 12 月 17 日日榜，Circle 为 12 月 6–12 日周榜。",
     "没有可核对的同日 Spotify、YouTube、18 日结算榜的数据留空。",
     "补录 4 条韩国时间 12/18 发行或演出动态；榜单原始记录和统计期不变。",
+    "增加具有明确 18 日日期的发行、演出及媒体资讯，第三方报道标记 C 类，未把资讯发布日当作未来事件的实际发生日。",
     "增加具有明确 18 日日期的发行、演出及媒体资讯，第三方报道标记 C 类，未把资讯发布日当作未来事件的实际发生日。"
   ],
   "localizations": {
     "zh-CN": {
       "title": "12 月 18 日 · 日报",
       "date": "统计日 2026-12-18（韩国时间） · 编辑于 2026-12-19",
-      "summary": "8 个榜单 · 950 条榜单记录 · 13 条发行与动态。各平台榜期分列，不混算排名。",
+      "summary": "8 个榜单 · 950 条榜单记录 · 15 条发行与动态。各平台榜期分列，不混算排名。",
       "note": [
         "各平台榜期：",
         "12/18 留存快照不等于同日结算榜。VIBE 统计 12/17，Circle 两榜统计 12/06–12/12。缺少同日口径的来源不补数。",
@@ -5074,6 +5099,16 @@
           "演出阵容 · 12/18 · 媒体报道",
           "Newsen 18 日报道了节目日本场的阵容，包含 U-KNOW、NAYEON、TWS、ILLIT 等；活动定于 2027 年 3 月 13 日至 14 日在日本埼玉举行。",
           "Newsen 原文 ↗"
+        ],
+        [
+          "法务与争议 · 12/18 · 官方声明",
+          "ADOR 18 日表示，已就针对艺人的部分网络帖文提出追加投诉，部分案件已交警方调查，并计划继续定期提交投诉。这是公司公布的处理进展，不是法院裁决。",
+          "ADOR 官方公告 ↗"
+        ],
+        [
+          "法务与争议 · 12/18 · 跟进 12/17 庭审",
+          "IBTimes Singapore 18 日跟进报道了这宗股东协议纠纷。首尔高等法院于 17 日举行首次上诉庭审；双方对协议终止的理由意见相左。上诉案尚无新判决。",
+          "IBTimes Singapore 18 日报道 ↗"
         ]
       ],
       "foot": "K-PULSE · 12/18 日报 · 榜单采用原始署名及名次。"
@@ -5081,7 +5116,7 @@
     "zh-TW": {
       "title": "12 月 18 日 · 日報",
       "date": "統計日 2026-12-18（韓國時間） · 編輯於 2026-12-19",
-      "summary": "8 個榜單 · 950 筆榜單紀錄 · 13 則發行與動態。各平臺榜期分列，不混算排名。",
+      "summary": "8 個榜單 · 950 筆榜單紀錄 · 15 則發行與動態。各平臺榜期分列，不混算排名。",
       "note": [
         "各平臺榜期：",
         "12/18 留存快照不等於同日結算榜。VIBE 統計 12/17，Circle 兩榜統計 12/06–12/12。缺少同日口徑的來源不補數。",
@@ -5173,6 +5208,16 @@
           "演出陣容 · 12/18 · 媒體報導",
           "據 Newsen 18 日報導，日本場陣容包括 U-KNOW、NAYEON、TWS、ILLIT 等，預定 2027 年 3 月 13 至 14 日在埼玉舉行。",
           "Newsen 報導原文 ↗"
+        ],
+        [
+          "法務與爭議 · 12/18 · 官方聲明",
+          "ADOR 於 18 日公告，已針對部分涉及藝人的網路貼文追加提告，部分案件交由警方調查，並規劃繼續定期提告。這是公司說明的辦理進度，不是法院判決。",
+          "ADOR 官方公告 ↗"
+        ],
+        [
+          "法務與爭議 · 12/18 · 跟進 12/17 庭訊",
+          "IBTimes Singapore 於 18 日跟進這宗股東協議爭議。首爾高等法院在 17 日召開上訴審首次庭訊，雙方對終止協議的理由各執一詞。上訴審尚未作出新判決。",
+          "IBTimes Singapore 18 日報導 ↗"
         ]
       ],
       "foot": "K-PULSE · 12/18 日報 · 榜單採用原始署名及名次。"
@@ -5180,7 +5225,7 @@
     "en": {
       "title": "December 18 · Daily report",
       "date": "Report date: December 18, 2026 (KST) · Edited December 19, 2026",
-      "summary": "8 charts · 950 chart entries · 13 releases or updates. Reporting periods differ; there is no combined ranking.",
+      "summary": "8 charts · 950 chart entries · 15 releases or updates. Reporting periods differ; there is no combined ranking.",
       "note": [
         "Chart reporting periods:",
         "The December 18 archive snapshots are not same-day final charts. VIBE covers December 17; both Circle charts cover December 6–12. Unverified same-day values are omitted.",
@@ -5272,6 +5317,16 @@
           "Festival lineup · Dec 18 · Media report",
           "Newsen reported on Dec 18 that U-KNOW, NAYEON, TWS, ILLIT and others joined the lineup for the March 13–14, 2027 shows in Saitama, Japan.",
           "Newsen original reporting ↗"
+        ],
+        [
+          "Legal & disputes · Dec 18 · Agency statement",
+          "ADOR said on Dec 18 that it filed additional complaints over online posts targeting its artists. Some cases have been referred to police, and the agency plans further regular filings. The notice reports the agency’s actions, not a court ruling.",
+          "ADOR official statement ↗"
+        ],
+        [
+          "Legal & disputes · Dec 18 · Follow-up to Dec 17 hearing",
+          "IBTimes Singapore followed up on the shareholder-agreement dispute on Dec 18. Seoul High Court held its first appeal hearing on Dec 17. The parties disputed the grounds for termination; no new ruling was reported.",
+          "IBTimes Singapore’s Dec 18 report ↗"
         ]
       ],
       "foot": "K-PULSE · December 18 daily report · Original credits and ranks are preserved."
@@ -5279,7 +5334,7 @@
     "ko": {
       "title": "12월 18일 · 일보",
       "date": "기준일 2026년 12월 18일(한국 시간) · 편집일 2026년 12월 19일",
-      "summary": "차트 8개 · 순위 기록 950건 · 발매 및 소식 13건. 집계 기간이 달라 하나의 순위로 합산하지 않습니다.",
+      "summary": "차트 8개 · 순위 기록 950건 · 발매 및 소식 15건. 집계 기간이 달라 하나의 순위로 합산하지 않습니다.",
       "note": [
         "차트별 집계 기간:",
         "12월 18일 보관 스냅샷은 당일 확정 차트가 아닙니다. VIBE는 12월 17일, 써클차트 두 종류는 12월 6~12일 집계입니다. 해당일 수치를 확인할 수 없는 경우 비워 두었습니다.",
@@ -5371,6 +5426,16 @@
           "공연 출연진 · 12월 18일 · 언론 보도",
           "뉴스엔은 18일 2027년 3월 13~14일 일본 사이타마에서 열릴 공연에 유노윤호, 나연, TWS, 아일릿 등이 출연한다고 보도했습니다.",
           "뉴스엔 기사 원문 ↗"
+        ],
+        [
+          "법무·분쟁 · 12월 18일 · 소속사 공지",
+          "ADOR는 18일 소속 아티스트 관련 온라인 게시물에 대해 추가 고소를 했으며 일부 사건은 경찰 수사 중이라고 밝혔습니다. 정기 고소도 이어갈 예정으로, 법원의 판단을 발표한 것은 아닙니다.",
+          "ADOR 공식 공지 ↗"
+        ],
+        [
+          "법무·분쟁 · 12월 18일 · 17일 변론 후속 보도",
+          "IBTimes Singapore는 18일 주주 간 계약 분쟁을 후속 보도했습니다. 서울고법의 항소심 첫 변론은 17일 열렸으며 양측은 계약 해지 사유를 두고 대립했습니다. 새로운 항소심 판결은 나오지 않았습니다.",
+          "IBTimes Singapore 18일 보도 ↗"
         ]
       ],
       "foot": "K-PULSE · 12월 18일 일보 · 차트의 원본 표기와 순위를 유지합니다."

@@ -98,6 +98,20 @@
       "source_label": "Newsen original reporting",
       "time": "Dec 18 · Media report",
       "source_tier": "C · Media reporting"
+    },
+    "13": {
+      "tag": "Legal & disputes",
+      "summary": "ADOR said on Dec 18 that it filed additional complaints over online posts targeting its artists. Some cases have been referred to police, and the agency plans further regular filings. The notice reports the agency’s actions, not a court ruling.",
+      "source_label": "ADOR official statement",
+      "time": "Dec 18 · Agency statement",
+      "source_tier": "B · Official source"
+    },
+    "14": {
+      "tag": "Legal & disputes",
+      "summary": "IBTimes Singapore followed up on the shareholder-agreement dispute on Dec 18. Seoul High Court held its first appeal hearing on Dec 17. The parties disputed the grounds for termination; no new ruling was reported.",
+      "source_label": "IBTimes Singapore’s Dec 18 report",
+      "time": "Dec 18 · Follow-up to Dec 17 hearing",
+      "source_tier": "C · Media reporting"
     }
   }
 }

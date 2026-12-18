@@ -1598,6 +1598,7 @@
  ]
 };
  Object.assign(curatedUI,{"查看 18 日的 13 条发行与动态 →": ["View all 13 December 18 releases and updates →", "12월 18일 발매 및 소식 13건 보기 →", "查看 18 日的 13 則發行與動態 →"], "条已核对动态": ["checked news items", "확인한 소식", "則已查核動態"], "A = 多家独立来源确认；B = 官方或发行平台；C = 有出处的媒体报道，不等于官方确认。": ["A = multiple independent reports; B = official or release-platform source; C = attributed media reporting, not official confirmation.", "A: 복수의 독립 출처 확인, B: 공식 또는 발매 플랫폼, C: 출처가 명시된 언론 보도(공식 확인 아님).", "A 為多個獨立來源確認；B 為官方或發行平台；C 為附來源的媒體報導，不等同官方證實。"]});
+ Object.assign(curatedUI,{"查看 18 日的 15 条发行与动态 →": ["View all 15 December 18 news items →", "12월 18일 소식 15건 보기 →", "查看 18 日的 15 則動態 →"], "法务与争议": ["Legal & disputes", "법무·분쟁", "法務與爭議"], "条已核对动态": ["checked news items", "확인한 소식", "則已查核動態"], "A = 多家独立来源确认；B = 官方或发行平台；C = 有出处的媒体报道，不等于官方确认。": ["A = multiple independent reports; B = official or release-platform source; C = attributed media reporting, not official confirmation.", "A: 복수의 독립 출처 확인, B: 공식 또는 발매 플랫폼, C: 출처가 명시된 언론 보도(공식 확인 아님).", "A 為多個獨立來源確認；B 為官方或發行平台；C 為附來源的媒體報導，不等同官方證實。"]});
  const labels=Object.keys(names).sort((a,b)=>b.length-a.length);
  const escRE=x=>[...x].map(c=>'.?*+^$()[]{}|\\'.includes(c)?'\\'+c:c).join('');
  const table=new Map(labels.flatMap(k=>[[k,names[k]],[tw(k),names[k]]]));
@@ -1742,7 +1743,7 @@
    if(state){state.textContent=stateText[0];state.hidden=false;}
    const missing={"zh-CN":"暂无译稿","zh-TW":"暫無譯稿",en:"Copy unavailable",ko:"번역 원고 없음"}[code];
    const source={"zh-CN":"打开官方出处","zh-TW":"開啟官方原文",en:"Open original source",ko:"공식 원문 보기"}[code];
-   if(!copyCache.has(key))copyCache.set(key,fetch(new URL("locales/"+code+"/daily/"+day+".json?v=23.0.13",document.baseURI))
+   if(!copyCache.has(key))copyCache.set(key,fetch(new URL("locales/"+code+"/daily/"+day+".json?v=23.0.14",document.baseURI))
       .then(res=>{if(!res.ok)throw Error(String(res.status));return res.json();})
       .then(d=>{
         if(d.schema!=="kpulse-edition-copy.v1"||d.edition!==day||d.locale!==code||

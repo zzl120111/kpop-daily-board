@@ -98,6 +98,20 @@
       "source_label": "Newsen 原文",
       "time": "12/18 · 媒体报道",
       "source_tier": "C · 媒体报道"
+    },
+    "13": {
+      "tag": "法务与争议",
+      "summary": "ADOR 18 日表示，已就针对艺人的部分网络帖文提出追加投诉，部分案件已交警方调查，并计划继续定期提交投诉。这是公司公布的处理进展，不是法院裁决。",
+      "source_label": "ADOR 官方公告",
+      "time": "12/18 · 官方声明",
+      "source_tier": "B · 官方来源"
+    },
+    "14": {
+      "tag": "法务与争议",
+      "summary": "IBTimes Singapore 18 日跟进报道了这宗股东协议纠纷。首尔高等法院于 17 日举行首次上诉庭审；双方对协议终止的理由意见相左。上诉案尚无新判决。",
+      "source_label": "IBTimes Singapore 18 日报道",
+      "time": "12/18 · 跟进 12/17 庭审",
+      "source_tier": "C · 媒体报道"
     }
   }
 }
