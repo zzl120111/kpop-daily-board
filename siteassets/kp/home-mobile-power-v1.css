@@ -1,0 +1,17 @@
+html.kp-mobile-saver{scroll-behavior:auto!important}html.kp-mobile-saver #bg i{display:none!important}html.kp-mobile-saver #bg::before{animation:none!important;transform:none!important;filter:none!important}html.kp-mobile-saver h1 em,html.kp-mobile-saver .live,html.kp-mobile-saver .newdot,html.kp-mobile-saver .tabbar button.on i,html.kp-mobile-saver .sk,html.kp-mobile-saver .nxsk,html.kp-mobile-saver .wxsk,html.kp-mobile-saver .anim .reveal,html.kp-mobile-saver .anim .reveal.in,html.kp-mobile-saver .pop,html.kp-mobile-saver .rip,html.kp-mobile-saver .sheen{animation:none!important}html.kp-mobile-saver .anim .reveal,html.kp-mobile-saver .anim .reveal.in{opacity:1!important;transform:none!important;transition:none!important}html.kp-mobile-saver .lensable{scale:none!important;will-change:auto!important}html.kp-mobile-saver .glass::before,html.kp-mobile-saver .glass::after,html.kp-mobile-saver .navshell::before,html.kp-mobile-saver .navshell::after,html.kp-mobile-saver .navthumb,html.kp-mobile-saver th,html.kp-mobile-saver td:first-child,html.kp-mobile-saver #clog .cbg,html.kp-mobile-saver #clog .cpanel,html.kp-mobile-saver #totop,html.kp-mobile-saver #sfab,html.kp-mobile-saver #sf .sbg,html.kp-mobile-saver #sf .spanel,html.kp-mobile-saver #nf .sbg,html.kp-mobile-saver #lib,html.kp-mobile-saver #libf,html.kp-mobile-saver .dlgmask,html.kp-mobile-saver .ksheet .mask,html.kp-mobile-saver .dpane,html.kp-mobile-saver .dpane .dhead,html.kp-mobile-saver .dpane .wtoc,html.kp-mobile-saver .tip{
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  }html.kp-mobile-saver .glass::before,html.kp-mobile-saver .glass::after{display:none!important}html.kp-mobile-saver #sf .spanel,html.kp-mobile-saver #clog .cpanel{background:#1b2030!important}html.kp-mobile-saver[data-theme=light] #sf .spanel,html.kp-mobile-saver[data-theme=light] #clog .cpanel{background:#fff!important}html.kp-mobile-saver .prog{display:none}
+
+.kp-power-row{display:none!important}
+@media (max-width:760px) and (pointer:coarse){.kp-power-row{display:grid!important;grid-template-columns:auto 1fr;gap:.5rem;align-items:center}.kp-power-row button{justify-self:end;min-height:44px}}
+html.kp-mobile-saver.kp-motion-paused :is(#bg i,.live,.newdot,.tabbar button.on i,.sk,.nxsk,.wxsk){animation-play-state:paused!important}
+
+/* Standard motion: same visual effects, softer deceleration at the end. */
+@media (prefers-reduced-motion:no-preference){
+ html:not(.kp-mobile-saver){
+  --kp-soft-motion:cubic-bezier(.23,.72,.32,1);
+ }
+ html:not(.kp-mobile-saver) :is(.dpane,.dmask,.navthumb,#sf .spanel,#nf .npanel,#clog .cpanel){
+  transition-timing-function:var(--kp-soft-motion);
+ }
+}

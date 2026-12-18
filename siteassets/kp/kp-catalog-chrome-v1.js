@@ -62,12 +62,30 @@ const copy={
 '生日来源为公开成员档案；只用已确认的精确出道日期计算纪念日，不用唱片发行日代替。':['Birthdays come from public member profiles. Debut anniversaries use confirmed debut dates, not substitute release dates.','생일은 공개 멤버 프로필을 따릅니다. 데뷔 기념일은 확인된 데뷔일로만 계산합니다.','生日取自公開成員檔案；僅用已確認的出道日期計算紀念日，不以唱片發行日代替。'],
 '成员资料暂时未载入，生日与出道纪念暂不显示；已核验公开行程仍可查看。':['Member profiles are unavailable. Verified public events remain visible; birthdays and debut anniversaries are temporarily hidden.','멤버 프로필을 불러오지 못해 생일과 데뷔 기념일은 표시하지 않습니다. 확인된 공개 일정은 볼 수 있어요.','成員資料暫未載入，因此不顯示生日和出道紀念；仍可瀏覽已查證的公開行程。']
 };
+Object.assign(copy,{"浏览公开行程、回归发行、生日和出道纪念。收藏到「我的行程」只保存在本浏览器，不上传，也不会自动订票或发送提醒。":["Browse public events, comebacks, releases, birthdays and debut anniversaries. Saved items stay in this browser. They are not uploaded, and saving an event does not book tickets or create a notification.","공개 일정, 컴백 및 발매, 생일과 데뷔 기념일을 볼 수 있습니다. ‘내 일정’에 저장한 항목은 이 브라우저에만 보관되며, 예매나 알림이 자동으로 설정되지는 않습니다.","瀏覽公開行程、回歸與發行、生日及出道紀念日。加入「我的行程」的項目只會儲存在這個瀏覽器，不會上傳，也不會自動訂票或發送通知。","查閱公開日程、回歸與推出新作、生日及出道周年。加到「我的日程」的項目只會儲存在此瀏覽器，不會上載，也不會自動購票或發出通知。","查閱公開行程、回歸與新作發行、生日及出道周年。加入「我的行程」的項目只儲存在此瀏覽器，不會上傳，亦不會自動訂票或發出通知。"],"按韩国日期显示。已公布的韩日活动时间用 KST／JST；日期明确但时间未公布的行程会标注。资料未覆盖不代表没有活动。":["The calendar uses the date in Korea. Announced times for events in Korea or Japan are labelled KST or JST; date-only events are marked separately. Missing coverage does not mean nothing is scheduled.","일정표는 한국 날짜 기준입니다. 한국·일본 행사 시각은 공지에 따라 KST 또는 JST로 표시합니다. 날짜만 공개된 일정은 따로 표시하며, 이곳에 없다고 행사가 없는 것은 아닙니다.","行事曆以韓國日期為準。韓國、日本活動的已公布時間分別標為 KST 或 JST；只公布日期的行程會另外標示。未收錄不等於沒有活動。","日曆按韓國日期顯示。韓國、日本活動的已公佈時間按 KST 或 JST 標示；只公佈日期的日程另作標記。未有收錄不代表沒有活動。","日曆以韓國日期為準。韓國及日本活動已公佈的時間分別標示 KST 或 JST；僅公佈日期的行程會另行標註。未有收錄不代表沒有活動。"],"添加到系统日历会下载 .ics 文件，请打开并导入。已公布时间的未来活动附带提前一小时提醒；全天事项按日历默认设置，是否弹通知取决于系统权限。本站不发送后台推送，活动变动请核对原公告。":["Adding an event to your device downloads an .ics file. Open it to import. Future events with a published start time include a one-hour reminder; all-day events use your calendar defaults. Notifications depend on device permissions. This site sends no background alerts. Check the original announcement for changes.","기기 캘린더에 추가하면 .ics 파일이 다운로드됩니다. 파일을 열어 가져오세요. 시작 시각이 공개된 예정 행사에는 1시간 전 알림이 포함되며, 종일 일정에는 캘린더 기본 설정이 적용됩니다. 알림은 기기 권한에 따라 표시됩니다. 사이트는 백그라운드 알림을 보내지 않으므로 변경 사항은 원 공지를 확인하세요.","加入系統行事曆會下載 .ics 檔案，請開啟並匯入。已公布開始時間的未來活動附一小時前提醒；全天活動則使用行事曆預設值。是否顯示通知取決於裝置權限。本站不會在背景推播，活動若有異動請查閱原公告。","加入系統日曆會下載 .ics 檔案，請開啟後匯入。已公佈開始時間的未來活動附提前一小時提示；全日活動使用日曆預設設定。通知視乎裝置權限。本站不會在背景推送，活動如有改動請查閱原公告。","加入系統日曆會下載 .ics 檔案，請開啟並匯入。已公佈開始時間的未來活動附一小時前提示；全日事項沿用日曆的預設設定。通知按裝置權限顯示。本站不會在背景推送，活動如有變更請查閱原公告。"],"此浏览器无法保存收藏，本次打开仍可查看。":["This browser could not save the event. It remains visible while this page is open.","이 브라우저에 일정을 저장할 수 없습니다. 페이지가 열려 있는 동안에는 볼 수 있습니다.","這個瀏覽器無法儲存收藏；本次開啟期間仍可查看。","此瀏覽器無法儲存收藏；本頁開啟期間仍可查看。","此瀏覽器無法儲存收藏；本頁開啟期間仍可查閱。"],"公开来源":["Public source","공개 출처","公開來源","公開資料來源","公開資料來源"],"韩国高阳 KINTEX":["KINTEX, Goyang, South Korea","경기 고양 킨텍스","韓國高陽 KINTEX","韓國高陽 KINTEX","韓國高陽 KINTEX"],"高丽大学化汀体育馆":["Korea University Hwajung Gymnasium","고려대학교 화정체육관","高麗大學化汀體育館","高麗大學化汀體育館","高麗大學化汀體育館"],"2026 SBS 歌谣大战 · 第一天":["2026 SBS Gayo Daejeon · Day 1","2026 SBS 가요대전 · 1일차","2026 SBS 歌謠大戰・第一天","2026 SBS 歌謠大戰・首日","2026 SBS 歌謠大戰・首日"],"2026 SBS 歌谣大战 · 第二天":["2026 SBS Gayo Daejeon · Day 2","2026 SBS 가요대전 · 2일차","2026 SBS 歌謠大戰・第二天","2026 SBS 歌謠大戰・第二日","2026 SBS 歌謠大戰・第二日"],"Once Upon a Snowball · 演唱会":["Once Upon a Snowball · Concert","Once Upon a Snowball · 콘서트","Once Upon a Snowball・演唱會","Once Upon a Snowball・演唱會","Once Upon a Snowball・演唱會"],"《ARCH//PE 365》一周年特别迷你专辑":["ARCH//PE 365 · First-anniversary mini album","ARCH//PE 365 · 1주년 기념 미니 앨범","《ARCH//PE 365》一週年特別迷你專輯","《ARCH//PE 365》一周年特別迷你專輯","《ARCH//PE 365》一周年特別迷你專輯"]});
 const keys={'en':0,'ko':1,'zh-TW':2,'zh-HK':3,'zh-MO':4};
 const local=(table,locale)=>table?.[keys[locale]]??(keys[locale]>2?table?.[2]:undefined);
 const textScope='main h1, main label, main dt, main dd, main h3, main nav a, main button:not([data-day]), main select:not(#kp-edition-language) option, main .links a, main article a, main summary small, #info, #status, #org-status, #listtitle, #list .badge, #list .muted, #list .actions a';
 function phrase(s,locale){
  if(locale==='zh-CN')return s;
  const x=local(copy[s],locale); if(x)return x;
+ if(route==='calendar.html'){
+  let m=s.match(/^公开艺人资料库 (v[0-9.]+)$/);
+  if(m)return local(['Public artist catalog ','공개 아티스트 자료실 ','公開藝人資料庫 ','公開藝人資料庫 ','公開藝人資料庫 '],locale)+m[1];
+  m=s.match(/^(\d{1,2}) 月活动$/);if(m){
+   const month=new Intl.DateTimeFormat(locale,{month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2026,Number(m[1])-1,1)));
+   return local([month+' events',month+' 일정',month+'活動',month+'活動',month+'活動'],locale);
+  }
+  if(s.startsWith('我的行程 · '))return phrase('我的行程',locale)+' · '+phrase(s.slice(7),locale);
+  m=s.match(/^(\d{4}-\d\d-\d\d)，(\d+) 项$/);if(m)return m[1]+' · '+phrase(m[2]+' 项',locale);
+  m=s.match(/^(\d+) 项$/);if(m)return local([m[1]+' events',m[1]+'건',m[1]+' 項',m[1]+' 項',m[1]+' 項'],locale);
+  if(s.includes(' · ')&&/^\d{4}-\d\d-\d\d/.test(s))return s.split(' · ').map(t=>phrase(t,locale)).join(' · ');
+  if(locale==='en'||locale==='ko'){
+   const day='日一二三四五六'.indexOf(s);
+   if(s.length===1&&day>=0)return(locale==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['일','월','화','수','목','금','토'])[day];
+  }
+ }
+
  const m=s.match(/^(一|二|三|四|五|未分代)(?:代)?(.*)$/);
  if(m&&/^(?:（\d+）| · \d{4}(?:-\d{2}-\d{2})?)$/.test(m[2])){
   const n='一二三四五'.indexOf(m[1])+1,end=m[2].replace(/[（）]/g,x=>x==='（'?' (':')');
@@ -89,7 +107,7 @@ function apply(){
  if(document.title!==rendered)document.title=rendered;
  const walk=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);
  for(let n=walk.nextNode();n;n=walk.nextNode()){
-  const e=n.parentElement;if(!e?.closest(textScope)&&!e?.matches('#list h3')||e?.closest('script,style,#kp-edition-language'))continue;
+  const e=n.parentElement;if(!e?.closest(textScope)&&!(route==='calendar.html'&&e?.closest('main>header p, main>section>p.muted,#grid .day small,#grid .week,#list p.muted'))&&!e?.matches('#list h3')||e?.closest('script,style,#kp-edition-language'))continue;
   const prev=nodes.get(n),orig=prev?.out===n.data?prev.orig:n.data;
   const out=orig.replace(/^\s*\S[\s\S]*?\s*$/,v=>{const m=v.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+phrase(m[2],lang)+m[3];});
   nodes.set(n,{orig,out});if(n.data!==out)n.data=out;

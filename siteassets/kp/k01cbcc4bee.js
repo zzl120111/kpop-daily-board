@@ -2,10 +2,12 @@
 /* ===== 7.4.0 · 导航透镜：穿过导航带的分块按“尺寸自适应”连续放大（scale 独立属性，不与 hover 的 transform 打架） ===== */
 (function(){
   var nav=document.querySelector('nav'), shell=nav&&nav.querySelector('.navshell'); if(!shell) return;
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var lite={get matches(){return matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('kp-mobile-saver')}};
+  if(lite.matches) return;
   var SEL='main section,.kpi,.bcard,.inscard,.mcard,.lcard,.news .card,.focuscard';
   var items=[],raf=0,rt=null;
   function collect(){
+    if(lite.matches||document.hidden) return;
     items=[];
     var nodes=document.querySelectorAll(SEL);
     for(var i=0;i<nodes.length;i++){
@@ -21,6 +23,7 @@
   }
   function tick(){
     raf=0;
+    if(lite.matches||document.hidden) return;
     if(nav.classList.contains('navhide')){
       for(var k=0;k<items.length;k++){ var o=items[k]; if(o.p!==0){o.p=0;o.el.style.setProperty('--lensp','0.000');} }
       return;
@@ -36,7 +39,7 @@
       if(it.p<0||Math.abs(p-it.p)>0.03){ it.p=p; it.el.style.setProperty('--lensp',p.toFixed(3)); }
     }
   }
-  function kick(){ if(!raf) raf=requestAnimationFrame(tick); }
+  function kick(){ if(!raf&&!lite.matches&&!document.hidden) raf=requestAnimationFrame(tick); }
   addEventListener('scroll',kick,{passive:true});
   addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){collect();tick();},200); },{passive:true});
   collect(); tick();
@@ -47,7 +50,8 @@
 (function(){
   var shell=document.querySelector('.navshell'), fe=document.getElementById('kpLensMap');
   if(!shell||!fe) return;
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var lite={get matches(){return matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('kp-mobile-saver')}};
+  if(lite.matches) return;
   var SCALE=56, cv=document.createElement('canvas'), W=0, H=0, built=false;
   function sdf(x,y,cx,cy,hw,hh,r){
     var qx=Math.abs(x-cx)-(hw-r), qy=Math.abs(y-cy)-(hh-r);
@@ -56,6 +60,7 @@
     return Math.sqrt(ax*ax+ay*ay)+(m<0?m:0)-r;
   }
   function build(){
+    if(lite.matches||document.hidden)return;
     var rc=shell.getBoundingClientRect();
     var w=Math.round(rc.width), h=Math.round(rc.height);
     if(w<60||h<20) return;
@@ -111,11 +116,12 @@
 /* ===== 分块动态：指针跟随倾斜 + 行内高光 ===== */
 (function(){
   if(!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var lite={get matches(){return matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('kp-mobile-saver')}};
+  if(lite.matches) return;
   var SEL='.kpi,.ytk,.mcard,.bcard,.inscard,.lcard,.news .card,.focuscard,.mxcard';
   var hot=null, raf=0, ev=null;
   function mark(){
-    raf=0; if(!ev||!hot) return;
+    raf=0; if(!ev||!hot||lite.matches||document.hidden) return;
     var r=hot.getBoundingClientRect();
     var x=(ev.clientX-r.left)/Math.max(1,r.width), y=(ev.clientY-r.top)/Math.max(1,r.height);
     x=x<0?0:(x>1?1:x); y=y<0?0:(y>1?1:y);

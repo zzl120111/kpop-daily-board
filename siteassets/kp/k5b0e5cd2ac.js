@@ -2,17 +2,22 @@
 /* ==== 沉浸式交互：进度条 / 快捷键 / 手势 / 数字滚动 ==== */
 (function(){
   const prog=document.createElement('div');prog.className='prog';document.body.appendChild(prog);
-  const up=()=>{const h=document.documentElement;const max=h.scrollHeight-window.innerHeight;
+  const lite={get matches(){return matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('kp-mobile-saver')}};
+  const skip=()=>lite.matches||document.hidden;
+  let pending=0;
+  const up=()=>{pending=0;if(skip())return;const h=document.documentElement;const max=h.scrollHeight-window.innerHeight;
     const p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
     prog.style.width=(p*100).toFixed(2)+'%';};
-  window.addEventListener('scroll',up,{passive:true});
-  window.addEventListener('resize',up); up();
+  const queue=()=>{if(!pending&&!skip())pending=requestAnimationFrame(up);};
+  window.addEventListener('scroll',queue,{passive:true});
+  window.addEventListener('resize',queue,{passive:true}); queue();
 
   document.querySelectorAll('#ytKpiBox .ytk .n').forEach(el=>{
+    if(skip())return;
     const m=el.textContent.trim().match(/^([\d.]+)(.*)$/); if(!m) return;
     const target=parseFloat(m[1]), suf=m[2]; if(!isFinite(target)||target<10) return;
     const dec=(m[1].split('.')[1]||'').length; let t0=null;
-    const tick=ts=>{ t0=t0??ts; const p=Math.min(1,(ts-t0)/1000), e=1-Math.pow(1-p,3);
+    const tick=ts=>{ if(skip()){el.textContent=m[1]+suf;return;} t0=t0??ts; const p=Math.min(1,(ts-t0)/1000), e=1-Math.pow(1-p,3);
       el.textContent=(target*e).toFixed(dec)+suf;
       if(p<1) requestAnimationFrame(tick); else el.textContent=m[1]+suf; };
     requestAnimationFrame(tick);

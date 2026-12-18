@@ -1,12 +1,14 @@
 
 /* ================= 5.0 · 交互运行时（涟漪 / 扫光 / 滚动探针 / 条形生长） ================= */
 (function(){
-  const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const lite={get matches(){return matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('kp-mobile-saver')}};
+  const skip=()=>lite.matches||document.hidden;
   const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
   const SEL='button,.chip,.tabbar button,.bdice,.alink,.slink,.lchip,.srow';
 
   /* 涟漪：按下即扩散，660ms 自动回收 */
-  if(!RM) document.addEventListener('pointerdown',function(e){
+  if(!skip()) document.addEventListener('pointerdown',function(e){
+    if(skip())return;
     const el=e.target.closest&&e.target.closest(SEL); if(!el) return;
     const r=el.getBoundingClientRect(), d=Math.max(r.width,r.height)*1.9;
     el.classList.add('fx-rip');
@@ -16,7 +18,8 @@
   },{passive:true});
 
   /* 扫光：仅精确指针，lazily 注入，不污染重渲染 */
-  if(fine&&!RM) document.addEventListener('pointerover',function(e){
+  if(fine&&!skip()) document.addEventListener('pointerover',function(e){
+    if(skip())return;
     const el=e.target.closest&&e.target.closest(SEL); if(!el||el.querySelector(':scope>i.sheen')) return;
     el.classList.add('fx-sh');
     const i=document.createElement('i'); i.className='sheen'; el.appendChild(i);
@@ -49,7 +52,8 @@
 
 
   /* 数字收尾回弹 */
-  if(!RM) setTimeout(function(){
+  if(!skip()) setTimeout(function(){
+    if(skip())return;
     [].slice.call(document.querySelectorAll('.cnt,.big,.hstats b')).forEach(function(el,i){
       setTimeout(function(){ el.classList.add('pop'); }, i*45);
     });

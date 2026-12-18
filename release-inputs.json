@@ -1,54 +1,48 @@
 {
-  "title": "补齐动态界面译文，修正缺榜状态",
+  "title": "手机可选省电模式，独立月历补齐翻译",
   "published_scope": "formal-pages",
   "daily_snapshot": {
     "date": "2026-12-18",
     "version": "26.12.18(1)"
   },
   "notes": [
-    "修补手机截图里的艺人详情、追踪卡、浮动工具、世代说明与快照记录翻译。官方艺名、歌名、实际数值和榜位保持不变。",
-    "将平台数据缺失与未在已收录榜单范围内出现分开显示；Spotify 无已核实数据不再写成「未进前 100」。",
-    "更新简中用词和地区标签规范；台、港、澳用词各自维护，不用一份机械转换稿。"
+    "手机默认保留与电脑一致的动画和玻璃效果。可在设置中手动开启「省电模式」减少持续动效；按钮、榜单、搜索与日历功能保留。",
+    "独立艺人月历补齐页面介绍、资料库版本提示、活动和日历导入说明，并让页面跨韩国零点更新。"
   ],
   "localized_notes": {
-    "zh-TW": {
-      "title": "補齊動態界面譯文及修正榜單資料狀態",
-      "items": [
-        "補上藝人詳情、追蹤卡、浮動工具、世代說明與快照紀錄的譯文。",
-        "平台資料未查證與未在收錄範圍內出現分開標示。",
-        "簡中及台灣、香港、澳門的介面用語分開維護。"
-      ]
-    },
-    "zh-HK": {
-      "title": "補回動態介面譯文及排行榜資料狀況",
-      "items": [
-        "補回藝人資料、關注卡、浮動工具、組合世代說明及存檔紀錄。",
-        "未核實數據與收錄範圍內未見，分開標示。",
-        "簡中和香港、澳門、台灣的介面用語分開維護。"
-      ]
-    },
-    "zh-MO": {
-      "title": "增補動態界面譯文及排行榜資料情況",
-      "items": [
-        "增補藝人資料、關注卡、浮動工具、世代說明和存檔紀錄的譯文。",
-        "分開標示未核實數據和收錄範圍內未見。",
-        "簡中及澳門、香港、台灣的界面用語分開維護。"
-      ]
-    },
     "en": {
-      "title": "Localized dynamic controls and corrected missing chart labels",
+      "title": "Optional phone battery saver and localized calendar",
       "items": [
-        "Localized artist details, followed-artist cards, floating controls, generation notes and snapshot records.",
-        "Unverified platform data is distinct from tracks not found in available charts.",
-        "Updated mainland Chinese wording and separate regional Traditional Chinese copy."
+        "Phones keep the desktop animation and glass effects by default. Turn on Battery saver in Settings to reduce decorative motion.",
+        "Translated standalone calendar copy and event details, and kept calendar days aligned with Korea midnight."
       ]
     },
     "ko": {
-      "title": "동적 화면 번역과 차트 데이터 상태 개선",
+      "title": "모바일 절전 모드 선택 및 일정 페이지 번역",
       "items": [
-        "아티스트 상세 화면, 팔로우 카드, 플로팅 도구, 세대 설명 및 스냅샷 기록을 번역했습니다.",
-        "플랫폼 데이터 미확인과 수록 범위에서 찾지 못한 경우를 구분합니다.",
-        "간체 중국어와 대만·홍콩·마카오의 번체 표현을 구분해 관리합니다."
+        "휴대폰은 기본적으로 데스크톱과 같은 애니메이션과 유리 효과를 유지합니다. 설정에서 절전 모드를 켤 때만 장식 효과를 줄입니다.",
+        "별도 일정 페이지의 안내, 행사와 캘린더 가져오기 설명을 번역하고 한국 자정에 날짜를 갱신합니다."
+      ]
+    },
+    "zh-TW": {
+      "title": "手機可選省電模式，補譯獨立行事曆",
+      "items": [
+        "手機預設保留與電腦相同的動畫及玻璃效果；在設定中手動開啟省電模式才會減少裝飾動效。",
+        "獨立行事曆補上介紹、活動與匯入說明；以韓國午夜更新日期。"
+      ]
+    },
+    "zh-HK": {
+      "title": "手機可選慳電模式，補回獨立日曆譯文",
+      "items": [
+        "手機預設保留與電腦相同的動畫及玻璃效果，只在設定中手動啟用慳電模式時減少裝飾動畫。",
+        "補回獨立日曆的介紹、活動及匯入說明；日期按韓國午夜更新。"
+      ]
+    },
+    "zh-MO": {
+      "title": "手機可選省電模式，增補獨立日曆譯文",
+      "items": [
+        "手機預設保留與電腦一致的動畫和玻璃效果，需在設定中手動開啟省電模式才會減少裝飾動畫。",
+        "增補獨立日曆的介紹、活動及匯入說明；日期按韓國午夜更新。"
       ]
     }
   }
