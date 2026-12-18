@@ -2,6 +2,9 @@
 split a collaboration, or collapse member IDs. See docs/home-artist-identities.md. */
 (function(w){
  const entries = [
+ ["AFTER SCHOOL","애프터스쿨"],
+ ["BBGIRLS","브브걸","BB Girls","Brave Girls","브레이브걸스","브레이브 걸스"],
+ ["FIESTAR","피에스타"],
  ["TUIDE","튜이드"],
  [
   "NewJeans",

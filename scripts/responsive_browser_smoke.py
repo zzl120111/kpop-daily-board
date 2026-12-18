@@ -11,6 +11,7 @@ from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 PINS = {"1626f45ae2ec1e8ca3df9d18b5dd4406ec288104", "c94763357dc1778bd4112f026d62a458adc1acd6"}
+PINS.add(json.loads((ROOT / "artists/release.json").read_text())["data_commit"])
 WIDTHS = (320, 360, 375, 390, 430, 768, 1024, 1280, 1440)
 NAV = ("#boards", "#matrix", "#index", "#generations", "#news")
 

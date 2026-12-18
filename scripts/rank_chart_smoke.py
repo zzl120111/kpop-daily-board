@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exercise the formal drawer using actual archive ranks; --fixtures points at the pinned public data."""
 import argparse
+import json
 import re
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -11,6 +12,7 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 PINS = {"1626f45ae2ec1e8ca3df9d18b5dd4406ec288104", "c94763357dc1778bd4112f026d62a458adc1acd6"}
+PINS.add(json.loads((ROOT / "artists/release.json").read_text())["data_commit"])
 SAFE_FILES = re.compile(r"^(public/artist-library\.json|public/artist-library/[a-z-]+\.json|baike/member_fix\.json)$")
 
 

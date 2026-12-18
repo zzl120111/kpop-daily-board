@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check keyboard/tap numeric readouts and audited company/label information."""
 import argparse
+import json
 from datetime import datetime, timezone
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -29,11 +30,12 @@ def run(url,args):
             pg.add_style_tag(content="*,*::before,*::after{transition:none!important;animation:none!important}")
             for selector in ["#sound","#newsenh","#quality","#yt"]:
                 pg.locator(selector).evaluate("(el)=>el.classList.add('in')")
-            expect(pg.locator("#kpCatalogAudit")).to_contain_text("89/125")
+            quality=json.loads((ROOT/"siteassets/kp/catalog-quality-data.json").read_text())
+            expect(pg.locator("#kpCatalogAudit")).to_contain_text(f'{quality["core_fields"]}/{quality["groups"]}')
             source=pg.locator("#kpCatalogAudit").get_by_role("button",name="本轮有来源的团体复核",exact=False)
             source.evaluate("e=>e.click()")
-            expect(pg.locator("#kpCatalogAudit .kp-radar-reading")).to_contain_text("45/125")
-            expect(pg.locator("#kpCatalogAudit .kp-radar-reading")).to_contain_text("80 份尚未纳入本轮来源复核")
+            expect(pg.locator("#kpCatalogAudit .kp-radar-reading")).to_contain_text(f'{quality["curated_groups"]}/{quality["groups"]}')
+            expect(pg.locator("#kpCatalogAudit .kp-radar-reading")).to_contain_text(f'{quality["groups"]-quality["curated_groups"]} 份尚未纳入本轮来源复核')
             for theme in ("dark","light"):
                 pg.locator("html").evaluate("(e,t)=>e.dataset.theme=t",theme)
                 pg.locator('#gvBar [data-code="gen3"]').evaluate("e=>e.click()")
@@ -72,6 +74,12 @@ def run(url,args):
             pg.locator("#neon-distribution summary").click()
             expect(pg.locator("#neon-distribution")).to_contain_text("Genie Music")
             pg.goto(url+"artists/",wait_until="domcontentloaded")
+            pg.locator("#q").fill("Brave Girls")
+            expect(pg.locator("#artist-bbgirls")).to_be_visible()
+            expect(pg.locator("#artist-bbgirls summary")).to_contain_text("BBGIRLS")
+            assert pg.locator('#artist-bbgirls').count()==1
+            pg.locator("#q").fill("피에스타")
+            expect(pg.locator("#artist-fiestar")).to_be_visible()
             pg.locator("#q").fill("나인뮤지스")
             expect(pg.locator("#artist-9muses")).to_be_visible()
             expect(pg.locator("#artist-9muses summary")).to_contain_text("9MUSES")
