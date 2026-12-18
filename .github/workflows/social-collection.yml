@@ -1,5 +1,11 @@
 name: Production social collection
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/social-collection.yml"
+      - "scripts/collect_social_data.py"
+      - "social/config/**"
   schedule:
     - cron: "30 16 * * *"
   workflow_dispatch:
