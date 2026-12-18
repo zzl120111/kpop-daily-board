@@ -184,5 +184,12 @@
     }).catch(e => { kbPromise = null; throw e; });
     return kbPromise;
   }
-  window.KPU_PUBLIC = {getManifest,loadDay,loadKB,norm};
+  const embedded = window.KPU_EMBEDDED;
+  window.KPU_PUBLIC = embedded ? {
+    norm,
+    getManifest: () => Promise.resolve(embedded.manifest),
+    loadKB: () => Promise.resolve(embedded.kb),
+    loadDay: date => own(embedded.archive,date) ? Promise.resolve(embedded.archive[date]) :
+      Promise.reject(Error("此離線版本無該日公開快照"))
+  } : {getManifest,loadDay,loadKB,norm};
 })();
