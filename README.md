@@ -14,3 +14,6 @@ The data source and generation policy are owned by `kpop-daily-data`. The websit
 
 ## Migration policy
 Keep the old production page and encrypted formats available until the new UI, data migration, mobile layout, and rollback have passed checks. Promote the exact validated commit; do not independently copy code between Stage and production.
+
+## Time-series charts
+The Next chart view reads `kpop-daily-data/observations/index.json` and loads normalized observation partitions. Rank, stream and view metrics are charted separately by platform and entity. No data points are shown until actual observations are ingested.
