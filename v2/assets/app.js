@@ -1,23 +1,37 @@
 const DATA_BASE="https://raw.githubusercontent.com/zzl120111/kpop-daily-data/main";
 const $=s=>document.querySelector(s);
-const state={manifest:null,policy:null,db:null,view:"overview",groups:[],entities:[],selectedEntity:null,entityKindFilter:"all",groupFilter:"all",query:"",registries:null,obsManifest:null,observations:[],chartLoaded:false,chartLoading:false,chartPlatform:"",chartMetric:"rank",chartEntityIds:[],socialLoaded:false,socialLoading:false,socialData:null};
+const state={manifest:null,policy:null,db:null,view:"overview",groups:[],entities:[],selectedEntity:null,entityKindFilter:"all",groupFilter:"all",query:"",registries:null,obsManifest:null,observations:[],chartLoaded:false,chartLoading:false,chartAttempted:false,chartLoadSummary:null,chartPlatform:"",chartMetric:"rank",chartEntityIds:[],socialLoaded:false,socialLoading:false,socialData:null};
 const SOCIAL_BASE="https://raw.githubusercontent.com/zzl120111/kpop-daily-board/main/";
 const titles={overview:"数据总览",charts:"榜单与趋势",groups:"艺人百科",songs:"歌曲与发行",social:"社交数据",news:"新闻与事件",quality:"数据质量"};
 const fmt=n=>new Intl.NumberFormat("zh-CN").format(n||0);
 const metricLabel=m=>({rank:"排名",views:"播放量 / 观看量",cumulative_streams:"累计播放量",streams:"播放量",chart_score:"榜单指数",likes:"点赞",comments:"评论",followers:"粉丝数",popularity:"平台热度指数"}[m]||m);
 const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function setStatus(t,ok=false){$("#connection-label").textContent=t;$(".pulse").style.background=ok?"var(--green)":"var(--yellow)";}
-async function getJson(url){const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status+" "+url);return r.json();}
+function cdnFallback(url){
+ const m=url.match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/);
+ return m?"https://cdn.jsdelivr.net/gh/"+m[1]+"/"+m[2]+"@"+m[3]+"/"+m[4]:null;
+}
+async function fetchResource(url,kind="json"){
+ let firstError;
+ try{const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status+" "+url);return kind==="json"?r.json():r.text();}
+ catch(e){firstError=e;}
+ const fallback=cdnFallback(url);
+ if(fallback){try{const r=await fetch(fallback,{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status+" "+fallback);return kind==="json"?r.json():r.text();}catch(e){throw new Error(String(firstError.message||firstError)+"; CDN fallback: "+String(e.message||e));}}
+ throw firstError;
+}
+async function getJson(url){return fetchResource(url,"json");}
 
 async function refresh(){
  setStatus("正在读取公开数据");
  try{
-  const [daily,artist,platforms,sources,obsManifest]=await Promise.all([
-   getJson(DATA_BASE+"/index.json"),getJson(DATA_BASE+"/public/artist-library.json"),
+  const [artist,platforms,sources,obsManifest]=await Promise.all([
+   getJson(DATA_BASE+"/public/artist-library.json"),
    getJson(DATA_BASE+"/registries/platforms.json"),getJson(DATA_BASE+"/registries/sources.json"),
    getJson(DATA_BASE+"/observations/index.json")
   ]);
-  state.manifest=daily;state.artistManifest=artist;state.policy=artist.generation_policy||null;
+  const publicArchiveDays=[...new Set((obsManifest.files||[]).map(f=>String(f.path||"").match(/archive\/(\d{4}-\d{2}-\d{2})\.jsonl$/)?.[1]).filter(Boolean))].sort();
+  state.manifest={updated:obsManifest.updated_at||"",days:publicArchiveDays.map(date=>({date}))};
+  state.artistManifest=artist;state.policy=artist.generation_policy||null;
   state.registries={platforms,sources};state.obsManifest=obsManifest;
   const names=Object.keys(artist.shards||{});
   const chunks=await Promise.all(names.map(async name=>[name,await getJson(DATA_BASE+"/"+artist.shards[name])]));
@@ -39,7 +53,7 @@ function section(title,sub){return '<div class="section-head"><div><h2>'+title+'
 function generationBars(){const gs=state.policy?.generations||[];const counts=gs.map(g=>({g,count:state.groups.filter(x=>x.generation.n===g.number).length}));const max=Math.max(1,...counts.map(x=>x.count));return '<div class="bar-list">'+counts.map(x=>'<div class="bar-row"><span>'+x.g.label+'</span><div class="bar-track"><div class="bar-fill" style="width:'+(x.count/max*100)+'%"></div></div><span class="bar-count">'+fmt(x.count)+'</span></div>').join("")+'</div>';}
 function overview(){
  const m=state.manifest||{},a=state.artistManifest||{},days=m.days||[],files=state.obsManifest?.files||[],records=files.reduce((n,x)=>n+Number(x.records||0),0),platforms=new Set(files.map(x=>x.platform_id)).size,social=state.socialData||{};
- return '<div class="grid stats">'+card("历史日报快照",fmt(days.length),"加密日报清单中的日期")+card("历史观测分区",fmt(files.length),"已登记的 JSONL 数据分区")+card("观测记录",fmt(records),"各平台原始记录，不跨平台合并")+card("覆盖平台",fmt(platforms),"排名、播放量及其他指标")+'</div>'+
+ return '<div class="grid stats">'+card("公开历史归档",fmt(days.length),"无需解密的 JSONL 历史快照")+card("历史观测分区",fmt(files.length),"已登记的 JSONL 数据分区")+card("观测记录",fmt(records),"各平台原始记录，不跨平台合并")+card("覆盖平台",fmt(platforms),"排名、播放量及其他指标")+'</div>'+
  section("数据仓库连接状态","以下数字来自已读取的公开索引，不使用静态占位数值。")+
  '<div class="grid two-col"><article class="card"><div class="panel-title">数据清单</div><div class="data-list">'+
  '<div class="data-item"><span>日报索引更新时间</span><b>'+escapeHtml(m.updated||"未读取")+'</b></div>'+
@@ -87,7 +101,7 @@ function socialView(){
  const accountRows=accounts.map(x=>'<tr><td>'+escapeHtml(x.entity_id)+'</td><td>'+escapeHtml(x.platform)+'</td><td>'+(x.url?'<a href="'+escapeHtml(x.url)+'" target="_blank" rel="noopener">'+escapeHtml(x.handle||x.url)+'</a>':escapeHtml(x.handle||"未记录"))+'</td><td>'+escapeHtml(x.verification||"未核实")+'</td><td>'+escapeHtml(x.provenance?.checked_at||"—")+'</td></tr>').join("");
  const entityRows=entities.slice(0,150).map(x=>{const name=String(x.display_name||x.entity_id||"").toLowerCase(),match=(state.entities||[]).find(e=>[e.name,...e.aliases].some(a=>String(a).toLowerCase()===name));const gen=x.entity_type==="solo"?"不适用":(match?match.generation.label:"待核实");return '<tr><td>'+escapeHtml(x.display_name||x.entity_id)+'</td><td>'+escapeHtml(x.entity_type||"—")+'</td><td>'+escapeHtml(x.official_debut_date||"—")+'</td><td>'+escapeHtml(gen)+'</td><td>'+escapeHtml(x.agency||"—")+'</td></tr>';}).join("");
  const readiness=Object.entries(status.platforms||d.manifest?.platforms||{}).map(([p,v])=>'<div class="data-item"><span>'+escapeHtml(p)+'</span><b>'+escapeHtml(typeof v==="string"?v:(v.connectorStatus||"已登记"))+'</b></div>').join("");const readinessNotes=(status.readiness||[]).map(x=>'<li>'+escapeHtml(x)+'</li>').join("");
- return section("社交数据","读取账号映射、实体目录、平台月度快照和连接状态。第三方档案快照不等同实时 API；缺少授权的数据不会推测或填零。")+
+ return section("社交数据","读取账号映射、实体目录、平台月度快照和连接状态。第三方档案快照不等同实时 API；缺少授权的数据不会推测或填零。")+(d.errors?.length?'<div class="callout">部分文件读取失败：'+escapeHtml(d.errors.slice(0,8).join("；"))+(d.errors.length>8?"；另有 "+(d.errors.length-8)+" 项":"")+'</div>':"")+
  '<div class="grid stats">'+card("艺人 / 团体档案",fmt(entities.length),"社交实体分块")+card("账号映射",fmt(accounts.length),"账号与平台对应关系")+card("历史指标",fmt(d.metrics?.length||0),"平台月度快照")+card("公开评论",fmt(d.comments?.length||0),"不保存评论者身份")+'</div>'+
  '<div class="grid two-col"><article class="card"><div class="panel-title">平台历史指标覆盖</div><div class="data-list">'+platformCounts+'</div></article><article class="card"><div class="panel-title">采集连接状态</div><div class="data-list">'+readiness+'</div><p class="panel-sub">最新采集：'+escapeHtml(status.generated_at||d.manifest?.generated_at||"未记录")+' · 错误：'+fmt(d.errors?.length||0)+'</p><ul class="panel-sub">'+readinessNotes+'</ul></article></div>'+
  '<div class="section-head"><div><h2>社交账号映射</h2><p>仅展示已登记账号；候选账号不会伪装成已验证账号。</p></div></div>'+
@@ -222,14 +236,31 @@ function quality(){
  '<div class="data-list">'+overrides.map(x=>'<article class="card" style="margin:8px 0"><b>'+escapeHtml(x.entity_id)+'</b><p>'+escapeHtml(x.reason)+'</p><span class="panel-sub">'+escapeHtml(x.status||"review_required")+' · '+escapeHtml(x.generation||"待核实")+'</span></article>').join("")+'</div>'+
  '<p class="callout">非 K-pop 艺人、个人歌手、企划母体均标记为「不适用」。无法确认的团体显示「待核实」。第六代尚未形成稳定共识，因此不建立第六代分类。</p>';
 }
-async function fetchText(url){const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status+" "+url);return r.text();}
+async function fetchText(url){return fetchResource(url,"text");}
 function parseJsonl(t){return t.split(/\r?\n/).filter(Boolean).map(line=>{try{return JSON.parse(line)}catch(e){return null}}).filter(Boolean);}
 async function loadChartData(){
- if(state.chartLoaded||state.chartLoading||!state.obsManifest)return;state.chartLoading=true;
- try{const files=state.obsManifest.files||[],all=await Promise.all(files.map(async f=>{try{return parseJsonl(await fetchText(DATA_BASE+"/observations/"+f.path));}catch(e){return []}}));
- const dedup=new Map();for(const rows of all)for(const r of rows){if(!r.entity_id||!r.platform_id||!r.metric||!r.event_date)continue;const k=[r.entity_id,r.platform_id,r.metric,r.event_date].join("|"),old=dedup.get(k);if(!old||String(r.collected_at||"")>String(old.collected_at||""))dedup.set(k,r);}
- state.observations=[...dedup.values()].filter(r=>String(r.event_date)>="2026-11-01").sort((a,b)=>a.event_date.localeCompare(b.event_date));state.chartLoaded=true;
- }catch(e){state.chartError=e.message;}finally{state.chartLoading=false;if(["charts","songs"].includes(state.view))render();}
+ if(state.chartLoaded||state.chartLoading||state.chartAttempted||!state.obsManifest)return;
+ state.chartLoading=true;state.chartAttempted=true;
+ try{
+  const files=state.obsManifest.files||[];
+  const results=await Promise.all(files.map(async f=>{
+   try{return {path:f.path,rows:parseJsonl(await fetchText(DATA_BASE+"/observations/"+f.path)),error:null};}
+   catch(e){return {path:f.path,rows:[],error:e.message};}
+  }));
+  const failures=results.filter(x=>x.error),loaded=results.filter(x=>!x.error);
+  const dedup=new Map();
+  for(const part of results)for(const r of part.rows){
+   if(!r.entity_id||!r.platform_id||!r.metric||!r.event_date)continue;
+   const k=[r.entity_id,r.platform_id,r.metric,r.event_date].join("|"),old=dedup.get(k);
+   if(!old||String(r.collected_at||"")>String(old.collected_at||""))dedup.set(k,r);
+  }
+  const observations=[...dedup.values()].filter(r=>String(r.event_date)>="2026-11-01").sort((a,b)=>a.event_date.localeCompare(b.event_date));
+  if(!observations.length)throw new Error("公开历史分区未读取到有效记录；成功文件 "+loaded.length+"/"+files.length+(failures.length?"；失败："+failures.slice(0,5).map(x=>x.path).join("、"):""));
+  state.observations=observations;
+  state.chartLoadSummary={files:files.length,loaded:loaded.length,failed:failures.length,failedPaths:failures.map(x=>x.path),records:observations.length};
+  state.chartLoaded=true;
+ }catch(e){state.chartError=e.message;state.chartLoaded=false;}
+ finally{state.chartLoading=false;if(["charts","songs"].includes(state.view))render();}
 }
 function chartsView(){
  const rows=state.observations||[];if(!state.chartLoaded)return section("榜单与趋势","逐个平台读取排名与播放量历史；不跨平台合并数据。")+'<div class="empty"><b>'+(state.chartLoading?"正在读取历史观测":"历史观测暂不可用")+'</b>'+escapeHtml(state.chartError||"正在加载 JSONL 分区。")+'</div>';
@@ -245,7 +276,7 @@ function chartsView(){
  const every=Math.max(1,Math.ceil(dates.length/7));dates.forEach((d,i)=>{if(i===0||i===dates.length-1||i%every===0)graph+='<text x="'+X(i)+'" y="'+(H-12)+'" text-anchor="middle" font-size="11" fill="currentColor">'+d.slice(5)+'</text>';});
  const legend=[];series.forEach((ser,i)=>{const pts=ser.rows.map(r=>({x:X(dates.indexOf(r.event_date)),y:Y(Number(r.value)),d:r.event_date,v:r.value})).filter(p=>p.x>=L);if(pts.length){graph+='<polyline fill="none" stroke="'+colors[i%10]+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="'+pts.map(p=>p.x+","+p.y).join(" ")+'"/>';pts.forEach(p=>{graph+='<circle cx="'+p.x+'" cy="'+p.y+'" r="3" fill="'+colors[i%10]+'"><title>'+escapeHtml(ser.item.name)+' · '+p.d+': '+p.v+'</title></circle>';});}legend.push('<span class="chart-legend-item"><i style="background:'+colors[i%10]+'"></i>'+escapeHtml(ser.item.name)+'</span>');});
  const platformNames={archive_snapshot:"历史归档快照（非独立平台）",apple_music_kr:"Apple Music 韩国",apple_music:"Apple Music",vibe:"VIBE",spotify_kr:"Spotify 韩国",melon:"Melon",genie:"Genie",flo:"FLO",circle_global:"Circle Global",circle_chart:"Circle Chart",bugs:"Bugs!",youtube:"YouTube"},platformTitle=p=>platformNames[p]||p;const pOpts=platforms.map(p=>'<option value="'+escapeHtml(p)+'" '+(p===platform?'selected':'')+'>'+escapeHtml(platformTitle(p))+'</option>').join(""),mOpts=metrics.map(m=>'<option value="'+escapeHtml(m)+'" '+(m===metric?"selected":"")+'>'+escapeHtml(metricLabel(m))+'</option>').join(""),eOpts=items.slice(0,300).map(v=>'<option value="'+escapeHtml(v.id)+'" '+(state.chartEntityIds.includes(v.id)?"selected":"")+'>'+escapeHtml(v.name)+' ('+v.count+')</option>').join("");
- return section("榜单与趋势","选择平台、指标和最多 10 首歌曲 / 视频；排名与播放量分别绘制。")+'<p class="callout">图表仅展示数据仓库中可验证的日期；目前缺少的历史日期不会用模拟数据补造。</p>'+
+ return section("榜单与趋势","选择平台、指标和最多 10 首歌曲 / 视频；排名与播放量分别绘制。")+(state.chartLoadSummary?.failed?'<p class="callout">部分分区读取失败：'+state.chartLoadSummary.failed+'/'+state.chartLoadSummary.files+'；成功读取 '+state.chartLoadSummary.loaded+' 个分区，图表仅使用实际读到的记录。</p>':'<p class="callout">图表仅展示公开数据仓库中可验证的日期；缺失日期不使用模拟数据补造。</p>')+
  '<div class="chart-controls"><label>平台<select id="chart-platform">'+pOpts+'</select></label><label>指标<select id="chart-metric">'+mOpts+'</select></label><label class="chart-song-picker">歌曲 / 视频（最多 10 项）<select id="chart-entities" multiple size="6">'+eOpts+'</select></label></div>'+
  '<div class="card chart-card"><div class="chart-head"><div><b>'+escapeHtml(platform)+' · '+escapeHtml(metricLabel(metric))+'</b><p class="panel-sub">'+dates.length+' 个观测日期 · '+series.reduce((n,x)=>n+x.rows.length,0)+' 条记录 · '+chosen.length+'/10 项</p></div><span class="tag">不跨平台合并</span></div><svg class="history-chart" viewBox="0 0 1000 360" role="img" aria-label="历史曲线">'+graph+'</svg><div class="chart-legend">'+legend.join("")+'</div></div>';
 }
