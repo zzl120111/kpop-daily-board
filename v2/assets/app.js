@@ -57,7 +57,7 @@ function bindChartControls(){
     refreshEntities();
   }
   function refreshEntities(){
-    const entities=entitiesFor(p.value,m.value);e.innerHTML='<option value="">选择实体</option>'+entities.map(x=>'<option value="'+escapeHtml(x)+'">'+escapeHtml(x)+'</option>').join("");
+    const entities=entitiesFor(p.value,m.value);e.innerHTML='<option value="">选择实体</option>'+entities.map(x=>{const row=state.observations.find(o=>o.entity_id===x&&o.entity_name);const label=row?.entity_name||x;return '<option value="'+escapeHtml(x)+'">'+escapeHtml(label)+'</option>';}).join("");
     if(entities.includes(state.chartEntity))e.value=state.chartEntity;else state.chartEntity=entities[0]||"";
     renderChartPanel();
   }
