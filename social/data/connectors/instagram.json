@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "platform": "instagram",
+  "status": "authorization_required",
+  "mode": "Meta Instagram Graph API",
+  "scope": "Professional accounts (Business/Creator) connected to an authorized Page or account; owned/managed media and permitted comments/insights only.",
+  "required_secrets": [
+    "META_ACCESS_TOKEN",
+    "META_IG_USER_ID"
+  ],
+  "limitations": "Not a general public-profile scraper; App Review/Advanced Access may be required."
+}
