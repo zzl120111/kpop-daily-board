@@ -35,7 +35,7 @@ The separate `social-validation.yml` workflow only validates data; it does not c
 - **Instagram:** Meta Graph API covers authorized professional accounts and permitted media/comments, not arbitrary celebrity profiles. Eligible researchers may apply for Meta Content Library; otherwise a licensed provider must explicitly document data rights and API terms.
 - **TikTok:** Research API access is restricted to eligible approved research projects; Display API is consent-based. A licensed provider may be evaluated only after its coverage, terms and rights are checked.
 
-There is no universal free, compliant endpoint for arbitrary Instagram/TikTok follower histories. The project will not use private web endpoints, login scraping, CAPTCHA bypass, or undocumented APIs. If a metric has no permitted source, it stays unavailable.
+There is no universal free, compliant endpoint for arbitrary Instagram/TikTok follower histories. A paid candidate is PandorLabs' public social data API, whose docs list Instagram and TikTok profile/post endpoints and a USD 10 minimum top-up; ordinary requests are listed at about 3 credits. However, its terms say redistribution requires an appropriate license. Because this dashboard is public, this provider is documented but deliberately NOT enabled until its data provenance, platform compatibility and public-display/redistribution rights are confirmed in writing. The project will not use private web endpoints, login scraping, CAPTCHA bypass, or undocumented APIs. If a metric has no permitted source, it stays unavailable.
 
 ## Visualization rules
 
@@ -54,3 +54,11 @@ There is no universal free, compliant endpoint for arbitrary Instagram/TikTok fo
 - `TIKTOK_RESEARCH_TOKEN`: only after Research API approval.
 
 Missing secrets cause the corresponding source to be marked unavailable; they do not block the other sources.
+
+
+## Third-party provider review
+
+- PandorLabs docs: https://www.pandorlabs.com/docs/social
+- Terms (last updated 2026-11-16): https://www.pandorlabs.com/terms-and-conditions
+- The provider documents public Instagram profile lookups at `/v1/instagram/profile` and TikTok profile lookups at `/v1/tiktok/profile`; ordinary calls are listed at about 3 credits and minimum top-up at USD 10.
+- Do not add `PANDORLABS_KEY` or turn on collection until written public redistribution permission is obtained. This is a possible route, not a currently active feed.
