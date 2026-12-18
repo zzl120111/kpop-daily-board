@@ -7113,7 +7113,7 @@ const GSTAT=window.GSTAT=({"day": "2026-12-17", "generated": "2026-12-18 12:12:2
  const root='./social/data/', $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  let manifest=null, entities=[], accounts={}, metrics=[], news=[], filter='all';
  const labels={instagram:'Instagram',tiktok:'TikTok',youtube:'YouTube',x:'X'};
- const statusText={authorization_required:'需授权专业账号',approval_required:'需研究 API 审批',ready_when_key_added:'添加 API Key 后可用',not_configured:'未配置凭证',key_required:'需要 API Key',token_required:'需要 Bearer Token',attempted:'已尝试采集'};
+ const statusText={authorization_required:'需授权专业账号',approval_required:'需研究 API 审批',ready_when_key_added:'添加 API Key 后可用',not_configured:'未配置凭证',key_required:'需要 API Key',token_required:'需要 Bearer Token',ready_when_token_added:'添加 Bearer Token 后可用',ready_no_key:'无需密钥 · 新闻发现',attempted:'已尝试采集'};
  async function get(path){const r=await fetch('./'+path+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(path+' HTTP '+r.status);return r.json();}
  function bar(label,val,max,unit){return '<div class="hsbar"><span>'+esc(label)+'</span><span class="track"><span class="fill" style="display:block;width:'+Math.max(0,Math.min(100,max?val/max*100:0))+'%"></span></span><b class="val">'+esc(val)+esc(unit||'')+'</b></div>';}
  function renderKpis(){
