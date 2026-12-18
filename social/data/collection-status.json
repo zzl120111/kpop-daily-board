@@ -1,19 +1,38 @@
 {
-  "generated_at": null,
+  "generated_at": "2026-12-18T06:46:10+00:00",
   "timezone": "UTC",
-  "state": "not_run",
   "metrics_added": 0,
   "comments_added": 0,
-  "news_items": 0,
-  "errors": [],
+  "news_items": 281,
+  "errors": [
+    {
+      "platform": "news_rss",
+      "entity_id": "social:blackpink",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "platform": "news_rss",
+      "entity_id": "social:enhypen",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "platform": "news_rss",
+      "entity_id": "social:meovv",
+      "error": "HTTP Error 429: Too Many Requests"
+    }
+  ],
   "readiness": [
-    "自动采集工作流已配置，等待首次运行及所需平台凭证。校验工作流本身不采集数据。"
+    "TikTok skipped: approved Research API token not configured",
+    "Instagram skipped: META_ACCESS_TOKEN / META_IG_USER_ID / META_IG_ENTITY_ID (canonical Production entity) not configured",
+    "YouTube comments skipped: YOUTUBE_API_KEY not configured",
+    "X skipped: X_BEARER_TOKEN not configured",
+    "Google News RSS discovery attempted for 61 entities; discovery only, primary-source verification required"
   ],
   "platforms": {
     "instagram": "authorization_required",
     "tiktok": "approval_required",
     "youtube": "key_required",
     "x": "token_required",
-    "news_rss": "ready_no_key"
+    "news_rss": "attempted"
   }
 }
