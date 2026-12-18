@@ -218,11 +218,11 @@ def main():
              "privacy":"Commenter usernames/profile URLs are never stored; only public comment text excerpts and source links are retained."}
     OUT.parent.mkdir(parents=True,exist_ok=True); OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding="utf-8")
     news_path=ROOT/manifest["news"]["latest_path"]
-    news_path.write_text(json.dumps({"generated_at":NOW.isoformat(timespec="seconds"),"count":len(news),"records":news},ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
-    (SOCIAL/"data/manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    news_path.write_text(json.dumps({"generated_at":NOW.isoformat(timespec="seconds"),"count":len(news),"records":news},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    (SOCIAL/"data/manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     status={"generated_at":NOW.isoformat(timespec="seconds"),"timezone":"UTC","metrics_added":len(metrics),"comments_added":len(comments),"news_items":len(news),"errors":errors,"readiness":readiness,
       "platforms":{"instagram":"attempted" if mt and mi and me else "authorization_required","tiktok":"attempted" if tt else "approval_required","youtube":"attempted" if yt else "key_required","x":"attempted" if xt else "token_required","news_rss":"attempted"}}
-    (SOCIAL/"data/collection-status.json").write_text(json.dumps(status,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    (SOCIAL/"data/collection-status.json").write_text(json.dumps(status,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({"output":str(OUT.relative_to(ROOT)),"metrics":len(metrics),"comments":len(comments),"news":len(news),"errors":len(errors),"readiness":readiness},ensure_ascii=False))
     return 0 if not errors else 2
 if __name__=="__main__": sys.exit(main())
