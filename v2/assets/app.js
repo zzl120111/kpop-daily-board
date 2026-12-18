@@ -24,7 +24,7 @@ async function refresh(){
   const db={v:artist.source_version,updated:artist.source_updated};for(const pair of chunks)db[pair[0]]=pair[1];
   state.db=db;state.entities=buildEncyclopedia(db);state.groups=state.entities.filter(e=>["group","band"].includes(e.kind)&&e.genScope==="kpop_group").map(e=>({generation:{n:e.generation.number,label:e.generation.label}}));
   state.publicMeta=await getJson(DATA_BASE+"/public/artist-library-manifest.json").catch(()=>null);
-  setStatus("公开数据已连接",true);
+  setStatus("公开数据中心已连接",true);
   $("#system-notice").innerHTML="<b>公开数据中心已连接</b><span>艺人百科、团体与成员档案、歌曲关联、历史音源观测及社交归档均从公开数据文件读取；访问者无需口令或本地解密。</span>";
   render();loadSocialData();
  }catch(e){setStatus("数据中心连接失败");$("#system-notice").innerHTML="<b>数据读取失败</b><span>"+escapeHtml(e.message)+"。请检查数据仓库公开文件。</span>";render();}
