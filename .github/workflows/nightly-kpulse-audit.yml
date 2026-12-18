@@ -2,9 +2,13 @@ name: K-PULSE nightly report audit
 
 on:
   schedule:
-    # 23:00 Singapore (UTC+8) = 15:00 UTC.
-    - cron: "0 15 * * *"
+    # 23:30 Singapore (UTC+8) = 15:30 UTC; allow the documented 23:10 daily build to finish.
+    - cron: "30 15 * * *"
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/nightly_audit.py'
+      - '.github/workflows/nightly-kpulse-audit.yml'
 
 permissions:
   contents: read
@@ -15,8 +19,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  syntax-check:
+    if: github.event_name == 'pull_request'
+    name: Validate audit script syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile audit script
+        run: python -m py_compile scripts/nightly_audit.py
+
   audit:
-    name: Check daily snapshot, data manifest and user reports
+    if: github.event_name != 'pull_request'
+    name: Check daily snapshot, encrypted object, data manifest and user reports
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
