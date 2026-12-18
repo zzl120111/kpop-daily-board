@@ -2,7 +2,8 @@ const DATA_BASE="https://raw.githubusercontent.com/zzl120111/kpop-daily-data/mai
 const $=s=>document.querySelector(s);
 const state={manifest:null,policy:null,db:null,view:"overview",groups:[],groupFilter:"all",query:"",registries:null,obsManifest:null,observations:[],chartLoaded:false,chartPlatform:"",chartMetric:"rank",chartEntity:""};
 const titles={overview:"数据总览",charts:"榜单与趋势",groups:"团体数据库",songs:"歌曲与发行",social:"社交数据",news:"新闻与事件",quality:"数据质量"};
-const fmt=n=>new Intl.NumberFormat("zh-CN").format(n||0);\nconst metricLabel=m=>({rank:"排名",views:"每日播放量",cumulative_streams:"累计播放量",streams:"播放量",chart_score:"榜单指数",likes:"点赞",comments:"评论",followers:"粉丝数",popularity:"平台热度指数"}[m]||m);
+const fmt=n=>new Intl.NumberFormat("zh-CN").format(n||0);
+const metricLabel=m=>({rank:"排名",views:"每日播放量",cumulative_streams:"累计播放量",streams:"播放量",chart_score:"榜单指数",likes:"点赞",comments:"评论",followers:"粉丝数",popularity:"平台热度指数"}[m]||m);
 const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function setStatus(t,ok=false){$("#connection-label").textContent=t;$(".pulse").style.background=ok?"var(--green)":"var(--yellow)";}
 async function getJson(url){const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status+" "+url);return r.json();}
