@@ -1,127 +1,41 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "K-PULSE Social Account Registry",
+  "title": "K-POP DAILY Social Chunk Manifest",
   "type": "object",
   "required": [
     "schema_version",
-    "generated_at",
-    "count",
-    "records"
+    "data_version",
+    "entities",
+    "platforms",
+    "collection_targets",
+    "privacy"
   ],
   "properties": {
     "schema_version": {
-      "const": 1
+      "const": 2
     },
-    "generated_at": {
+    "data_version": {
       "type": "string"
     },
-    "count": {
-      "type": "integer",
-      "minimum": 0
-    },
-    "records": {
+    "entities": {
       "type": "array",
       "items": {
         "type": "object",
         "required": [
-          "entity_id",
-          "display_name",
+          "path",
           "entity_type",
-          "platforms",
-          "source"
-        ],
-        "properties": {
-          "entity_id": {
-            "type": "string"
-          },
-          "display_name": {
-            "type": "string"
-          },
-          "entity_type": {
-            "enum": [
-              "group",
-              "solo",
-              "member"
-            ]
-          },
-          "generation": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "agency": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "platforms": {
-            "type": "object",
-            "properties": {
-              "instagram": {
-                "$ref": "#/$defs/account"
-              },
-              "tiktok": {
-                "$ref": "#/$defs/account"
-              },
-              "youtube": {
-                "$ref": "#/$defs/account"
-              },
-              "x": {
-                "$ref": "#/$defs/account"
-              }
-            }
-          },
-          "source": {
-            "type": "object",
-            "required": [
-              "url",
-              "method",
-              "checked_at"
-            ],
-            "properties": {
-              "url": {
-                "type": "string",
-                "format": "uri"
-              },
-              "method": {
-                "type": "string"
-              },
-              "checked_at": {
-                "type": "string"
-              }
-            }
-          }
-        }
+          "count"
+        ]
       }
     },
-    "$defs": {
-      "account": {
-        "type": "object",
-        "required": [
-          "handle",
-          "url",
-          "verification"
-        ],
-        "properties": {
-          "handle": {
-            "type": "string"
-          },
-          "url": {
-            "type": "string",
-            "format": "uri"
-          },
-          "verification": {
-            "enum": [
-              "directory_verified",
-              "official_link_verified",
-              "needs_review",
-              "not_found"
-            ]
-          }
-        }
-      }
+    "platforms": {
+      "type": "object"
+    },
+    "collection_targets": {
+      "type": "string"
+    },
+    "privacy": {
+      "type": "object"
     }
   }
 }
