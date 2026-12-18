@@ -1,6 +1,6 @@
 /* Policy-driven ordinal generation resolver. The policy is injected from the data manifest. */
 export function resolveGeneration(debutDate, policy) {
-  if (!debutDate || !/^\\d{4}-\\d{2}-\\d{2}$/.test(debutDate)) return { number: null, status: "unverified", label: "待核实" };
+  if (!debutDate || !/^\d{4}-\d{2}-\d{2}$/.test(debutDate)) return { number: null, status: "unverified", label: "待核实" };
   const matches = (policy?.generations || []).filter(g => debutDate >= g.start && (!g.end || debutDate <= g.end));
   if (matches.length !== 1) return { number: null, status: "review_required", label: "待核验" };
   const g = matches[0];
