@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "platform": "youtube",
+  "month": "2026-11",
+  "count": 3,
+  "records": [
+    {
+      "entity_id": "social:blackpink",
+      "display_name": "BLACKPINK",
+      "platform": "youtube",
+      "metric": "subscribers",
+      "value": 102000000,
+      "observed_at": "2026-11-26T12:00:00",
+      "timezone": "Asia/Seoul",
+      "precision": "rounded",
+      "source_url": "https://handledex.com/en/person/blackpink/",
+      "method": "Handledex public profile observation; third-party snapshot, not a live API pull."
+    },
+    {
+      "entity_id": "social:twice",
+      "display_name": "TWICE",
+      "platform": "youtube",
+      "metric": "subscribers",
+      "value": 19500000,
+      "observed_at": "2026-11-12T12:00:00",
+      "timezone": "Asia/Seoul",
+      "precision": "rounded",
+      "source_url": "https://handledex.com/en/person/twice/",
+      "method": "Handledex public profile observation; third-party snapshot, not a live API pull."
+    },
+    {
+      "entity_id": "social:twice",
+      "display_name": "TWICE",
+      "platform": "youtube",
+      "metric": "subscribers",
+      "value": 19600000,
+      "observed_at": "2026-11-26T12:00:00",
+      "timezone": "Asia/Seoul",
+      "precision": "rounded",
+      "source_url": "https://handledex.com/en/person/twice/",
+      "method": "Handledex public profile observation; third-party snapshot, not a live API pull."
+    }
+  ]
+}
