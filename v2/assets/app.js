@@ -49,6 +49,10 @@ async function loadChartData(){
 function bindChartControls(){
   const p=$("#chart-platform"),m=$("#chart-metric"),e=$("#chart-entity");
   if(!p||!m||!e)return;
+  const platforms=[...new Set(state.observations.map(x=>x.platform_id))].sort();
+  p.innerHTML=platforms.map(x=>'<option value="'+escapeHtml(x)+'">'+escapeHtml(x)+'</option>').join("");
+  p.value=platforms.includes(state.chartPlatform)?state.chartPlatform:(platforms[0]||"");
+  state.chartPlatform=p.value;
   const metricsFor=platform=>[...new Set(state.observations.filter(x=>x.platform_id===platform).map(x=>x.metric))];
   const entitiesFor=(platform,metric)=>[...new Set(state.observations.filter(x=>x.platform_id===platform&&x.metric===metric).map(x=>x.entity_id))];
   function refreshMetrics(){
@@ -71,7 +75,7 @@ function renderChartPanel(){
   if(!root)return;
   const rows=state.observations.filter(x=>x.platform_id===p&&x.metric===m&&(!e||x.entity_id===e)&&typeof x.value==="number").sort((a,b)=>a.event_date.localeCompare(b.event_date));
   if(!rows.length){root.innerHTML='<div class="empty"><b>该筛选条件暂无数值记录</b>可能只有缺失状态记录，或当前实体尚未积累时间序列。</div>';if(table)table.innerHTML="";return;}
-  const daily=new Map();for(const r of rows)daily.set(r.event_date,r);
+  const daily=new Map();for(const r of rows){const old=daily.get(r.event_date);if(!old||String(r.collected_at||"")>=String(old.collected_at||""))daily.set(r.event_date,r);}
   const pts=[...daily.values()].sort((a,b)=>a.event_date.localeCompare(b.event_date));
   const W=900,H=280,L=58,R=20,T=18,B=42,plotW=W-L-R,plotH=H-T-B;
   const vals=pts.map(x=>Number(x.value)),min=Math.min(...vals),max=Math.max(...vals),span=max-min||1;
