@@ -1685,7 +1685,7 @@
    "#edition-bar .chip","#edition-count","#open","#lab","[data-hub-schedule]","[data-hub-dashboard]",
    "footer button","footer>span>span[data-kp-version-line]"
  ].join(",");
- const protectedSelector="[data-kp-copy-owned],.nttl,.ttn,.ttt,.gv-mut,.drvbox,.dm,.wrel [data-artist],.wrel [data-member],.st,.lt>b,.aname,.lgw,.chart-provider-credit,script,style,textarea";
+ const protectedSelector="[data-kp-copy-owned],[data-kp-insight-copy],[data-kp-insight-meter],.nttl,.ttn,.ttt,.gv-mut,.drvbox,.dm,.wrel [data-artist],.wrel [data-member],.st,.lt>b,.aname,.lgw,.chart-provider-credit,script,style,textarea";
  function node(n){
   const e=n.parentElement;
   if(n.nodeType!==3||!e||e.closest(protectedSelector))return;
@@ -1731,7 +1731,8 @@
    const ticket=++copySequence, key=day+"/"+code;
    const cards=[...document.querySelectorAll("#news article[data-nid]")];
    const els=(card)=>[".ntop .tag",".ntop .time",".ntop .badge",".nsum",".ninner p",".srcs a"].map(q=>card.querySelector(q)).filter(Boolean);
-   const owned=[...document.querySelectorAll("#official-evidence h2,#official-evidence p"),...cards.flatMap(els)];
+   const insightCopy=[...document.querySelectorAll("[data-kp-insight-copy]")];
+   const owned=[...document.querySelectorAll("#official-evidence h2,#official-evidence p"),...cards.flatMap(els),...insightCopy];
    owned.forEach(e=>e.dataset.kpCopyOwned="yes");
    const state=document.querySelector("#kp-copy-status");
    const stateText={
@@ -1743,7 +1744,7 @@
    if(state){state.textContent=stateText[0];state.hidden=false;}
    const missing={"zh-CN":"暂无译稿","zh-TW":"暫無譯稿",en:"Copy unavailable",ko:"번역 원고 없음"}[code];
    const source={"zh-CN":"打开官方出处","zh-TW":"開啟官方原文",en:"Open original source",ko:"공식 원문 보기"}[code];
-   if(!copyCache.has(key))copyCache.set(key,fetch(new URL("locales/"+code+"/daily/"+day+".json?v=23.0.14",document.baseURI))
+   if(!copyCache.has(key))copyCache.set(key,fetch(new URL("locales/"+code+"/daily/"+day+".json?v=23.0.15",document.baseURI))
       .then(res=>{if(!res.ok)throw Error(String(res.status));return res.json();})
       .then(d=>{
         if(d.schema!=="kpulse-edition-copy.v1"||d.edition!==day||d.locale!==code||
@@ -1766,6 +1767,8 @@
       assign(card.querySelector(".ninner p"),n.summary);
       assign(card.querySelector(".srcs a"),n.source_label);
     }
+    for(const el of insightCopy)assign(el,d.news_insights?.[el.dataset.kpInsightCopy]??missing);
+    for(const el of document.querySelectorAll("[data-kp-insight-meter]"))el.setAttribute("aria-label",d.news_insights?.[el.dataset.kpInsightMeter]??missing);
     if(state){state.hidden=true;state.textContent="";}
    }).catch(()=>{
     if(ticket!==copySequence)return;
@@ -1823,7 +1826,13 @@
     addPicker(document.getElementById("gfloat"),"kp-settings-language",true);
    }
    set(lang);
-   document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(a)reportLink(a);},true);
+   document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(a){
+      reportLink(a);
+      if(a.hasAttribute("data-kp-insight-target")&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+        const hit=document.getElementById("kp-news-"+a.dataset.kpInsightTarget);
+        const button=hit?.querySelector(".nhead");if(button?.getAttribute("aria-expanded")==="false")button.click();
+      }
+    }},true);
    document.addEventListener("auxclick",e=>{const a=e.target.closest("a[href]");if(a)reportLink(a);},true);
    // When a news portal sets the same origin's language, its report iframe and other windows update too.
    window.addEventListener("storage",e=>{if(e.key===key&&valid(e.newValue)&&lang!==e.newValue)set(e.newValue);});
