@@ -4068,6 +4068,8 @@ function artistView(name){
     GENG_LAB.pre5='五代以前';GENG_LAB.gen5='五代';GENG_LAB.gen6='六代';GENG_LAB.none='待核实';
     window.__gen={genOf:genOf,genPeers:genPeers,lab:GENG_LAB,m:GENM,audit:genAudit};
     Object.assign(BK,db.bk||{}); Object.assign(NAVER,db.naver||{}); Object.assign(MEMBK,db.membk||{});
+    window.__MEMBK=MEMBK;
+    Object.assign(PROF,db.prof||{}); Object.assign(EX,db.ex||{}); Object.assign(MEMX,db.memx||{});
     /* 代际唯一依据：团体官方出道日期；清除旧的 2018+ 静态映射后从独立资料库重建 */
     Object.keys(GENM).forEach(k=>{if(GENM[k]&&['gen4','gen5','gen6'].includes(GENM[k].g))delete GENM[k];});
     const _genYear=v=>{const m=String(v&&v.deb||'').match(/(?:19|20)\\d{2}/);return m?Number(m[0]):0;};
@@ -4088,8 +4090,7 @@ function artistView(name){
       if(g.code==='gen5'){g.start=2018;g.end=2022;g.status='settled';g.note='官方团体出道日期 2018-01-01 至 2022-12-31。';}
       if(g.code==='gen6'){g.start=2023;g.end=2099;g.status='open';g.note='官方团体出道日期 2023-01-01 起。';}
     });
-    window.__MEMBK=MEMBK;
-    Object.assign(PROF,db.prof||{}); Object.assign(EX,db.ex||{}); Object.assign(MEMX,db.memx||{});
+
     /* 兼容旧密文包：dict 格式专辑行归一为 [日期,类型,曲名,备注]，防止作品年表渲染空白 */
     Object.keys(PROF).forEach(k=>{ const v=PROF[k]; if(!v||!Array.isArray(v.al)) return;
       v.al=v.al.map(a=>a&&typeof a==='object'&&!Array.isArray(a)
