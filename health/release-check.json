@@ -1,8 +1,8 @@
 {
-  "version": "23.0.26",
-  "counter": 475,
+  "version": "23.0.27",
+  "counter": 476,
   "status": "PASS",
-  "checked_at": "2026-12-19 03:03:11",
+  "checked_at": "2026-12-19 03:10:07",
   "scope": "formal-pages / public artist data, not daily ingestion",
   "checks": [
     {
@@ -11,6 +11,10 @@
     },
     {
       "name": "正式网页静态检查",
+      "status": "PASS"
+    },
+    {
+      "name": "18 日 MV 播放统计窗口与排行",
       "status": "PASS"
     },
     {

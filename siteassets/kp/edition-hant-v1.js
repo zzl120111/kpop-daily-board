@@ -1693,6 +1693,67 @@
  };
  Object.assign(regionLive["zh-HK"],{"今日榜单成绩":"本期排行榜成績","成员个人档案":"成員資料","完整度":"資料完整度","暂无可靠公开来源":"暫未找到可靠公開來源","相关新闻（页内直达）":"本期相關新聞","位次取各平台已收录的最高名次；平台缺数据与收录范围内未见分开显示。":"各平台顯示收錄的最高排名。未核實數據與榜單收錄範圍內未見，會分開標示。"});
  Object.assign(regionLive["zh-MO"],{"今日榜单成绩":"本期排行榜成績","成员个人档案":"成員資料","完整度":"資料完整度","暂无可靠公开来源":"暫無可靠的公開資料來源","相关新闻（页内直达）":"本期相關消息","位次取各平台已收录的最高名次；平台缺数据与收录范围内未见分开显示。":"各平台列出已收錄的最高名次。未核實數據與收錄範圍內未見，分開標示。"});
+ const auditUI={
+  "没有可核验的韩国时间 18 日全天播放量；下面是另一统计窗口的公开榜单。":["No verified view counts cover the full Korean calendar day of Dec 18. The public chart below uses a different window.","한국 시간 12월 18일 하루 전체 조회수는 확인되지 않았습니다. 아래 공개 차트의 집계 기간은 다릅니다.","尚未查證韓國時間 12 月 18 日全天播放次數；下方公開榜單採用不同的統計時段。","未能核實韓國時間 12 月 18 日全日觀看次數；下列公開排行榜採用另一個統計時段。","尚未核實韓國時間 12 月 18 日全日播放次數；下列公開榜單使用另一統計時段。"],
+  "YouTube MV 播放增量 TOP 15":["YouTube MV view growth · Top 15","YouTube 뮤직비디오 조회수 증가 TOP 15","YouTube MV 播放次數增量 TOP 15","YouTube MV 觀看次數增幅 TOP 15","YouTube MV 播放增量 TOP 15"],
+  "第三方统计：过去 24 小时的播放增量；只比较发行 180 天内的官方完整版 MV，不是 YouTube 官方榜。":["Third-party data: views gained over 24 hours, covering full official MVs released within 180 days. This is not an official YouTube chart.","외부 집계: 24시간 동안 늘어난 조회수입니다. 공개 후 180일 이내의 공식 풀 버전 뮤직비디오만 포함하며 YouTube 공식 차트는 아닙니다.","第三方統計：過去 24 小時的播放次數增量，只收錄發行未滿 180 天的官方完整版 MV；不是 YouTube 官方榜單。","第三方統計：過去 24 小時新增觀看次數，只計推出不超過 180 日的官方完整版 MV，並非 YouTube 官方排行榜。","第三方統計：過去 24 小時的播放增量，只收錄發行不超過 180 天的官方完整版 MV，並非 YouTube 官方榜單。"],
+  "展开其余 35 条":["Show 35 more entries","나머지 35개 보기","展開其餘 35 筆","顯示其餘 35 項","展開其餘 35 條"],
+  "查看原榜（50 支 MV）":["Open the source chart (50 MVs)","원본 차트 보기 (뮤직비디오 50편)","查看原始榜單（50 部 MV）","查看原排行榜（50 段 MV）","查看原榜單（50 首 MV）"],
+  "排名":["Rank","순위","名次","排名","排名"],
+  "官方署名":["Official credit","공식 표기","官方署名","官方署名","官方署名"],
+  "播放增量":["Views gained","조회수 증가","增加播放次數","新增觀看次數","新增播放次數"],
+  "类型":["Type","유형","類型","類型","類型"],
+  "女团":["Girl group","걸 그룹","女團","女團","女團"],
+  "男团":["Boy group","보이 그룹","男團","男團","男團"],
+  "团体":["Group","그룹","團體","團體","團體"],
+  "乐队":["Band","밴드","樂團","樂隊","樂隊"],
+  "混声组合":["Co-ed group","혼성 그룹","混聲團體","混聲團體","混聲團體"],
+  "代际":["Generation","세대","世代","世代","世代"],
+  "世代":["Generation","세대","世代","世代","世代"],
+  "原文名":["Original name","원어 이름","原文名稱","原文名稱","原文名稱"],
+  "核实年份":["Verified year","확인된 연도","查證年份","核實年份","核實年份"],
+  "早期作品":["Early release","초기 작품","早期作品","早期作品","早期作品"],
+  "已核验作品年表":["Verified release timeline","검증된 작품 연표","已查證的作品年表","已核實作品年表","已核實作品年表"],
+  "在榜曲目":["Charting tracks","차트 진입 곡","上榜歌曲","上榜歌曲","上榜歌曲"],
+  "最好名次":["Peak rank","최고 순위","最高名次","最高名次","最高名次"],
+  "覆盖平台":["Platforms covered","포함 플랫폼","涵蓋平台","涵蓋平台","覆蓋平台"],
+  "MV 累计":["Cumulative MV views","뮤직비디오 누적 조회수","MV 累計播放次數","MV 累計觀看次數","MV 累計播放次數"],
+  "平台":["Platform","플랫폼","平台","平台","平台"],
+  "同世代已收录":["Catalog entries in this generation","같은 세대의 수록 아티스트","同世代已收錄","同世代已收錄","同世代已收錄"],
+  "关联入口":["Related links","관련 링크","相關連結","相關連結","相關連結"],
+  "今日新闻 →":["News in this issue →","이번 호 뉴스 →","本期新聞 →","本期新聞 →","本期消息 →"],
+  "在分榜里检索 →":["Find in platform charts →","플랫폼 차트에서 검색 →","在各平台榜單中搜尋 →","搜尋各平台排行榜 →","在各平台榜單搜尋 →"],
+  "维基百科":["Wikipedia","위키백과","維基百科","維基百科","維基百科"],
+  "旧公司／版权字段（角色待核）：暂未核实":["Legacy company or rights credit: not verified","과거 소속사·권리 표기: 미확인","舊有公司／版權欄位：尚未查證","舊有公司／版權欄位：未核實","舊有公司／版權欄位：尚未核實"],
+  "兩份授權發行目錄支持 1997 年，但月份日期不一致。":["Two licensed release catalogs support 1997, but disagree on the month and day.","두 공식 유통 카탈로그가 1997년으로 표기하지만 월일은 서로 다릅니다.","兩份授權發行目錄均記載為 1997 年，但月日不一致。","兩份授權發行目錄均列作 1997 年，但月份與日期不相符。","兩份授權發行目錄均列為 1997 年，但月日不一致。"],
+  "代际按出道年份闭区间判定，规则存于数据配置并可迭代重算；无法确认出道年份的团体不参与，不做推测。":["Generations use inclusive debut-year ranges. Groups with an unconfirmed debut year are not assigned a generation.","세대는 데뷔 연도의 범위(양 끝 포함)로 구분합니다. 데뷔 연도가 확인되지 않은 그룹은 분류하지 않습니다.","世代依出道年份區間判定，含起訖年份；無法確認出道年份的團體不列入。","世代按出道年份範圍劃分，計首尾年份；出道年份未核實的組合不作分類。","世代按出道年份範圍劃分，包含首末年份；無法核實出道年份的團體不作分類。"],
+  "第一世代":["Generation 1","1세대","第一世代","第一世代","第一世代"],
+  "一代":["Generation 1","1세대","第一世代","第一世代","第一世代"],
+  "第二世代":["Generation 2","2세대","第二世代","第二世代","第二世代"],
+  "二代":["Generation 2","2세대","第二世代","第二世代","第二世代"],
+  "第三世代":["Generation 3","3세대","第三世代","第三世代","第三世代"],
+  "三代":["Generation 3","3세대","第三世代","第三世代","第三世代"],
+  "第四世代":["Generation 4","4세대","第四世代","第四世代","第四世代"],
+  "四代":["Generation 4","4세대","第四世代","第四世代","第四世代"],
+  "第五世代":["Generation 5","5세대","第五世代","第五世代","第五世代"],
+  "五代":["Generation 5","5세대","第五世代","第五世代","第五世代"],
+  "第六世代":["Generation 6","6세대","第六世代","第六世代","第六世代"],
+  "六代":["Generation 6","6세대","第六世代","第六世代","第六世代"],
+  "第七世代":["Generation 7","7세대","第七世代","第七世代","第七世代"],
+  "七代":["Generation 7","7세대","第七世代","第七世代","第七世代"],
+  "第八世代":["Generation 8","8세대","第八世代","第八世代","第八世代"],
+  "八代":["Generation 8","8세대","第八世代","第八世代","第八世代"],
+  "第九世代":["Generation 9","9세대","第九世代","第九世代","第九世代"],
+  "九代":["Generation 9","9세대","第九世代","第九世代","第九世代"],
+  "已核实年份：":["Verified year:","확인된 연도:","查證年份：","核實年份：","核實年份："],
+  "已核实出道日：":["Verified debut date:","확인된 데뷔일:","已查證出道日：","已核實出道日期：","已核實出道日："],
+  "已核实早期发行：":["Verified early release:","확인된 초기 발매:","已查證早期發行：","已核實早期推出作品：","已核實早期發行："],
+  "项目代际：":["Generation in this catalog:","이 자료실의 세대 분류:","本站世代分類：","本資料庫的世代分類：","本資料庫世代分類："],
+  "旧公司／版权字段（角色待核）：":["Legacy company or rights credit (role unverified):","과거 소속사·권리 표기(역할 미확인):","舊有公司／版權欄位（角色待查證）：","舊有公司／版權欄位（角色未核實）：","舊有公司／版權欄位（角色尚未核實）："],
+  "暂未核实":["Not verified","미확인","尚未查證","未核實","尚未核實"],
+  "官方站点：":["Source:","출처:","資料來源：","資料來源：","資料來源："]
+};
+ const auditRegionIndex={en:0,ko:1,"zh-TW":2,"zh-HK":3,"zh-MO":4};
  const regionalCount=(key,n)=>({
    'zh-HK':{'follow':n+' 個排行榜有紀錄'},'zh-MO':{'follow':n+' 個排行榜有排名'}
  }[key]?.follow);
@@ -1717,7 +1778,21 @@
   const regionalCode=code;
   if(code==="zh-HK"||code==="zh-MO")code="zh-TW";
   const t=String(s??""), m=t.match(/^(\s*)([\s\S]*?)(\s*)$/), src=cn(m[2]);
-  if(code==="zh-CN")return m[1]+src+m[3];
+  if(code==="zh-CN")return m[1]+(src==="兩份授權發行目錄支持 1997 年，但月份日期不一致。"?"两份授权发行目录均记载为 1997 年，但月日不一致。":src)+m[3];
+  const ai=auditRegionIndex[regionalCode], extra=(k)=>auditUI[k]?.[ai]??k;
+  if(auditUI[src])return m[1]+extra(src)+m[3];
+  let auditHit;
+  if((auditHit=src.match(/^(女团|男团|团体|乐队|混声组合) · 年份 (\d{4}) · (第[一二三四五六七八九]世代)$/)))
+    return m[1]+extra(auditHit[1])+" · "+auditHit[2]+" · "+extra(auditHit[3])+m[3];
+  if((auditHit=src.match(/^(女团|男团|团体|乐队|混声组合) · 年份 (\d{4}) ·$/)))
+    return m[1]+extra(auditHit[1])+" · "+auditHit[2]+" ·"+m[3];
+  if((auditHit=src.match(/^已核实年份：(\d{4}) · 项目代际：([一二三四五六七八九]代)$/)))
+    return m[1]+extra("核实年份")+": "+auditHit[1]+" · "+extra(auditHit[2])+m[3];
+  if((auditHit=src.match(/^截至 (\d{4}-\d{2}-\d{2}) 当日快照，该团体共 (\d+) 首曲目进入七榜、覆盖 (\d+) 个平台。$/))){
+    const [_,d,n,p]=auditHit;
+    return m[1]+[`In the ${d} snapshot, ${n} tracks charted across ${p} platforms.`,`${d} 스냅샷 기준 ${n}곡이 ${p}개 플랫폼 차트에 진입했습니다.`,`${d} 快照中有 ${n} 首歌曲上榜，涵蓋 ${p} 個平台。`,`${d} 快照錄得 ${n} 首歌曲上榜，涉及 ${p} 個平台。`,`${d} 快照顯示 ${n} 首歌曲上榜，覆蓋 ${p} 個平台。`][ai]+m[3];
+  }
+  if(src==="官方站点："||src==="来源：")return m[1]+(ai===0?"Source: ":ai===1?"출처: ":"資料來源：")+m[3];
   const idx=code==="ko"?1:code==="zh-TW"?2:0;
   const followedCount=src.match(/^(\d+) 个榜单在榜$/);
   if(followedCount&&regionalCount(regionalCode,followedCount[1]))return m[1]+regionalCount(regionalCode,followedCount[1])+m[3];
@@ -1744,7 +1819,7 @@
    "#official-evidence h2","#official-evidence p","#official-evidence a","#boards .hint","#b2more","#bhi","#kpi h3",
    "#kpSectionsTitle","#kpSections [data-kp-menu-close]","#kpSections button","#kpSections a",
    ".lchip",".lhead > b",".kp-edition-language",".navin","#gfloat",".lbar button","#libCnt",".lt>em",".lt>.lgen",".lmem:not([data-lg])",".gtrack .gs",".nfilter button",
-   ".wsec h3",".winfobox .ih",".ir>b",".wlead+.wpill",".whero .wgen",".dlgbox h3",".dlgbox .sub","#sfab","#libf","#dpane button","#dpane .wtoc","#dpane .evbar","#dpane .wlead","#dpane .wmeta","#dpane .wsub","#dpCrumb","#dpane .whero","#dpane .wgen","#dpane .wsec .wnote",
+   ".wsec h3",".winfobox .ih",".ir>b",".wlead+.wpill",".whero .wgen",".dlgbox h3",".dlgbox .sub","#sfab","#libf","#dpane button","#dpane .wtoc","#dpane .evbar","#dpane .wlead","#dpane .wmeta","#dpane .wsub","#dpCrumb","#dpane .whero","#dpane .wgen","#dpane .wsec .wnote","#dpane .wsec",".wgrid","#dpane .wnote","[data-mv-window-end]",
    "th[scope=col]","h1","main label:not(.ignore-i18n)","summary>small",".sgrp","#sCnt",".semp","#clog h3",
    "#clog .cnote","#clog .clogEmpty","#clog button","#clog a","#clog li","#clog .cver",
    "#edition-bar .chip","#edition-count","#open","#lab","[data-hub-schedule]","[data-hub-dashboard]",

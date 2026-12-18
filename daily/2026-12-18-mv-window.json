@@ -1,0 +1,360 @@
+{
+  "schema": "kpulse-third-party-mv-window.v1",
+  "period_start": "2026-12-17T06:00:00+09:00",
+  "period_end": "2026-12-18T06:00:00+09:00",
+  "official_youtube_chart": false,
+  "source": "https://thekpopmagazine.com/charts/daily/?date=2026-12-18",
+  "source_sha256": "b7d1237a2b1b1c433db74d2beb5b39c9b6c2fb11ecd15aaa453366f0aaa3a3d4",
+  "rows": [
+    {
+      "rank": 1,
+      "video": "V2V9-9VhYJo",
+      "title": "체포하겠어 (You're Under Arrest)",
+      "artist": "ILLIT",
+      "views": 1097008
+    },
+    {
+      "rank": 2,
+      "video": "CPs1FSFN38E",
+      "title": "White Love",
+      "artist": "KO1KEYZ",
+      "views": 965388
+    },
+    {
+      "rank": 3,
+      "video": "D968qfUZMUE",
+      "title": "NEON",
+      "artist": "A2O LITE",
+      "views": 531752
+    },
+    {
+      "rank": 4,
+      "video": "-q_S27LbNKU",
+      "title": "BAD",
+      "artist": "ATEEZ",
+      "views": 454893
+    },
+    {
+      "rank": 5,
+      "video": "-5ZXrO_lYSA",
+      "title": "Tarantino",
+      "artist": "LISA",
+      "views": 449817
+    },
+    {
+      "rank": 6,
+      "video": "BZ4UzthYTss",
+      "title": "This & That",
+      "artist": "Stray Kids",
+      "views": 403893
+    },
+    {
+      "rank": 7,
+      "video": "iqQWCYMlMw0",
+      "title": "Drip",
+      "artist": "ATEEZ",
+      "views": 394627
+    },
+    {
+      "rank": 8,
+      "video": "MT-4Bk1Lw8g",
+      "title": "Bloody Paradise",
+      "artist": "ENHYPEN",
+      "views": 382478
+    },
+    {
+      "rank": 9,
+      "video": "46h0LvDHgIs",
+      "title": "SUN KISS",
+      "artist": "TUIDE",
+      "views": 310732
+    },
+    {
+      "rank": 10,
+      "video": "rsNhWkC4neE",
+      "title": "Looks Can Kill",
+      "artist": "IVE",
+      "views": 248526
+    },
+    {
+      "rank": 11,
+      "video": "oC6brLXQe4I",
+      "title": "DESERVE",
+      "artist": "BABYMONSTER",
+      "views": 237034
+    },
+    {
+      "rank": 12,
+      "video": "4EFxXjiWDOM",
+      "title": "기립 (GiiiRIP)",
+      "artist": "BIGBANG",
+      "views": 197861
+    },
+    {
+      "rank": 13,
+      "video": "M9G4guYg-i8",
+      "title": "Angel Bite",
+      "artist": "TXT",
+      "views": 166046
+    },
+    {
+      "rank": 14,
+      "video": "Q7IFjVUUb_E",
+      "title": "RUN IT",
+      "artist": "Stray Kids",
+      "views": 164614
+    },
+    {
+      "rank": 15,
+      "video": "mBT-3elFEB8",
+      "title": "Beep Beep",
+      "artist": "LNGSHOT",
+      "views": 136088
+    },
+    {
+      "rank": 16,
+      "video": "xWNIrOTJ6VA",
+      "title": "Bananas",
+      "artist": "LNGSHOT",
+      "views": 120371
+    },
+    {
+      "rank": 17,
+      "video": "1VqxWNwgf5Q",
+      "title": "Lemon Tang",
+      "artist": "Hearts2Hearts",
+      "views": 113826
+    },
+    {
+      "rank": 18,
+      "video": "iaFyJacajwY",
+      "title": "FOR.EVER",
+      "artist": "Seungmin (Stray Kids)",
+      "views": 110596
+    },
+    {
+      "rank": 19,
+      "video": "Cu6JU-kNmOU",
+      "title": "Masterpiece",
+      "artist": "LNGSHOT",
+      "views": 105232
+    },
+    {
+      "rank": 20,
+      "video": "SGovymtCzvA",
+      "title": "UP",
+      "artist": "ATEEZ",
+      "views": 95967
+    },
+    {
+      "rank": 21,
+      "video": "j_Z3_4aFQxQ",
+      "title": "ORIGAMI",
+      "artist": "SANTOS BRAVOS & &TEAM",
+      "views": 92324
+    },
+    {
+      "rank": 22,
+      "video": "pey3E47eSc8",
+      "title": "With",
+      "artist": "RESCENE",
+      "views": 78686
+    },
+    {
+      "rank": 23,
+      "video": "dE_Ro8Sac2M",
+      "title": "I Want You",
+      "artist": "ENHYPEN",
+      "views": 76951
+    },
+    {
+      "rank": 24,
+      "video": "l_g5dzgvP2c",
+      "title": "Doctor",
+      "artist": "ILHOON",
+      "views": 76794
+    },
+    {
+      "rank": 25,
+      "video": "DDuNMxDZ0l4",
+      "title": "Afterglow",
+      "artist": "Ryosuke Yamada & JEONGHAN",
+      "views": 70304
+    },
+    {
+      "rank": 26,
+      "video": "pe-rk1ekb4w",
+      "title": "Lovesick",
+      "artist": "CHAERYEONG",
+      "views": 66816
+    },
+    {
+      "rank": 27,
+      "video": "1zZQa0-QQIA",
+      "title": "SAUCIN’",
+      "artist": "NEXZ",
+      "views": 66170
+    },
+    {
+      "rank": 28,
+      "video": "UiUPgx8MmG0",
+      "title": "손님 (The Guest)",
+      "artist": "AKMU",
+      "views": 60368
+    },
+    {
+      "rank": 29,
+      "video": "0JQ9k6kcKVs",
+      "title": "BABY ANGEL",
+      "artist": "NAYEON",
+      "views": 59996
+    },
+    {
+      "rank": 30,
+      "video": "facbcD1b2B4",
+      "title": "Unspecial",
+      "artist": "TAEYEON",
+      "views": 58151
+    },
+    {
+      "rank": 31,
+      "video": "roHWN9fL2SM",
+      "title": "긴 소원 (Birthday Wish)",
+      "artist": "NMIXX",
+      "views": 52462
+    },
+    {
+      "rank": 32,
+      "video": "INyCav8035k",
+      "title": "Helelleh",
+      "artist": "MINGYU",
+      "views": 49756
+    },
+    {
+      "rank": 33,
+      "video": "masFBnN7jsA",
+      "title": "NO RETURN",
+      "artist": "I.N",
+      "views": 48734
+    },
+    {
+      "rank": 34,
+      "video": "Y1Lah0BM0KQ",
+      "title": "Made My Night",
+      "artist": "LE SSERAFIM",
+      "views": 48238
+    },
+    {
+      "rank": 35,
+      "video": "e5CWgZVzsvQ",
+      "title": "Lowkey",
+      "artist": "PLAVE & RIIZE",
+      "views": 43734
+    },
+    {
+      "rank": 36,
+      "video": "Lufa9QAFFeY",
+      "title": "new trick",
+      "artist": "ROSÉ",
+      "views": 42465
+    },
+    {
+      "rank": 37,
+      "video": "AE8HrVUTqaU",
+      "title": "Jolly Jolly",
+      "artist": "NiziU",
+      "views": 42165
+    },
+    {
+      "rank": 38,
+      "video": "wG7pnZttup8",
+      "title": "Boogie Woogie",
+      "artist": "NCT DREAM",
+      "views": 41693
+    },
+    {
+      "rank": 39,
+      "video": "u_hpZueWI9g",
+      "title": "SHOCK",
+      "artist": "TREASURE",
+      "views": 37051
+    },
+    {
+      "rank": 40,
+      "video": "PlR9kLLr0IA",
+      "title": "파스텔",
+      "artist": "이무진",
+      "views": 36648
+    },
+    {
+      "rank": 41,
+      "video": "IAURqrShEUQ",
+      "title": "SUPERSTAR",
+      "artist": "A2O SOUL",
+      "views": 33658
+    },
+    {
+      "rank": 42,
+      "video": "wWvcqdz_jgE",
+      "title": "Waking Up The City",
+      "artist": "EXO-KASE",
+      "views": 31777
+    },
+    {
+      "rank": 43,
+      "video": "lQ-w9M447w0",
+      "title": "CRASH",
+      "artist": "ALLDAY PROJECT",
+      "views": 28693
+    },
+    {
+      "rank": 44,
+      "video": "ae9Xvl-eln8",
+      "title": "Hush",
+      "artist": "XLOV",
+      "views": 28223
+    },
+    {
+      "rank": 45,
+      "video": "A_H1EH6p4A0",
+      "title": "ICONIC",
+      "artist": "CL",
+      "views": 27567
+    },
+    {
+      "rank": 46,
+      "video": "3MPUCncZBR0",
+      "title": "내 이름을 불러줘 (Call My Name)",
+      "artist": "TWS",
+      "views": 25236
+    },
+    {
+      "rank": 47,
+      "video": "8aKR2Ho--5k",
+      "title": "GO HARD",
+      "artist": "MEOVV",
+      "views": 25081
+    },
+    {
+      "rank": 48,
+      "video": "pTziJ4RaYnk",
+      "title": "미장센",
+      "artist": "Epik High & DAVICHI",
+      "views": 22500
+    },
+    {
+      "rank": 49,
+      "video": "ihvuwqlGHXs",
+      "title": "Ice Cream",
+      "artist": "Yeonjun",
+      "views": 21943
+    },
+    {
+      "rank": 50,
+      "video": "eznv4iznl_w",
+      "title": "Dream Drip",
+      "artist": "tripleS",
+      "views": 21883
+    }
+  ]
+}

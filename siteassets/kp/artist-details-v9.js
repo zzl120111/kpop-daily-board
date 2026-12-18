@@ -930,8 +930,7 @@ function artistView(name){
       +ir('今日最好',best?'#'+best:'')
       +ir('在榜曲目',arr.length?arr.length+' 首':'')
       +'</div></div>'
-      +SEC.join('')
-      +'<p class="wnote">资料口径：维基百科 / 百度百科等公开资料 + '+esc(S.date)+' 当日七榜快照；未取得可靠来源的项目留空或标「—」，不做推断与虚构。榜单数据每日 23:10 更新。</p>';
+      +SEC.join('');
   }
 
 /* ---------- 成员页 ---------- */

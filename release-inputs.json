@@ -1,48 +1,48 @@
 {
-  "title": "手机可选省电模式，独立月历补齐翻译",
+  "title": "补上 YouTube MV 播放增量和艺人页漏译",
   "published_scope": "formal-pages",
   "daily_snapshot": {
     "date": "2026-12-18",
     "version": "26.12.18(1)"
   },
   "notes": [
-    "手机默认保留与电脑一致的动画和玻璃效果。可在设置中手动开启「省电模式」减少持续动效；按钮、榜单、搜索与日历功能保留。",
-    "独立艺人月历补齐页面介绍、资料库版本提示、活动和日历导入说明，并让页面跨韩国零点更新。"
+    "18 日原日刊显示 50 支 MV 的第三方播放增量，收录窗口为韩国时间 17 日 06:00 至 18 日 06:00，不冒充全天数据。",
+    "补齐艺人详情中的类型、世代、查证年份和相关入口。艺名、作品名、出处和原始榜位不变。"
   ],
   "localized_notes": {
     "en": {
-      "title": "Optional phone battery saver and localized calendar",
+      "title": "YouTube MV view growth and artist-page translations",
       "items": [
-        "Phones keep the desktop animation and glass effects by default. Turn on Battery saver in Settings to reduce decorative motion.",
-        "Translated standalone calendar copy and event details, and kept calendar days aligned with Korea midnight."
+        "The Dec 18 issue shows third-party view growth for 50 MVs from Dec 17 06:00 to Dec 18 06:00 KST, separately from full-day figures.",
+        "Translated missing artist details and related links without changing names, sources or ranks."
       ]
     },
     "ko": {
-      "title": "모바일 절전 모드 선택 및 일정 페이지 번역",
+      "title": "뮤직비디오 조회수 증가 자료 및 아티스트 페이지 번역 보완",
       "items": [
-        "휴대폰은 기본적으로 데스크톱과 같은 애니메이션과 유리 효과를 유지합니다. 설정에서 절전 모드를 켤 때만 장식 효과를 줄입니다.",
-        "별도 일정 페이지의 안내, 행사와 캘린더 가져오기 설명을 번역하고 한국 자정에 날짜를 갱신합니다."
+        "12월 18일 호에 한국 시간 17일 06:00부터 18일 06:00까지의 뮤직비디오 50편 외부 집계 자료를 표시합니다.",
+        "아티스트 유형, 세대, 확인된 연도와 관련 링크의 누락 번역을 보완했습니다."
       ]
     },
     "zh-TW": {
-      "title": "手機可選省電模式，補譯獨立行事曆",
+      "title": "新增 YouTube MV 播放增量，補齊藝人頁譯文",
       "items": [
-        "手機預設保留與電腦相同的動畫及玻璃效果；在設定中手動開啟省電模式才會減少裝飾動效。",
-        "獨立行事曆補上介紹、活動與匯入說明；以韓國午夜更新日期。"
+        "18 日刊收錄 50 部 MV 的第三方播放增量，採韓國時間 17 日 06:00 至 18 日 06:00，非全天數據。",
+        "補上藝人頁的類型、世代、查證年份及相關連結。"
       ]
     },
     "zh-HK": {
-      "title": "手機可選慳電模式，補回獨立日曆譯文",
+      "title": "新增 YouTube MV 觀看增幅及藝人頁譯文",
       "items": [
-        "手機預設保留與電腦相同的動畫及玻璃效果，只在設定中手動啟用慳電模式時減少裝飾動畫。",
-        "補回獨立日曆的介紹、活動及匯入說明；日期按韓國午夜更新。"
+        "18 日刊列出 50 段 MV 的第三方觀看增幅，統計時段為韓國時間 17 日 06:00 至 18 日 06:00，並非全日數據。",
+        "補回藝人頁的類型、世代、核實年份及相關連結。"
       ]
     },
     "zh-MO": {
-      "title": "手機可選省電模式，增補獨立日曆譯文",
+      "title": "增補 YouTube MV 播放增量及藝人頁譯文",
       "items": [
-        "手機預設保留與電腦一致的動畫和玻璃效果，需在設定中手動開啟省電模式才會減少裝飾動畫。",
-        "增補獨立日曆的介紹、活動及匯入說明；日期按韓國午夜更新。"
+        "18 日刊展示 50 首 MV 的第三方播放增量，統計時段為韓國時間 17 日 06:00 至 18 日 06:00，並非全日數據。",
+        "增補藝人頁的類型、世代、核實年份及相關連結。"
       ]
     }
   }

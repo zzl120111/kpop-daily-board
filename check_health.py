@@ -168,6 +168,7 @@ def main():
     fixtures=["--fixtures",str(a.fixtures)] if a.fixtures else []
     tests=[
         ("正式网页静态检查",["scripts/responsive_audit.py"]),
+        ("18 日 MV 播放统计窗口与排行",["scripts/verify_dec18_mv.py"]),
         ("四语译稿事实一致性",["scripts/check_locale_facts.py"]),
         ("首页与 18 日同一日刊、旧刊版式、来源及交互",["scripts/daily_same_shell_smoke.py",*flags]),
         ("更新日志及版本提醒",["scripts/home_changelog_smoke.py",*flags]),
