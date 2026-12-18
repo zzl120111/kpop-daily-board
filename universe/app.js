@@ -15,7 +15,7 @@
 
   var PLATFORM_LABEL = {
     melon: "Melon", genie: "Genie", bugs: "Bugs!", flo: "FLO", vibe: "VIBE",
-    apple_kr: "Apple KR", spotify_kr: "Spotify KR", spotify_global: "Spotify Global",
+    apple_kr: "Apple Music KR", apple_music: "Apple Music", spotify_kr: "Spotify KR", spotify_global: "Spotify Global",
     circle_kr: "Circle KR", circle_global: "Circle Global", youtube_rank: "YouTube"
   };
 
