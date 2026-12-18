@@ -56,8 +56,8 @@ function overview(){
  return '<div class="grid stats">'+card("公开历史归档",fmt(days.length),"无需解密的 JSONL 历史快照")+card("历史观测分区",fmt(files.length),"已登记的 JSONL 数据分区")+card("观测记录",fmt(records),"各平台原始记录，不跨平台合并")+card("覆盖平台",fmt(platforms),"排名、播放量及其他指标")+'</div>'+
  section("数据仓库连接状态","以下数字来自已读取的公开索引，不使用静态占位数值。")+
  '<div class="grid two-col"><article class="card"><div class="panel-title">数据清单</div><div class="data-list">'+
- '<div class="data-item"><span>日报索引更新时间</span><b>'+escapeHtml(m.updated||"未读取")+'</b></div>'+
- '<div class="data-item"><span>最新日报日期</span><b>'+escapeHtml(days.at(-1)?.date||"未读取")+'</b></div>'+
+ '<div class="data-item"><span>公开观测索引更新时间</span><b>'+escapeHtml(m.updated||"未读取")+'</b></div>'+
+ '<div class="data-item"><span>最新公开归档日期</span><b>'+escapeHtml(days.at(-1)?.date||"未读取")+'</b></div>'+
  '<div class="data-item"><span>艺人数据库版本</span><b>'+escapeHtml(("公开资料库 v"+(a.source_version||"—")))+'</b></div>'+
  '<div class="data-item"><span>艺人库记录量</span><b>'+fmt(Object.values(a.tables||{}).reduce((x,y)=>x+Number(y||0),0))+'</b></div>'+
  '<div class="data-item"><span>观测索引更新时间</span><b>'+escapeHtml(state.obsManifest?.updated_at||"未读取")+'</b></div>'+
