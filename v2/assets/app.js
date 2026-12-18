@@ -16,7 +16,29 @@ function loadGroups(db){const rows=[];const seen=new Set();for(const table of ["
 function card(label,value,foot,accent=""){return '<article class="card"><div class="stat-label">'+label+'</div><div class="stat-value '+accent+'">'+value+'</div><div class="stat-foot">'+foot+'</div></article>';}
 function section(title,sub){return '<div class="section-head"><div><h2>'+title+'</h2><p>'+sub+'</p></div></div>';}
 function generationBars(){const gs=state.policy?.generations||[];const counts=gs.map(g=>({g,count:state.groups.filter(x=>x.generation.n===g.number).length}));const max=Math.max(1,...counts.map(x=>x.count));return '<div class="bar-list">'+counts.map(x=>'<div class="bar-row"><span>'+x.g.label_zh+'</span><div class="bar-track"><div class="bar-fill" style="width:'+(x.count/max*100)+'%"></div></div><span class="bar-count">'+fmt(x.count)+'</span></div>').join("")+'</div>';}
-function overview(){const m=state.manifest||{},a=state.artistManifest||{},days=m.days||[],total=Object.values(a.entries||{}).reduce((x,y)=>x+Number(y||0),0),groups=state.groups.length;return '<div class="grid stats">'+card("历史日报快照",fmt(days.length),"清单记录的日期数量") +card("艺人资料表记录",state.db?fmt(total):"未发布","加密数据库表记录总数") +card("团体记录候选",state.db?fmt(groups):"—","BK / PROF 原始候选记录，未做自动合并") +card("当前数据版本",escapeHtml(a.latest||"未读取"),"资料库更新时间："+escapeHtml(a.updated||"未知"))+'</div>'+section("代际结构","依据统一代际配置与团体正式出道年份计算；未核实日期单独标记。")+'<div class="grid two-col"><article class="card"><div class="panel-title">各代团体分布</div><div class="panel-sub">'+(state.db?"基于已解密的现有资料表，候选记录可能存在跨表重复，需实体 ID 进一步合并。":"后台发布任务完成后，刷新页面即可自动读取。")+'</div>'+(state.db?generationBars():'<div class="empty"><b>公开资料库尚未发布</b>后台发布任务完成后，刷新页面即可自动读取。</div>')+'</article><article class="card"><div class="panel-title">数据中心状态</div><div class="data-list"><div class="data-item"><span>日报清单更新时间</span><b>'+escapeHtml(m.updated||"未知")+'</b></div><div class="data-item"><span>艺人库更新时间</span><b>'+escapeHtml(a.updated||"未知")+'</b></div><div class="data-item"><span>加密算法</span><b>'+escapeHtml(a.alg||"未知")+'</b></div><div class="data-item"><span>代际规则版本</span><b>'+escapeHtml(state.policy?.policy_id||"未知")+'</b></div><div class="data-item"><span>最新日报日期</span><b>'+escapeHtml(days.at(-1)?.date||"未知")+'</b></div><div class="data-item"><span>平台注册表</span><b>'+fmt(state.registries?.platforms?.platforms?.length||0)+' 个平台</b></div><div class="data-item"><span>来源注册表</span><b>'+fmt(state.registries?.sources?.sources?.length||0)+' 个来源</b></div></div></article></div>'+section("重构进度","只列出已建立数据来源或实际读取能力的模块。")+'<div class="grid three-col"><article class="card"><div class="panel-title">艺人资料库</div><div class="panel-sub">加密包读取、团体候选提取、代际重算。</div><p><span class="tag '+(state.db?"ok":"warn")+'">'+(state.db?"公开可用":"等待发布")+'</span></p></article><article class="card"><div class="panel-title">歌曲与音源历史</div><div class="panel-sub">需先完成每日加密快照解码与统一歌曲 ID 映射。</div><p><span class="tag warn">尚未接入</span></p></article><article class="card"><div class="panel-title">社交与新闻</div><div class="panel-sub">采集器、来源核验与时间序列需要独立数据表。</div><p><span class="tag warn">尚未接入</span></p></article></div>';}
+function overview(){
+ const m=state.manifest||{},a=state.artistManifest||{},days=m.days||[],files=state.obsManifest?.files||[],records=files.reduce((n,x)=>n+Number(x.records||0),0),platforms=new Set(files.map(x=>x.platform_id)).size,social=state.socialData||{};
+ return '<div class="grid stats">'+card("历史日报快照",fmt(days.length),"加密日报清单中的日期")+card("历史观测分区",fmt(files.length),"已登记的 JSONL 数据分区")+card("观测记录",fmt(records),"各平台原始记录，不跨平台合并")+card("覆盖平台",fmt(platforms),"排名、播放量及其他指标")+'</div>'+
+ section("数据仓库连接状态","以下数字来自已读取的公开索引，不使用静态占位数值。")+
+ '<div class="grid two-col"><article class="card"><div class="panel-title">数据清单</div><div class="data-list">'+
+ '<div class="data-item"><span>日报索引更新时间</span><b>'+escapeHtml(m.updated||"未读取")+'</b></div>'+
+ '<div class="data-item"><span>最新日报日期</span><b>'+escapeHtml(days.at(-1)?.date||"未读取")+'</b></div>'+
+ '<div class="data-item"><span>艺人数据库版本</span><b>'+escapeHtml(a.latest||"加密包索引已读取")+'</b></div>'+
+ '<div class="data-item"><span>艺人库记录量</span><b>'+fmt(Object.values(a.entries||{}).reduce((x,y)=>x+Number(y||0),0))+'</b></div>'+
+ '<div class="data-item"><span>观测索引更新时间</span><b>'+escapeHtml(state.obsManifest?.updated_at||"未读取")+'</b></div>'+
+ '<div class="data-item"><span>平台注册表</span><b>'+fmt(state.registries?.platforms?.platforms?.length||0)+'</b></div>'+
+ '</div></article><article class="card"><div class="panel-title">已恢复数据模块</div><div class="data-list">'+
+ '<div class="data-item"><span>歌曲 / 音源历史</span><b>'+fmt(records)+' 条观测</b></div>'+
+ '<div class="data-item"><span>社交账号目录</span><b>'+fmt(social.accounts?.length||0)+' 个账号</b></div>'+
+ '<div class="data-item"><span>社交历史指标</span><b>'+fmt(social.metrics?.length||0)+' 条记录</b></div>'+
+ '<div class="data-item"><span>新闻归档</span><b>'+fmt(social.news?.length||0)+' 条线索</b></div>'+
+ '<div class="data-item"><span>艺人数据库明文发布</span><b>'+(state.publicMeta?"已发布":"尚待后台发布")+'</b></div>'+
+ '</div></article></div>'+
+ section("快速入口","已存在的数据直接进入相应模块查看。")+
+ '<div class="grid three-col"><article class="card"><div class="panel-title">榜单与趋势</div><p class="panel-sub">查看各音源平台排名曲线、播放量曲线和原始记录。</p><span class="tag ok">'+fmt(records)+' 条观测可用</span></article>'+
+ '<article class="card"><div class="panel-title">社交数据</div><p class="panel-sub">账号目录、平台月度快照、来源与采集状态。</p><span class="tag '+(social.metrics?.length?"ok":"warn")+'">'+fmt(social.metrics?.length||0)+' 条历史指标</span></article>'+
+ '<article class="card"><div class="panel-title">新闻与事件</div><p class="panel-sub">RSS 发现归档；待原始来源核验。</p><span class="tag '+(social.news?.length?"ok":"warn")+'">'+fmt(social.news?.length||0)+' 条新闻线索</span></article></div>';
+}
 function groupsView(){const filtered=state.groups.filter(g=>(state.groupFilter==="all"||(state.groupFilter==="unknown"?g.generation.n===null:String(g.generation.n)===state.groupFilter))&&(!state.query||[g.name,g.key,g.company,g.type].join(" ").toLowerCase().includes(state.query.toLowerCase())));return section("团体数据库","从现有百科资料提取候选，不把个人歌手或厂牌容器自动分类为团体。")+'<div class="toolbar"><input class="search" id="group-search" placeholder="搜索团体、别名、公司…" value="'+escapeHtml(state.query)+'"><select class="select" id="generation-filter"><option value="all">全部代际</option>'+(state.policy?.generations||[]).map(g=>'<option value="'+g.number+'" '+(state.groupFilter===String(g.number)?"selected":"")+'>'+g.label_zh+'</option>').join("")+'<option value="unknown" '+(state.groupFilter==="unknown"?"selected":"")+'>待核实</option></select><span class="tag">'+fmt(filtered.length)+' 条候选</span></div><div class="table-wrap"><table><thead><tr><th>团体</th><th>代际</th><th>出道日期（原始值）</th><th>所属公司</th><th>资料来源表</th></tr></thead><tbody>'+filtered.slice(0,500).map(g=>'<tr><td><b>'+escapeHtml(g.name)+'</b><div class="panel-sub">'+escapeHtml(g.type)+'</div></td><td><span class="tag '+g.generation.status+'">'+escapeHtml(g.generation.label)+'</span></td><td>'+escapeHtml(g.debut)+'</td><td>'+escapeHtml(g.company)+'</td><td><span class="tag">'+g.table+'</span></td></tr>').join("")+'</tbody></table></div>'+(filtered.length>500?'<p class="panel-sub">当前最多显示 500 条，请使用搜索筛选。</p>':"")+(filtered.length===0?'<div class="empty">没有匹配记录。</div>':"");}
 
 function chartsView(){
@@ -45,7 +67,8 @@ async function loadChartData(){
     state.chartPlatform=platform;
     bindChartControls();
     renderChartPanel();
-  }catch(e){state.chartLoaded=true;$("#chart-stage").innerHTML='<div class="error">'+escapeHtml(e.message)+'</div>';}
+    if(state.view==="songs")render();
+  }catch(e){state.chartLoaded=true;const chartTarget=$("#chart-stage");if(chartTarget)chartTarget.innerHTML='<div class="error">'+escapeHtml(e.message)+'</div>';}
 }
 function bindChartControls(){
   const p=$("#chart-platform"),m=$("#chart-metric"),e=$("#chart-entity");
@@ -92,8 +115,79 @@ function renderChartPanel(){
 }
 
 function placeholder(name,desc){return section(name,desc)+'<div class="empty"><b>该模块尚未接入真实数据</b>重构过程中不会使用静态示例、随机数字或虚构曲线冒充平台数据。下一步将建立独立数据表和采集接口。</div>';}
+
+const SOCIAL_ROOT_URL="https://raw.githubusercontent.com/zzl120111/kpop-daily-board/main";
+async function loadSocialData(){
+ if(state.socialLoaded||state.socialLoading)return;
+ state.socialLoading=true;
+ try{
+  const manifest=await getJson(SOCIAL_ROOT_URL+"/social/data/manifest.json");
+  const tasks=[];
+  for(const [platform,cfg] of Object.entries(manifest.platforms||{})){
+   if(cfg.accountPath)tasks.push(getJson(SOCIAL_ROOT_URL+"/"+cfg.accountPath).then(x=>({kind:"accounts",records:x.records||[]})));
+   for(const part of (cfg.metrics||[]))tasks.push(getJson(SOCIAL_ROOT_URL+"/"+part.path).then(x=>({kind:"metrics",records:x.records||[]})));
+   if(cfg.connectorPath)tasks.push(getJson(SOCIAL_ROOT_URL+"/"+cfg.connectorPath).then(x=>({kind:"connectors",records:[x]})));
+  }
+  for(const ent of (manifest.entities||[]))tasks.push(getJson(SOCIAL_ROOT_URL+"/"+ent.path).then(x=>({kind:"entities",records:x.records||[]})));
+  if(manifest.news?.latest_path)tasks.push(getJson(SOCIAL_ROOT_URL+"/"+manifest.news.latest_path).then(x=>({kind:"news",records:x.records||[]})));
+  const settled=await Promise.allSettled(tasks);
+  const data={manifest,accounts:[],metrics:[],connectors:[],entities:[],news:[],errors:[]};
+  for(const item of settled){if(item.status!=="fulfilled"){data.errors.push(String(item.reason));continue;}const x=item.value;data[x.kind].push(...x.records);}
+  data.metrics.sort((a,b)=>String(b.observed_at||"").localeCompare(String(a.observed_at||"")));
+  data.news.sort((a,b)=>Date.parse(b.published_at||0)-Date.parse(a.published_at||0));
+  state.socialData=data;state.socialLoaded=true;
+ }catch(e){state.socialData={errors:[String(e)],accounts:[],metrics:[],connectors:[],entities:[],news:[]};state.socialLoaded=true;}
+ finally{state.socialLoading=false;render();}
+}
+function songsView(){
+ const rows=state.observations||[];
+ if(!state.chartLoaded)return section("歌曲与音源数据","读取 observations 历史分区；各平台排名、播放量与指数独立保存。")+'<div class="empty"><b>正在恢复歌曲历史数据</b>正在读取数据仓库中的历史观测分区。</div>';
+ const map=new Map();
+ for(const r of rows){const id=r.entity_id||r.entity_name;if(!id)continue;let x=map.get(id);if(!x){x={id,name:r.entity_name||id,platforms:new Set(),metrics:new Set(),dates:[],records:0};map.set(id,x);}x.platforms.add(r.platform_id);x.metrics.add(r.metric);x.dates.push(r.event_date);x.records++;}
+ const items=[...map.values()].sort((a,b)=>b.records-a.records);
+ const latest=rows.reduce((m,x)=>x.event_date>m?x.event_date:m,"—");
+ return section("歌曲与音源历史","来自已入库的历史观测记录；不同平台、不同指标独立呈现，不跨平台相加。")+
+ '<div class="grid stats">'+card("歌曲 / 视频实体",fmt(items.length),"按 entity_id 去重")+card("观测记录",fmt(rows.length),"已读取的 JSONL 历史记录")+card("覆盖平台",fmt(new Set(rows.map(x=>x.platform_id)).size),"音源与视频平台")+card("最新观测日期",escapeHtml(latest),"按 event_date 统计")+'</div>'+
+ '<div class="table-wrap"><table><thead><tr><th>歌曲 / 视频</th><th>平台数</th><th>指标类型</th><th>观测记录</th><th>覆盖日期</th></tr></thead><tbody>'+
+ items.slice(0,500).map(x=>'<tr><td><b>'+escapeHtml(x.name)+'</b><div class="panel-sub">'+escapeHtml(x.id)+'</div></td><td>'+x.platforms.size+'</td><td>'+escapeHtml([...x.metrics].map(metricLabel).join("、"))+'</td><td>'+fmt(x.records)+'</td><td>'+escapeHtml(x.dates.reduce((a,b)=>a<b?a:b))+' — '+escapeHtml(x.dates.reduce((a,b)=>a>b?a:b))+'</td></tr>').join("")+
+ '</tbody></table></div>'+(items.length>500?'<p class="panel-sub">显示前 500 项；完整数据仍保留在观测库中。</p>':"");
+}
+function socialView(){
+ const d=state.socialData||{};
+ if(!state.socialLoaded)return section("社交数据","读取已有分块社交数据库、账号目录及历史月度指标。")+'<div class="empty"><b>正在读取社交数据</b>正在加载账号、历史指标和来源状态。</div>';
+ const latest=new Map();
+ for(const r of (d.metrics||[])){const k=[r.entity_id,r.platform,r.metric].join("|");if(!latest.has(k))latest.set(k,r);}
+ const rows=[...latest.values()];
+ const platformCounts=Object.entries(d.manifest?.platforms||{}).map(([p,x])=>'<div class="data-item"><span>'+escapeHtml(p)+' · 历史指标</span><b>'+fmt(x.metricCount||0)+'</b></div>').join("");
+ return section("社交数据","读取现有账号目录和月度快照。第三方档案快照不等同实时 API；缺少授权的数据不会推测或填零。")+
+ '<div class="grid stats">'+card("实体档案",fmt(d.entities?.length||0),"来自实体分块")+card("账号映射",fmt(d.accounts?.length||0),"含验证状态")+card("历史指标记录",fmt(d.metrics?.length||0),"按平台 / 月份分区")+card("新闻线索",fmt(d.news?.length||0),"RSS 发现结果，尚非事实核验")+'</div>'+
+ '<div class="grid two-col"><article class="card"><div class="panel-title">平台数据覆盖</div><div class="data-list">'+platformCounts+'</div></article><article class="card"><div class="panel-title">采集说明</div><p class="callout">关注者、订阅者、互动率均保留原平台与采集日期。趋势只对同一实体、平台、指标的多日期观测绘制。</p><p class="panel-sub">读取错误：'+fmt(d.errors?.length||0)+' 项；缺失指标不视为 0。</p></article></div>'+
+ '<div class="section-head"><div><h2>社交账号与最新指标</h2><p>指标来自已存档快照；账号链接与来源保留供追溯。</p></div></div>'+
+ '<div class="table-wrap"><table><thead><tr><th>艺人 / 团体</th><th>平台</th><th>指标</th><th>数值</th><th>观察日期</th><th>精度</th><th>来源</th></tr></thead><tbody>'+
+ rows.slice(0,400).map(x=>'<tr><td>'+escapeHtml(x.display_name||x.entity_id)+'</td><td>'+escapeHtml(x.platform)+'</td><td>'+escapeHtml(x.metric)+'</td><td>'+fmt(x.value)+'</td><td>'+escapeHtml(x.observed_at||"—")+'</td><td>'+escapeHtml(x.precision||"未标注")+'</td><td>'+(x.source_url?'<a href="'+escapeHtml(x.source_url)+'" target="_blank" rel="noopener">来源</a>':"—")+'</td></tr>').join("")+
+ '</tbody></table></div>';
+}
+function newsView(){
+ const d=state.socialData||{};
+ if(!state.socialLoaded)return section("新闻与事件","读取现有新闻发现归档。新闻线索和已核验事实分开标识。")+'<div class="empty"><b>正在读取新闻归档</b>正在加载最近一次 RSS 新闻发现结果。</div>';
+ const rows=d.news||[];
+ return section("新闻与事件","新闻来自 Google News RSS 发现归档，仅作为线索；引用前需核对原始发布方，不能直接视为已核实事实。")+
+ '<div class="grid stats">'+card("新闻线索",fmt(rows.length),"最新归档 "+escapeHtml(d.manifest?.news?.generated_at||"未记录"))+card("关联艺人",fmt(new Set(rows.map(x=>x.entity_id).filter(Boolean)).size),"按临时实体 ID 统计")+card("新闻来源",fmt(new Set(rows.map(x=>x.source).filter(Boolean)).size),"发布方去重")+card("数据状态",rows.length?"已读取":"暂无记录","未进行自动事实确认")+'</div>'+
+ '<div class="data-list">'+rows.slice(0,300).map(x=>'<article class="card" style="margin:10px 0"><div class="panel-sub">'+escapeHtml(x.entity_name||"未关联艺人")+' · '+escapeHtml(x.source||"未知来源")+' · '+escapeHtml(x.published_at||"时间未记录")+'</div><div class="panel-title">'+(x.url?'<a href="'+escapeHtml(x.url)+'" target="_blank" rel="noopener">'+escapeHtml(x.title||"无标题")+'</a>':escapeHtml(x.title||"无标题"))+'</div><p class="panel-sub">发现方式：RSS；状态：待原始来源核验</p></article>').join("")+'</div>';
+}
+
 function quality(){const q=state.artistManifest?.data_quality||{};const conflicts=q.cross_table_conflicts||[];const missing=q.missing_group_debut_dates||{};return section("数据质量审计","读取现有数据中心 manifest 中已记录的审计结果。")+'<div class="grid stats">'+card("跨表字段冲突",fmt(conflicts.length),"现有 manifest 记录的冲突条数","stat-accent")+card("别名碰撞",fmt(q.duplicate_alias_collision_count||0),"仅作为审计候选，不自动合并")+card("BK 缺失出道日期",fmt(missing.bk?.length||0),"需要逐项核验")+card("PROF 缺失出道日期",fmt(missing.prof?.length||0),"需要逐项核验")+'</div><div class="grid two-col" style="margin-top:14px"><article class="card"><div class="panel-title">代际旧数据统计</div><div class="data-list">'+Object.entries(q.generation_counts||{}).map(([k,v])=>'<div class="data-item"><span>'+k+' · 团体数</span><b>'+fmt(v.groups)+'</b></div><div class="data-item"><span>'+k+' · 旧五代标签</span><b>'+fmt(v.fifth)+'</b></div><div class="data-item"><span>'+k+' · 旧六代标签</span><b>'+fmt(v.sixth)+'</b></div>').join("")+'</div></article><article class="card"><div class="panel-title">审计结论</div><p class="callout">旧库仍使用「五代=2018–2022、六代=2023+」字段。新架构会将其保留为 legacy 标签，并按新的连续代际政策重新计算；不能直接覆盖旧字段。</p><p class="panel-sub">审计时间：'+escapeHtml(q.checked_at||"未记录")+'</p></article></div><div class="section-head"><div><h2>跨表冲突样例</h2><p>来源值冲突必须保留，不自动选择一方覆盖。</p></div></div><div class="table-wrap"><table><thead><tr><th>BK 记录</th><th>字段</th><th>BK 值</th><th>PROF 值 / 原因</th></tr></thead><tbody>'+conflicts.slice(0,80).map(x=>'<tr><td>'+escapeHtml(x.bk)+'</td><td>'+escapeHtml(x.field||"别名")+'</td><td>'+escapeHtml(x.bk_value||"—")+'</td><td>'+escapeHtml(x.profile_value||x.reason||"—")+'</td></tr>').join("")+'</tbody></table></div>';}
-function render(){const v=state.view;$("#page-title").textContent=titles[v];document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===v));const root=$("#view");root.innerHTML=v==="overview"?overview():v==="charts"?chartsView():v==="groups"?(state.db?groupsView():'<div class="empty"><b>公开艺人资料库尚未生成</b>后台发布任务完成后，所有访客均可直接查看。</div>'):v==="quality"?quality():v==="songs"?placeholder("歌曲与发行","统一歌曲 ID、版本去重、发行日期和音源平台表现。"):v==="social"?placeholder("社交数据","Instagram、TikTok、YouTube、X 等平台的账号与历史观测。"):placeholder("新闻与事件","新闻来源、发布时间、事件分类、实体关联与核验状态。");if(v==="charts"){bindChartControls();loadChartData();}const s=$("#group-search");if(s)s.addEventListener("input",e=>{state.query=e.target.value;const pos=e.target.selectionStart;render();const ns=$("#group-search");ns.focus();ns.setSelectionRange(pos,pos);});const f=$("#generation-filter");if(f)f.addEventListener("change",e=>{state.groupFilter=e.target.value;render();});}
+function render(){
+ const v=state.view;$("#page-title").textContent=titles[v];
+ document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===v));
+ const root=$("#view");
+ root.innerHTML=v==="overview"?overview():v==="charts"?chartsView():v==="songs"?songsView():v==="social"?socialView():v==="news"?newsView():v==="groups"?(state.db?groupsView():'<div class="empty"><b>艺人资料库尚未发布</b>已读取加密数据库索引，但公开展示副本尚未生成。</div>'):v==="quality"?quality():overview();
+ if(v==="charts"||v==="songs")loadChartData();
+ if(v==="social"||v==="news")loadSocialData();
+ const search=$("#group-search");if(search)search.addEventListener("input",e=>{state.query=e.target.value;const pos=e.target.selectionStart;render();const next=$("#group-search");next.focus();next.setSelectionRange(pos,pos);});
+ const filter=$("#generation-filter");if(filter)filter.addEventListener("change",e=>{state.groupFilter=e.target.value;render();});
+}
+document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===v));const root=$("#view");root.innerHTML=v==="overview"?overview():v==="charts"?chartsView():v==="groups"?(state.db?groupsView():'<div class="empty"><b>公开艺人资料库尚未生成</b>后台发布任务完成后，所有访客均可直接查看。</div>'):v==="quality"?quality():v==="songs"?placeholder("歌曲与发行","统一歌曲 ID、版本去重、发行日期和音源平台表现。"):v==="social"?placeholder("社交数据","Instagram、TikTok、YouTube、X 等平台的账号与历史观测。"):placeholder("新闻与事件","新闻来源、发布时间、事件分类、实体关联与核验状态。");if(v==="charts"){bindChartControls();loadChartData();}const s=$("#group-search");if(s)s.addEventListener("input",e=>{state.query=e.target.value;const pos=e.target.selectionStart;render();const ns=$("#group-search");ns.focus();ns.setSelectionRange(pos,pos);});const f=$("#generation-filter");if(f)f.addEventListener("change",e=>{state.groupFilter=e.target.value;render();});}
 document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>{state.view=b.dataset.view;state.query="";$("#sidebar").classList.remove("open");render();}));
 $("#refresh").addEventListener("click",refresh);$("#mobile-menu").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
 $("#today").textContent=new Intl.DateTimeFormat("zh-CN",{year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());refresh();
