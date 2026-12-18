@@ -111,7 +111,7 @@ main.wrap{width:100%;max-width:1180px;min-width:0;margin-inline:auto}
 #lib .lwrap{min-height:0;height:100dvh}
 #lib .lgrid{min-height:0;overscroll-behavior:contain}
 #lib .lchk{flex:0 1 auto}
-#clog .cpanel{width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);margin:clamp(12px,5vh,48px) auto 14px}
+#clog .cpanel{box-sizing:border-box;width:min(760px,calc(100vw - 24px));max-height:calc(100vh - clamp(12px,5vh,48px) - 14px);max-height:calc(100dvh - clamp(12px,5vh,48px) - 14px);margin:clamp(12px,5vh,48px) auto 14px}
 #clog .cbody{flex:1 1 auto;min-height:0}
 @media(max-width:640px){
   #sf,#nf{padding-left:8px;padding-right:8px}
