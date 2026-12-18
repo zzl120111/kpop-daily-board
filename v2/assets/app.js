@@ -4,7 +4,7 @@ const state={manifest:null,policy:null,db:null,view:"overview",groups:[],entitie
 const SOCIAL_BASE="https://raw.githubusercontent.com/zzl120111/kpop-daily-board/main/";
 const titles={overview:"数据总览",charts:"榜单与趋势",groups:"艺人百科",songs:"歌曲与发行",social:"社交数据",news:"新闻与事件",quality:"数据质量"};
 const fmt=n=>new Intl.NumberFormat("zh-CN").format(n||0);
-const metricLabel=m=>({rank:"排名",views:"每日播放量",cumulative_streams:"累计播放量",streams:"播放量",chart_score:"榜单指数",likes:"点赞",comments:"评论",followers:"粉丝数",popularity:"平台热度指数"}[m]||m);
+const metricLabel=m=>({rank:"排名",views:"播放量 / 观看量",cumulative_streams:"累计播放量",streams:"播放量",chart_score:"榜单指数",likes:"点赞",comments:"评论",followers:"粉丝数",popularity:"平台热度指数"}[m]||m);
 const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function setStatus(t,ok=false){$("#connection-label").textContent=t;$(".pulse").style.background=ok?"var(--green)":"var(--yellow)";}
 async function getJson(url){const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status+" "+url);return r.json();}
@@ -75,15 +75,23 @@ function songsView(){
 }
 function socialView(){
  const d=state.socialData||{};
- if(!state.socialLoaded)return section("社交数据","读取已有分块社交数据库、账号目录及历史月度指标。")+'<div class="empty"><b>正在读取社交数据</b>正在加载账号、历史指标和来源状态。</div>';
+ if(!state.socialLoaded)return section("社交数据","读取现有分块社交数据库、账号目录及历史月度指标。")+'<div class="empty"><b>正在读取社交数据</b>正在加载账号、历史指标和来源状态。</div>';
  const latest=new Map();
  for(const r of (d.metrics||[])){const k=[r.entity_id,r.platform,r.metric].join("|"),old=latest.get(k);if(!old||String(r.observed_at||"")>String(old.observed_at||""))latest.set(k,r);}
  const rows=[...latest.values()];
  const platformCounts=Object.entries(d.manifest?.platforms||{}).map(([p,x])=>'<div class="data-item"><span>'+escapeHtml(p)+' · 历史指标</span><b>'+fmt(x.metricCount||0)+'</b></div>').join("");
- return section("社交数据","读取现有账号目录和月度快照。第三方档案快照不等同实时 API；缺少授权的数据不会推测或填零。")+
- '<div class="grid stats">'+card("实体档案",fmt(d.entities?.length||0),"来自实体分块")+card("账号映射",fmt(d.accounts?.length||0),"含验证状态")+card("历史指标记录",fmt(d.metrics?.length||0),"按平台 / 月份分区")+card("新闻线索",fmt(d.news?.length||0),"RSS 发现结果，尚非事实核验")+'</div>'+
- '<div class="grid two-col"><article class="card"><div class="panel-title">平台数据覆盖</div><div class="data-list">'+platformCounts+'</div></article><article class="card"><div class="panel-title">采集说明</div><p class="callout">关注者、订阅者、互动率均保留原平台与采集日期。趋势只对同一实体、平台、指标的多日期观测绘制。</p><p class="panel-sub">读取错误：'+fmt(d.errors?.length||0)+' 项；缺失指标不视为 0。</p></article></div>'+
- '<div class="section-head"><div><h2>社交账号与最新指标</h2><p>指标来自已存档快照；账号链接与来源保留供追溯。</p></div></div>'+
+ const accounts=d.accounts||[],entities=d.entities||[],status=d.collectionStatus||{};
+ const accountRows=accounts.map(x=>'<tr><td>'+escapeHtml(x.entity_id)+'</td><td>'+escapeHtml(x.platform)+'</td><td>'+(x.url?'<a href="'+escapeHtml(x.url)+'" target="_blank" rel="noopener">'+escapeHtml(x.handle||x.url)+'</a>':escapeHtml(x.handle||"未记录"))+'</td><td>'+escapeHtml(x.verification||"未核实")+'</td><td>'+escapeHtml(x.provenance?.checked_at||"—")+'</td></tr>').join("");
+ const entityRows=entities.slice(0,150).map(x=>'<tr><td>'+escapeHtml(x.display_name||x.entity_id)+'</td><td>'+escapeHtml(x.entity_type||"—")+'</td><td>'+escapeHtml(x.official_debut_date||"—")+'</td><td>'+escapeHtml(x.generation||"未判定")+'</td><td>'+escapeHtml(x.agency||"—")+'</td></tr>').join("");
+ const readiness=Object.entries(status.platforms||d.manifest?.platforms||{}).map(([p,v])=>'<div class="data-item"><span>'+escapeHtml(p)+'</span><b>'+escapeHtml(typeof v==="string"?v:(v.connectorStatus||"已登记"))+'</b></div>').join("");
+ return section("社交数据","读取账号映射、实体目录、平台月度快照和连接状态。第三方档案快照不等同实时 API；缺少授权的数据不会推测或填零。")+
+ '<div class="grid stats">'+card("艺人 / 团体档案",fmt(entities.length),"社交实体分块")+card("账号映射",fmt(accounts.length),"账号与平台对应关系")+card("历史指标",fmt(d.metrics?.length||0),"平台月度快照")+card("公开评论",fmt(d.comments?.length||0),"不保存评论者身份")+'</div>'+
+ '<div class="grid two-col"><article class="card"><div class="panel-title">平台历史指标覆盖</div><div class="data-list">'+platformCounts+'</div></article><article class="card"><div class="panel-title">采集连接状态</div><div class="data-list">'+readiness+'</div><p class="panel-sub">最新采集：'+escapeHtml(status.generated_at||d.manifest?.generated_at||"未记录")+' · 错误：'+fmt(d.errors?.length||0)+'</p></article></div>'+
+ '<div class="section-head"><div><h2>社交账号映射</h2><p>仅展示已登记账号；候选账号不会伪装成已验证账号。</p></div></div>'+
+ '<div class="table-wrap"><table><thead><tr><th>实体</th><th>平台</th><th>账号</th><th>核验状态</th><th>核验日期</th></tr></thead><tbody>'+accountRows+'</tbody></table></div>'+
+ '<div class="section-head"><div><h2>艺人 / 团体目录</h2><p>临时社交实体 ID 与百科实体分开保存，未完成身份映射前不强行合并。</p></div></div>'+
+ '<div class="table-wrap"><table><thead><tr><th>实体</th><th>类型</th><th>出道日期</th><th>代际标签</th><th>公司</th></tr></thead><tbody>'+entityRows+'</tbody></table></div>'+
+ '<div class="section-head"><div><h2>平台最新指标</h2><p>趋势只对同一实体、平台、指标的多日期观测绘制。</p></div></div>'+
  '<div class="table-wrap"><table><thead><tr><th>艺人 / 团体</th><th>平台</th><th>指标</th><th>数值</th><th>观察日期</th><th>精度</th><th>来源</th></tr></thead><tbody>'+
  rows.slice(0,400).map(x=>'<tr><td>'+escapeHtml(x.display_name||x.entity_id)+'</td><td>'+escapeHtml(x.platform)+'</td><td>'+escapeHtml(x.metric)+'</td><td>'+fmt(x.value)+'</td><td>'+escapeHtml(x.observed_at||"—")+'</td><td>'+escapeHtml(x.precision||"未标注")+'</td><td>'+(x.source_url?'<a href="'+escapeHtml(x.source_url)+'" target="_blank" rel="noopener">来源</a>':"—")+'</td></tr>').join("")+
  '</tbody></table></div>';
@@ -187,7 +195,7 @@ function chartsView(){
  const dates=[...new Set(series.flatMap(x=>x.rows.map(r=>r.event_date)))].sort(),vals=series.flatMap(x=>x.rows.map(r=>Number(r.value)).filter(Number.isFinite)),lo=vals.length?Math.min(...vals):0,hi=vals.length?Math.max(...vals):1,W=1000,H=360,L=58,R=22,T=20,B=44;
  const X=i=>L+(dates.length<=1?0:i*(W-L-R)/(dates.length-1)),Y=v=>T+(hi===lo?(H-T-B)/2:(metric==="rank"?(v-lo)/(hi-lo):1-(v-lo)/(hi-lo)))*(H-T-B),colors=["#7c9cff","#ff9d67","#62d6b2","#d39bff","#ffd166","#ff729f","#7bdff2","#b2f7a5","#cdb4db","#f1fa8c"];
  let graph='<line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(H-B)+'" stroke="currentColor" opacity=".35"/><line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R)+'" y2="'+(H-B)+'" stroke="currentColor" opacity=".35"/>';
- for(let i=0;i<5;i++){const val=hi-(hi-lo)*i/4;graph+='<text x="'+(L-8)+'" y="'+(T+(H-T-B)*i/4+4)+'" text-anchor="end" font-size="11" fill="currentColor">'+(metric==="rank"?Math.round(val):Number(val.toFixed(1)))+'</text>';}
+ for(let i=0;i<5;i++){const val=metric==="rank"?lo+(hi-lo)*i/4:hi-(hi-lo)*i/4;graph+='<text x="'+(L-8)+'" y="'+(T+(H-T-B)*i/4+4)+'" text-anchor="end" font-size="11" fill="currentColor">'+(metric==="rank"?Math.round(val):Number(val.toFixed(1)))+'</text>';}
  const every=Math.max(1,Math.ceil(dates.length/7));dates.forEach((d,i)=>{if(i===0||i===dates.length-1||i%every===0)graph+='<text x="'+X(i)+'" y="'+(H-12)+'" text-anchor="middle" font-size="11" fill="currentColor">'+d.slice(5)+'</text>';});
  const legend=[];series.forEach((ser,i)=>{const pts=ser.rows.map(r=>({x:X(dates.indexOf(r.event_date)),y:Y(Number(r.value)),d:r.event_date,v:r.value})).filter(p=>p.x>=L);if(pts.length){graph+='<polyline fill="none" stroke="'+colors[i%10]+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="'+pts.map(p=>p.x+","+p.y).join(" ")+'"/>';pts.forEach(p=>{graph+='<circle cx="'+p.x+'" cy="'+p.y+'" r="3" fill="'+colors[i%10]+'"><title>'+escapeHtml(ser.item.name)+' · '+p.d+': '+p.v+'</title></circle>';});}legend.push('<span class="chart-legend-item"><i style="background:'+colors[i%10]+'"></i>'+escapeHtml(ser.item.name)+'</span>');});
  const pOpts=platforms.map(p=>'<option value="'+escapeHtml(p)+'" '+(p===platform?"selected":"")+'>'+escapeHtml(p)+'</option>').join(""),mOpts=metrics.map(m=>'<option value="'+escapeHtml(m)+'" '+(m===metric?"selected":"")+'>'+escapeHtml(metricLabel(m))+'</option>').join(""),eOpts=items.slice(0,300).map(v=>'<option value="'+escapeHtml(v.id)+'" '+(state.chartEntityIds.includes(v.id)?"selected":"")+'>'+escapeHtml(v.name)+' ('+v.count+')</option>').join("");
@@ -202,7 +210,7 @@ async function loadSocialData(){
  const loaded=await Promise.all(jobs.map(async j=>{try{const v=await getJson(SOCIAL_BASE+j[0]);return [j[1],Array.isArray(v.records)?v.records:[]];}catch(e){errors.push(j[0]+": "+e.message);return [j[1],[]];}}));for(const x of loaded)x[0].push(...x[1]);
  let news=[];try{const n=await getJson(SOCIAL_BASE+(m.news?.latest_path||""));news=n.records||[];}catch(e){errors.push("news: "+e.message);}
  state.socialData={manifest:m,entities,accounts,metrics,comments,news,errors};state.socialLoaded=true;
- }catch(e){state.socialData={manifest:{},entities:[],accounts:[],metrics:[],comments:[],news:[],errors:[e.message]};state.socialLoaded=true;}
+ }catch(e){state.socialData={manifest:{},entities:[],accounts:[],metrics:[],comments:[],news:[],collectionStatus:{},errors:[e.message]};state.socialLoaded=true;}
  finally{state.socialLoading=false;if(["social","news","overview"].includes(state.view))render();}
 }
 function render(){
