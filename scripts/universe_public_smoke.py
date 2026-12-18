@@ -9,27 +9,32 @@ from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 
-async def main(base):
+async def main(entry, offline=False):
     async with async_playwright() as p:
         executable = os.environ.get("CHROMIUM_BIN")
         browser = await p.chromium.launch(executable_path=executable)
         for width in (390, 1440):
-            page = await browser.new_page(viewport={"width": width, "height": 844})
+            page = await browser.new_page(viewport={"width": width, "height": 844}, offline=offline)
             errors, encrypted = [], []
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.on("request", lambda r: encrypted.append(r.url) if ".enc" in r.url else None)
-            await page.goto(base + "/universe/", wait_until="domcontentloaded")
+            async def no_overflow(section):
+                assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, section)
+            await page.goto(entry, wait_until="domcontentloaded")
             await page.locator(".pulse-item").first.wait_for(timeout=45000)
             assert await page.locator("#heroStats .hs").first.inner_text() != "—"
-            await page.goto(base + "/universe/#/music")
+            await no_overflow("portal")
+            await page.goto(entry + "#/music")
             await page.locator("#rankList li .num").first.wait_for(timeout=45000)
-            await page.goto(base + "/universe/#/pedia/nmixx")
+            await no_overflow("chart")
+            await page.goto(entry + "#/pedia/nmixx")
             await page.locator(".hero-ent h2").wait_for(timeout=45000)
             assert "nmixx" in (await page.locator(".hero-ent h2").inner_text()).lower()
             await page.locator(".mem-grid .mem").first.wait_for()
-            await page.goto(base + "/universe/#/music/career")
+            await no_overflow("artist")
+            await page.goto(entry + "#/music/career")
             await page.locator(".career-row").first.wait_for()
-            assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+            await no_overflow("career")
             assert not errors, errors
             assert not encrypted, encrypted
             print(f"{width}px: public archive, chart, artist, members and career passed")
@@ -38,12 +43,16 @@ async def main(base):
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:
-        asyncio.run(main(sys.argv[1].rstrip("/")))
+        arg = sys.argv[1]
+        if arg.startswith(("https://", "http://")):
+            asyncio.run(main(arg.rstrip("/") + "/universe/"))
+        else:
+            asyncio.run(main(Path(arg).resolve().as_uri(), offline=True))
     else:
-        with subprocess.Popen([sys.executable, "-u", "-m", "http.server", "8876", "--directory", str(ROOT)],
+        with subprocess.Popen([sys.executable, "-u", "-m", "http.server", "8876", "--bind", "127.0.0.1", "--directory", str(ROOT)],
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as server:
             try:
                 assert server.stdout.readline().startswith(b"Serving HTTP")
-                asyncio.run(main("http://localhost:8876"))
+                asyncio.run(main("http://127.0.0.1:8876/universe/"))
             finally:
                 server.terminate()
