@@ -10,7 +10,7 @@ from urllib.parse import urlparse
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-PIN = "1626f45ae2ec1e8ca3df9d18b5dd4406ec288104"
+PINS = {"1626f45ae2ec1e8ca3df9d18b5dd4406ec288104", "c94763357dc1778bd4112f026d62a458adc1acd6"}
 SAFE_FILES = re.compile(r"^(public/artist-library\.json|public/artist-library/[a-z-]+\.json|baike/member_fix\.json)$")
 
 
@@ -28,8 +28,8 @@ def run(url, args):
                 req = urlparse(r.request.url)
                 if req.netloc == urlparse(url).netloc:
                     return r.continue_()
-                if req.netloc in {"raw.githubusercontent.com", "cdn.jsdelivr.net"} and PIN in req.path:
-                    data_path = req.path.split(PIN + "/", 1)[1]
+                if req.netloc in {"raw.githubusercontent.com", "cdn.jsdelivr.net"} and any(pin+"/" in req.path for pin in PINS):
+                    data_path = next(req.path.split(pin+"/",1)[1] for pin in PINS if pin+"/" in req.path)
                     if args.fixtures and SAFE_FILES.fullmatch(data_path):
                         file = args.fixtures / data_path
                         if file.exists():

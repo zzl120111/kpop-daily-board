@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Static checks for the formal GitHub Pages entry and its actual assets."""
 from __future__ import annotations
+import json
+import subprocess
+import sys
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -84,6 +87,9 @@ def main():
     if errors:
         print("\n".join("FAIL: " + e for e in errors))
         return 1
+    release=ROOT / "ver.json"
+    if release.is_file() and json.loads(release.read_text()).get("provisional") is False:
+        subprocess.run([sys.executable, "check_health.py", "--verify"], cwd=ROOT, check=True)
     print(f"PASS: formal Pages entry and {checked} local links/assets and anchor targets")
     return 0
 

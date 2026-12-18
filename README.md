@@ -24,3 +24,12 @@ The Next chart view reads `kpop-daily-data/observations/index.json` and loads no
 `#clog` 的 `data-release`（不重复的发布标识）及 `#clogReleaseNotes` 的简体中文标题、日期和改动列表。
 不要复用旧标识或更改历史日报的数据版本。新发布首次打开自动提示，之后可从页脚重新打开。
 本地验证：`python scripts/home_changelog_smoke.py`（需要 Playwright Chromium）。
+
+### 正式 Pages 版本与数据
+
+`VERSION` 是站点版本的单一来源。发布用户可见改动时按改动规模升位，更新
+`release-inputs.json` 的简体日志、来源和保留的日报快照，并运行 `python check_health.py`。
+检查失败不会增加 `health/counter.txt`；全部通过后才生成 `ver.json`、首页和当前日报页的正式站戳记、
+更新日志和自检记录。历史原刊版本保持不变。发布后核对正式站与独立日志库的版本一致。
+数据仓独立发布公开艺人资料库清单；更新资料库时同步清单、锁定的源提交和页面显示，
+不要借资料库更新把日报日期或原有数据归档号改成当天。

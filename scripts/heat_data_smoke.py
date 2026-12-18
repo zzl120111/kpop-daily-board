@@ -61,7 +61,7 @@ def test(base, args):
             row = '"v": [41, 43, 41, 42, 42]'
             assert row in s
             r.fulfill(response=result, body=s.replace(row, '"v": [41, null, 0, 42, 42]', 1))
-        page.route("**/siteassets/kp/artist-details-v5.js", mutate)
+        page.route("**/siteassets/kp/artist-details-v*.js", mutate)
         page.goto(base, wait_until="domcontentloaded")
         row = page.locator("#ixData tbody tr").filter(has_text="ILLIT")
         assert row.locator("td").all_text_contents()[:3] == ["41", "—", "0"]

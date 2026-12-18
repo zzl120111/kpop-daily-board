@@ -1,0 +1,37 @@
+{
+  "version": "22.5.10",
+  "counter": 447,
+  "status": "PASS",
+  "checked_at": "2026-12-18 22:30:21",
+  "scope": "formal-pages / public artist data, not daily ingestion",
+  "checks": [
+    {
+      "name": "版本号、快照与资料库哈希",
+      "status": "PASS"
+    },
+    {
+      "name": "正式网页静态检查",
+      "status": "PASS"
+    },
+    {
+      "name": "正式站九屏宽与搜索导航",
+      "status": "PASS"
+    },
+    {
+      "name": "更新日志及版本提醒",
+      "status": "PASS"
+    },
+    {
+      "name": "首页艺人身份及原始榜位",
+      "status": "PASS"
+    },
+    {
+      "name": "热度表快照数值",
+      "status": "PASS"
+    },
+    {
+      "name": "艺人及歌曲历史走势",
+      "status": "PASS"
+    }
+  ]
+}

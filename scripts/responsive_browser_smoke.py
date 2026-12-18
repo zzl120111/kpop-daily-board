@@ -10,7 +10,7 @@ from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
-PIN = "1626f45ae2ec1e8ca3df9d18b5dd4406ec288104"
+PINS = {"1626f45ae2ec1e8ca3df9d18b5dd4406ec288104", "c94763357dc1778bd4112f026d62a458adc1acd6"}
 WIDTHS = (320, 360, 375, 390, 430, 768, 1024, 1280, 1440)
 NAV = ("#boards", "#matrix", "#index", "#generations", "#news")
 
@@ -31,8 +31,8 @@ def test(base, args):
             u = urlparse(r.request.url)
             if u.netloc == urlparse(base).netloc:
                 return r.continue_()
-            prefix = "/zzl120111/kpop-daily-data/" + PIN + "/"
-            if u.netloc == "raw.githubusercontent.com" and u.path.startswith(prefix):
+            prefix = next((f"/zzl120111/kpop-daily-data/{pin}/" for pin in PINS if u.path.startswith(f"/zzl120111/kpop-daily-data/{pin}/")), "")
+            if u.netloc == "raw.githubusercontent.com" and prefix:
                 if args.fixtures:
                     f = (args.fixtures / u.path[len(prefix):]).resolve()
                     if f.is_relative_to(args.fixtures.resolve()) and f.is_file():

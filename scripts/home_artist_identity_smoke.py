@@ -60,6 +60,15 @@ def test(url, executable):
               a.display('Jiwoo@NMIXX')==='Jiwoo@NMIXX' && a.display('Jiwoo@KiiiKiii')==='Jiwoo@KiiiKiii' &&
               a.display('NCT DREAM')!==a.display('NCT 127');
         }""")
+        assert page.evaluate("""() => {
+            const find = id => S.tabs.find(t=>t.id===id).rows.find(r=>r.title==='NEON');
+            return find('melon').artist==='A2O' && find('melon').rank===5 &&
+              find('bugs').artist==='A2O, A2O LITE' && find('bugs').rank===5 &&
+              find('flo').artist==='A2O LITE' && find('flo').rank===4 &&
+              !homeRankSameIdentity('A2O','A2O LITE') && !homeRankSameIdentity('A2O','A2O.') &&
+              creditsOf('A2O & A2O LITE').length===2 &&
+              S.yt.find(v=>v.vid==='D968qfUZMUE').group==='A2O LITE';
+        }""")
         for i in range(page.locator("#tabbar button").count()):
             page.locator("#tabbar button").nth(i).evaluate("e=>e.click()")
             # Board is songs, not an artist ranking. Do not delete any of those song slots.
