@@ -11,37 +11,93 @@
     "0": {
       "tag": "Single release",
       "summary": "BELIFT LAB announced that the holiday version would be released at 2 p.m. KST on Dec 18. This is not a new chart result for the original track.",
-      "source_label": "BELIFT LAB release notice"
+      "source_label": "BELIFT LAB release notice",
+      "source_tier": "B · Official source",
+      "time": "12/18 · 14:00 KST"
     },
     "1": {
       "tag": "Mini album",
       "summary": "The group marked a year since its formation with a special mini album on Dec 18. Warner Music Japan lists seven tracks in the digital edition.",
-      "source_label": "Warner Music Japan discography"
+      "source_label": "Warner Music Japan discography",
+      "source_tier": "B · Official source",
+      "time": "12/18 · Release day"
     },
     "2": {
       "tag": "Fan video",
       "summary": "Weverse scheduled the 2027 SEASON’S GREETINGS video for 10 a.m. KST on Dec 18. It is fan content, not a new song or chart result.",
-      "source_label": "Official Weverse viewing notice"
+      "source_label": "Official Weverse viewing notice",
+      "source_tier": "B · Official source",
+      "time": "12/18 · 10:00 KST"
     },
     "3": {
       "tag": "Single release",
       "summary": "The artist’s official release teaser set the digital single for 2 p.m. KST on Dec 18.",
-      "source_label": "WONHO’s official release teaser"
+      "source_label": "WONHO’s official release teaser",
+      "source_tier": "B · Official source",
+      "time": "12/18 · 14:00 KST"
     },
     "4": {
       "tag": "Pre-release single",
       "summary": "Baby DONT Cry released the lead single and music video ahead of its Japanese debut mini album on Dec 18.",
-      "source_label": "P NATION official music video"
+      "source_label": "P NATION official music video",
+      "source_tier": "B · Official source",
+      "time": "12/18 · 18:00 KST"
     },
     "5": {
       "tag": "Music festival",
       "summary": "KBS scheduled the festival for 7 p.m. KST on KBS 2TV. Bang Jee Min of izna and Choo Young Woo hosted.",
-      "source_label": "Official KBS program information"
+      "source_label": "Official KBS program information",
+      "source_tier": "B · Official source",
+      "time": "12/18 · 19:00 KST"
     },
     "6": {
       "tag": "Concert",
       "summary": "Antenna listed three Seoul dates, Dec 18–20, at Jangchung Gymnasium. Dec 18 was opening night.",
-      "source_label": "Official Antenna concert notice"
+      "source_label": "Official Antenna concert notice",
+      "source_tier": "B · Official source",
+      "time": "12/18 · First Seoul show"
+    },
+    "7": {
+      "tag": "Concert",
+      "summary": "DAY6 opened its three-day special concert run at Seoul’s KSPO DOME on Dec 18, according to the official ticket listing.",
+      "source_label": "Official NOL ticket listing",
+      "time": "Dec 18 · Seoul opening",
+      "source_tier": "B · Official source"
+    },
+    "8": {
+      "tag": "Single release",
+      "summary": "Melon dates the two-track digital release CANDY BODY by DKB’s HARRY-JUNE to Dec 18.",
+      "source_label": "Melon release catalog",
+      "time": "Dec 18 · Digital release",
+      "source_tier": "B · Official source"
+    },
+    "9": {
+      "tag": "Single release",
+      "summary": "Melon lists the BEGRITZ track among its Dec 18 digital single releases.",
+      "source_label": "Melon release catalog",
+      "time": "Dec 18 · Digital release",
+      "source_tier": "B · Official source"
+    },
+    "10": {
+      "tag": "EP release",
+      "summary": "Melon lists a Dec 18 release for the five-track EP my seat, distributed by Kakao Entertainment.",
+      "source_label": "Melon album page",
+      "time": "Dec 18 · Digital release",
+      "source_tier": "B · Official source"
+    },
+    "11": {
+      "tag": "Teaser",
+      "summary": "Newsen reported on Dec 18 that IU shared a teaser for the Reels Tennis music video on social media. This was not the track release.",
+      "source_label": "Newsen original reporting",
+      "time": "Dec 18 · Media report",
+      "source_tier": "C · Media reporting"
+    },
+    "12": {
+      "tag": "Festival lineup",
+      "summary": "Newsen reported on Dec 18 that U-KNOW, NAYEON, TWS, ILLIT and others joined the lineup for the March 13–14, 2027 shows in Saitama, Japan.",
+      "source_label": "Newsen original reporting",
+      "time": "Dec 18 · Media report",
+      "source_tier": "C · Media reporting"
     }
   }
 }

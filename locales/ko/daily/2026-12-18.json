@@ -11,37 +11,93 @@
     "0": {
       "tag": "싱글 발매",
       "summary": "BELIFT LAB은 18일 오후 2시(한국 시간) 홀리데이 버전 발매를 공지했습니다. 원곡의 새 차트 순위를 뜻하지는 않습니다.",
-      "source_label": "BELIFT LAB 발매 공지"
+      "source_label": "BELIFT LAB 발매 공지",
+      "source_tier": "B · 공식 출처",
+      "time": "12/18 · 14:00 KST"
     },
     "1": {
       "tag": "미니 앨범",
       "summary": "결성 1주년을 맞아 12월 18일 스페셜 미니 앨범을 발매했습니다. Warner Music Japan은 디지털판 일곱 곡을 안내했습니다.",
-      "source_label": "Warner Music Japan 음반 정보"
+      "source_label": "Warner Music Japan 음반 정보",
+      "source_tier": "B · 공식 출처",
+      "time": "12/18 · 발매일"
     },
     "2": {
       "tag": "팬 영상",
       "summary": "Weverse는 18일 오전 10시(한국 시간)에 2027 SEASON’S GREETINGS 영상을 공개한다고 안내했습니다. 신곡 집계에는 포함되지 않습니다.",
-      "source_label": "Weverse 시청 안내"
+      "source_label": "Weverse 시청 안내",
+      "source_tier": "B · 공식 출처",
+      "time": "12/18 · 10:00 KST"
     },
     "3": {
       "tag": "싱글 발매",
       "summary": "WONHO 공식 채널의 발매 예고에 따르면 디지털 싱글은 18일 오후 2시(한국 시간)에 공개됐습니다.",
-      "source_label": "WONHO 공식 발매 예고"
+      "source_label": "WONHO 공식 발매 예고",
+      "source_tier": "B · 공식 출처",
+      "time": "12/18 · 14:00 KST"
     },
     "4": {
       "tag": "선공개곡",
       "summary": "일본 데뷔 미니 앨범의 타이틀곡과 뮤직비디오를 12월 18일 먼저 공개했습니다.",
-      "source_label": "P NATION 공식 뮤직비디오"
+      "source_label": "P NATION 공식 뮤직비디오",
+      "source_tier": "B · 공식 출처",
+      "time": "12/18 · 18:00 KST"
     },
     "5": {
       "tag": "음악 축제",
       "summary": "KBS 2TV에서 18일 오후 7시(한국 시간) 방송을 편성했습니다. izna의 방지민과 배우 추영우가 진행했습니다.",
-      "source_label": "KBS 공식 방송 안내"
+      "source_label": "KBS 공식 방송 안내",
+      "source_tier": "B · 공식 출처",
+      "time": "12/18 · 19:00 KST"
     },
     "6": {
       "tag": "콘서트",
       "summary": "안테나는 장충체육관 서울 공연을 12월 18~20일로 안내했습니다. 18일은 첫 공연일입니다.",
-      "source_label": "안테나 공식 공연 안내"
+      "source_label": "안테나 공식 공연 안내",
+      "source_tier": "B · 공식 출처",
+      "time": "12/18 · 서울 첫 공연"
+    },
+    "7": {
+      "tag": "콘서트",
+      "summary": "공식 예매 페이지에 따르면 DAY6의 특별 콘서트는 서울 KSPO DOME에서 18일 첫 공연을 열고 20일까지 이어집니다.",
+      "source_label": "NOL 공식 예매 페이지",
+      "time": "12월 18일 · 서울 첫 공연",
+      "source_tier": "B · 공식 출처"
+    },
+    "8": {
+      "tag": "싱글 발매",
+      "summary": "멜론 발매 목록에 따르면 DKB 해리준의 두 곡 싱글 CANDY BODY 음원은 18일 발매됐습니다.",
+      "source_label": "멜론 발매 목록",
+      "time": "12월 18일 · 음원 발매",
+      "source_tier": "B · 공식 출처"
+    },
+    "9": {
+      "tag": "싱글 발매",
+      "summary": "멜론의 18일 최신 발매 목록에 비그릿츠의 이 곡이 싱글로 올라왔습니다.",
+      "source_label": "멜론 발매 목록",
+      "time": "12월 18일 · 음원 발매",
+      "source_tier": "B · 공식 출처"
+    },
+    "10": {
+      "tag": "EP 발매",
+      "summary": "멜론 음반 정보에 따르면 다섯 곡을 담은 my seat가 18일 발매됐으며 발매사는 카카오엔터테인먼트입니다.",
+      "source_label": "멜론 음반 정보",
+      "time": "12월 18일 · 음원 발매",
+      "source_tier": "B · 공식 출처"
+    },
+    "11": {
+      "tag": "티저",
+      "summary": "뉴스엔은 18일 아이유가 SNS에 릴스 테니스 뮤직비디오 티저를 공유했다고 보도했습니다. 음원 발매 소식은 아닙니다.",
+      "source_label": "뉴스엔 기사 원문",
+      "time": "12월 18일 · 언론 보도",
+      "source_tier": "C · 언론 보도"
+    },
+    "12": {
+      "tag": "공연 출연진",
+      "summary": "뉴스엔은 18일 2027년 3월 13~14일 일본 사이타마에서 열릴 공연에 유노윤호, 나연, TWS, 아일릿 등이 출연한다고 보도했습니다.",
+      "source_label": "뉴스엔 기사 원문",
+      "time": "12월 18일 · 언론 보도",
+      "source_tier": "C · 언론 보도"
     }
   }
 }

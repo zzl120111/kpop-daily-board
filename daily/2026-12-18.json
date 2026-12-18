@@ -62,6 +62,60 @@
       "summary": "经纪公司 Antenna 公布首尔场在奖忠体育馆于 12 月 18 日开演，演出安排为 18 至 20 日。",
       "source": "https://antenna.co.kr/242",
       "source_text": "Antenna 官方演出公告"
+    },
+    {
+      "tag": "演唱会",
+      "time": "12/18 · 首尔首场",
+      "title": "DAY6｜2026 DAY6 Special Concert ‘The Present’",
+      "summary": "DAY6 的特别演唱会在首尔 KSPO DOME 于 18 日开场，官方票务列出 18 至 20 日三天。",
+      "source": "https://world.nol.com/en/ticket/places/26001424/products/26016335",
+      "source_text": "NOL 官方票务",
+      "source_tier": "official"
+    },
+    {
+      "tag": "单曲发行",
+      "time": "12/18 · 音源发行",
+      "title": "HARRY-JUNE (DKB)｜《CANDY BODY》",
+      "summary": "Melon 把 DKB 成员 HARRY-JUNE 的《CANDY BODY》列为 18 日发行，共两首曲目；这里记录音源日期。",
+      "source": "https://www.melon.com/new/album/listPaging.htm",
+      "source_text": "Melon 发行目录",
+      "source_tier": "official"
+    },
+    {
+      "tag": "单曲发行",
+      "time": "12/18 · 音源发行",
+      "title": "BEGRITZ｜《한여름에 쌓인 눈처럼 우리 사이도 다 녹았어》",
+      "summary": "Melon 在 18 日的新发单曲中收录了 BEGRITZ 的这首歌。",
+      "source": "https://search.melon.com/cds/main/mobile4web/main_musicPaging.htm",
+      "source_text": "Melon 发行目录",
+      "source_tier": "official"
+    },
+    {
+      "tag": "迷你专辑",
+      "time": "12/18 · 音源发行",
+      "title": "주우재 (Joo Woo Jae)｜《my seat》",
+      "summary": "Melon 专辑页标明《my seat》于 18 日发行，共五首歌，发行方为 Kakao Entertainment。",
+      "source": "https://www.melon.com/album/detail.htm?albumId=15750515",
+      "source_text": "Melon 专辑页",
+      "source_tier": "official"
+    },
+    {
+      "tag": "预告",
+      "time": "12/18 · 媒体报道",
+      "title": "IU｜《릴스 테니스 (Reels Tennis)》",
+      "summary": "Newsen 18 日报道，IU 在社交平台分享了《Reels Tennis》MV 预告。这是预告，不是该歌曲上线。",
+      "source": "https://www.newsen.com/news_view.php?code=999999&uid=202612181520322410",
+      "source_text": "Newsen 原文",
+      "source_tier": "reported"
+    },
+    {
+      "tag": "演出阵容",
+      "time": "12/18 · 媒体报道",
+      "title": "MBC｜《쇼! 음악중심 in JAPAN》",
+      "summary": "Newsen 18 日报道了节目日本场的阵容，包含 U-KNOW、NAYEON、TWS、ILLIT 等；活动定于 2027 年 3 月 13 日至 14 日在日本埼玉举行。",
+      "source": "https://www.newsen.com/news_view.php?code=999999&uid=202612181522392410",
+      "source_text": "Newsen 原文",
+      "source_tier": "reported"
     }
   ],
   "platforms": [
@@ -4921,13 +4975,14 @@
     "12 月 18 日正常日刊，按平台保留源榜期。",
     "VIBE 为 12 月 17 日日榜，Circle 为 12 月 6–12 日周榜。",
     "没有可核对的同日 Spotify、YouTube、18 日结算榜的数据留空。",
-    "补录 4 条韩国时间 12/18 发行或演出动态；榜单原始记录和统计期不变。"
+    "补录 4 条韩国时间 12/18 发行或演出动态；榜单原始记录和统计期不变。",
+    "增加具有明确 18 日日期的发行、演出及媒体资讯，第三方报道标记 C 类，未把资讯发布日当作未来事件的实际发生日。"
   ],
   "localizations": {
     "zh-CN": {
       "title": "12 月 18 日 · 日报",
       "date": "统计日 2026-12-18（韩国时间） · 编辑于 2026-12-19",
-      "summary": "8 个榜单 · 950 条榜单记录 · 7 条发行与动态。各平台榜期分列，不混算排名。",
+      "summary": "8 个榜单 · 950 条榜单记录 · 13 条发行与动态。各平台榜期分列，不混算排名。",
       "note": [
         "各平台榜期：",
         "12/18 留存快照不等于同日结算榜。VIBE 统计 12/17，Circle 两榜统计 12/06–12/12。缺少同日口径的来源不补数。",
@@ -4989,6 +5044,36 @@
           "演唱会 · 12/18 · 首尔首场",
           "经纪公司 Antenna 公布首尔场在奖忠体育馆于 12 月 18 日开演，演出安排为 18 至 20 日。",
           "Antenna 官方演出公告 ↗"
+        ],
+        [
+          "演唱会 · 12/18 · 首尔首场",
+          "DAY6 的特别演唱会在首尔 KSPO DOME 于 18 日开场，官方票务列出 18 至 20 日三天。",
+          "NOL 官方票务 ↗"
+        ],
+        [
+          "单曲发行 · 12/18 · 音源发行",
+          "Melon 把 DKB 成员 HARRY-JUNE 的《CANDY BODY》列为 18 日发行，共两首曲目；这里记录音源日期。",
+          "Melon 发行目录 ↗"
+        ],
+        [
+          "单曲发行 · 12/18 · 音源发行",
+          "Melon 在 18 日的新发单曲中收录了 BEGRITZ 的这首歌。",
+          "Melon 发行目录 ↗"
+        ],
+        [
+          "迷你专辑 · 12/18 · 音源发行",
+          "Melon 专辑页标明《my seat》于 18 日发行，共五首歌，发行方为 Kakao Entertainment。",
+          "Melon 专辑页 ↗"
+        ],
+        [
+          "预告 · 12/18 · 媒体报道",
+          "Newsen 18 日报道，IU 在社交平台分享了《Reels Tennis》MV 预告。这是预告，不是该歌曲上线。",
+          "Newsen 原文 ↗"
+        ],
+        [
+          "演出阵容 · 12/18 · 媒体报道",
+          "Newsen 18 日报道了节目日本场的阵容，包含 U-KNOW、NAYEON、TWS、ILLIT 等；活动定于 2027 年 3 月 13 日至 14 日在日本埼玉举行。",
+          "Newsen 原文 ↗"
         ]
       ],
       "foot": "K-PULSE · 12/18 日报 · 榜单采用原始署名及名次。"
@@ -4996,7 +5081,7 @@
     "zh-TW": {
       "title": "12 月 18 日 · 日報",
       "date": "統計日 2026-12-18（韓國時間） · 編輯於 2026-12-19",
-      "summary": "8 個榜單 · 950 筆榜單紀錄 · 7 則發行與動態。各平臺榜期分列，不混算排名。",
+      "summary": "8 個榜單 · 950 筆榜單紀錄 · 13 則發行與動態。各平臺榜期分列，不混算排名。",
       "note": [
         "各平臺榜期：",
         "12/18 留存快照不等於同日結算榜。VIBE 統計 12/17，Circle 兩榜統計 12/06–12/12。缺少同日口徑的來源不補數。",
@@ -5058,6 +5143,36 @@
           "演唱會 · 12/18 · 首尔首场",
           "經紀公司 Antenna 公布首爾場於 12 月 18 日在獎忠體育館開演，演出安排為 18 至 20 日。",
           "Antenna 官方演出公告 ↗"
+        ],
+        [
+          "演唱會 · 12/18 · 首爾首場",
+          "DAY6 在首爾 KSPO DOME 舉行特別演唱會。依官方售票頁，首場為 18 日，場次至 20 日。",
+          "NOL 官方售票 ↗"
+        ],
+        [
+          "單曲發行 · 12/18 · 音源發行",
+          "Melon 的新作目錄列出 HARRY-JUNE（DKB）於 18 日發行的《CANDY BODY》，收錄兩首歌曲。",
+          "Melon 新作目錄 ↗"
+        ],
+        [
+          "單曲發行 · 12/18 · 音源發行",
+          "BEGRITZ 這首單曲收錄於 Melon 的 18 日新作，為單曲而非迷你專輯。",
+          "Melon 新作目錄 ↗"
+        ],
+        [
+          "迷你專輯 · 12/18 · 音源發行",
+          "《my seat》於 18 日發行。Melon 唱片頁列出五首曲目，發行方為 Kakao Entertainment。",
+          "Melon 唱片頁 ↗"
+        ],
+        [
+          "預告 · 12/18 · 媒體報導",
+          "Newsen 在 18 日報導，IU 於社群平台分享《Reels Tennis》的 MV 預告。此消息不代表歌曲已發行。",
+          "Newsen 報導原文 ↗"
+        ],
+        [
+          "演出陣容 · 12/18 · 媒體報導",
+          "據 Newsen 18 日報導，日本場陣容包括 U-KNOW、NAYEON、TWS、ILLIT 等，預定 2027 年 3 月 13 至 14 日在埼玉舉行。",
+          "Newsen 報導原文 ↗"
         ]
       ],
       "foot": "K-PULSE · 12/18 日報 · 榜單採用原始署名及名次。"
@@ -5065,7 +5180,7 @@
     "en": {
       "title": "December 18 · Daily report",
       "date": "Report date: December 18, 2026 (KST) · Edited December 19, 2026",
-      "summary": "8 charts · 950 chart entries · 7 releases or updates. Reporting periods differ; there is no combined ranking.",
+      "summary": "8 charts · 950 chart entries · 13 releases or updates. Reporting periods differ; there is no combined ranking.",
       "note": [
         "Chart reporting periods:",
         "The December 18 archive snapshots are not same-day final charts. VIBE covers December 17; both Circle charts cover December 6–12. Unverified same-day values are omitted.",
@@ -5127,6 +5242,36 @@
           "Concert · 12/18 · 首尔首场",
           "Antenna listed December 18–20 at Jangchung Gymnasium, with the first Seoul show on December 18.",
           "Official Antenna concert notice ↗"
+        ],
+        [
+          "Concert · Dec 18 · Seoul opening",
+          "DAY6 opened its three-day special concert run at Seoul’s KSPO DOME on Dec 18, according to the official ticket listing.",
+          "Official NOL ticket listing ↗"
+        ],
+        [
+          "Single release · Dec 18 · Digital release",
+          "Melon dates the two-track digital release CANDY BODY by DKB’s HARRY-JUNE to Dec 18.",
+          "Melon release catalog ↗"
+        ],
+        [
+          "Single release · Dec 18 · Digital release",
+          "Melon lists the BEGRITZ track among its Dec 18 digital single releases.",
+          "Melon release catalog ↗"
+        ],
+        [
+          "EP release · Dec 18 · Digital release",
+          "Melon lists a Dec 18 release for the five-track EP my seat, distributed by Kakao Entertainment.",
+          "Melon album page ↗"
+        ],
+        [
+          "Teaser · Dec 18 · Media report",
+          "Newsen reported on Dec 18 that IU shared a teaser for the Reels Tennis music video on social media. This was not the track release.",
+          "Newsen original reporting ↗"
+        ],
+        [
+          "Festival lineup · Dec 18 · Media report",
+          "Newsen reported on Dec 18 that U-KNOW, NAYEON, TWS, ILLIT and others joined the lineup for the March 13–14, 2027 shows in Saitama, Japan.",
+          "Newsen original reporting ↗"
         ]
       ],
       "foot": "K-PULSE · December 18 daily report · Original credits and ranks are preserved."
@@ -5134,7 +5279,7 @@
     "ko": {
       "title": "12월 18일 · 일보",
       "date": "기준일 2026년 12월 18일(한국 시간) · 편집일 2026년 12월 19일",
-      "summary": "차트 8개 · 순위 기록 950건 · 발매 및 소식 7건. 집계 기간이 달라 하나의 순위로 합산하지 않습니다.",
+      "summary": "차트 8개 · 순위 기록 950건 · 발매 및 소식 13건. 집계 기간이 달라 하나의 순위로 합산하지 않습니다.",
       "note": [
         "차트별 집계 기간:",
         "12월 18일 보관 스냅샷은 당일 확정 차트가 아닙니다. VIBE는 12월 17일, 써클차트 두 종류는 12월 6~12일 집계입니다. 해당일 수치를 확인할 수 없는 경우 비워 두었습니다.",
@@ -5196,6 +5341,36 @@
           "콘서트 · 12/18 · 首尔首场",
           "안테나는 장충체육관 서울 공연 일정을 12월 18~20일로 공지했습니다. 첫 공연은 18일입니다.",
           "안테나 공식 공연 안내 ↗"
+        ],
+        [
+          "콘서트 · 12월 18일 · 서울 첫 공연",
+          "공식 예매 페이지에 따르면 DAY6의 특별 콘서트는 서울 KSPO DOME에서 18일 첫 공연을 열고 20일까지 이어집니다.",
+          "NOL 공식 예매 페이지 ↗"
+        ],
+        [
+          "싱글 발매 · 12월 18일 · 음원 발매",
+          "멜론 발매 목록에 따르면 DKB 해리준의 두 곡 싱글 CANDY BODY 음원은 18일 발매됐습니다.",
+          "멜론 발매 목록 ↗"
+        ],
+        [
+          "싱글 발매 · 12월 18일 · 음원 발매",
+          "멜론의 18일 최신 발매 목록에 비그릿츠의 이 곡이 싱글로 올라왔습니다.",
+          "멜론 발매 목록 ↗"
+        ],
+        [
+          "EP 발매 · 12월 18일 · 음원 발매",
+          "멜론 음반 정보에 따르면 다섯 곡을 담은 my seat가 18일 발매됐으며 발매사는 카카오엔터테인먼트입니다.",
+          "멜론 음반 정보 ↗"
+        ],
+        [
+          "티저 · 12월 18일 · 언론 보도",
+          "뉴스엔은 18일 아이유가 SNS에 릴스 테니스 뮤직비디오 티저를 공유했다고 보도했습니다. 음원 발매 소식은 아닙니다.",
+          "뉴스엔 기사 원문 ↗"
+        ],
+        [
+          "공연 출연진 · 12월 18일 · 언론 보도",
+          "뉴스엔은 18일 2027년 3월 13~14일 일본 사이타마에서 열릴 공연에 유노윤호, 나연, TWS, 아일릿 등이 출연한다고 보도했습니다.",
+          "뉴스엔 기사 원문 ↗"
         ]
       ],
       "foot": "K-PULSE · 12월 18일 일보 · 차트의 원본 표기와 순위를 유지합니다."

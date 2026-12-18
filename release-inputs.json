@@ -1,34 +1,38 @@
 {
-  "title": "日刊按当前语种读取独立译稿",
+  "title": "修复日刊界面语言混排",
   "published_scope": "formal-pages",
   "daily_snapshot": {
     "date": "2026-12-18",
     "version": "26.12.18(1)"
   },
   "notes": [
-    "18 日新闻和榜期说明使用四份独立译稿，每种语言直接核对原始来源。切换时不会用简体译文再转译。",
-    "只拆分文案。榜单原始署名、艺名、歌名、名次、来源链接和日刊布局保持不动。"
+    "18 日新闻由 7 条扩到 13 条，增补发行、演出及可追溯媒体报道，分列出处类型并独立提供四语文案。",
+    "图表、导航、搜索和设置使用四套独立界面文案；繁中不再把简体字符串转换成显示译文。",
+    "尚未翻译的历史审查说明保留原文入口，不改艺名、榜位、新闻或数据日期。"
   ],
   "localized_notes": {
     "zh-TW": {
-      "title": "日刊依目前語言讀取獨立譯稿",
+      "title": "修正日刊介面混用語言",
       "items": [
-        "18 日新聞和榜單期間說明使用四份獨立譯稿，各語言直接對照原始來源。",
-        "榜單排名、原始署名和日刊版面不變。"
+        "18 日新聞增至 13 則，補上發行、演出和媒體報導，逐條標示來源。",
+        "圖表、導覽、搜尋和設定使用分開編寫的介面文案。",
+        "尚未翻譯的歷史查核說明保留原文入口。"
       ]
     },
     "en": {
-      "title": "The edition loads copy written in the selected language",
+      "title": "Reduced mixed-language text in the daily edition",
       "items": [
-        "The December 18 news and chart notes use four independently edited source-based language packs.",
-        "Ranks, source links, artist credits, and the original layout are unchanged."
+        "The December 18 edition now has 13 releases, events, and attributed news items, each with its source type.",
+        "Charts, navigation, search, and settings use independently written interface labels.",
+        "Untranslated archival review notes remain accessible as original text."
       ]
     },
     "ko": {
-      "title": "현재 언어의 독립 원고로 일보 표시",
+      "title": "일보의 화면 언어 혼용 수정",
       "items": [
-        "12월 18일 뉴스와 차트 설명은 원출처를 직접 확인한 4개 언어 원고를 사용합니다.",
-        "순위·출처·크레딧·레이아웃은 그대로 유지했습니다."
+        "12월 18일 발매·공연·언론 보도를 더해 소식을 13건으로 늘리고 출처 유형을 표시했습니다.",
+        "차트·탐색·검색·설정에 언어별 독립 문구를 적용했습니다.",
+        "번역되지 않은 이전 검토 기록은 원문으로 확인할 수 있습니다."
       ]
     }
   }

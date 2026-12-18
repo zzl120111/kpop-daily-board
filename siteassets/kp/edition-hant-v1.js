@@ -865,6 +865,739 @@
   "안테나 공식 공연 안내"
  ]
 });
+ const curatedUI={
+ "K-POP 每日音源": [
+  "K-POP Daily Charts",
+  "K-POP 일일 음원 차트",
+  "K-POP 每日音源"
+ ],
+ "与新闻总览": [
+  "and News",
+  "및 뉴스",
+  "與新聞總覽"
+ ],
+ "DAILY CHART · NEWS · OFFICIAL MV": [
+  "Daily charts · news · official MVs",
+  "일일 차트 · 뉴스 · 공식 뮤직비디오",
+  "每日榜單・新聞・官方 MV"
+ ],
+ "门户": [
+  "Overview",
+  "한눈에 보기",
+  "總覽"
+ ],
+ "门户总览": [
+  "Overview",
+  "한눈에 보기",
+  "總覽"
+ ],
+ "艺人月历": [
+  "Artist Calendar",
+  "아티스트 일정",
+  "藝人月曆"
+ ],
+ "我的关注": [
+  "Following",
+  "팔로잉",
+  "我的追蹤"
+ ],
+ "提醒中心": [
+  "Notifications",
+  "알림 센터",
+  "通知中心"
+ ],
+ "今日时间轴": [
+  "Daily Timeline",
+  "오늘의 타임라인",
+  "當日時間軸"
+ ],
+ "跨日变化": [
+  "Chart Movements",
+  "순위 변동",
+  "跨日變動"
+ ],
+ "数据洞察": [
+  "Data Insights",
+  "데이터 분석",
+  "數據分析"
+ ],
+ "日环比实验室": [
+  "Daily Comparisons",
+  "일간 비교",
+  "單日比較"
+ ],
+ "日环比": [
+  "Daily Comparisons",
+  "일간 비교",
+  "單日比較"
+ ],
+ "单团聚焦": [
+  "Artist Focus",
+  "아티스트 포커스",
+  "團體焦點"
+ ],
+ "今日一位速览": [
+  "Chart Leaders",
+  "차트 1위",
+  "當期榜首一覽"
+ ],
+ "一位速览": [
+  "Chart Leaders",
+  "차트 1위",
+  "榜首一覽"
+ ],
+ "跨榜交叉矩阵": [
+  "Cross-chart Matrix",
+  "차트 비교 매트릭스",
+  "跨榜比較矩陣"
+ ],
+ "跨榜矩阵": [
+  "Cross-chart Matrix",
+  "차트 비교 매트릭스",
+  "跨榜矩陣"
+ ],
+ "分榜完整明细": [
+  "Complete Chart Rankings",
+  "차트별 전체 순위",
+  "分榜完整明細"
+ ],
+ "分榜明细": [
+  "Chart Breakdown",
+  "차트별 순위",
+  "分榜明細"
+ ],
+ "播放量走势": [
+  "View Trends",
+  "조회수 추이",
+  "播放次數趨勢"
+ ],
+ "MV 播放": [
+  "MV Views",
+  "뮤직비디오 조회수",
+  "MV 播放次數"
+ ],
+ "世代研判": [
+  "K-pop Generations",
+  "K-pop 세대",
+  "世代分類"
+ ],
+ "资料库状态": [
+  "Catalog Coverage",
+  "자료실 현황",
+  "資料庫狀態"
+ ],
+ "全域索引": [
+  "Artist Index",
+  "아티스트 색인",
+  "藝人總索引"
+ ],
+ "百科增强": [
+  "Artist Encyclopedia",
+  "아티스트 백과",
+  "藝人百科"
+ ],
+ "音源大数据": [
+  "Music Data",
+  "음원 데이터",
+  "音源資料分析"
+ ],
+ "多团对比": [
+  "Compare Groups",
+  "그룹 비교",
+  "團體比較"
+ ],
+ "今日 KPOP 新闻": [
+  "K-pop News",
+  "오늘의 K-pop 뉴스",
+  "本期 K-pop 新聞"
+ ],
+ "新闻增强": [
+  "News Insights",
+  "뉴스 분석",
+  "新聞分析"
+ ],
+ "数据口径与抓取状态": [
+  "Chart Sources and Coverage",
+  "차트 출처 및 수집 현황",
+  "榜單來源與收錄狀態"
+ ],
+ "资料库": [
+  "Artist Catalog",
+  "아티스트 자료실",
+  "資料庫"
+ ],
+ "公司与厂牌": [
+  "Companies & Labels",
+  "기획사 및 레이블",
+  "公司與廠牌"
+ ],
+ "成员档案": [
+  "Member Profiles",
+  "멤버 프로필",
+  "成員檔案"
+ ],
+ "艺人资料索引": [
+  "Artist Index",
+  "아티스트 색인",
+  "藝人資料索引"
+ ],
+ "资料库加载中": [
+  "Loading catalog",
+  "자료실 불러오는 중",
+  "正在載入資料庫"
+ ],
+ "代际读取中": [
+  "Loading generation",
+  "세대 정보 불러오는 중",
+  "正在載入世代資料"
+ ],
+ "未定世代": [
+  "Generation unconfirmed",
+  "세대 미확인",
+  "世代未確認"
+ ],
+ "未定": [
+  "Unconfirmed",
+  "미확인",
+  "尚未確認"
+ ],
+ "女团": [
+  "Girl group",
+  "걸그룹",
+  "女團"
+ ],
+ "男团": [
+  "Boy group",
+  "보이그룹",
+  "男團"
+ ],
+ "男团／女团": [
+  "Boy groups / girl groups",
+  "보이그룹 / 걸그룹",
+  "男團／女團"
+ ],
+ "混声": [
+  "Co-ed",
+  "혼성",
+  "混聲團體"
+ ],
+ "乐队": [
+  "Band",
+  "밴드",
+  "樂團"
+ ],
+ "企划": [
+  "Project",
+  "프로젝트",
+  "企劃"
+ ],
+ "团体": [
+  "Groups",
+  "그룹",
+  "團體"
+ ],
+ "成员": [
+  "Members",
+  "멤버",
+  "成員"
+ ],
+ "个人": [
+  "Solo",
+  "솔로",
+  "個人"
+ ],
+ "艺人": [
+  "Artists",
+  "아티스트",
+  "藝人"
+ ],
+ "歌曲": [
+  "Songs",
+  "곡",
+  "歌曲"
+ ],
+ "曲目": [
+  "Track",
+  "곡",
+  "曲目"
+ ],
+ "新闻": [
+  "News",
+  "뉴스",
+  "新聞"
+ ],
+ "日程": [
+  "Events",
+  "일정",
+  "行程"
+ ],
+ "搜索": [
+  "Search",
+  "검색",
+  "搜尋"
+ ],
+ "无结果": [
+  "No results",
+  "검색 결과 없음",
+  "沒有搜尋結果"
+ ],
+ "全部栏目": [
+  "All sections",
+  "전체 메뉴",
+  "所有欄目"
+ ],
+ "日期目录": [
+  "Browse editions",
+  "날짜 선택",
+  "依日期瀏覽"
+ ],
+ "跳到主要内容": [
+  "Skip to main content",
+  "본문 바로가기",
+  "跳到主要內容"
+ ],
+ "更新日志": [
+  "Release notes",
+  "업데이트 내역",
+  "更新紀錄"
+ ],
+ "版本清单": [
+  "Version manifest",
+  "버전 목록",
+  "版本清單"
+ ],
+ "知道了": [
+  "Got it",
+  "확인",
+  "知道了"
+ ],
+ "关闭": [
+  "Close",
+  "닫기",
+  "關閉"
+ ],
+ "详情": [
+  "Details",
+  "상세 정보",
+  "詳細資料"
+ ],
+ "调节显示效果": [
+  "Display settings",
+  "화면 설정",
+  "顯示設定"
+ ],
+ "玻璃动感": [
+  "Glass effects",
+  "글래스 효과",
+  "玻璃效果"
+ ],
+ "不透明度": [
+  "Opacity",
+  "불투명도",
+  "不透明度"
+ ],
+ "主题": [
+  "Theme",
+  "테마",
+  "主題"
+ ],
+ "自动": [
+  "Automatic",
+  "자동",
+  "自動"
+ ],
+ "浅": [
+  "Light",
+  "라이트",
+  "淺色"
+ ],
+ "深": [
+  "Dark",
+  "다크",
+  "深色"
+ ],
+ "背景": [
+  "Background",
+  "배경",
+  "背景"
+ ],
+ "柔光": [
+  "Soft glow",
+  "은은한 빛",
+  "柔光"
+ ],
+ "极简": [
+  "Minimal",
+  "미니멀",
+  "極簡"
+ ],
+ "颗粒": [
+  "Grain",
+  "그레인",
+  "顆粒"
+ ],
+ "照片": [
+  "Photo",
+  "사진",
+  "照片"
+ ],
+ "排行": [
+  "Rank",
+  "순위",
+  "排名"
+ ],
+ "名次": [
+  "Rank",
+  "순위",
+  "名次"
+ ],
+ "榜位": [
+  "Rank",
+  "순위",
+  "榜位"
+ ],
+ "平台": [
+  "Platform",
+  "플랫폼",
+  "平台"
+ ],
+ "榜单": [
+  "Charts",
+  "차트",
+  "榜單"
+ ],
+ "实时榜": [
+  "Real-time chart",
+  "실시간 차트",
+  "即時榜"
+ ],
+ "每日榜": [
+  "Daily chart",
+  "일간 차트",
+  "每日榜"
+ ],
+ "日榜": [
+  "Daily chart",
+  "일간 차트",
+  "日榜"
+ ],
+ "周榜": [
+  "Weekly chart",
+  "주간 차트",
+  "週榜"
+ ],
+ "口径": [
+  "Methodology",
+  "집계 기준",
+  "統計口徑"
+ ],
+ "榜单口径": [
+  "Chart methodology",
+  "차트 집계 기준",
+  "榜單統計口徑"
+ ],
+ "抓取状态": [
+  "Collection status",
+  "수집 현황",
+  "資料擷取狀態"
+ ],
+ "口径说明": [
+  "Methodology",
+  "집계 기준",
+  "統計說明"
+ ],
+ "查看榜单 →": [
+  "View chart →",
+  "차트 보기 →",
+  "查看榜單 →"
+ ],
+ "查看本期榜位、榜期与信源 →": [
+  "View rankings, periods, and sources →",
+  "순위·집계 기간·출처 보기 →",
+  "查看本期排名、統計期間與來源 →"
+ ],
+ "查看 18 日的 7 条发行与动态 →": [
+  "View the seven December 18 releases and updates →",
+  "12월 18일 발매 및 소식 7건 보기 →",
+  "查看 18 日的 7 則發行與動態 →"
+ ],
+ "信源：": [
+  "Source:",
+  "출처:",
+  "來源："
+ ],
+ "B · 官方来源": [
+  "B · Official source",
+  "B · 공식 출처",
+  "B・官方來源"
+ ],
+ "不计入": [
+  "Not counted",
+  "집계 제외",
+  "未納入"
+ ],
+ "下载数据": [
+  "Download data",
+  "데이터 다운로드",
+  "下載資料"
+ ],
+ "原始数据仓库（加密）": [
+  "Original data repository (encrypted)",
+  "원본 데이터 저장소(암호화)",
+  "原始資料儲存庫（加密）"
+ ],
+ "拉取并解密最新一天": [
+  "Fetch and decrypt the latest snapshot",
+  "최신 스냅샷 다운로드 및 복호화",
+  "擷取並解密最新快照"
+ ],
+ "⟳ 强制刷新（绕过缓存）": [
+  "⟳ Refresh without cache",
+  "⟳ 캐시 없이 새로고침",
+  "⟳ 重新載入（略過快取）"
+ ],
+ "原榜": [
+  "Original ranking",
+  "원본 순위",
+  "原始排名"
+ ],
+ "涨最多": [
+  "Biggest rises",
+  "최대 상승",
+  "升幅最大"
+ ],
+ "跌最多": [
+  "Biggest falls",
+  "최대 하락",
+  "跌幅最大"
+ ],
+ "新进": [
+  "New entries",
+  "신규 진입",
+  "新入榜"
+ ],
+ "综合分": [
+  "Combined score",
+  "종합 점수",
+  "綜合分數"
+ ],
+ "🎲 随机挖一首": [
+  "🎲 Discover a random track",
+  "🎲 무작위 곡 찾기",
+  "🎲 隨機探索一首歌"
+ ],
+ "曲风": [
+  "Genre",
+  "장르",
+  "曲風"
+ ],
+ "出道日期或年份": [
+  "Debut date or year",
+  "데뷔일 또는 연도",
+  "出道日期或年份"
+ ],
+ "公司原始字段": [
+  "Original company field",
+  "기존 소속사 필드",
+  "原始公司欄位"
+ ],
+ "成员名单或成员链接": [
+  "Member list or profile links",
+  "멤버 목록 또는 프로필 링크",
+  "成員名單或檔案連結"
+ ],
+ "本轮有来源的团体复核": [
+  "Groups reviewed with sources in this round",
+  "이번 검토에서 출처를 확인한 그룹",
+  "本次有來源的團體查核"
+ ],
+ "已发布成员档案带来源": [
+  "Published member profiles with sources",
+  "출처가 있는 공개 멤버 프로필",
+  "已公開且附來源的成員檔案"
+ ],
+ "完整率": [
+  "Completion rate",
+  "완성률",
+  "完整率"
+ ],
+ "实体类型": [
+  "Entry type",
+  "항목 유형",
+  "資料類型"
+ ],
+ "实体总数": [
+  "Total entries",
+  "전체 항목",
+  "資料總數"
+ ],
+ "已列出的缺失字段": [
+  "Listed missing fields",
+  "목록에 있는 누락 항목",
+  "已記錄的缺漏欄位"
+ ],
+ "字段全齐数": [
+  "Complete entries",
+  "모든 항목이 있는 기록 수",
+  "欄位齊全筆數"
+ ],
+ "官方": [
+  "Official",
+  "공식",
+  "官方"
+ ],
+ "无来源": [
+  "No source",
+  "출처 없음",
+  "無來源"
+ ],
+ "待复核": [
+  "Pending review",
+  "검토 대기",
+  "待查核"
+ ],
+ "本期未核实": [
+  "Not verified for this edition",
+  "이번 일보에서 미확인",
+  "本期未查證"
+ ],
+ "没有可核验的同日累计或单日播放量，历史走势不冒充本期。": [
+  "No verified cumulative or daily views for this date. Historical trends are not this edition’s results.",
+  "해당 날짜의 누적·일간 조회수는 확인되지 않았습니다. 과거 추이는 이번 일보의 수치가 아닙니다.",
+  "尚無可查證的同期累計或單日播放次數。歷史趨勢不代表本期成績。"
+ ],
+ "同口径跨日对照尚未核实。": [
+  "Comparable day-to-day data has not been verified.",
+  "동일 기준의 일간 비교 데이터가 확인되지 않았습니다.",
+  "尚無採用相同統計口徑、可供跨日比較的資料。"
+ ],
+ "同口径跨日榜位缺失，暂不计算涨跌。": [
+  "No comparable daily ranks; movements are not calculated.",
+  "동일 기준의 일간 순위가 없어 변동을 계산하지 않습니다.",
+  "未取得相同統計口徑的跨日排名，暫不計算升跌。"
+ ],
+ "查看 Circle 官方榜": [
+  "View the official Circle Chart",
+  "공식 써클차트 보기",
+  "查看 Circle 官方榜單"
+ ],
+ "数字榜 TOP 15": [
+  "Digital Chart Top 15",
+  "디지털 차트 TOP 15",
+  "數位音源榜前 15 名"
+ ],
+ "全球榜 TOP 10": [
+  "Global Chart Top 10",
+  "글로벌 차트 TOP 10",
+  "全球榜前 10 名"
+ ],
+ "今日音源 TOP 5": [
+  "Top 5 tracks",
+  "음원 상위 5곡",
+  "本期音源前 5 名"
+ ],
+ "今日要闻": [
+  "Top stories",
+  "주요 뉴스",
+  "本期要聞"
+ ],
+ "今日": [
+  "Today",
+  "오늘",
+  "今天"
+ ],
+ "全部": [
+  "All",
+  "전체",
+  "全部"
+ ],
+ "筛选": [
+  "Filter",
+  "필터",
+  "篩選"
+ ],
+ "搜艺人 / 歌名（中·英·韩，支持模糊）": [
+  "Search artist or track, including approximate matches",
+  "아티스트·곡명 검색(유사 검색 지원)",
+  "搜尋藝人或曲名，支援模糊比對"
+ ],
+ "搜艺人 / 歌曲 / 新闻 / 日程…": [
+  "Search artists, songs, news, and events…",
+  "아티스트·곡·뉴스·일정 검색…",
+  "搜尋藝人、歌曲、新聞或行程…"
+ ],
+ "搜团体 / 成员 / 公司 / 英文名…": [
+  "Search groups, members, or companies…",
+  "그룹·멤버·기획사 검색…",
+  "搜尋團體、成員、公司或外文名…"
+ ],
+ "没有匹配的团体": [
+  "No matching groups",
+  "일치하는 그룹 없음",
+  "找不到符合條件的團體"
+ ],
+ "没有匹配的成员": [
+  "No matching members",
+  "일치하는 멤버 없음",
+  "找不到符合條件的成員"
+ ],
+ "回到今天": [
+  "Back to today",
+  "오늘로 돌아가기",
+  "回到今天"
+ ],
+ "月度安排": [
+  "Monthly schedule",
+  "월간 일정",
+  "每月行程"
+ ],
+ "打开完整月历与公开行程": [
+  "Open the full calendar and public schedules",
+  "전체 달력 및 공개 일정 보기",
+  "查看完整月曆與公開行程"
+ ],
+ "打开成员页": [
+  "Open member profile",
+  "멤버 프로필 열기",
+  "開啟成員檔案"
+ ],
+ "查看成员页": [
+  "View member profile",
+  "멤버 프로필 보기",
+  "查看成員檔案"
+ ],
+ "查看新闻区": [
+  "View news",
+  "뉴스 보기",
+  "查看新聞"
+ ],
+ "回到顶部": [
+  "Back to top",
+  "맨 위로",
+  "返回頂端"
+ ],
+ "返回数据看板": [
+  "Back to dashboard",
+  "대시보드로 돌아가기",
+  "返回數據看板"
+ ],
+ "新窗口打开": [
+  "Open in a new tab",
+  "새 탭에서 열기",
+  "在新分頁開啟"
+ ],
+ "日报日期归档 ↗": [
+  "Daily archive ↗",
+  "일보 보관함 ↗",
+  "日報日期存檔 ↗"
+ ],
+ "数据仓库 · 长期保存 ↗": [
+  "Data repository · long-term archive ↗",
+  "데이터 저장소 · 장기 보관 ↗",
+  "資料儲存庫・長期保存 ↗"
+ ]
+};
+ Object.assign(curatedUI,{"查看 18 日的 13 条发行与动态 →": ["View all 13 December 18 releases and updates →", "12월 18일 발매 및 소식 13건 보기 →", "查看 18 日的 13 則發行與動態 →"], "条已核对动态": ["checked news items", "확인한 소식", "則已查核動態"], "A = 多家独立来源确认；B = 官方或发行平台；C = 有出处的媒体报道，不等于官方确认。": ["A = multiple independent reports; B = official or release-platform source; C = attributed media reporting, not official confirmation.", "A: 복수의 독립 출처 확인, B: 공식 또는 발매 플랫폼, C: 출처가 명시된 언론 보도(공식 확인 아님).", "A 為多個獨立來源確認；B 為官方或發行平台；C 為附來源的媒體報導，不等同官方證實。"]});
  const labels=Object.keys(names).sort((a,b)=>b.length-a.length);
  const escRE=x=>[...x].map(c=>'.?*+^$()[]{}|\\'.includes(c)?'\\'+c:c).join('');
  const table=new Map(labels.flatMap(k=>[[k,names[k]],[tw(k),names[k]]]));
@@ -905,10 +1638,31 @@
   [/^(.+) 的 (\d+) 岁生日$/,(n,y)=>[n+" · "+y+"th birthday",n+" · 만 "+y+"세 생일"]],
   [/^热度覆盖 · 图谱 (\d+) 节点$/,(n)=>["Popularity coverage · "+n+" graph nodes","인기도 집계 범위 · 그래프 노드 "+n+"개"]]
  );
+ const twUI=[
+  [/^当前刊期 (\d{4}-\d\d-\d\d)。实时榜、日榜与周榜按各平台的统计期分开列出；未核实的数据留空。$/,d=>"本期日期 "+d+"。即時榜、日榜和週榜按各平台實際期間分開列出，未查證的數值留空。"],
+  [/^v([\d.]+\(\d+\)) · 正式版$/,v=>"v"+v+"・正式版"],
+  [/^正式站 v([\d.]+\(\d+\)) · 日报快照 (\d{4}-\d\d-\d\d)（data ([\d.()]+)） · 艺人资料库 v([\d.]+)$/, (v,d,b,l)=>"正式站 v"+v+"・日報資料 "+d+"（"+b+"）・藝人資料庫 v"+l],
+  [/^公开艺人资料库 v([\d.]+) · (\d+) 条艺人档案$/, (v,n)=>"公開藝人資料庫 v"+v+"，共 "+n+" 份藝人檔案"],
+  [/^(\d+)\s*(条结果|条|行|组|榜|项|节点|份)$/,(n,k)=>({条结果:"找到 "+n+" 筆結果",条:n+" 筆",行:n+" 列",组:n+" 組",榜:n+" 個榜單",项:n+" 項",节点:n+" 個節點",份:n+" 份"})[k]],
+  [/^(\d+) 平台 · (\d+) (行|条)$/,(p,n)=>p+" 個平台，共 "+n+" 筆"],
+  [/^(\d+\/\d+) 成功$/,n=>"成功擷取 "+n],
+  [/^在榜 (\d+\/\d+)$/,n=>"登上 "+n+" 個榜單"],
+  [/^查看 (\d{4}-\d\d-\d\d) 各平台榜位$/,d=>"查看 "+d+" 各平台排名"],
+  [/^第 (\d+) 周 · 统计 ([\d/–-]+)$/,(n,d)=>"第 "+n+" 週，統計期間 "+d],
+  [/^Circle Chart 第 (\d+) 周$/,n=>"Circle Chart 第 "+n+" 週"],
+  [/^第 (\d+) 周，([\d/–-]+)；不是 (\d+) 月 (\d+) 日日榜。$/,(w,r,m,d)=>"第 "+w+" 週（"+r+"），不是 "+m+" 月 "+d+" 日的日榜。"],
+  [/^\d+ 条 · 按发布时间$/,()=> "依發布時間排列"],
+  [/^([\u4e00-\u9fff]+)世代( \d+| · 预留)?$/,(g,n)=>g+"世代"+(n===" · 预留"?"・預留":(n||""))],
+ ];
  const ui=(s,code=lang)=>{
   const t=String(s??""), m=t.match(/^(\s*)([\s\S]*?)(\s*)$/), src=cn(m[2]);
   if(code==="zh-CN")return m[1]+src+m[3];
-  if(code==="zh-TW")return m[1]+tw(src)+m[3];
+  const direct=curatedUI[src]||curatedUI[m[2]];
+  if(direct)return m[1]+direct[code==="ko"?1:code==="zh-TW"?2:0]+m[3];
+  if(code==="zh-TW"){
+   for(const [rule,render] of twUI){const hit=src.match(rule);if(hit)return m[1]+render(...hit.slice(1))+m[3];}
+   return t;
+  }
   const row=table.get(src);
   const ix=code==="ko"?1:0;
   if(row)return m[1]+row[ix]+m[3];
@@ -938,7 +1692,6 @@
   if(!inUI&&!reportUI)return;
   if(rendered.get(n)!==n.data)originals.set(n,n.data);
   const original=originals.get(n)??n.data;
-  if(!inUI&&lang==="zh-TW"&&ui(original,"en")===original&&ui(original,"ko")===original)return;
   const x=ui(original);rendered.set(n,x);if(x!==n.data)n.data=x;
  }
  function attrs(e){
@@ -976,7 +1729,7 @@
    if(!/^\d{4}-\d\d-\d\d$/.test(day||""))return;
    const ticket=++copySequence, key=day+"/"+code;
    const cards=[...document.querySelectorAll("#news article[data-nid]")];
-   const els=(card)=>[".ntop .tag",".nsum",".ninner p",".srcs a"].map(q=>card.querySelector(q)).filter(Boolean);
+   const els=(card)=>[".ntop .tag",".ntop .time",".ntop .badge",".nsum",".ninner p",".srcs a"].map(q=>card.querySelector(q)).filter(Boolean);
    const owned=[...document.querySelectorAll("#official-evidence h2,#official-evidence p"),...cards.flatMap(els)];
    owned.forEach(e=>e.dataset.kpCopyOwned="yes");
    const state=document.querySelector("#kp-copy-status");
@@ -989,7 +1742,7 @@
    if(state){state.textContent=stateText[0];state.hidden=false;}
    const missing={"zh-CN":"暂无译稿","zh-TW":"暫無譯稿",en:"Copy unavailable",ko:"번역 원고 없음"}[code];
    const source={"zh-CN":"打开官方出处","zh-TW":"開啟官方原文",en:"Open original source",ko:"공식 원문 보기"}[code];
-   if(!copyCache.has(key))copyCache.set(key,fetch(new URL("locales/"+code+"/daily/"+day+".json?v=23.0.12",document.baseURI))
+   if(!copyCache.has(key))copyCache.set(key,fetch(new URL("locales/"+code+"/daily/"+day+".json?v=23.0.13",document.baseURI))
       .then(res=>{if(!res.ok)throw Error(String(res.status));return res.json();})
       .then(d=>{
         if(d.schema!=="kpulse-edition-copy.v1"||d.edition!==day||d.locale!==code||
@@ -1006,6 +1759,8 @@
     for(const card of cards){
       const n=d.news[card.dataset.nid];
       assign(card.querySelector(".ntop .tag"),n.tag);
+      if(n.time)assign(card.querySelector(".ntop .time"),n.time);
+      if(n.source_tier)assign(card.querySelector(".ntop .badge"),n.source_tier);
       assign(card.querySelector(".nsum"),n.summary);
       assign(card.querySelector(".ninner p"),n.summary);
       assign(card.querySelector(".srcs a"),n.source_label);
@@ -1017,6 +1772,25 @@
     if(state){state.hidden=false;state.textContent=stateText[1];}
    });
  }
+ const historicText=[
+   ".drvbox",".ixnote","#wikienh .qnote","#wikienh .ixlist .t"
+ ].join(",");
+ function manageSourceLanguage(code){
+  if(code==="zh-CN"){document.querySelectorAll("[data-kp-original-drawer]").forEach(el=>el.open=true);return;}
+  const captions={"zh-TW":"展開查看未譯原文",en:"View original text (not translated)",ko:"번역되지 않은 원문 보기"};
+  const c=captions[code];
+  for(const e of document.querySelectorAll(historicText)){
+   let panel=e.closest("[data-kp-original-drawer]");
+   if(!panel){
+    if(e.closest("button,a,summary,details")||!/[\p{Script=Han}]/u.test(e.textContent))continue;
+    panel=document.createElement("details");panel.dataset.kpOriginalDrawer="";panel.className="kp-original-details";
+    const top=document.createElement("summary");top.dataset.kpCopyOwned="yes";panel.append(top);
+    e.before(panel);panel.append(e);e.setAttribute("lang","zh-CN");
+   }
+   const top=panel.querySelector("summary");if(top)top.textContent=c;
+   panel.open=false;
+  }
+ }
  function set(code, persist=false){
    if(!valid(code))return; lang=code; document.documentElement.lang=code;
    if(persist){
@@ -1026,7 +1800,7 @@
    const caption={"zh-CN":"语言","zh-TW":"語言",en:"Language",ko:"언어"}[code];
    document.querySelectorAll(".kp-edition-language select").forEach(picker=>{picker.value=code;picker.setAttribute("aria-label",caption);});
    document.querySelectorAll(".kp-edition-language>span").forEach(label=>{label.textContent=caption;});
-   if(document.body){loadEditorial(code);scan(document.body);}
+   if(document.body){loadEditorial(code);manageSourceLanguage(code);scan(document.body);}
  }
  function addPicker(target,id,settings=false){
    if(!target||document.getElementById(id))return;
