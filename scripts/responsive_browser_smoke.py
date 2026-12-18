@@ -184,7 +184,22 @@ def main() -> int:
                   viewport: innerWidth,
                   root: document.documentElement.scrollWidth,
                   body: document.body.scrollWidth,
-                  section: document.querySelector('#homeSocial')?.scrollWidth ?? 0
+                  section: document.querySelector('#homeSocial')?.scrollWidth ?? 0,
+                  sectionClient: document.querySelector('#homeSocial')?.clientWidth ?? 0,
+                  offenders: (() => {
+                    const root = document.querySelector('#homeSocial');
+                    if (!root) return [];
+                    const rr = root.getBoundingClientRect();
+                    return [...root.querySelectorAll('*')].map(el => {
+                      const r = el.getBoundingClientRect();
+                      const cs = getComputedStyle(el);
+                      const right = Math.round(r.right - rr.right);
+                      const left = Math.round(rr.left - r.left);
+                      const internal = el.scrollWidth - el.clientWidth;
+                      return {tag:el.tagName, id:el.id, cls:String(el.className||'').slice(0,100), rightOverflow:right, leftOverflow:left, internalOverflow:internal, width:Math.round(r.width), scrollWidth:el.scrollWidth, clientWidth:el.clientWidth, display:cs.display};
+                    }).filter(x => x.rightOverflow > 2 || x.leftOverflow > 2 || x.internalOverflow > 2)
+                      .sort((a,b)=>Math.max(b.rightOverflow,b.leftOverflow,b.internalOverflow)-Math.max(a.rightOverflow,a.leftOverflow,a.internalOverflow)).slice(0,12);
+                  })()
                 })""")
                 overflow = max(dims["root"], dims["body"], dims["section"]) - width
                 home_social_viewports.append({"width": width, "overflow_px": max(0, overflow)})
