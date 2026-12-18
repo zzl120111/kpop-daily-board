@@ -1,34 +1,34 @@
 {
-  "title": "日刊设置可选语言",
+  "title": "18 日刊补录四条发行与演出动态",
   "published_scope": "formal-pages",
   "daily_snapshot": {
     "date": "2026-12-18",
     "version": "26.12.18(1)"
   },
   "notes": [
-    "打开日刊的显示设置即可切换简体中文、繁体中文、英文和韩文，与顶部语言选择同步。",
-    "日期目录中的历期日刊使用同一设置。切换语言不会跳到另一期，也不修改原始榜位、新闻或艺名。"
+    "新闻区增补 WONHO、Baby DONT Cry 两条发行，以及 KBS 歌谣大祝祭、KYUHYUN 首尔场两条动态，合计七条，每条都有官方出处。",
+    "本版不改原版排版及榜位；缺少可信 18 日收盘数据的平台照旧标缺，不用 17 日或 19 日的榜位代填。"
   ],
   "localized_notes": {
     "zh-TW": {
-      "title": "日刊設定可選語言",
+      "title": "18 日刊補錄四則發行與演出動態",
       "items": [
-        "開啟日刊的顯示設定即可切換簡體中文、繁體中文、英文和韓文，與頂部語言選擇同步。",
-        "歷期日刊也適用；切換語言不會跳期，也不修改原始榜位、新聞或藝名。"
+        "新增 WONHO、Baby DONT Cry 發行及 KBS、KYUHYUN 演出消息，合計七則官方來源。",
+        "日刊版面與榜位不變，不能確認的 18 日榜單維持缺值。"
       ]
     },
     "en": {
-      "title": "Choose a language in daily report settings",
+      "title": "Four verified items added to the December 18 edition",
       "items": [
-        "Display settings now offers the same four languages as the top bar. Both controls stay in sync.",
-        "This also works in archived editions. Changing the language does not change the date, original rankings, news, or artist names."
+        "Added WONHO and Baby DONT Cry releases, the KBS Song Festival, and KYUHYUN’s Seoul concert. All seven news items link to official sources.",
+        "The layout and ranks are unchanged. Missing December 18 closing charts are not filled using other dates."
       ]
     },
     "ko": {
-      "title": "일보 화면 설정에서 언어 선택",
+      "title": "12월 18일 일보에 발매·공연 소식 4건 추가",
       "items": [
-        "화면 설정에서 상단과 동일하게 네 가지 언어를 선택할 수 있으며 두 선택 항목은 동기화됩니다.",
-        "이전 일보에도 적용됩니다. 언어를 바꿔도 날짜, 원래 순위, 뉴스, 아티스트 이름은 바뀌지 않습니다."
+        "WONHO와 Baby DONT Cry 발매, KBS 가요대축제, KYUHYUN 서울 공연을 추가했습니다. 소식 7건에 공식 출처를 달았습니다.",
+        "레이아웃과 순위는 유지했습니다. 18일 마감 차트가 없으면 다른 날짜의 순위를 넣지 않습니다."
       ]
     }
   }

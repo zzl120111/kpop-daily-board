@@ -30,6 +30,38 @@
       "summary": "官方公告列出数字内容上线时间，单独归入粉丝内容，不计为新歌或音源成绩。",
       "source": "https://weverse.io/illit/notice/41710",
       "source_text": "Weverse 官方公告"
+    },
+    {
+      "tag": "单曲发行",
+      "time": "12/18 · 14:00 KST",
+      "title": "WONHO｜《Blinded By Yellow》",
+      "summary": "官方频道确认数字单曲于韩国时间 14:00 发行。",
+      "source": "https://www.youtube.com/watch?v=cFC_gNeNwUs",
+      "source_text": "WONHO 官方发行预告"
+    },
+    {
+      "tag": "先行曲",
+      "time": "12/18 · 18:00 KST",
+      "title": "Baby DONT Cry｜《DAYBREAK》",
+      "summary": "日本出道迷你专辑的先行曲与 MV 于 18 日公开。",
+      "source": "https://www.youtube.com/watch?v=dgHR8dGahJQ",
+      "source_text": "P NATION 官方 MV"
+    },
+    {
+      "tag": "音乐节",
+      "time": "12/18 · 19:00 KST",
+      "title": "2026 KBS 가요대축제 글로벌 페스티벌",
+      "summary": "KBS 2TV 公布韩国时间 19:00 播出，Bang Jee Min（izna）和 Choo Young Woo 担任主持。",
+      "source": "https://www.kbs.co.kr/?bbs_pr=%2Fmode%3A2%2Fseq%3A294131%2Fgoto_page%3A1",
+      "source_text": "KBS 官方节目预告"
+    },
+    {
+      "tag": "演唱会",
+      "time": "12/18 · 首尔首场",
+      "title": "KYUHYUN ASIA TOUR ‘CONTINUE’ IN SEOUL",
+      "summary": "经纪公司 Antenna 公布首尔场在奖忠体育馆于 12 月 18 日开演，演出安排为 18 至 20 日。",
+      "source": "https://antenna.co.kr/242",
+      "source_text": "Antenna 官方演出公告"
     }
   ],
   "platforms": [
@@ -4882,19 +4914,20 @@
   "excluded": [
     "没有用 12/19 实时数据倒填。",
     "Melon、Bugs 指定日期的日榜回读仍显示 12/17，不当成 12/18 日榜。",
-    "Spotify、YouTube 缺可核对的同日口径，本补刊不填播放量。"
+    "Spotify、YouTube 缺可核对的同日口径，本期不填播放量。"
   ],
   "coverage_status": "available_sources_only",
   "notes": [
     "12 月 18 日正常日刊，按平台保留源榜期。",
     "VIBE 为 12 月 17 日日榜，Circle 为 12 月 6–12 日周榜。",
-    "没有可核对的同日 Spotify、YouTube、18 日结算榜的数据留空。"
+    "没有可核对的同日 Spotify、YouTube、18 日结算榜的数据留空。",
+    "补录 4 条韩国时间 12/18 发行或演出动态；榜单原始记录和统计期不变。"
   ],
   "localizations": {
     "zh-CN": {
       "title": "12 月 18 日 · 日报",
       "date": "统计日 2026-12-18（韩国时间） · 编辑于 2026-12-19",
-      "summary": "8 个榜单 · 950 条榜单记录 · 3 条发行与动态。各平台榜期分列，不混算排名。",
+      "summary": "8 个榜单 · 950 条榜单记录 · 7 条发行与动态。各平台榜期分列，不混算排名。",
       "note": [
         "各平台榜期：",
         "12/18 留存快照不等于同日结算榜。VIBE 统计 12/17，Circle 两榜统计 12/06–12/12。缺少同日口径的来源不补数。",
@@ -4936,6 +4969,26 @@
           "粉丝内容 · 12/18 10:00 KST",
           "官方公告列出数字内容上线时间，不计作新歌或音源成绩。",
           "Weverse 官方公告 ↗"
+        ],
+        [
+          "单曲发行 · 12/18 · 14:00 KST",
+          "官方频道确认数字单曲于韩国时间 14:00 发行。",
+          "WONHO 官方发行预告 ↗"
+        ],
+        [
+          "先行曲 · 12/18 · 18:00 KST",
+          "日本出道迷你专辑的先行曲与 MV 于 18 日公开。",
+          "P NATION 官方 MV ↗"
+        ],
+        [
+          "音乐节 · 12/18 · 19:00 KST",
+          "KBS 2TV 公布韩国时间 19:00 播出，Bang Jee Min（izna）和 Choo Young Woo 担任主持。",
+          "KBS 官方节目预告 ↗"
+        ],
+        [
+          "演唱会 · 12/18 · 首尔首场",
+          "经纪公司 Antenna 公布首尔场在奖忠体育馆于 12 月 18 日开演，演出安排为 18 至 20 日。",
+          "Antenna 官方演出公告 ↗"
         ]
       ],
       "foot": "K-PULSE · 12/18 日报 · 榜单采用原始署名及名次。"
@@ -4943,7 +4996,7 @@
     "zh-TW": {
       "title": "12 月 18 日 · 日報",
       "date": "統計日 2026-12-18（韓國時間） · 編輯於 2026-12-19",
-      "summary": "8 個榜單 · 950 筆榜單紀錄 · 3 則發行與動態。各平臺榜期分列，不混算排名。",
+      "summary": "8 個榜單 · 950 筆榜單紀錄 · 7 則發行與動態。各平臺榜期分列，不混算排名。",
       "note": [
         "各平臺榜期：",
         "12/18 留存快照不等於同日結算榜。VIBE 統計 12/17，Circle 兩榜統計 12/06–12/12。缺少同日口徑的來源不補數。",
@@ -4985,6 +5038,26 @@
           "粉絲內容 · 12/18 10:00 KST",
           "官方列出數位內容上線時間，不計為新歌或音源成績。",
           "Weverse 官方公告 ↗"
+        ],
+        [
+          "單曲發行 · 12/18 · 14:00 KST",
+          "官方頻道確認數位單曲於韓國時間 14:00 發行。",
+          "WONHO 官方發行預告 ↗"
+        ],
+        [
+          "先行曲 · 12/18 · 18:00 KST",
+          "日本出道迷你專輯的先行曲與 MV 於 18 日公開。",
+          "P NATION 官方 MV ↗"
+        ],
+        [
+          "音樂節 · 12/18 · 19:00 KST",
+          "KBS 2TV 公布韓國時間 19:00 播出，Bang Jee Min（izna）和 Choo Young Woo 擔任主持。",
+          "KBS 官方節目預告 ↗"
+        ],
+        [
+          "演唱會 · 12/18 · 首尔首场",
+          "經紀公司 Antenna 公布首爾場於 12 月 18 日在獎忠體育館開演，演出安排為 18 至 20 日。",
+          "Antenna 官方演出公告 ↗"
         ]
       ],
       "foot": "K-PULSE · 12/18 日報 · 榜單採用原始署名及名次。"
@@ -4992,7 +5065,7 @@
     "en": {
       "title": "December 18 · Daily report",
       "date": "Report date: December 18, 2026 (KST) · Edited December 19, 2026",
-      "summary": "8 charts · 950 chart entries · 3 releases or updates. Reporting periods differ; there is no combined ranking.",
+      "summary": "8 charts · 950 chart entries · 7 releases or updates. Reporting periods differ; there is no combined ranking.",
       "note": [
         "Chart reporting periods:",
         "The December 18 archive snapshots are not same-day final charts. VIBE covers December 17; both Circle charts cover December 6–12. Unverified same-day values are omitted.",
@@ -5034,6 +5107,26 @@
           "Fan content · Dec 18, 10:00 KST",
           "The official notice gives the digital content’s launch time. This is not a new track or a chart result.",
           "Official Weverse notice ↗"
+        ],
+        [
+          "Single release · 12/18 · 14:00 KST",
+          "WONHO’s official channel confirmed the digital single for release at 14:00 KST.",
+          "WONHO official release teaser ↗"
+        ],
+        [
+          "Pre-release single · 12/18 · 18:00 KST",
+          "The advance single from the group’s Japanese debut mini album and its music video were released on December 18.",
+          "Official P NATION music video ↗"
+        ],
+        [
+          "Music festival · 12/18 · 19:00 KST",
+          "KBS announced a 19:00 KST broadcast on KBS 2TV, with Bang Jee Min (izna) and Choo Young Woo as hosts.",
+          "Official KBS program notice ↗"
+        ],
+        [
+          "Concert · 12/18 · 首尔首场",
+          "Antenna listed December 18–20 at Jangchung Gymnasium, with the first Seoul show on December 18.",
+          "Official Antenna concert notice ↗"
         ]
       ],
       "foot": "K-PULSE · December 18 daily report · Original credits and ranks are preserved."
@@ -5041,7 +5134,7 @@
     "ko": {
       "title": "12월 18일 · 일보",
       "date": "기준일 2026년 12월 18일(한국 시간) · 편집일 2026년 12월 19일",
-      "summary": "차트 8개 · 순위 기록 950건 · 발매 및 소식 3건. 집계 기간이 달라 하나의 순위로 합산하지 않습니다.",
+      "summary": "차트 8개 · 순위 기록 950건 · 발매 및 소식 7건. 집계 기간이 달라 하나의 순위로 합산하지 않습니다.",
       "note": [
         "차트별 집계 기간:",
         "12월 18일 보관 스냅샷은 당일 확정 차트가 아닙니다. VIBE는 12월 17일, 써클차트 두 종류는 12월 6~12일 집계입니다. 해당일 수치를 확인할 수 없는 경우 비워 두었습니다.",
@@ -5083,6 +5176,26 @@
           "팬 콘텐츠 · 12월 18일 10:00 KST",
           "공식 공지에서 디지털 콘텐츠 공개 시간을 확인했습니다. 신곡이나 차트 성적에는 포함하지 않습니다.",
           "Weverse 공식 공지 ↗"
+        ],
+        [
+          "싱글 발매 · 12/18 · 14:00 KST",
+          "WONHO 공식 채널에서 디지털 싱글의 발매 시각을 한국 시간 14:00로 공지했습니다.",
+          "WONHO 공식 발매 예고 ↗"
+        ],
+        [
+          "선공개곡 · 12/18 · 18:00 KST",
+          "일본 데뷔 미니 앨범의 선공개곡과 뮤직비디오가 12월 18일 공개됐습니다.",
+          "P NATION 공식 뮤직비디오 ↗"
+        ],
+        [
+          "음악 축제 · 12/18 · 19:00 KST",
+          "KBS는 한국 시간 19:00 KBS 2TV 편성을 안내했습니다. 방지민(izna)과 추영우가 진행을 맡았습니다.",
+          "KBS 공식 방송 안내 ↗"
+        ],
+        [
+          "콘서트 · 12/18 · 首尔首场",
+          "안테나는 장충체육관 서울 공연 일정을 12월 18~20일로 공지했습니다. 첫 공연은 18일입니다.",
+          "안테나 공식 공연 안내 ↗"
         ]
       ],
       "foot": "K-PULSE · 12월 18일 일보 · 차트의 원본 표기와 순위를 유지합니다."

@@ -807,6 +807,64 @@
  ]
 });
  Object.assign(names,{"调节显示效果":["Display settings","화면 설정"],"更换照片":["Change photo","사진 변경"],"更换背景照片":["Change background photo","배경 사진 변경"],"回到顶部":["Back to top","맨 위로"]});
+ Object.assign(names,{
+ "查看 18 日的 7 条发行与动态 →": [
+  "View the seven December 18 releases and updates →",
+  "12월 18일 발매 및 소식 7건 보기 →"
+ ],
+ "12/18 · 首尔首场": [
+  "Dec 18 · First Seoul show",
+  "12월 18일 · 서울 첫 공연"
+ ],
+ "单曲发行": [
+  "Single release",
+  "싱글 발매"
+ ],
+ "官方频道确认数字单曲于韩国时间 14:00 发行。": [
+  "WONHO’s official channel confirmed the digital single for release at 14:00 KST.",
+  "WONHO 공식 채널에서 디지털 싱글의 발매 시각을 한국 시간 14:00로 공지했습니다."
+ ],
+ "WONHO 官方发行预告": [
+  "WONHO official release teaser",
+  "WONHO 공식 발매 예고"
+ ],
+ "先行曲": [
+  "Pre-release single",
+  "선공개곡"
+ ],
+ "日本出道迷你专辑的先行曲与 MV 于 18 日公开。": [
+  "The advance single from the group’s Japanese debut mini album and its music video were released on December 18.",
+  "일본 데뷔 미니 앨범의 선공개곡과 뮤직비디오가 12월 18일 공개됐습니다."
+ ],
+ "P NATION 官方 MV": [
+  "Official P NATION music video",
+  "P NATION 공식 뮤직비디오"
+ ],
+ "音乐节": [
+  "Music festival",
+  "음악 축제"
+ ],
+ "KBS 2TV 公布韩国时间 19:00 播出，Bang Jee Min（izna）和 Choo Young Woo 担任主持。": [
+  "KBS announced a 19:00 KST broadcast on KBS 2TV, with Bang Jee Min (izna) and Choo Young Woo as hosts.",
+  "KBS는 한국 시간 19:00 KBS 2TV 편성을 안내했습니다. 방지민(izna)과 추영우가 진행을 맡았습니다."
+ ],
+ "KBS 官方节目预告": [
+  "Official KBS program notice",
+  "KBS 공식 방송 안내"
+ ],
+ "演唱会": [
+  "Concert",
+  "콘서트"
+ ],
+ "经纪公司 Antenna 公布首尔场在奖忠体育馆于 12 月 18 日开演，演出安排为 18 至 20 日。": [
+  "Antenna listed December 18–20 at Jangchung Gymnasium, with the first Seoul show on December 18.",
+  "안테나는 장충체육관 서울 공연 일정을 12월 18~20일로 공지했습니다. 첫 공연은 18일입니다."
+ ],
+ "Antenna 官方演出公告": [
+  "Official Antenna concert notice",
+  "안테나 공식 공연 안내"
+ ]
+});
  const labels=Object.keys(names).sort((a,b)=>b.length-a.length);
  const escRE=x=>[...x].map(c=>'.?*+^$()[]{}|\\'.includes(c)?'\\'+c:c).join('');
  const table=new Map(labels.flatMap(k=>[[k,names[k]],[tw(k),names[k]]]));
