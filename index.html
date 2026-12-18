@@ -5111,7 +5111,7 @@ document.addEventListener('click',async e=>{
     } else {
       let a=members();
       if(gFilter){ const ks=new Set(gFilter.split('|')); a=a.filter(x=>ks.has(artistKey(x.g))||[...ks].some(k=>String(x.id).endsWith('@'+k))); }
-      if(gn!=='all') a=a.filter(x=>{ if(window.isNonK(x.g)||window.isNonK(x.id)) return false; const g=genOfN(x.g)||genOfN(String(x.id).split('@').pop()||''); return gn==='none'?!g:g===gn; });
+      if(gn!=='all') a=a.filter(x=>genOfN(x.g||String(x.id).split('@').pop()||'')===gn);
       if(kw) a=a.filter(x=>_hit(x,kw));
       a.sort((x,y)=>String(x.g).localeCompare(String(y.g),'zh')||String(x.name).localeCompare(String(y.name),'zh'));
       drawDist();
@@ -5242,7 +5242,7 @@ document.addEventListener('click',async e=>{
       else seenM.set(k,x.name);
     });
     const missingDebut=gs.filter(x=>!x.deb).length;
-    const unclassified=gs.filter(x=>!genOfN(x.name)&&!window.isNonK(x.name)).length;
+    const unclassified=gs.filter(x=>genOfN(x.name)==='none').length;
     if(missingDebut) tips.push(`缺少正式出道日期：${missingDebut} 组，暂不强行划分五/六代`);
     if(unclassified) tips.push(`尚未能按日期规则归类：${unclassified} 组（含非韩国艺人及资料不足记录）`);
     const genAudit=window.__GEN_AUDIT||{};
