@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "data_version": "2.0",
+  "data_version": "2.1",
   "generated_at": "2026-12-18",
   "timezone": "UTC",
   "description": "Chunked Production social intelligence dataset; load platform and month chunks independently.",
@@ -23,7 +23,7 @@
     {
       "path": "social/data/entities/groups-03.json",
       "entity_type": "group",
-      "count": 1
+      "count": 29
     }
   ],
   "platforms": {
