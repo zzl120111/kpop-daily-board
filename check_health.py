@@ -31,6 +31,15 @@ def validate_stage1(snapshot, config):
         note("fail","平台註冊","平台與註冊表不一致")
     else:
         note("ok","平台註冊",str(len(actual)))
+    if status.get("capture_kind")=="first_party_only":
+        digest=status.get("bundle_sha256","")
+        if len(digest)!=64 or any(c not in "0123456789abcdef" for c in digest):
+            note("fail","官方快照","官方擷取批次缺少指紋")
+        elif any(p.get("status")=="available" and p.get("chain")!="first_party"
+                 for p in status["platforms"].values()):
+            note("fail","官方快照","偵測到非官方來源混入")
+        else:
+            note("ok","官方快照","沒有使用歸檔或第三方榜填補")
     counts=Counter()
     raw_ids=set()
     expected_csv={}
@@ -50,6 +59,10 @@ def validate_stage1(snapshot, config):
             rows=obj["rows"]
             if obj["date"]!=day or obj["platform"]!=platform or len(rows)!=entry["rows"] or not rows:
                 raise ValueError("invalid platform/date/count")
+            if status.get("capture_kind")=="first_party_only" and (
+                obj.get("chain")!="first_party" or obj.get("input")!="first-party:"+status.get("bundle_sha256","") or
+                not obj.get("scope") or sorted(r.get("rank") for r in rows)!=list(range(1,len(rows)+1))):
+                raise ValueError("official ranks, provenance or chart period changed")
             slots=Counter(row.get("rank") for row in rows)
             reused=sorted(rank for rank,n in slots.items() if type(rank) is int and n>1)
             if reused:

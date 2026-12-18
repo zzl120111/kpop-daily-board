@@ -47,3 +47,22 @@ python tools/audit_archive_coverage.py --raw-root ../archive-checkout \
 比對一致只表示未在轉換過程中遺失資料，不代表平台已核驗或原檔的異常位次合理。
 同名或同曲名的不同排名位置不合併成一列；Circle 週榜跨兩日相同是週期重疊，
 其他相同快照只標記為重用、待核驗更新日期。不要將日期補齊或從週榜轉成日榜。
+
+## 官方優先的雲端預覽（無歸檔補位）
+
+PR 的 **K-PULSE first-party evidence preview** 工作流只做驗收，從固定的採集器提交執行，
+不推送資料、不改 Pages、不設定新排程。產物包含來源擷取 JSON、逐平台狀態及門禁結果。
+也能從雲端終端重現：
+
+```sh
+python -m pip install -r ../kpop-daily-data/tools/collectors/requirements-fresh-daily.txt
+python ../kpop-daily-data/tools/collectors/fresh_daily_sources.py --out /tmp/kpulse-official.json
+DAY="$(python -c 'import json; print(json.load(open("/tmp/kpulse-official.json"))["capture_date"])')"
+python kpipe.py --date "$DAY" --data-root ../kpop-daily-data --official-snapshot /tmp/kpulse-official.json --out /tmp/kpulse-official-preview
+python check_health.py --gate stage1 --snapshot "/tmp/kpulse-official-preview/$DAY"
+```
+
+捕捉日不等於榜期。Circle 依官方週期與兩百個原始名次收錄；VIBE 留著統計日，
+FLO 未回傳明確整榜擷取時間就保留空值；Apple 依美、韓店面各一百個原始條目，
+Genie 以同一日期同一小時的四頁組成榜單。來源、榜期或位次不合格便該平台缺資料，
+這條路徑不讀舊快照補缺。發布仍受正式日報的 23:10、新聞展示日期及四環境門禁約束。

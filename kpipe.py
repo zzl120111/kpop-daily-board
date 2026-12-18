@@ -251,6 +251,82 @@ def gather(day, config, read):
     return charts,{"date":day,"status":"ready" if charts else "no_verified_ranks",
                    "platforms":status,"fail_count":sum(x["status"]=="failed" for x in status.values())}
 
+OFFICIAL_CONTRACTS = {
+    "melon":("www.melon.com","intraday",100),
+    "genie":("www.genie.co.kr","intraday",200),
+    "flo":("www.music-flo.com","rolling_24h",100),
+    "vibe":("apis.naver.com","daily",100),
+    "apple_music_kr":("rss.applemarketingtools.com","top_songs_feed",100),
+    "apple_music":("rss.applemarketingtools.com","top_songs_feed",100),
+    "circle_chart":("circlechart.kr","weekly",200),
+    "circle_global":("circlechart.kr","weekly",200),
+}
+
+def gather_official(day, config, read, raw_bundle):
+    """Review-only import. An unavailable official chart is never filled from archive."""
+    expected = {p["id"] for p in config["platforms"]}
+    bundle = json.loads(raw_bundle)
+    if bundle.get("schema")!="k-pulse-first-party-preview.v1" or bundle.get("release_status")!="preview_only":
+        raise SourceUnavailable("unknown or unmarked official snapshot schema")
+    captured = datetime.fromisoformat(bundle["captured_at"])
+    if (captured.tzinfo is None or captured>datetime.now(TZ) or
+        bundle.get("capture_date")!=day or captured.astimezone(TZ).date().isoformat()!=day):
+        raise SourceUnavailable("official snapshot capture date/time mismatch")
+    inputs = bundle["platforms"]
+    if not isinstance(inputs,dict) or set(inputs)!=expected:
+        raise SourceUnavailable("official snapshot does not account for every platform")
+    owners,blocked=get_identity(read)
+    digest=sha256(raw_bundle).hexdigest()
+    charts,status={},{}
+    for pid,p in inputs.items():
+        if p.get("status")=="unavailable" and p.get("rows")==[]:
+            status[pid]={"status":"failed","rows":0,"reason":str(p.get("reason") or "not verified")[:240],
+                         "previous_snapshot":"unchanged"}
+            continue
+        contract=OFFICIAL_CONTRACTS.get(pid)
+        url=p.get("source") or ""
+        parsed=urlsplit(url)
+        if (p.get("status")!="official" or not contract or parsed.scheme!="https" or
+            parsed.hostname!=contract[0] or parsed.username or parsed.password or
+            p.get("period_kind")!=contract[1] or p.get("expected")!=contract[2]):
+            raise SourceUnavailable("official source contract mismatch: "+pid)
+        scope=p.get("scope")
+        if not isinstance(scope,dict):
+            raise SourceUnavailable("missing chart period: "+pid)
+        period=p["period_kind"]
+        if period in ("intraday","daily","top_songs_feed"):
+            updated=datetime.fromisoformat(str(scope.get("as_of") or ""))
+            if updated.tzinfo is None or updated>captured:
+                raise SourceUnavailable("invalid official update time: "+pid)
+        if period in ("weekly","daily"):
+            start=date.fromisoformat(scope["period_start"])
+            end=date.fromisoformat(scope["period_end"])
+            difference=(end-start).days
+            if difference!=(6 if period=="weekly" else 0) or end>=captured.astimezone(ZoneInfo("Asia/Seoul")).date():
+                raise SourceUnavailable("invalid closed chart period: "+pid)
+        if period=="top_songs_feed" and scope.get("storefront")!=("kr" if pid.endswith("_kr") else "us"):
+            raise SourceUnavailable("unexpected Apple Music storefront: "+pid)
+        rows=p.get("rows",[])
+        if (len(rows)!=contract[2] or any(type(r.get("rank")) is not int or not str(r.get("title") or "").strip() for r in rows)
+            or sorted(r["rank"] for r in rows)!=list(range(1,contract[2]+1))):
+            raise SourceUnavailable("official ranks are incomplete or duplicated: "+pid)
+        normalized=[]
+        for r in sorted(rows,key=lambda r:r["rank"]):
+            name=r.get("artist")
+            entity,identity=resolve(name,owners,blocked)
+            normalized.append({"id":f"first-party:{digest[:16]}:{pid}:{r['rank']}","rank":r["rank"],
+                "title":r["title"],"artist":name,"artist_id":entity,"identity":identity,
+                "track_key":track_key(r["title"]),"name_source":"official_platform","source":pid,
+                "source_url":url,"source_entity_id":r.get("source_track_id"),
+                "chart_entry_id":r.get("source_track_id"),"chart_score":r.get("chart_score"),
+                "collected_at":bundle["captured_at"],"collected_at_precision":"actual_fetch_time"})
+        charts[pid]={"date":day,"platform":pid,"input":"first-party:"+digest,"chain":"first_party",
+                     "chart_period":period,"scope":scope,"rows":normalized}
+        status[pid]={"status":"available","rows":len(rows),"chain":"first_party","scope":scope,"source":url}
+    return charts,{"date":day,"capture_kind":"first_party_only","bundle_sha256":digest,
+                   "status":"ready" if charts else "no_verified_ranks","platforms":status,
+                   "fail_count":sum(x["status"]=="failed" for x in status.values())}
+
 def encode(obj):
     return (json.dumps(obj,ensure_ascii=False,indent=2,sort_keys=True)+"\n").encode()
 
@@ -290,12 +366,19 @@ def main():
     parser.add_argument("--date",required=True,type=date.fromisoformat)
     parser.add_argument("--data-root",type=Path,help="Checkout of the public kpop-daily-data repository")
     parser.add_argument("--out",type=Path,default=ROOT/"kp/data")
+    parser.add_argument("--official-snapshot",type=Path,
+                        help="Review a first-party capture without archive fallback; use a separate output root")
     args=parser.parse_args()
     if args.date > datetime.now(TZ).date():
         parser.error("future dates are not eligible")
     cfg=json.loads(CONFIG.read_text("utf-8"))
     day=args.date.isoformat()
-    charts,status=gather(day,cfg,make_reader(args.data_root,cfg))
+    reader=make_reader(args.data_root,cfg)
+    if args.official_snapshot:
+        if args.out.resolve()==(ROOT/"kp/data").resolve():parser.error("use a separate --out for official previews")
+        charts,status=gather_official(day,cfg,reader,args.official_snapshot.read_bytes())
+    else:
+        charts,status=gather(day,cfg,reader)
     result=publish_preview(args.out,day,charts,status)
     print(json.dumps(result,ensure_ascii=False,indent=2))
     return 0 if charts else 1
