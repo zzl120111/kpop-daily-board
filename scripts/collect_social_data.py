@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Collect social snapshots only through official APIs and explicitly configured access."""
 from __future__ import annotations
-import json, os, sys, urllib.parse, urllib.request
+import json, os, sys, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -97,6 +97,90 @@ def get_youtube(api_key,video_ids,video_map,metrics,comments,errors):
                 if entity:
                     comments.append(comment(entity,"youtube",vid,top.get("id"),cs.get("textDisplay"),cs.get("publishedAt"),cs.get("likeCount"),sn.get("totalReplyCount"),source))
         except Exception as exc: errors.append({"platform":"youtube_comments","video_id":vid,"error":str(exc)[:240]})
+
+def get_x(token,accounts,metrics,errors):
+    for a in accounts:
+        acct=a.get("platforms",{}).get("x")
+        if not acct or acct.get("verification")!="directory_verified": continue
+        username=acct["handle"].lstrip("@")
+        try:
+            u=req_json("https://api.x.com/2/users/by/username/"+urllib.parse.quote(username)+"?user.fields=public_metrics,verified",token)
+            user=u.get("data",{}); pm=user.get("public_metrics",{})
+            src=acct["url"]
+            for name,key in (("followers","followers_count"),("following","following_count"),("post_count","tweet_count")):
+                row=metric(a["entity_id"],"x",name,pm.get(key),src,"X API v2 users/by/username")
+                if row: metrics.append(row)
+            if user.get("id"):
+                q=urllib.parse.urlencode({"max_results":10,"exclude":"replies,retweets","tweet.fields":"created_at,public_metrics"})
+                posts=req_json("https://api.x.com/2/users/"+str(user["id"])+"/tweets?"+q,token)
+                for post in posts.get("data",[]):
+                    m=post.get("public_metrics",{}); pid=post.get("id")
+                    for name,key in (("post_likes","like_count"),("post_replies","reply_count"),("post_reposts","retweet_count"),("post_quotes","quote_count")):
+                        row=metric(a["entity_id"],"x",name,m.get(key),"https://x.com/"+username+"/status/"+str(pid),"X API v2 user posts")
+                        if row: metrics.append(row)
+        except Exception as exc: errors.append({"platform":"x","entity_id":a["entity_id"],"error":str(exc)[:240]})
+
+def get_news_rss(entities,errors):
+    rows=[]
+    ns={"g":"http://www.w3.org/2005/Atom"}
+    for entity in entities:
+        name=entity.get("display_name","").strip()
+        if not name: continue
+        try:
+            q=urllib.parse.urlencode({"q":'"'+name+'" K-pop',"hl":"en","gl":"US","ceid":"US:en"})
+            req=urllib.request.Request("https://news.google.com/rss/search?"+q,headers={"User-Agent":"K-POP-DAILY-NewsCollector/1.0"})
+            with urllib.request.urlopen(req,timeout=15) as response: raw=response.read(1_500_000)
+            root=ET.fromstring(raw)
+            for item in root.findall(".//item")[:5]:
+                title=item.findtext("title") or ""
+                link=item.findtext("link") or ""
+                pub=item.findtext("pubDate") or ""
+                source=item.find("source")
+                if title and link:
+                    rows.append({"entity_id":entity["entity_id"],"entity_name":name,"title":safe_text(title,300),
+                        "url":link,"published_at":pub,"source":safe_text(source.text if source is not None else "Google News",100),
+                        "collected_at":NOW.isoformat(timespec="seconds"),"method":"Google News RSS search; discovery only, verify primary source before factual use"})
+            time.sleep(0.15)
+        except Exception as exc:
+            errors.append({"platform":"news_rss","entity_id":entity["entity_id"],"error":str(exc)[:180]})
+    seen=set(); unique=[]
+    for row in rows:
+        if row["url"] not in seen: seen.add(row["url"]); unique.append(row)
+    return unique
+
+def persist_chunks(metrics,comments,manifest):
+    by_month={}
+    for row in metrics:
+        month=row["observed_at"][:7]
+        by_month.setdefault((row["platform"],month),[]).append(row)
+    for (platform,month),new_rows in by_month.items():
+        meta=manifest["platforms"][platform]
+        chunk=next((x for x in meta["metrics"] if x["month"]==month),None)
+        if chunk:
+            path=ROOT/chunk["path"]; data=json.loads(path.read_text(encoding="utf-8"))
+        else:
+            path=SOCIAL/"data"/"metrics"/platform/(month+".json")
+            path.parent.mkdir(parents=True,exist_ok=True)
+            data={"schema_version":2,"platform":platform,"month":month,"count":0,"records":[]}
+            chunk={"month":month,"path":str(path.relative_to(ROOT)),"count":0}; meta["metrics"].append(chunk)
+        known={(x.get("entity_id"),x.get("metric"),x.get("observed_at"),x.get("source_url")) for x in data["records"]}
+        for row in new_rows:
+            key=(row.get("entity_id"),row.get("metric"),row.get("observed_at"),row.get("source_url"))
+            if key not in known: data["records"].append(row); known.add(key)
+        data["count"]=len(data["records"]); chunk["count"]=data["count"]
+        path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        meta["metricCount"]=sum(x["count"] for x in meta["metrics"])
+    by_platform={}
+    for row in comments: by_platform.setdefault(row["platform"],[]).append(row)
+    for platform,new_rows in by_platform.items():
+        meta=manifest["platforms"][platform]; path=ROOT/meta["commentsPath"]
+        data=json.loads(path.read_text(encoding="utf-8"))
+        known={x.get("comment_id") for x in data["records"]}
+        for row in new_rows:
+            if row.get("comment_id") not in known: data["records"].append(row); known.add(row.get("comment_id"))
+        data["count"]=len(data["records"]); meta["commentCount"]=data["count"]
+        path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+
 def main():
     manifest=json.loads((SOCIAL/"data/manifest.json").read_text(encoding="utf-8"))
     entities=[]
@@ -122,10 +206,23 @@ def main():
     else: readiness.append("Instagram skipped: META_ACCESS_TOKEN / META_IG_USER_ID / META_IG_ENTITY_ID (canonical Production entity) not configured")
     yt=os.getenv("YOUTUBE_API_KEY")
     if yt: get_youtube(yt,targets.get("youtube_video_ids",[]),targets.get("youtube_video_map",{}),metrics,comments,errors); readiness.append("YouTube public comments API attempted")
-    else: readiness.append("YouTube skipped: YOUTUBE_API_KEY not configured")
-    payload={"schema_version":1,"generated_at":NOW.isoformat(timespec="seconds"),"timezone":"UTC","metrics":metrics,"comments":comments,"errors":errors,"readiness":readiness,
+    else: readiness.append("YouTube comments skipped: YOUTUBE_API_KEY not configured")
+    xt=os.getenv("X_BEARER_TOKEN")
+    if xt: get_x(xt,accounts,metrics,errors); readiness.append("X API v2 public account and post metrics attempted")
+    else: readiness.append("X skipped: X_BEARER_TOKEN not configured")
+    news=get_news_rss(entities,errors)
+    readiness.append("Google News RSS discovery attempted for "+str(len(entities))+" entities; discovery only, primary-source verification required")
+    manifest["news"]={"latest_path":"social/collected/news-"+TODAY+".json","count":len(news),"generated_at":NOW.isoformat(timespec="seconds"),"method":"Google News RSS discovery; not primary-source verification"}
+    persist_chunks(metrics,comments,manifest)
+    payload={"schema_version":1,"generated_at":NOW.isoformat(timespec="seconds"),"timezone":"UTC","metrics":metrics,"comments":comments,"news":news,"errors":errors,"readiness":readiness,
              "privacy":"Commenter usernames/profile URLs are never stored; only public comment text excerpts and source links are retained."}
     OUT.parent.mkdir(parents=True,exist_ok=True); OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding="utf-8")
-    print(json.dumps({"output":str(OUT.relative_to(ROOT)),"metrics":len(metrics),"comments":len(comments),"errors":len(errors),"readiness":readiness},ensure_ascii=False))
+    news_path=ROOT/manifest["news"]["latest_path"]
+    news_path.write_text(json.dumps({"generated_at":NOW.isoformat(timespec="seconds"),"count":len(news),"records":news},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    (SOCIAL/"data/manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    status={"generated_at":NOW.isoformat(timespec="seconds"),"timezone":"UTC","metrics_added":len(metrics),"comments_added":len(comments),"news_items":len(news),"errors":errors,"readiness":readiness,
+      "platforms":{"instagram":"attempted" if mt and mi and me else "authorization_required","tiktok":"attempted" if tt else "approval_required","youtube":"attempted" if yt else "key_required","x":"attempted" if xt else "token_required","news_rss":"attempted"}}
+    (SOCIAL/"data/collection-status.json").write_text(json.dumps(status,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps({"output":str(OUT.relative_to(ROOT)),"metrics":len(metrics),"comments":len(comments),"news":len(news),"errors":len(errors),"readiness":readiness},ensure_ascii=False))
     return 0 if not errors else 2
 if __name__=="__main__": sys.exit(main())

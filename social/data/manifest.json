@@ -114,7 +114,7 @@
       "commentsPath": "social/data/comments/x.json",
       "commentCount": 0,
       "connectorPath": "social/data/connectors/x.json",
-      "connectorStatus": "not_configured"
+      "connectorStatus": "ready_when_token_added"
     }
   },
   "collection_targets": "social/config/collection-targets.json",
