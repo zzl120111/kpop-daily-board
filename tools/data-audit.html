@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101522">
+<title>K-PULSE 数据体检工具</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141c2e;--line:#283550;--text:#edf2ff;--muted:#9aa8c2;--accent:#8d9cff;--good:#42d39b;--warn:#ffc76b;--bad:#ff7888}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#202c50 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(1050px,calc(100% - 28px));margin:34px auto 70px}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.16em;font-weight:700}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:9px 0 10px}.sub{color:var(--muted);max-width:650px;margin:0}.tag{border:1px solid var(--line);padding:7px 11px;border-radius:999px;color:var(--good);font-size:12px}
+.panel{margin-top:22px;background:linear-gradient(145deg,rgba(25,35,57,.96),rgba(17,24,40,.96));border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 14px 40px #0002}.drop{border:1.5px dashed #52658c;border-radius:14px;padding:25px 18px;text-align:center;background:#0d1527}.drop strong{display:block;font-size:17px}.drop p{color:var(--muted);margin:6px 0 15px}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:10px 16px;background:var(--accent);color:#101522;font-weight:750;cursor:pointer}.btn.secondary{background:#25324b;color:var(--text);border:1px solid #3a4b6c}.drop input{display:none}.hint{font-size:12px;color:var(--muted);margin-top:12px}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}.metric{background:#0d1527;border:1px solid var(--line);border-radius:12px;padding:13px}.metric b{display:block;font-size:25px;line-height:1.2}.metric span{color:var(--muted);font-size:12px}
+.results{display:grid;gap:12px;margin-top:16px}.file{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#10192b}.filehead{padding:13px 15px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}.filename{font-weight:700;overflow-wrap:anywhere}.status{font-size:11px;border-radius:999px;padding:3px 9px;background:#1c3b35;color:var(--good)}.status.warn{background:#493820;color:var(--warn)}.status.bad{background:#492632;color:var(--bad)}.details{padding:12px 15px;color:var(--muted);font-size:13px}.details ul{margin:6px 0 0;padding-left:20px}.details li{margin:3px 0}.details code{color:#d6dcff}.empty{color:var(--muted);text-align:center;padding:24px}.foot{color:var(--muted);font-size:12px;margin:18px 2px}
+@media(max-width:600px){main{margin-top:22px}.panel{padding:14px}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.drop{padding:22px 12px}.filehead{align-items:flex-start}}
+</style>
+</head>
+<body><main>
+<header class="head"><div><div class="eyebrow">K-PULSE · DATA QUALITY</div><h1>数据体检工具</h1><p class="sub">在浏览器本地检查每日音源、播放量与新闻 JSON。快速发现格式错误、空文件、重复记录和关键字段缺失，辅助日报数据核验。</p></div><span class="tag">本地处理 · 不上传文件</span></header>
+<section class="panel">
+ <div class="drop"><strong>选择一个或多个 JSON 文件</strong><p>支持 Melon、Spotify、YouTube、新闻及其他平台的数据文件</p><label class="btn" for="files">选择 JSON 文件</label><input id="files" type="file" accept=".json,application/json" multiple><div class="hint">文件只在当前浏览器内读取，不会发送到服务器。</div></div>
+ <div class="summary" aria-live="polite">
+  <div class="metric"><b id="total">0</b><span>已检查文件</span></div><div class="metric"><b id="valid">0</b><span>格式有效</span></div><div class="metric"><b id="issues">0</b><span>发现问题</span></div><div class="metric"><b id="records">0</b><span>识别记录数</span></div>
+ </div>
+ <div class="results" id="results"><div class="empty">尚未选择文件。选择 JSON 后，这里会显示逐文件检查结果。</div></div>
+</section>
+<p class="foot">检查范围：JSON 语法、文件大小、空数据、数组记录数、重复 ID/URL、常见标题/日期/排名字段覆盖情况。此工具不判断榜单真实性，也不会替代官方来源核验。</p>
+</main>
+<script>
+const input=document.getElementById('files'),results=document.getElementById('results');
+const $=id=>document.getElementById(id);
+function rowsOf(data){if(Array.isArray(data))return data;if(data&&typeof data==='object'){for(const k of ['data','items','results','songs','tracks','news','entries','ranking','chart'])if(Array.isArray(data[k]))return data[k];}return null}
+function inspect(name,text){const issues=[],notes=[];let data;try{data=JSON.parse(text)}catch(e){return {name,bad:true,issues:['JSON 解析失败：'+e.message],notes,records:0}}
+if(!text.trim())issues.push('文件内容为空');if(text.length>15*1024*1024)notes.push('文件超过 15 MB，移动设备处理可能较慢');
+const rows=rowsOf(data);let count=rows?rows.length:(data&&typeof data==='object'?1:0);
+if(data===null)issues.push('JSON 根节点为 null');if(rows&&rows.length===0)issues.push('识别到记录数组，但数组为空');
+if(!rows&&Array.isArray(data)===false&&data&&typeof data==='object')notes.push('未识别到常见记录数组字段，已按单个对象检查');
+if(rows&&rows.length){const sample=rows.filter(x=>x&&typeof x==='object');const fields=[...new Set(sample.flatMap(x=>Object.keys(x)))];const aliases={标题:['title','name','song','track','headline'],日期:['date','day','timestamp','published_at'],排名:['rank','position','chart_rank'],播放量:['streams','plays','play_count','views']};for(const [label,keys] of Object.entries(aliases)){if(fields.some(f=>keys.includes(f.toLowerCase())))notes.push('已发现'+label+'相关字段');else notes.push('未发现常见'+label+'字段（不一定是错误）')}
+for(const key of ['id','url','uri']){const vals=sample.map(x=>x[key]).filter(v=>v!==undefined&&v!==null&&v!=='');if(vals.length>1){const dup=vals.length-new Set(vals.map(String)).size;if(dup)issues.push('字段 '+key+' 存在 '+dup+' 条重复值')}}}
+if(count===0)notes.push('未识别到可统计的数据记录');
+return {name,bad:false,issues,notes,records:count,bytes:new Blob([text]).size,root:Array.isArray(data)?'数组':typeof data==='object'?'对象':typeof data};
+}
+function render(items){const valid=items.filter(x=>!x.bad).length,issueCount=items.reduce((n,x)=>n+x.issues.length,0);$('total').textContent=items.length;$('valid').textContent=valid;$('issues').textContent=issueCount;$('records').textContent=items.reduce((n,x)=>n+x.records,0);results.innerHTML='';if(!items.length){results.innerHTML='<div class="empty">尚未选择文件。</div>';return}
+for(const x of items){const card=document.createElement('article');card.className='file';const head=document.createElement('div');head.className='filehead';const name=document.createElement('div');name.className='filename';name.textContent=x.name;const badge=document.createElement('span');badge.className='status'+(x.bad?' bad':x.issues.length?' warn':'');badge.textContent=x.bad?'解析失败':x.issues.length?'需要检查':'格式正常';head.append(name,badge);const body=document.createElement('div');body.className='details';const meta=document.createElement('div');meta.textContent=x.bad?'无法读取记录':('根节点：'+x.root+' · 记录数：'+x.records+' · 大小：'+(x.bytes/1024).toFixed(1)+' KB');body.append(meta);const all=[...x.issues.map(s=>'问题：'+s),...x.notes.map(s=>'提示：'+s)];if(all.length){const ul=document.createElement('ul');for(const s of all){const li=document.createElement('li');li.textContent=s;ul.append(li)}body.append(ul)}else body.append(document.createTextNode('未发现基础结构问题。'));card.append(head,body);results.append(card)}}
+input.addEventListener('change',async()=>{const files=[...input.files];const inspected=[];for(const file of files){try{inspected.push(inspect(file.name,await file.text()))}catch(e){inspected.push({name:file.name,bad:true,issues:['读取失败：'+e.message],notes:[],records:0})}}render(inspected)});
+</script></body></html>
