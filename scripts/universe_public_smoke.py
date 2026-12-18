@@ -26,6 +26,10 @@ async def main(entry, offline=False):
             await no_overflow("portal")
             await page.goto(entry + "#/music")
             await page.locator("#rankList li .num").first.wait_for(timeout=45000)
+            assert await page.locator("#platChips .chip.active").count() == 1
+            available = await page.evaluate("async () => KPU.dayPlatforms(await KPU.loadDay(await KPU.latestDay()))")
+            actual = await page.locator("#platChips .chip").evaluate_all("nodes => nodes.map(n => n.dataset.p)")
+            assert set(available) == set(actual), (available, actual)
             await no_overflow("chart")
             await page.goto(entry + "#/pedia/nmixx")
             await page.locator(".hero-ent h2").wait_for(timeout=45000)
