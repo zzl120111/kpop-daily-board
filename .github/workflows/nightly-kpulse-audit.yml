@@ -31,7 +31,6 @@ jobs:
       - name: Run nightly audit
         env:
           GH_TOKEN: ${{ github.token }}
-          GITHUB_STEP_SUMMARY: ${{ runner.temp }}/kpulse-audit-step-summary.md
           AUDIT_REPORT_PATH: ${{ runner.temp }}/kpulse-audit.md
         run: python scripts/nightly_audit.py
 
