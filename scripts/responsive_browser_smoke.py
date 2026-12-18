@@ -149,6 +149,12 @@ def main() -> int:
             # The new version changelog auto-opens on first visit; close it before interaction tests.
             page.keyboard.press("Escape")
             page.wait_for_timeout(120)
+            # The information architecture now places the social directory inside
+            # the collapsed "Artists & database" group. Open it before interacting.
+            artists_group = page.locator("#kp-group-artists")
+            if artists_group.count():
+                artists_group.locator("summary").click()
+                page.wait_for_timeout(180)
             home_social = page.evaluate("""() => ({
               entities: document.querySelectorAll('#hsDirectory .hs-entity').length,
               kpis: [...document.querySelectorAll('#hsKpis .hs-kpi-n')].map(x=>x.textContent),
