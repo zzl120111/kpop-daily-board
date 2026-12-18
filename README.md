@@ -24,3 +24,10 @@
 - 用户反馈：巡检直接读取 `kpop-daily-data/reports/index.json` 的六状态上报索引（pending / accepted / resolved / closed / rejected / exempt）；不会依赖 GitHub Issues，也不会自动修改或关闭上报。
 
 **限制：** 当前网站仓库尚未包含可运行的音源平台采集器与 HTML 日报生成器。本工作流负责巡检与反馈汇总，不会伪造或复制旧数据生成新日报。要自动更新榜单内容，必须先补齐可运行的数据采集和日报构建程序。
+
+## 首页信息架构升级（开发分支）
+
+- 生产首页仍以 `index.html` 为入口；新导航与折叠分组以独立资源 `siteassets/kp/kpulse-ia.css`、`siteassets/kp/kpulse-ia.js` 增量接入。
+- 今日总览保留在首屏；深度内容按今日动态、榜单与播放、艺人与资料库、进阶分析、新闻与日程、数据治理分组。
+- 原有模块 ID、数据加载器、WebCrypto 解密链路、KPD 加密数据格式、采集工作流与历史快照不由该展示层替换。
+- 当前改造处于开发分支验证阶段，未直接发布到 Pages 正式站点。
