@@ -163,7 +163,7 @@ def main() -> int:
               metrics: document.querySelector('#metricCount').textContent,
               comments: document.querySelector('#commentCount').textContent
             })""")
-            expected = {"entities": "60", "accounts": "12", "metrics": "25", "comments": "0"}
+            expected = {"entities": "61", "accounts": "12", "metrics": "25", "comments": "0"}
             if social_counts != expected:
                 failures.append(f"social data counts mismatch: {social_counts}")
             social_viewports = []
