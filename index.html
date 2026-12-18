@@ -3191,8 +3191,8 @@ function _genProfile(name){
 function genOf(name,belong){
   const p=_genProfile(belong)||_genProfile(name);
   if(!p)return 'none';
-  if(p.gen_scope==='non_kpop'||p.gen_scope==='project_parent'||p.gen==='不适用')return 'na';
-  if(!/(团|组合|团体|混声|乐队|企划团|group|band|duo)/i.test(String(p.type||'')))return 'na';
+  if(p.gen_scope==='non_kpop'||p.gen_scope==='project_parent'||p.gen==='不适用'||/多团体|multi-group/i.test(String(p.type||''))||(window.isNonK&&window.isNonK(name)))return 'na';
+  if(!/(团|组合|团体|混声|乐队|企划团|二人组|双人组|group|band|duo)/i.test(String(p.type||'')))return 'na';
   const m=String(p.deb||'').match(/^(\d{4})/);if(!m)return 'none';
   const y=Number(m[1]),policy=window.__GEN_POLICY||{fifth_start:'2018-01-01',fifth_end:'2022-12-31',sixth_start:'2023-01-01'};
   const f=Number(String(policy.fifth_start).slice(0,4)),e=Number(String(policy.fifth_end).slice(0,4)),sixth=Number(String(policy.sixth_start).slice(0,4));
