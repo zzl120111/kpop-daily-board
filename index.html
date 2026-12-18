@@ -315,6 +315,7 @@ main.wrap{width:100%;max-width:1180px;min-width:0;margin-inline:auto}
   <div class="head">
     <h2><i>09</i>艺人资料库 · 社交情报</h2>
     <p>直接整合主页：艺人档案、官方账号、跨平台指标、新闻动态、采集状态与数据来源。未知字段留空，不把候选账号当作官方账号。</p>
+    <button id="hsOpenLibrary" class="chip" type="button" style="margin-top:8px">打开完整百科资料库</button>
   </div>
   <div class="hs-kpis" id="hsKpis"><div class="glass panel">正在读取资料库…</div></div>
   <div class="hs-grid">
@@ -7203,6 +7204,7 @@ const GSTAT=window.GSTAT=({"day": "2026-12-17", "generated": "2026-12-18 12:12:2
    const socialTile=document.querySelector('.ptile[href="#homeSocial"] .pt-v');if(socialTile)socialTile.textContent=String(entities.length);
   }catch(e){$('hsKpis').innerHTML='<div class="glass panel">资料库读取失败：'+esc(e.message)+'</div>';}
  }
+ $('hsOpenLibrary').addEventListener('click',()=>{if(window.openLib)window.openLib();});
  $('hsSearch').addEventListener('input',renderDirectory);
  $('hsFilters').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;filter=b.dataset.filter;$('hsFilters').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderDirectory();});
  init();
