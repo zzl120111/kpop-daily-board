@@ -1,0 +1,44 @@
+name: K-PULSE nightly report audit
+
+on:
+  schedule:
+    # 23:00 Singapore (UTC+8) = 15:00 UTC.
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+
+concurrency:
+  group: kpulse-nightly-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: Check daily snapshot, data manifest and user reports
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout site
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run nightly audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUDIT_REPORT_PATH: ${{ runner.temp }}/kpulse-audit.md
+        run: python scripts/nightly_audit.py
+
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kpulse-nightly-audit-${{ github.run_id }}
+          path: ${{ runner.temp }}/kpulse-audit.md
+          if-no-files-found: ignore
+          retention-days: 30
