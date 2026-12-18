@@ -1,0 +1,22 @@
+name: Production social data validation
+on:
+  push:
+    branches: [main, "release/**"]
+    paths: ["social/**", "scripts/validate_social_data.py", ".github/workflows/social-validation.yml"]
+  pull_request:
+    paths: ["social/**", "scripts/validate_social_data.py", ".github/workflows/social-validation.yml"]
+  schedule:
+    - cron: "20 15 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate social registry and provenance
+        run: python scripts/validate_social_data.py

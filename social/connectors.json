@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "connectors": [
+    {
+      "platform": "instagram",
+      "status": "authorization_required",
+      "mode": "Meta Instagram Graph API",
+      "scope": "Professional accounts (Business/Creator) connected to an authorized Page or account; owned/managed media and permitted comments/insights only.",
+      "required_secrets": [
+        "META_ACCESS_TOKEN",
+        "META_IG_USER_ID"
+      ],
+      "limitations": "Not a general public-profile scraper; App Review/Advanced Access may be required."
+    },
+    {
+      "platform": "tiktok",
+      "status": "approval_required",
+      "mode": "TikTok Research API / Display API",
+      "scope": "Research API requires approved eligible non-commercial research project; Display API is for the consenting TikTok user.",
+      "required_secrets": [
+        "TIKTOK_RESEARCH_TOKEN"
+      ],
+      "limitations": "Ordinary developer registration is not Research API approval; archive metrics may lag live counts."
+    },
+    {
+      "platform": "youtube_comments",
+      "status": "ready_when_key_added",
+      "mode": "YouTube Data API v3 commentThreads.list",
+      "scope": "Published public comments on configured public videos/channels.",
+      "required_secrets": [
+        "YOUTUBE_API_KEY"
+      ],
+      "limitations": "Comments may be disabled, unavailable, moderated, or limited by quota."
+    },
+    {
+      "platform": "x",
+      "status": "not_configured",
+      "mode": "Official X API",
+      "scope": "Use only with approved credentials and applicable access tier.",
+      "required_secrets": [
+        "X_BEARER_TOKEN"
+      ],
+      "limitations": "Do not scrape logged-in pages or bypass rate limits."
+    }
+  ]
+}
