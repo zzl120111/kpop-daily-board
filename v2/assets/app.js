@@ -212,8 +212,8 @@ async function loadSocialData(){
  try{const m=await getJson(SOCIAL_BASE+"social/data/manifest.json"),entities=[],accounts=[],metrics=[],comments=[],errors=[],jobs=[];
  for(const e of m.entities||[])jobs.push([e.path,entities]);for(const p of Object.values(m.platforms||{})){if(p.accountPath)jobs.push([p.accountPath,accounts]);for(const x of p.metrics||[])jobs.push([x.path,metrics]);if(p.commentsPath)jobs.push([p.commentsPath,comments]);}
  const loaded=await Promise.all(jobs.map(async j=>{try{const v=await getJson(SOCIAL_BASE+j[0]);return [j[1],Array.isArray(v.records)?v.records:[]];}catch(e){errors.push(j[0]+": "+e.message);return [j[1],[]];}}));for(const x of loaded)x[0].push(...x[1]);
- let news=[];try{const n=await getJson(SOCIAL_BASE+(m.news?.latest_path||""));news=n.records||[];}catch(e){errors.push("news: "+e.message);}
- state.socialData={manifest:m,entities,accounts,metrics,comments,news,errors};state.socialLoaded=true;
+ let news=[],collectionStatus={};try{const n=await getJson(SOCIAL_BASE+(m.news?.latest_path||""));news=n.records||[];}catch(e){errors.push("news: "+e.message);}try{collectionStatus=await getJson(SOCIAL_BASE+"social/data/collection-status.json");}catch(e){errors.push("collection-status: "+e.message);}
+ state.socialData={manifest:m,entities,accounts,metrics,comments,news,collectionStatus,errors};state.socialLoaded=true;
  }catch(e){state.socialData={manifest:{},entities:[],accounts:[],metrics:[],comments:[],news:[],collectionStatus:{},errors:[e.message]};state.socialLoaded=true;}
  finally{state.socialLoading=false;if(["social","news","overview"].includes(state.view))render();}
 }
