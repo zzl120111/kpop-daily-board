@@ -1,6 +1,6 @@
 /* K-PULSE information architecture layer — additive; existing modules/data remain intact */
 :root{--kp-ia-border:rgba(140,160,220,.22);--kp-ia-bg:rgba(120,140,200,.075)}
-.kp-ia-nav{display:flex;align-items:center;gap:7px;min-width:0;flex:1;padding:0 8px;overflow:visible}
+.kp-ia-oldnav>a{display:none!important}.kp-ia-nav{display:flex;align-items:center;gap:7px;min-width:0;flex:1;padding:0 8px;overflow:visible}
 .kp-ia-nav details{position:relative;flex:none}
 .kp-ia-nav summary{list-style:none;cursor:pointer;white-space:nowrap;padding:8px 11px;border:1px solid var(--kp-ia-border);border-radius:999px;background:var(--kp-ia-bg);color:var(--tx,var(--ink,#e6ebf7));font-size:12px}
 .kp-ia-nav summary::-webkit-details-marker{display:none}
