@@ -285,6 +285,8 @@ const GSTAT=window.GSTAT=(window.KPReport.GSTAT||{});
 
     /* 事件条目统一显示名：成员条目按 id 取官方外名，团体/回归保留原名 */
     function _evDisp(e){
+      // Official DAY6 profile credits: https://day6.jype.com/Mobile/DiscographyView?AamSeq=279&AmSeq=0&PgIndex=0
+      if(e.id==='姜永晛@day6')return locale()==='ko'?'영케이':(['zh-CN','zh-TW','zh-HK','zh-MO'].includes(locale())?'姜永晛':'Young K');
       const verified=e.id?window.KPMemberFacts?.get(e.id):null;
       if(verified && !['zh-CN'].includes(locale()))return locale()==='ko'?(verified.native||verified.stage):(verified.stage||verified.native||e.name);
       if(e.id && window.dispMemName){

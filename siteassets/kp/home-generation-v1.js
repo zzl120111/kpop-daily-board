@@ -42,9 +42,9 @@
       +'<span class="gv-tag">'+esc(stTxt)+'</span>'
       +'<span>该代团体 <b>'+p.n+'</b> 组 · 资料库 KPOP 合计 '+esc(total)+' 组</span>'
       +(g.tags&&g.tags.length?'<span class="gv-tag">'+esc(g.tags.join(' · '))+'</span>':'');
-    note.innerHTML=esc(g.note||'')+'　'+esc(g.en||'')
-      +'<br>规则版本 '+esc(G.rule_version||'')+' · 未定世代 '+esc(G.unknown||0)+' 组 / 成员 '+esc(G.unknown_members||0)
-      +' · 个人歌手不计入团体 · 非 KPOP 已排除 '+esc(G.nonk||0)+' 项（不打世代、不进筛选）';
+    note.innerHTML='<span>'+esc(g.label||g.code)+'</span> · <span>'+esc(g.note||'')+'</span>'
+      +'<br><span>'+esc('规则版本 '+(G.rule_version||''))+'</span> · <span>'+esc('未定世代 '+(G.unknown||0)+' 组 / 成员 '+(G.unknown_members||0))+'</span>'
+      +' · <span>个人歌手不计入团体</span> · <span>'+esc('非 KPOP 已排除 '+(G.nonk||0)+' 项（不打世代、不进筛选）')+'</span>';
     cnt.textContent=(p.n||0)+' 组 · 按出道年排序';
     let rows=p.rows||[];
     let h='';

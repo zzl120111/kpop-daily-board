@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-TW" data-kp-page="archive"><head><meta charset="utf-8">
+<html lang="zh-CN" data-kp-page="archive"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>K-POP 每日音源与新闻看板 · 今日 + 历史</title>
 <style>
@@ -76,13 +76,13 @@ footer a{color:#b9c0d6}
   .k span{max-width:150px;font-size:11.5px}
   iframe{height:calc(100vh - 300px);min-height:520px}
 }
-</style><style>.daily-language-control{display:inline-flex;gap:.38rem;align-items:center;margin:.3rem .25rem}.daily-language-control select{font:inherit;max-width:100%;color:inherit;background:#29223f;border:1px solid #806ba5;border-radius:.4rem;padding:.24rem .45rem}.daily-language-control select:focus-visible{outline:2px solid #ffdbb0;outline-offset:2px}</style><script src="./siteassets/kp/daily-i18n-v1.js?v=23.0.20" defer></script><script defer src="./siteassets/kp/edition-hant-v1.js?v=23.0.10"></script></head>
+</style><style>.daily-language-control{display:inline-flex;gap:.38rem;align-items:center;margin:.3rem .25rem}.daily-language-control select{font:inherit;max-width:100%;color:inherit;background:#29223f;border:1px solid #806ba5;border-radius:.4rem;padding:.24rem .45rem}.daily-language-control select:focus-visible{outline:2px solid #ffdbb0;outline-offset:2px}</style><script defer src="./siteassets/kp/hub-locales-v1.js?v=23.0.28"></script></head>
 <body><div class="wrap">
 
 <section class="hero glass">
-  <div class="pill">K-POP DAILY · 日报归档</div>
+  <div class="pill" data-archive-pill>K-POP DAILY · 日报归档</div>
   <h1 data-hub-title>每日音源成绩与新闻 <em>总览</em></h1>
-  <div class="sub">点日期查看原刊。<b id="edition-count">已发布日报</b> · <a data-hub-dashboard href="./?view=dashboard">返回数据看板</a> · <span data-hub-schedule>韩国时间每日 00:30 更新前一日</span> · <label class="daily-language-control"><span id="daily-language-label">语言</span> <select id="daily-language"><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文・台灣</option><option value="zh-HK">繁體中文・香港</option><option value="zh-MO">繁體中文・澳門</option><option value="en">English</option><option value="ko">한국어</option></select></label></div>
+  <div class="sub"><span data-archive-hint>点日期查看原刊。</span><b id="edition-count">已发布日报</b> · <a data-hub-dashboard href="./?view=dashboard">返回数据看板</a> · <span data-hub-schedule>韩国时间每日 00:30 更新前一日</span> · <label class="daily-language-control"><span id="daily-language-label">语言</span> <select id="daily-language"><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文・台灣</option><option value="zh-HK">繁體中文・香港</option><option value="zh-MO">繁體中文・澳門</option><option value="en">English</option><option value="ko">한국어</option></select></label></div>
 </section>
 
 <nav class="bar" id="edition-bar" aria-label="选择日报日期"><a class="chip" data-d="2026-12-18" href="daily/2026-12-18.html">12-18</a><a class="chip" data-d="2026-12-17" href="daily/2026-12-17.html">12-17</a></nav>
@@ -98,10 +98,10 @@ footer a{color:#b9c0d6}
 </section>
 
 <footer>
-  GitHub 仓库 <a href="https://github.com/zzl120111/kpop-daily-board">kpop-daily-board</a> ·
-  按日期保留日报 ·
-  原始数据在 <a href="https://github.com/zzl120111/kpop-daily-data">kpop-daily-data</a>（长期保存，可按日调用）<br>
-  数据源：Melon · Genie · Bugs · FLO · VIBE · Spotify KR · Apple Music KR · Circle · kwave YouTube
+  <span data-archive-git>GitHub 仓库</span> <a href="https://github.com/zzl120111/kpop-daily-board">kpop-daily-board</a> ·
+  <span data-archive-kept>按日期保留日报</span> ·
+  <span data-archive-raw>原始数据在</span> <a href="https://github.com/zzl120111/kpop-daily-data">kpop-daily-data</a> <span data-archive-data>（长期保存，可按日调用）</span><br>
+  <span data-archive-sources>数据源：</span>Melon · Genie · Bugs · FLO · VIBE · Spotify KR · Apple Music KR · Circle · kwave YouTube
 </footer>
 </div>
 <script>
@@ -134,7 +134,7 @@ function paint(day){
 function list(q){
   chipBox.replaceChildren();
   for(const x of chosen){
-   const a=document.createElement("a");a.className="chip";a.dataset.d=x.date;a.href="daily/"+x.date+".html";
+   const a=document.createElement("a");a.className="chip";a.dataset.d=x.date;a.href="daily/"+x.date+".html?lang="+encodeURIComponent(window.KPDailyLocale?.lang||"zh-CN");
    a.textContent=x.date.slice(5)+(x.date===latestDate?" · "+locale()[4]:"")+(x.status==="supplement"?" · "+locale()[5]:"");
    chipBox.append(a);
   }
@@ -143,11 +143,10 @@ function list(q){
 }
 chipBox.addEventListener("click",e=>{const a=e.target.closest(".chip");if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();touched=true;paint(a.dataset.d);});
 document.addEventListener("kp-language-change",()=>list(touched?readDate():initial));
-list(initial);
 Promise.all([fetch("daily/editions.json",{cache:"no-store"}).then(r=>r.json()),fetch("latest-daily.json",{cache:"no-store"}).then(r=>r.json())]).then(([all,latest])=>{
  if(all.schema!=="kpulse-daily-editions.v1"||!Array.isArray(all.editions)||!all.editions.every(valid)||latest.schema!=="kpulse-latest-daily.v1")return;
  if(!all.editions.some(x=>x.date===latest.date))return;
- chosen=all.editions.slice().sort((a,b)=>b.date.localeCompare(a.date));latestDate=latest.date;list(touched?readDate():initial);
+ chosen=all.editions.slice().sort((a,b)=>b.date.localeCompare(a.date));latestDate=latest.date;if(window.KPDailyLocale)list(touched?readDate():initial);
 }).catch(()=>{});
 </script>
 </body></html>

@@ -1694,6 +1694,65 @@
  Object.assign(regionLive["zh-HK"],{"今日榜单成绩":"本期排行榜成績","成员个人档案":"成員資料","完整度":"資料完整度","暂无可靠公开来源":"暫未找到可靠公開來源","相关新闻（页内直达）":"本期相關新聞","位次取各平台已收录的最高名次；平台缺数据与收录范围内未见分开显示。":"各平台顯示收錄的最高排名。未核實數據與榜單收錄範圍內未見，會分開標示。"});
  Object.assign(regionLive["zh-MO"],{"今日榜单成绩":"本期排行榜成績","成员个人档案":"成員資料","完整度":"資料完整度","暂无可靠公开来源":"暫無可靠的公開資料來源","相关新闻（页内直达）":"本期相關消息","位次取各平台已收录的最高名次；平台缺数据与收录范围内未见分开显示。":"各平台列出已收錄的最高名次。未核實數據與收錄範圍內未見，分開標示。"});
  const auditUI={
+  "ILLIT、BABYMONSTER、TWS、KATSEYE、izna、ALLDAY PROJECT、CORTIS；开口代，六代共识形成后拆分":["ILLIT, BABYMONSTER, TWS, KATSEYE, izna, ALLDAY PROJECT, CORTIS. An open-ended generation; the boundary will be revisited once a sixth-generation consensus emerges.", "ILLIT, BABYMONSTER, TWS, KATSEYE, izna, ALLDAY PROJECT, CORTIS. 아직 끝나는 시점이 정해지지 않았으며 6세대에 대한 합의가 형성되면 경계를 재검토합니다.", "ILLIT、BABYMONSTER、TWS、KATSEYE、izna、ALLDAY PROJECT、CORTIS。這一世代仍在延續，待第六世代形成共識後再檢視分界。", "ILLIT、BABYMONSTER、TWS、KATSEYE、izna、ALLDAY PROJECT、CORTIS。這一世代仍未結束，待第六世代有共識再檢視分界。", "ILLIT、BABYMONSTER、TWS、KATSEYE、izna、ALLDAY PROJECT、CORTIS。這一世代尚未劃定終點，待第六世代形成共識後再審視分界。"],
+  "H.O.T、神话、g.o.d、S.E.S、FIN.K.L、水晶男孩":["H.O.T., SHINHWA, g.o.d, S.E.S., Fin.K.L, SECHSKIES", "H.O.T., 신화, g.o.d, S.E.S., 핑클, 젝스키스", "H.O.T.、神話、g.o.d、S.E.S.、Fin.K.L、水晶男孩"],
+  "东方神起、BIGBANG、少女时代、Super Junior、2NE1、Wonder Girls、SHINee、2PM、KARA":["TVXQ!, BIGBANG, Girls’ Generation, Super Junior, 2NE1, Wonder Girls, SHINee, 2PM, KARA", "동방신기, BIGBANG, 소녀시대, Super Junior, 2NE1, Wonder Girls, SHINee, 2PM, KARA", "東方神起、BIGBANG、少女時代、Super Junior、2NE1、Wonder Girls、SHINee、2PM、KARA"],
+  "EXO、BTS、TWICE、BLACKPINK、Red Velvet、SEVENTEEN、GOT7、Wanna One、NCT早期":["EXO, BTS, TWICE, BLACKPINK, Red Velvet, SEVENTEEN, GOT7, Wanna One, early NCT", "EXO, BTS, TWICE, BLACKPINK, Red Velvet, SEVENTEEN, GOT7, Wanna One, 초기 NCT", "EXO、BTS、TWICE、BLACKPINK、Red Velvet、SEVENTEEN、GOT7、Wanna One、NCT 早期"],
+  "个人歌手不计入团体":["Soloists are not counted as groups", "솔로 가수는 그룹 수에 포함하지 않음", "個人歌手不納入團體統計"],
+  "出道":["Debut", "데뷔", "出道"],
+  "音乐类型":["Music genres", "음악 장르", "音樂類型"],
+  "舞曲 · 电子 · R&B":["Dance · Electronic · R&B", "댄스 · 일렉트로닉 · R&B", "舞曲・電子・R&B"],
+  "获奖":["Awards", "수상", "獎項"],
+  "成员数":["Number of members", "멤버 수", "成員人數"],
+  "今日最好":["Best rank in this issue", "이번 호 최고 순위", "本期最佳名次"],
+  "公司与厂牌（已核对）":["Companies and labels (verified)", "기획사 및 레이블 (확인됨)", "公司與廠牌（已查證）"],
+  "艺人经纪／团体所属":["Management / group affiliation", "아티스트 매니지먼트／그룹 소속", "經紀／團體所屬"],
+  "上级集团":["Parent group", "모기업", "上層集團"],
+  "BELIFT LAB 官方艺人资料":["BELIFT LAB official artist profile", "BELIFT LAB 공식 아티스트 프로필", "BELIFT LAB 官方藝人資料"],
+  "HYBE 官方业务页":["HYBE official business page", "HYBE 공식 사업 소개", "HYBE 官方業務頁"],
+  "名单：":["Roster:", "명단:", "名單："],
+  "官方名单":["Official roster", "공식 명단", "官方名單"],
+  "以官方藝人頁明列的出道日取代舊百科 2020-09-18。":["The official artist profile’s debut date supersedes the old encyclopedia entry of 2020-09-18.", "공식 아티스트 프로필의 데뷔일을 적용했습니다. 기존 백과의 2020-09-18 표기를 대체합니다.", "改採官方藝人頁所列出道日期，不沿用舊百科的 2020-09-18。"],
+  "在榜天数":["Days with chart entries", "차트 진입 일수", "上榜天數"],
+  "区间最好":["Best in this period", "해당 기간 최고 순위", "區間最佳名次"],
+  "时间窗":["Date range", "집계 기간", "統計時段"],
+  "快照覆盖":["Snapshot coverage", "스냅샷 수록률", "快照收錄範圍"],
+  "每日最佳位次 · 数字越小，排名越好":["Daily best rank · A lower number is better", "일별 최고 순위 · 숫자가 작을수록 높은 순위", "每日最佳名次・數字越小，名次越高"],
+  "有生日":["With known birthdays", "생일 확인", "已有生日資料"],
+  "平均年龄":["Average age", "평균 나이", "平均年齡"],
+  "年龄区间":["Age range", "나이 범위", "年齡區間"],
+  "中文名":["Chinese name", "중국어 이름", "中文名"],
+  "国籍":["Nationality", "국적", "國籍"],
+  "韩国":["South Korea", "한국", "韓國"],
+  "韩国 / 美国":["South Korea / United States", "한국 / 미국", "韓國／美國"],
+  "澳大利亚":["Australia", "호주", "澳洲", "澳洲", "澳洲"],
+  "日本":["Japan", "일본", "日本"],
+  "队长":["Leader", "리더", "隊長"],
+  "主 Rapper":["Main rapper", "메인 래퍼", "主饒舌", "主要說唱", "主饒舌"],
+  "副唱":["Sub-vocalist", "서브 보컬", "副唱"],
+  "主唱":["Main vocalist", "메인 보컬", "主唱"],
+  "主舞":["Main dancer", "메인 댄서", "主舞"],
+  "门面":["Visual", "비주얼", "門面"],
+  "忙内":["Youngest member", "막내", "老么", "最年輕成員", "最年輕成員"],
+  "旧档案待复核":["Legacy entry, pending recheck", "기존 자료 재확인 필요", "舊檔待複核", "舊資料有待覆核", "舊資料待複核"],
+  "退团":["Left group", "그룹 탈퇴", "離團", "離隊", "離團"],
+  "正规二辑":["Second studio album", "정규 2집", "第二張正規專輯"],
+  "迷你四辑":["Fourth mini album", "미니 4집", "第四張迷你專輯"],
+  "主打":["Lead single", "타이틀곡", "主打曲"],
+  "经《I-LAND》成团，11 月出道":["Formed through I-LAND and debuted in November.", "《I-LAND》를 통해 결성되어 11월에 데뷔했습니다.", "透過《I-LAND》成團，於 11 月出道。"],
+  "《Drunk-Dazed》《Tamed-Dashed》完成世界观铺陈":["Drunk-Dazed and Tamed-Dashed expanded the group’s narrative.", "《Drunk-Dazed》와 《Tamed-Dashed》로 세계관을 확장했습니다.", "《Drunk-Dazed》與《Tamed-Dashed》延伸了團體世界觀。"],
+  "《Bite Me》确立暗黑概念与高完成度表演":["Bite Me established a darker concept and a polished performance style.", "《Bite Me》로 어두운 콘셉트와 완성도 높은 퍼포먼스를 선보였습니다.", "《Bite Me》確立較深沉的概念與成熟的表演風格。"],
+  "巡演规模扩大，海外流媒体权重高于本土实时榜":["The tour expanded; overseas streaming carried more weight than domestic real-time charts in this analysis.", "투어가 확대됐으며, 이 분석에서는 해외 스트리밍에 국내 실시간 차트보다 더 큰 비중을 뒀습니다.", "巡演規模擴大；此分析中，海外串流的權重高於韓國即時榜。"],
+  "生涯年表":["Career timeline", "활동 연표", "演藝生涯年表", "演藝歷程", "演藝生涯年表"],
+  "音乐作品年表":["Discography timeline", "음반 발매 연표", "音樂作品年表", "音樂作品年表", "音樂作品年表"],
+  "其他写法":["Other spellings", "다른 이름 표기", "其他寫法", "其他寫法", "其他寫法"],
+  "别称":["Aliases", "별칭", "別稱", "別稱", "別稱"],
+  "粉丝名":["Fandom name", "팬덤명", "粉絲名稱", "歌迷名稱", "粉絲名稱"],
+  "组合成员":["Group members", "그룹 멤버", "團體成員", "組合成員", "團體成員"],
+  "旧公司字段（角色待核）":["Legacy company credit (role unverified)", "과거 회사 표기(역할 미확인)", "舊有公司資料（角色待查證）", "舊有公司資料（角色未核實）", "舊有公司資料（角色待核實）"],
+  "早期发行":["Early release", "초기 발매", "早期發行", "早期推出作品", "早期發行"],
+  "出道作品":["Debut release", "데뷔 작품", "出道作品", "出道作品", "出道作品"],
+  "小符、符人、嗯海盆":["Xiaofu, Furen, Enhaipen (Chinese fan nicknames)", "샤오푸, 푸런, 언하이펀(중국어 팬 별칭)", "小符、符人、嗯海盆（中文粉絲別稱）", "小符、符人、嗯海盆（中文歌迷暱稱）", "小符、符人、嗯海盆（中文粉絲暱稱）"],
   "没有可核验的韩国时间 18 日全天播放量；下面是另一统计窗口的公开榜单。":["No verified view counts cover the full Korean calendar day of Dec 18. The public chart below uses a different window.","한국 시간 12월 18일 하루 전체 조회수는 확인되지 않았습니다. 아래 공개 차트의 집계 기간은 다릅니다.","尚未查證韓國時間 12 月 18 日全天播放次數；下方公開榜單採用不同的統計時段。","未能核實韓國時間 12 月 18 日全日觀看次數；下列公開排行榜採用另一個統計時段。","尚未核實韓國時間 12 月 18 日全日播放次數；下列公開榜單使用另一統計時段。"],
   "YouTube MV 播放增量 TOP 15":["YouTube MV view growth · Top 15","YouTube 뮤직비디오 조회수 증가 TOP 15","YouTube MV 播放次數增量 TOP 15","YouTube MV 觀看次數增幅 TOP 15","YouTube MV 播放增量 TOP 15"],
   "第三方统计：过去 24 小时的播放增量；只比较发行 180 天内的官方完整版 MV，不是 YouTube 官方榜。":["Third-party data: views gained over 24 hours, covering full official MVs released within 180 days. This is not an official YouTube chart.","외부 집계: 24시간 동안 늘어난 조회수입니다. 공개 후 180일 이내의 공식 풀 버전 뮤직비디오만 포함하며 YouTube 공식 차트는 아닙니다.","第三方統計：過去 24 小時的播放次數增量，只收錄發行未滿 180 天的官方完整版 MV；不是 YouTube 官方榜單。","第三方統計：過去 24 小時新增觀看次數，只計推出不超過 180 日的官方完整版 MV，並非 YouTube 官方排行榜。","第三方統計：過去 24 小時的播放增量，只收錄發行不超過 180 天的官方完整版 MV，並非 YouTube 官方榜單。"],
@@ -1779,9 +1838,39 @@
   if(code==="zh-HK"||code==="zh-MO")code="zh-TW";
   const t=String(s??""), m=t.match(/^(\s*)([\s\S]*?)(\s*)$/), src=cn(m[2]);
   if(code==="zh-CN")return m[1]+(src==="兩份授權發行目錄支持 1997 年，但月份日期不一致。"?"两份授权发行目录均记载为 1997 年，但月日不一致。":src)+m[3];
-  const ai=auditRegionIndex[regionalCode], extra=(k)=>auditUI[k]?.[ai]??k;
+  const ai=auditRegionIndex[regionalCode], extra=(k)=>auditUI[k]?.[ai]??(ai>2?auditUI[k]?.[2]:undefined)??k;
   if(auditUI[src])return m[1]+extra(src)+m[3];
   let auditHit;
+  if((auditHit=src.match(/^规则版本 ([\w.-]+)$/)))return m[1]+(ai===0?'Rules version ':ai===1?'규칙 버전 ':'規則版本 ')+auditHit[1]+m[3];
+  if((auditHit=src.match(/^未定世代 (\d+) 组 \/ 成员 (\d+)$/))){
+    const [_,g,n]=auditHit;
+    return m[1]+[`Unassigned: ${g} groups / ${n} members`,`세대 미분류: 그룹 ${g}팀 / 멤버 ${n}명`,`未分代：${g} 組團體／${n} 位成員`,`未分類：${g} 個組合／${n} 名成員`,`未分代：${g} 組團體／${n} 名成員`][ai]+m[3];
+  }
+  if((auditHit=src.match(/^非 KPOP 已排除 (\d+) 项（不打世代、不进筛选）$/))){
+    const n=auditHit[1];return m[1]+[`Excluded ${n} non-K-pop entries from generations and filters`,`K-pop이 아닌 ${n}개 항목은 세대 분류와 필터에서 제외했습니다`,`已從世代分類與篩選排除 ${n} 筆非 K-pop 資料`,`有 ${n} 項非 K-pop 資料不列入世代分類及篩選`,`已排除 ${n} 項非 K-pop 資料，不納入世代分類及篩選`][ai]+m[3];
+  }
+
+  if((auditHit=src.match(/^([1-9])(?:st|nd|rd|th) Generation$/)))
+    return m[1]+(ai===0?src:ai===1?auditHit[1]+"세대":extra("第"+"一二三四五六七八九"[Number(auditHit[1])-1]+"世代"))+m[3];
+  if((auditHit=src.match(/^(\d+(?:–\d+)?) (人|岁|首|张|个节点)$/))){
+    const [_,n,u]=auditHit, each={人:[' members','명',' 人'],岁:[' years old','세',' 歲'],首:[' tracks','곡',' 首'],张:[' releases','장',' 張'],个节点:[' events','건',' 項節點']};
+    return m[1]+n+each[u][Math.min(ai,2)]+m[3];
+  }
+  if((auditHit=src.match(/^成员一览 (\d+) 人 →$/))){
+    const n=auditHit[1];return m[1]+[`View ${n} members →`,`멤버 ${n}명 보기 →`,`查看 ${n} 位成員 →`,`查看 ${n} 位成員 →`,`查閱 ${n} 位成員 →`][ai]+m[3];
+  }
+  if((auditHit=src.match(/^主打(《[^》]+》)$/)))return m[1]+extra("主打")+" "+auditHit[1]+m[3];
+
+
+  if((auditHit=src.match(/^成员（现役 (\d+) 人\s*[·・]\s*退团 (\d+) 人）$/))){
+    const [_,a,b]=auditHit;
+    return m[1]+[`Members (${a} current · ${b} former)`,`멤버 (현재 ${a}명 · 전 멤버 ${b}명)`,`成員（現任 ${a} 人・離團 ${b} 人）`,`成員（現任 ${a} 人・離隊 ${b} 人）`,`成員（現任 ${a} 人・離團 ${b} 人）`][ai]+m[3];
+  }
+  if((auditHit=src.match(/^(\d+) 个现存条目 · 合并三份更新日志（当前 \/ 归档 \/ 备份）$/))){
+    const n=auditHit[1];
+    return m[1]+[`${n} entries from the current, archived, and backup logs`,`현재·보관·백업 로그에서 모은 ${n}개 항목`,`${n} 筆紀錄，彙整現行、封存與備份日誌`,`${n} 項紀錄，整合現行、存檔和備份日誌`,`${n} 條紀錄，匯總現行、存檔和備份日誌`][ai]+m[3];
+  }
+
   if((auditHit=src.match(/^(女团|男团|团体|乐队|混声组合) · 年份 (\d{4}) · (第[一二三四五六七八九]世代)$/)))
     return m[1]+extra(auditHit[1])+" · "+auditHit[2]+" · "+extra(auditHit[3])+m[3];
   if((auditHit=src.match(/^(女团|男团|团体|乐队|混声组合) · 年份 (\d{4}) ·$/)))
@@ -1800,6 +1889,10 @@
   for(const [pattern,render] of dynamicUi){const hit=src.match(pattern);if(hit)return m[1]+render(...hit.slice(1))[idx]+m[3];}
   const direct=curatedUI[src]||curatedUI[m[2]];
   if(direct)return m[1]+direct[code==="ko"?1:code==="zh-TW"?2:0]+m[3];
+  if(src.includes(" · ")){
+    const parts=src.split(" · ");
+    if(parts.some(k=>Object.hasOwn(auditUI,k)))return m[1]+parts.map(k=>auditUI[k]?extra(k):(curatedUI[k]?.[Math.min(ai,2)]??k)).join(" · ")+m[3];
+  }
   if(code==="zh-TW"){
    for(const [rule,render] of twUI){const hit=src.match(rule);if(hit)return m[1]+render(...hit.slice(1))+m[3];}
    return t;
@@ -1819,7 +1912,7 @@
    "#official-evidence h2","#official-evidence p","#official-evidence a","#boards .hint","#b2more","#bhi","#kpi h3",
    "#kpSectionsTitle","#kpSections [data-kp-menu-close]","#kpSections button","#kpSections a",
    ".lchip",".lhead > b",".kp-edition-language",".navin","#gfloat",".lbar button","#libCnt",".lt>em",".lt>.lgen",".lmem:not([data-lg])",".gtrack .gs",".nfilter button",
-   ".wsec h3",".winfobox .ih",".ir>b",".wlead+.wpill",".whero .wgen",".dlgbox h3",".dlgbox .sub","#sfab","#libf","#dpane button","#dpane .wtoc","#dpane .evbar","#dpane .wlead","#dpane .wmeta","#dpane .wsub","#dpCrumb","#dpane .whero","#dpane .wgen","#dpane .wsec .wnote","#dpane .wsec",".wgrid","#dpane .wnote","[data-mv-window-end]",
+   ".wsec h3",".winfobox .ih",".ir>b",".wlead+.wpill",".whero .wgen",".dlgbox h3",".dlgbox .sub","#sfab","#libf","#dpane button","#dpane .wtoc","#dpane .evbar","#dpane .wlead","#dpane .wmeta","#dpane .wsub","#dpCrumb","#dpane .whero","#dpane .wgen","#dpane .wsec .wnote","#dpane .wsec",".wgrid","#dpane .wnote","[data-mv-window-end]","#wxVerN",
    "th[scope=col]","h1","main label:not(.ignore-i18n)","summary>small",".sgrp","#sCnt",".semp","#clog h3",
    "#clog .cnote","#clog .clogEmpty","#clog button","#clog a","#clog li","#clog .cver",
    "#edition-bar .chip","#edition-count","#open","#lab","[data-hub-schedule]","[data-hub-dashboard]",

@@ -171,6 +171,7 @@ def main():
         ("18 日 MV 播放统计窗口与排行",["scripts/verify_dec18_mv.py"]),
         ("四语译稿事实一致性",["scripts/check_locale_facts.py"]),
         ("首页与 18 日同一日刊、旧刊版式、来源及交互",["scripts/daily_same_shell_smoke.py",*flags]),
+        ("日期目录六种语言与新窗口",["scripts/archive_locales_smoke.py",*flags]),
         ("更新日志及版本提醒",["scripts/home_changelog_smoke.py",*flags]),
     ]
     checks=[{"name":"版本号、快照与资料库哈希","status":"PASS"}]

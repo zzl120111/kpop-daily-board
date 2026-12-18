@@ -1,48 +1,48 @@
 {
-  "title": "补上 YouTube MV 播放增量和艺人页漏译",
+  "title": "修复日期目录语言和艺人详情混语",
   "published_scope": "formal-pages",
   "daily_snapshot": {
     "date": "2026-12-18",
     "version": "26.12.18(1)"
   },
   "notes": [
-    "18 日原日刊显示 50 支 MV 的第三方播放增量，收录窗口为韩国时间 17 日 06:00 至 18 日 06:00，不冒充全天数据。",
-    "补齐艺人详情中的类型、世代、查证年份和相关入口。艺名、作品名、出处和原始榜位不变。"
+    "日期目录、预览和新窗口共用六种语言设置，切换语言不改变所选日期。",
+    "艺人页补齐年表、阵容和资料字段。月历生日卡的 Young K 和更新日志摘要按语言显示。独立资料库补齐导航、说明和筛选用语。"
   ],
   "localized_notes": {
     "en": {
-      "title": "YouTube MV view growth and artist-page translations",
+      "title": "Fix archive language and mixed artist-page labels",
       "items": [
-        "The Dec 18 issue shows third-party view growth for 50 MVs from Dec 17 06:00 to Dec 18 06:00 KST, separately from full-day figures.",
-        "Translated missing artist details and related links without changing names, sources or ranks."
+        "The archive, preview, and new tabs use the same locale and preserve the selected date.",
+        "Translated more artist, directory, calendar, and release-history labels."
       ]
     },
     "ko": {
-      "title": "뮤직비디오 조회수 증가 자료 및 아티스트 페이지 번역 보완",
+      "title": "아카이브 언어 및 아티스트 페이지 혼용 수정",
       "items": [
-        "12월 18일 호에 한국 시간 17일 06:00부터 18일 06:00까지의 뮤직비디오 50편 외부 집계 자료를 표시합니다.",
-        "아티스트 유형, 세대, 확인된 연도와 관련 링크의 누락 번역을 보완했습니다."
+        "아카이브·미리보기·새 탭에서 같은 언어와 선택한 날짜를 유지합니다.",
+        "아티스트·자료실·일정·업데이트 기록의 누락 번역을 보완했습니다."
       ]
     },
     "zh-TW": {
-      "title": "新增 YouTube MV 播放增量，補齊藝人頁譯文",
+      "title": "修復日期目錄語言及藝人頁混用文字",
       "items": [
-        "18 日刊收錄 50 部 MV 的第三方播放增量，採韓國時間 17 日 06:00 至 18 日 06:00，非全天數據。",
-        "補上藝人頁的類型、世代、查證年份及相關連結。"
+        "日期目錄、預覽與新視窗保留同一語言及所選日期。",
+        "補譯藝人頁、資料庫、行事曆和更新紀錄。"
       ]
     },
     "zh-HK": {
-      "title": "新增 YouTube MV 觀看增幅及藝人頁譯文",
+      "title": "修正日報存檔語言和藝人頁混用文字",
       "items": [
-        "18 日刊列出 50 段 MV 的第三方觀看增幅，統計時段為韓國時間 17 日 06:00 至 18 日 06:00，並非全日數據。",
-        "補回藝人頁的類型、世代、核實年份及相關連結。"
+        "日報存檔、預覽和新分頁沿用所選語言及日期。",
+        "補回藝人頁、資料庫、日曆和更新紀錄的譯文。"
       ]
     },
     "zh-MO": {
-      "title": "增補 YouTube MV 播放增量及藝人頁譯文",
+      "title": "修正日報存檔語言及藝人頁混用文字",
       "items": [
-        "18 日刊展示 50 首 MV 的第三方播放增量，統計時段為韓國時間 17 日 06:00 至 18 日 06:00，並非全日數據。",
-        "增補藝人頁的類型、世代、核實年份及相關連結。"
+        "存檔目錄、預覽和獨立視窗保留所選語言及日期。",
+        "補上藝人頁、資料庫、月曆與更新紀錄的譯文。"
       ]
     }
   }
