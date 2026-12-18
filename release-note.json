@@ -1,32 +1,28 @@
 {
   "schema": "kpulse-release-note.v1",
-  "id": "23.0.16-465",
-  "title": "公司厂牌目录扩充，成员担当和新闻四语显示修复",
+  "id": "23.0.17-466",
+  "title": "四语成员档案和日刊增加同源校验",
   "items": [
-    "公司与厂牌目录扩至 11 家机构档案及 1 条发行实例，同一集团可以点进厂牌，能链接到的艺人可打开档案。",
-    "成员页和公开档案共用可追溯的队内担当；首批 6 位，区分官方、本人采访与维基记载。",
-    "18 日新闻的 15 条标题与摘要都按所选语言独立显示，艺人和作品署名保留；部分旧说明仍需逐项翻译。"
+    "成员的艺名、生日、所属团体、担当证据和来源链接共用同一条记录，四种语言只切换显示文案。",
+    "发布检查逐个核对四语新闻的条目 ID 和时间；译稿不另外存一套事实。带锚点进入资料档案时也传递当前语言。"
   ],
   "localizations": {
     "zh-TW": {
-      "title": "擴充公司廠牌目錄，改善成員定位與新聞切換",
+      "title": "四語檔案增加共用資料校驗",
       "items": [
-        "目錄收錄 11 家機構和 1 則發行案例。",
-        "隊內角色保留個別來源；18 日 15 則新聞有獨立的各語標題與摘要。"
+        "成員身分、日期和關係使用共用資料；只切換顯示文字。"
       ]
     },
     "en": {
-      "title": "Expanded organization directory, shared member evidence, and independent news headlines",
+      "title": "Locale checks now enforce one shared source of facts",
       "items": [
-        "Browse profiles for 11 organizations and one release example.",
-        "Both member views share sourced group positions. All 15 December 18 stories have separately edited headlines and summaries."
+        "Member identity and source links are unchanged when the interface language switches."
       ]
     },
     "ko": {
-      "title": "회사·레이블 목록 확대 및 멤버·뉴스 표기 수정",
+      "title": "4개 언어에서 원본 자료 일치 여부 검증",
       "items": [
-        "기관 11곳과 발매 사례 1건을 수록했습니다.",
-        "멤버 역할은 같은 출처를 사용하고, 18일 뉴스 15건의 제목과 요약을 언어별로 제공합니다."
+        "언어를 바꿔도 멤버 식별자·날짜·소속과 출처는 동일합니다."
       ]
     }
   }

@@ -21,21 +21,23 @@
   function record(person, db) {
     const group = db.groups[person.group_id];
     const article = get("article", undefined, "profile");
+    article.dataset.memberId=person.id;article.dataset.groupId=person.group_id;
     article.append(get("div", person.group + " · 公开成员档案", "eyebrow"), get("h1", person.stage));
     const fill = get("dl");
-    const add = (label, val) => { const dd = get("dd"); if (typeof val === "string") dd.textContent = val; else dd.append(val); fill.append(get("dt", label), dd); };
-    add("艺名",person.stage);
-    add("原文艺名",person.native || "暂未核实");
-    add("官方公开生日",person.birthday || "暂未核实");
-    add("所属团体",link(groupLink(group),person.group));
-    add("资料发布方",person.publisher);
+    const add = (label, val, fact) => { const dd = get("dd"); if(fact)dd.dataset.fact=fact; if (typeof val === "string") dd.textContent = val; else dd.append(val); fill.append(get("dt", label), dd); };
+    add("艺名",person.stage,"stage");
+    add("原文艺名",person.native || "暂未核实","native");
+    add("官方公开生日",person.birthday || "暂未核实","birthday");
+    add("所属团体",link(groupLink(group),person.group),"group");
+    add("资料发布方",person.publisher,"publisher");
     const evidence=window.KPRoleEvidence?.get(person.id);
     const roleSrc=own(evidence?.source||person.role_source);
     if(roleSrc&&(evidence?.position||person.role)){
       const line=get("span");
       line.append(get("span",evidence?.position||person.role),document.createTextNode(" · "),link(roleSrc,evidence?.label||"队内担当来源",true));
-      add("队内担当",line);
-    }else add("队内担当","公开资料暂未收录；不等于没有分工");
+      line.dataset.roleKind=evidence?.kind||"official";
+      add("队内担当",line,"position");
+    }else add("队内担当","公开资料暂未收录；不等于没有分工","position");
     if (person.public_skill) add("官网列出的特长",person.public_skill);
     article.append(fill);
     if (group.date_precision === "day") article.append(get("p","团体出道： "+group.date+"。团体出道日不等同于个人出道日。","muted"));

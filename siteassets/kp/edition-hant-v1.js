@@ -1720,7 +1720,7 @@
  function reportLink(a){
   try{
     const u=new URL(a.href);
-    if(u.origin!==location.origin||u.hash||!/(?:hub\.html|\/daily\/\d{4}-\d{2}-\d{2}\.html|\/artists\/(?:[^/.]+\.html)?|\/kpop-daily-board\/)$/i.test(u.pathname))return;
+    if(u.origin!==location.origin||(u.pathname===location.pathname&&a.getAttribute("href")?.startsWith("#"))||!/(?:hub\.html|\/daily\/\d{4}-\d{2}-\d{2}\.html|\/artists\/(?:[^/.]+\.html)?|\/kpop-daily-board\/)$/i.test(u.pathname))return;
     u.searchParams.set("lang",lang);a.href=u.href;
   }catch(_){}
  }

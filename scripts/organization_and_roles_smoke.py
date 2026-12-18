@@ -26,6 +26,19 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=Path(__file__).
   p.goto(base+'artists/member.html?id=enhypen-jungwon&lang=en',wait_until='domcontentloaded')
   expect(p.locator(".profile h1")).to_have_text('JUNGWON')
   expect(p.locator('dd').filter(has_text='Artist interview')).to_contain_text('Leader')
+  def facts():
+   return p.locator(".profile").evaluate("""e=>{
+    const row=k=>e.querySelector('dd[data-fact='+k+']');
+    return [e.dataset.memberId,e.dataset.groupId,...['stage','native','birthday','publisher'].map(k=>row(k)?.textContent),
+     row('group')?.querySelector('a')?.hash, row('position')?.querySelector('[data-role-kind]')?.dataset.roleKind,
+     row('position')?.querySelector('a')?.getAttribute('href')];
+   }""")
+  master=facts()
+  assert master[0:2]==['enhypen-jungwon','enhypen'] and master[4]=='2004-02-09'
+  for locale in ('zh-CN','zh-TW','ko','en'):
+   p.goto(base+'artists/member.html?id=enhypen-jungwon&lang='+locale,wait_until='domcontentloaded')
+   expect(p.locator('.profile h1')).to_have_text('JUNGWON')
+   assert facts()==master,(locale,facts(),master)
   p.goto(base+'artists/member.html?id=nmixx-lily&lang=zh-CN',wait_until='domcontentloaded')
   expect(p.locator('dd').filter(has_text='不等于没有分工')).to_have_count(1)
   p.goto(base+'?lang=en#news',wait_until='domcontentloaded')
