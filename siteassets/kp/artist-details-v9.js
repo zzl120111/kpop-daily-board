@@ -510,8 +510,10 @@ const GENG_LAB=(function(){const o={gen1:'第一世代',gen2:'第二世代',gen3
   ((window.GENPAGES||{}).cfg||[]).forEach(function(g){if(g&&g.code&&g.label) o[g.code]=g.label;});return o;})();
 function _gnk(s){return String(s||'').replace(/[（(].*?[)）]/g,'').toLowerCase().replace(/[^0-9a-z\u4e00-\u9fff\uac00-\ud7a3]/g,'');}
 function genOf(name,belong){
-  const k=_gnk(name); if(GENM[k]) return GENM[k].g;
-  if(belong&&GENM[_gnk(belong)]) return GENM[_gnk(belong)].g;
+  const known=n=>window.KPHomeArtists?.known(n);
+  for(const n of [name,known(name),belong,known(belong)]){
+    const k=_gnk(n);if(k&&GENM[k])return GENM[k].g;
+  }
   return '';
 }
 function genPeers(code,selfName){

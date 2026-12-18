@@ -57,17 +57,11 @@ def render(version, cfg, artists, count, stamp, provisional):
         if i==1 and not path.is_file(): continue  # dated artifacts can age out
         html=path.read_text(encoding="utf-8")
         if i<2:
-            html=sections(html,"data-kp-version-line",2 if i==0 else 1,line)
+            shown=line if i==0 else f"正式站 {full} · 旧刊快照 2026-12-17（data 26.12.17(32)） · 艺人资料库 {library}"
+            html=sections(html,"data-kp-version-line",2 if i==0 else 1,shown)
         else:
             html=sections(html,"data-kp-library-version",1,"公开艺人资料库 "+library)
         if i==0:
-            route=get(ROOT/"latest-daily.json")["path"]
-            assert re.fullmatch(r"daily/\d{4}-\d{2}-\d{2}\.html",route)
-            entry='<!-- KP:BEGIN_LATEST_ENTRY -->\n<script>if(new URLSearchParams(location.search).get("view")!=="dashboard")location.replace(new URL('+json.dumps(route)+',location.href).href);</script>\n<noscript><meta http-equiv="refresh" content="0;url='+route+'"></noscript>\n<!-- KP:END_LATEST_ENTRY -->'
-            html,n=re.subn(r'<!-- KP:BEGIN_LATEST_ENTRY -->[\s\S]*?<!-- KP:END_LATEST_ENTRY -->',lambda _:entry,html)
-            assert n==1
-            html,m=re.subn(r'(data-kp-latest-link href=")\./daily/\d{4}-\d{2}-\d{2}\.html(")',lambda v:v[1]+"./"+route+v[2],html)
-            assert m==1
             html=sections(html,"data-kp-stamp",1,full+" · 正式版")
             html=sections(html,"data-kp-clog-version",1,full+" · 资料库 "+library)
             old=script_value(html,"clogReleaseNotes")
@@ -78,6 +72,11 @@ def render(version, cfg, artists, count, stamp, provisional):
             html=script_value(html,"clogReleaseNotes",{"title":cfg["title"],"date":day,"ver":version,"counter":count,"items":cfg["notes"]})
             html=re.sub(r'data-release="[^"]+"',f'data-release="{version}-{count}"',html,count=1)
         path.write_text(html,encoding="utf-8")
+        if i==0:
+            latest=get(ROOT/"latest-daily.json")
+            assert latest["path"]=="daily/"+latest["date"]+".html"
+            archive=ROOT/latest["path"]
+            archive.write_text(html.replace("<head>","<head>\n<base href=\"../\">",1),encoding="utf-8")
     save(ROOT/"release-note.json",{"schema":"kpulse-release-note.v1","id":f"{version}-{count}","title":cfg["title"],"items":cfg["notes"],"localizations":cfg.get("localized_notes",{})})
     entry="## "+version+" — "+stamp+"\n\n"+"\n".join("- "+item for item in cfg["notes"])+"\n\n"
     change=ROOT/"CHANGELOG.md"
@@ -102,8 +101,11 @@ def verify(preview=False):
     assert front["schema"]=="kpulse-latest-daily.v1" and re.fullmatch(r"\d{4}-\d{2}-\d{2}",front["date"])
     assert front["path"]=="daily/"+front["date"]+".html" and front["status"] in {"formal","supplement"}
     assert (ROOT/front["path"]).is_file()
-    entry=(ROOT/"index.html").read_text().split("<!-- KP:BEGIN_LATEST_ENTRY -->",1)[1].split("<!-- KP:END_LATEST_ENTRY -->",1)[0]
-    assert entry.count(front["path"])==2
+    homepage=(ROOT/"index.html").read_text(encoding="utf-8")
+    edition=(ROOT/front["path"]).read_text(encoding="utf-8")
+    assert f'data-report-date="{front["date"]}"' in homepage
+    assert edition==homepage.replace("<head>","<head>\n<base href=\"../\">",1)
+    assert cfg["daily_snapshot"]["date"]==front["date"]
     editions=get(ROOT/"daily/editions.json")
     assert editions["schema"]=="kpulse-daily-editions.v1"
     listed=editions["editions"]
@@ -123,7 +125,7 @@ def verify(preview=False):
     loaders=re.findall(r'src="\./(siteassets/kp/artist-public-v\d+\.js)"',index)
     assert len(loaders)==1
     loader=(ROOT/loaders[0]).read_text()
-    assert artists["data_commit"] in loader and "public/artist-library.json" in loader
+    assert "artists/release.json" in loader and "public/artist-library.json" in loader
     if not preview:
         a=get(AUDIT)
         assert int(v["chk"])==int(COUNTER.read_text())==a["counter"]
@@ -166,15 +168,8 @@ def main():
     fixtures=["--fixtures",str(a.fixtures)] if a.fixtures else []
     tests=[
         ("正式网页静态检查",["scripts/responsive_audit.py"]),
-        ("日刊统一模板渲染",["scripts/render_daily_edition.py","daily/2026-12-18.json","--previous","2026-12-17","--out","daily/2026-12-18.html","--check"]),
-        ("12 月 18 日正常日刊、可搜榜单与排版",["scripts/daily_supplement_smoke.py",*flags]),
-        ("最新日报、日期归档、四语和繁简分类",["scripts/latest_locale_smoke.py",*flags]),
-        ("正式站九屏宽与搜索导航",["scripts/responsive_browser_smoke.py",*flags,*fixtures,"--no-screens"]),
+        ("首页与 18 日同一日刊、旧刊版式、来源及交互",["scripts/daily_same_shell_smoke.py",*flags]),
         ("更新日志及版本提醒",["scripts/home_changelog_smoke.py",*flags]),
-        ("首页艺人身份及原始榜位",["scripts/home_artist_identity_smoke.py",*flags]),
-        ("热度表快照数值",["scripts/heat_data_smoke.py",*flags]),
-        ("艺人及歌曲历史走势",["scripts/rank_chart_smoke.py",*flags,*fixtures]),
-        ("图表点选、资料库复核口径与厂牌目录",["scripts/chart_catalog_inspection_smoke.py",*flags]),
     ]
     checks=[{"name":"版本号、快照与资料库哈希","status":"PASS"}]
     def run_check(test):

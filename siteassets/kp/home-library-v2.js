@@ -117,9 +117,19 @@
   const chk=lib.querySelector('#libChk'), dirtyEl=lib.querySelector('#libDirty');
   let mode='group', ty='全部', gFilter='', gName='', gn='all';
   const genOfN=n=>(window.__gen&&window.__gen.genOf)?window.__gen.genOf(n):'';
+  const genLabel=(n,alternate)=>{
+    const code=genOfN(n)||genOfN(alternate);
+    if(code)return window.__gen?.lab?.[code]||code;
+    if(!window.__LIBV)return window.__LIBERR?'资料未加载':'代际读取中';
+    if(window.isNonK?.(n))return '';
+    return '未定世代';
+  };
+  document.addEventListener('kp:libready',()=>{if(lib.classList.contains('on'))paint();});
+
   const GDIST=document.getElementById('libGDist');
   function drawDist(){
     if(!GDIST) return;
+    if(!window.__LIBV){GDIST.textContent=window.__LIBERR?'资料未加载':'代际读取中…';return;}
     const all=groups(); if(!all.length){ GDIST.innerHTML=''; return; }
     const cnt={gen1:0,gen2:0,gen3:0,gen4:0,gen5:0,none:0};
     all.forEach(x=>{ if(window.isNonK(x.name)) return; const g=genOfN(x.name); cnt[g&&cnt[g]!==undefined?g:'none']++; });
@@ -159,7 +169,7 @@
         const isLocal=!!OV.g[x.key];
         return `<div class="lcard ${isLocal?'local':''}${x.__stage?' staged':''}" data-g="${esc(x.name)}" data-key="${esc(x.key)}">
           <div class="lops"><span class="lop" data-edit-g="${esc(x.key)}">改</span><span class="lop" data-del-g="${esc(x.key)}">删</span></div>
-          <div class="lt"><b>${esc(x.name)}</b>${x.type?`<em>${esc(window.KPArtistLabels.type(x.type))}</em>`:''}</div>
+          <div class="lt"><b>${esc(x.name)}</b>${x.type?`<em>${esc(window.KPArtistLabels.type(x.type))}</em>`:''}${genLabel(x.name,x.key)?`<small class="lgen" data-gen-code="${esc(genOfN(x.name)||genOfN(x.key))}">${esc(genLabel(x.name,x.key))}</small>`:''}</div>
           <div class="le">${esc(x.en||'')}</div>
           <div class="lm">${esc(x.co||'')}${x.deb?(' · '+esc(String(x.deb).slice(0,7))+' 出道'):''}${x.mem?(' · '+esc(String(x.mem).slice(0,38))):''}</div>
           <div class="lf">${x.fan?`<span>粉丝名 ${esc(x.fan)}</span>`:''}${mc?`<span class="lmem" data-lmk="${esc(gKeys(x).join('|'))}" data-lmn="${esc(x.name)}">成员 ${mc} →</span>`:''}</div>

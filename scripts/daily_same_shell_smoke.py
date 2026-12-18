@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Check the existing layout, actual date, news and exact source rows."""
+import argparse,json,re
+from functools import partial
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+from urllib.parse import urlparse
+from playwright.sync_api import sync_playwright,expect
+ROOT=Path(__file__).resolve().parents[1]
+class Quiet(SimpleHTTPRequestHandler):
+ def log_message(self,*_):pass
+p=argparse.ArgumentParser();p.add_argument("--chromium");a=p.parse_args()
+with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=ROOT)) as server,sync_playwright() as pw:
+ Thread(target=server.serve_forever,daemon=True).start()
+ base=f"http://127.0.0.1:{server.server_port}/"
+ browser=pw.chromium.launch(executable_path=a.chromium)
+ for width in (320,1280):
+  page=browser.new_page(viewport={"width":width,"height":860})
+  page.route("**/*",lambda r:r.continue_() if urlparse(r.request.url).netloc==urlparse(base).netloc else r.abort())
+  errors=[]
+  page.on("pageerror",lambda e:errors.append(e.stack))
+  page.goto(base,wait_until="domcontentloaded")
+  expect(page).to_have_url(base)
+  expect(page.locator("html")).to_have_attribute("data-report-date","2026-12-18")
+  expect(page.locator(".kp-version-strip").first).to_contain_text("2026-12-18")
+  expect(page.locator("#tabbar button")).to_have_count(7)
+  expect(page.locator("#news article.news")).to_have_count(3)
+  assert page.evaluate("""() => {
+    const b=S.tabs.find(x=>x.id==='melon');return S.date==='2026-12-18'&&b.rows.length===100&&b.rows[0].artist==='머무르'&&b.rows[0].rank===1&&
+      S.tabs.find(x=>x.id==='spotify_kr').rows.length===0&&S.yt.length===0&&
+      NEWSIDX.every(x=>!x.tm.includes('12-17')) &&
+      [...document.querySelectorAll('main section[id]')].some(x=>x.id==='focus');
+  }"""),errors
+  classic=[x for x in re.findall(r'<section id="([^"]+)"',(ROOT/'daily/2026-12-17.html').read_text()) if x not in ('specialHome','mySchedule')]
+  actual=page.locator("main section[id]").evaluate_all("s=>s.map(x=>x.id)")
+  subset=[x for x in actual if x in classic]
+  assert subset==[x for x in classic if x in actual],(classic,subset)
+  assert not page.locator(".newsgrid").text_content().find("Stray Kids")>=0
+  assert not errors,errors
+  page.goto(base+"daily/2026-12-18.html",wait_until="domcontentloaded")
+  expect(page.locator("html")).to_have_attribute("data-report-date","2026-12-18")
+  expect(page.locator("#tabbar button")).to_have_count(7)
+  expect(page.locator("#news article.news")).to_have_count(3)
+  print("PASS",width,"same shell, date, source ranks, dated archive and news")
+  page.close()
+ browser.close()

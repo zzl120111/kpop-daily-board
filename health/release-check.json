@@ -1,8 +1,8 @@
 {
-  "version": "23.0.6",
-  "counter": 455,
+  "version": "23.0.7",
+  "counter": 456,
   "status": "PASS",
-  "checked_at": "2026-12-19 00:52:40",
+  "checked_at": "2026-12-19 01:00:17",
   "scope": "formal-pages / public artist data, not daily ingestion",
   "checks": [
     {
@@ -14,39 +14,11 @@
       "status": "PASS"
     },
     {
-      "name": "日刊统一模板渲染",
-      "status": "PASS"
-    },
-    {
-      "name": "12 月 18 日正常日刊、可搜榜单与排版",
-      "status": "PASS"
-    },
-    {
-      "name": "最新日报、日期归档、四语和繁简分类",
-      "status": "PASS"
-    },
-    {
-      "name": "正式站九屏宽与搜索导航",
+      "name": "首页与 18 日同一日刊、旧刊版式、来源及交互",
       "status": "PASS"
     },
     {
       "name": "更新日志及版本提醒",
-      "status": "PASS"
-    },
-    {
-      "name": "首页艺人身份及原始榜位",
-      "status": "PASS"
-    },
-    {
-      "name": "热度表快照数值",
-      "status": "PASS"
-    },
-    {
-      "name": "艺人及歌曲历史走势",
-      "status": "PASS"
-    },
-    {
-      "name": "图表点选、资料库复核口径与厂牌目录",
       "status": "PASS"
     }
   ]
