@@ -9,8 +9,8 @@
     {"id": "apple_music", "label": "Apple Music (other storefront)"},
     {"id": "spotify_kr", "label": "Spotify Korea"},
     {"id": "spotify_global", "label": "Spotify Global"},
-    {"id": "circle_chart", "label": "Circle Digital"},
-    {"id": "circle_global", "label": "Circle Global"},
+    {"id": "circle_chart", "label": "Circle Digital (weekly)", "period": "weekly"},
+    {"id": "circle_global", "label": "Circle Global (weekly)", "period": "weekly"},
     {"id": "youtube_asia", "label": "YouTube Asia"}
   ],
   "archive": "observations/archive/{date}.jsonl",

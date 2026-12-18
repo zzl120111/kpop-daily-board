@@ -239,8 +239,11 @@ def gather(day, config, read):
             normalized.append({"id":obj["observation_id"],"rank":obj["value"],"title":title,"artist":artist,
                               "artist_id":artist_id,"identity":identity,"track_key":track_key(title),
                               "name_source":name_source,"source":obj["source"],"source_url":obj["source_url"],
-                              "source_entity_id":obj["entity_id"],"collected_at":obj["collected_at"]})
-        charts[pid]={"date":day,"platform":pid,"input":path,"chain":chain,"rows":normalized}
+                              "source_entity_id":obj["entity_id"],"collected_at":obj["collected_at"],
+                              "collected_at_precision":obj.get("collected_at_precision","declared"),
+                              "chart_entry_id":obj.get("chart_entry_id")})
+        charts[pid]={"date":day,"platform":pid,"input":path,"chain":chain,
+                      "chart_period":p.get("period","not_confirmed"),"rows":normalized}
         status[pid]={"status":"available","rows":len(normalized),"chain":chain,"input":path}
     ids=[r["id"] for p in charts.values() for r in p["rows"]]
     if len(ids)!=len(set(ids)):

@@ -50,6 +50,11 @@ def validate_stage1(snapshot, config):
             rows=obj["rows"]
             if obj["date"]!=day or obj["platform"]!=platform or len(rows)!=entry["rows"] or not rows:
                 raise ValueError("invalid platform/date/count")
+            slots=Counter(row.get("rank") for row in rows)
+            reused=sorted(rank for rank,n in slots.items() if type(rank) is int and n>1)
+            if reused:
+                note("warn",platform+" 位次待核對","來源重用位次："+", ".join(map(str,reused))+"；保留全部各行，不推斷是否並列")
+            future_claims=0
             for row in rows:
                 identity=row["identity"]
                 oid=row["id"]
@@ -60,9 +65,15 @@ def validate_stage1(snapshot, config):
                     raise ValueError("missing source")
                 if identity not in ("resolved","ambiguous","unmapped") or bool(row["artist_id"])!=(identity=="resolved"):
                     raise ValueError("invalid identity state")
+                stamp=datetime.fromisoformat(str(row["collected_at"]).replace("Z","+00:00"))
+                if stamp.tzinfo is None: raise ValueError("collection timestamp has no timezone")
+                if row.get("collected_at_precision")=="declared" and stamp>datetime.now(TZ):
+                    future_claims+=1
                 counts[identity]+=1
                 raw_ids.add(oid)
                 expected_csv[oid]=(day,platform,row["rank"])
+            if future_claims:
+                note("warn",platform+" 採集時間待核對",f"{future_claims} 筆時間晚於巡檢時刻，不得當作已獨立驗證的即時榜單")
             note("ok",platform,f"{len(rows)} 筆原始榜位；{obj['chain']}")
         except (OSError,ValueError,KeyError,TypeError) as e:
             note("fail",platform,str(e))

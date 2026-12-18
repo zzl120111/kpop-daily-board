@@ -33,3 +33,17 @@ node --test scripts/v2_identity_regression.cjs
 `check_health.py --gate stage1` 只檢查快照、身份狀態、榜單雜湊與歷史對帳。
 預設 `--gate release` 仍會阻斷發布，直到後續階段完成新聞展示日期、構建、渲染及四環境核驗；
 當天 23:10（Asia/Shanghai）之前原始快照只作預驗，不得當作正式日報上線。
+
+## 對照原檔，不把資料門禁當作準確性保證
+
+使用獲授權的原始歸檔工作副本執行：
+
+```sh
+python tools/audit_archive_coverage.py --raw-root ../archive-checkout \
+  --observations ../kpop-daily-data/observations --dates 2026-12-17 2026-12-18
+```
+
+命令逐批比較原始名、藝人及位次（含多重列）；缺列、多列或缺原檔均非通過。
+比對一致只表示未在轉換過程中遺失資料，不代表平台已核驗或原檔的異常位次合理。
+同名或同曲名的不同排名位置不合併成一列；Circle 週榜跨兩日相同是週期重疊，
+其他相同快照只標記為重用、待核驗更新日期。不要將日期補齊或從週榜轉成日榜。

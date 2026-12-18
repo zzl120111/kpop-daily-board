@@ -267,6 +267,30 @@ function quality(){
 }
 async function fetchText(url){return fetchResource(url,"text");}
 function parseJsonl(t){return t.split(/\r?\n/).filter(Boolean).map(line=>{try{return JSON.parse(line)}catch(e){return null}}).filter(Boolean);}
+function chartCopyKey(row){
+ if(row.metric!=="rank"||!Number.isInteger(row.value)||typeof row.entity_name!=="string"||!row.entity_name.trim())return null;
+ return JSON.stringify([row.platform_id,row.event_date,row.value,row.entity_name.normalize("NFKC").trim().toLowerCase()]);
+}
+function joinObservationPartitions(parts){
+ const archiveCopies=new Set();
+ for(const part of parts)if(/^archive\/\d{4}-\d{2}-\d{2}\.jsonl$/.test(part.path)){
+  for(const row of part.rows){const key=chartCopyKey(row);if(key)archiveCopies.add(key);}
+ }
+ const dedup=new Map();
+ let suppressed=0;
+ for(const part of parts)for(const row of part.rows){
+  if(!row.entity_id||!row.platform_id||!row.metric||!row.event_date)continue;
+  // A backfill from the old daily HTML is a copy, not a second occurrence of an identical rank.
+  const copy=chartCopyKey(row);
+  if(copy&&String(row.observation_id||"").startsWith("legacy:")&&archiveCopies.has(copy)){suppressed++;continue;}
+  const ids=[row.entity_id,row.platform_id,row.metric,row.event_date];
+  // Preserve separate ranked entries without merging on the song's canonical ID alone.
+  if(row.metric==="rank")ids.push(row.value,row.chart_entry_id||"");
+  const key=JSON.stringify(ids),old=dedup.get(key);
+  if(!old||String(row.collected_at||"")>String(old.collected_at||""))dedup.set(key,row);
+ }
+ return {rows:[...dedup.values()],suppressed};
+}
 async function loadChartData(){
  if(state.chartLoaded||state.chartLoading||state.chartAttempted||!state.obsManifest)return;
  state.chartLoading=true;state.chartAttempted=true;
@@ -277,16 +301,11 @@ async function loadChartData(){
    catch(e){return {path:f.path,rows:[],error:e.message};}
   }));
   const failures=results.filter(x=>x.error),loaded=results.filter(x=>!x.error);
-  const dedup=new Map();
-  for(const part of results)for(const r of part.rows){
-   if(!r.entity_id||!r.platform_id||!r.metric||!r.event_date)continue;
-   const k=[r.entity_id,r.platform_id,r.metric,r.event_date].join("|"),old=dedup.get(k);
-   if(!old||String(r.collected_at||"")>String(old.collected_at||""))dedup.set(k,r);
-  }
-  const observations=[...dedup.values()].filter(r=>String(r.event_date)>="2026-11-01").sort((a,b)=>a.event_date.localeCompare(b.event_date));
+  const joined=joinObservationPartitions(results);
+  const observations=joined.rows.filter(r=>String(r.event_date)>="2026-11-01").sort((a,b)=>a.event_date.localeCompare(b.event_date));
   if(!observations.length)throw new Error("公开历史分区未读取到有效记录；成功文件 "+loaded.length+"/"+files.length+(failures.length?"；失败："+failures.slice(0,5).map(x=>x.path).join("、"):""));
   state.observations=observations;
-  state.chartLoadSummary={files:files.length,loaded:loaded.length,failed:failures.length,failedPaths:failures.map(x=>x.path),records:observations.length};
+  state.chartLoadSummary={files:files.length,loaded:loaded.length,failed:failures.length,failedPaths:failures.map(x=>x.path),records:observations.length,suppressedArchiveCopies:joined.suppressed};
   state.chartLoaded=true;
  }catch(e){state.chartError=e.message;state.chartLoaded=false;}
  finally{state.chartLoading=false;if(["charts","songs"].includes(state.view))render();}

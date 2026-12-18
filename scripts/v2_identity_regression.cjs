@@ -40,3 +40,15 @@ test("conflicting date records alone do not split an established artist alias", 
   prof:{nmixx:{name:"NMIXX",deb:"2022-02-21",type:"group",co:"JYP 娛樂"}}});
  assert.equal(results.length,1);
 });
+
+const mergeContext=vm.createContext({});
+vm.runInContext(script.slice(script.indexOf("function chartCopyKey"),script.indexOf("async function loadChart",script.indexOf("function chartCopyKey"))),mergeContext);
+test("archived rank suppresses an identical legacy copy, but not alternate ranks or official observations",()=>{
+ const base={platform_id:"circle_global",metric:"rank",event_date:"2026-12-18",value:5,entity_name:"Song — Artist"};
+ const row=(id,fields)=>({...base,observation_id:id,entity_id:id,...fields});
+ const parts=[{path:"archive/2026-12-18.jsonl",rows:[row("archive:a"),row("archive:a",{value:175,chart_entry_id:"slotB"})]},
+ {path:"2026/12/circle_global.jsonl",rows:[row("legacy:copy"),row("legacy:alternate",{value:7}),row("official:distinct")]}];
+ const joined=mergeContext.joinObservationPartitions(parts);
+ assert.equal(joined.suppressed,1);
+ assert.deepEqual(Array.from(joined.rows,row=>row.value),[5,175,7,5]);
+});
