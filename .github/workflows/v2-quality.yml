@@ -4,10 +4,12 @@ on:
     branches: [main, rebuild/2026-12-18]
     paths:
       - "v2/**"
+      - "scripts/v2_identity_regression.cjs"
       - ".github/workflows/v2-quality.yml"
   pull_request:
     paths:
       - "v2/**"
+      - "scripts/v2_identity_regression.cjs"
       - ".github/workflows/v2-quality.yml"
   workflow_dispatch:
 permissions:
@@ -22,6 +24,8 @@ jobs:
           node-version: "22"
       - name: Check JavaScript syntax
         run: node --check v2/assets/app.js
+      - name: Test artist credit normalization and same-name handling
+        run: node --test scripts/v2_identity_regression.cjs
       - name: Validate HTML and asset references
         run: |
           python - <<'PY'
