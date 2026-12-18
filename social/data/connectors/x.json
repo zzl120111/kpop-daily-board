@@ -1,0 +1,11 @@
+{
+  "schema_version": 2,
+  "platform": "x",
+  "status": "not_configured",
+  "mode": "Official X API",
+  "scope": "Use only with approved credentials and applicable access tier.",
+  "required_secrets": [
+    "X_BEARER_TOKEN"
+  ],
+  "limitations": "Do not scrape logged-in pages or bypass rate limits."
+}
