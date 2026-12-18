@@ -46,6 +46,8 @@ jobs:
           git add social/collected social/data/manifest.json social/data/collection-status.json social/data/metrics social/data/comments
           if ! git diff --cached --quiet; then
             git commit -m "chore: update Production social data snapshots"
+            git fetch origin main
+            git rebase origin/main
             git push origin HEAD:main
           else
             echo "No new collection data to commit."
