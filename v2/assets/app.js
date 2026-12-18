@@ -125,7 +125,7 @@ function findMembers(db,e){
  const found=new Map(),norm=x=>String(x||"").normalize("NFKC").toLowerCase().replace(/[^0-9a-z\u3400-\u9fff\uac00-\ud7a3]/g,"");
  const aliases=new Set([e.name,...e.aliases,...e.records.map(x=>x.key)].map(norm).filter(Boolean)),table=db?.memx||{},rel=db?.membk||{};
  function add(name,detail){if(!name)return;const n=String(name).trim();if(n.length<2)return;const k=norm(n);if(!k)return;const old=found.get(k)||{};found.set(k,{name:n,detail:detail||old.detail||null});}
- for(const raw of String(e.members||"").split(/[、·,，;；/\n]+/).map(x=>x.trim()).filter(Boolean))add(raw,null);
+ const directNames=String(e.members||"").split(/[、·,，;；/\n]+/).map(x=>x.trim()).filter(Boolean);
  const rows=Array.isArray(rel)?rel.map((v,i)=>[String(i),v]):Object.entries(rel);
  for(const [key,val] of rows){
   const obj=val&&typeof val==="object"&&!Array.isArray(val)?val:{};
@@ -137,6 +137,7 @@ function findMembers(db,e){
    else if(typeof val==="string")add(val,null);
   }
  }
+ if(!found.size)directNames.forEach(name=>add(name,null));
  for(const [key,val] of Object.entries(table)){
   const obj=val&&typeof val==="object"?val:{},name=obj.name||obj.zh||obj.member_name||key;
   const k=norm(name);if(found.has(k))found.set(k,{...found.get(k),detail:{...(found.get(k).detail||{}),...obj}});
