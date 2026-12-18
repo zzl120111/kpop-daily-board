@@ -2,8 +2,8 @@ name: K-PULSE nightly report audit
 
 on:
   schedule:
-    # 23:00 Singapore (UTC+8) = 15:00 UTC.
-    - cron: "0 15 * * *"
+    # 23:30 Singapore (UTC+8) = 15:30 UTC; allow the documented 23:10 daily build to finish.
+    - cron: "30 15 * * *"
   workflow_dispatch:
 
 permissions:
@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   audit:
-    name: Check daily snapshot, data manifest and user reports
+    name: Check daily snapshot, encrypted object, data manifest and user reports
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
