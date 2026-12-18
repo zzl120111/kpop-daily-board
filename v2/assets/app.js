@@ -7,7 +7,37 @@ const metricLabel=m=>({rank:"排名",views:"每日播放量",cumulative_streams:
 const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function setStatus(t,ok=false){$("#connection-label").textContent=t;$(".pulse").style.background=ok?"var(--green)":"var(--yellow)";}
 async function getJson(url){const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status+" "+url);return r.json();}
-async function refresh(){setStatus("正在读取公开数据");try{const [daily,artist,policy,platforms,sources,obsManifest,publicDb,publicMeta]=await Promise.all([getJson(DATA_BASE+"/index.json"),getJson(DATA_BASE+"/db/index.json"),getJson(DATA_BASE+"/schemas/generation-policy.json"),getJson(DATA_BASE+"/registries/platforms.json"),getJson(DATA_BASE+"/registries/sources.json"),getJson(DATA_BASE+"/observations/index.json"),getJson(DATA_BASE+"/public/artist-library.json"),getJson(DATA_BASE+"/public/artist-library-manifest.json")]);state.manifest=daily;state.artistManifest=artist;state.policy=policy;state.registries={platforms,sources};state.obsManifest=obsManifest;state.db=publicDb;state.publicMeta=publicMeta;state.groups=loadGroups(publicDb);state.chartLoaded=false;setStatus("公开数据已加载",true);$("#system-notice").innerHTML="<b>公开艺人数据库已自动加载</b><span>所有访客读取同一份公开 JSON；解密在数据仓库自动化后台完成。</span>";render();loadSocialData();}catch(e){setStatus("公开数据加载失败");$("#system-notice").innerHTML="<b>公开数据暂不可用</b><span>"+escapeHtml(e.message)+"。请确认后台发布任务已成功运行。</span>";render();}}
+async function refresh(){
+ setStatus("正在读取数据索引");
+ try{
+  const [daily,artist,policy,platforms,sources,obsManifest]=await Promise.all([
+   getJson(DATA_BASE+"/index.json"),
+   getJson(DATA_BASE+"/db/index.json"),
+   getJson(DATA_BASE+"/schemas/generation-policy.json"),
+   getJson(DATA_BASE+"/registries/platforms.json"),
+   getJson(DATA_BASE+"/registries/sources.json"),
+   getJson(DATA_BASE+"/observations/index.json")
+  ]);
+  state.manifest=daily;state.artistManifest=artist;state.policy=policy;
+  state.registries={platforms,sources};state.obsManifest=obsManifest;state.chartLoaded=false;
+  const [library,meta]=await Promise.allSettled([
+   getJson(DATA_BASE+"/public/artist-library.json"),
+   getJson(DATA_BASE+"/public/artist-library-manifest.json")
+  ]);
+  state.db=library.status==="fulfilled"?library.value:null;
+  state.publicMeta=meta.status==="fulfilled"?meta.value:null;
+  state.groups=state.db?loadGroups(state.db):[];
+  setStatus("数据中心已连接",true);
+  $("#system-notice").innerHTML=state.db
+   ?"<b>数据中心与公开艺人资料库已连接</b><span>日报索引、历史观测和公开艺人资料均已读取。</span>"
+   :"<b>历史观测数据已连接；艺人资料库发布副本暂缺</b><span>音源排名、播放量、社交和新闻数据继续正常读取。艺人加密库索引已读取，但公开展示 JSON 尚未发布；此项不会阻断其他数据模块。</span>";
+  render();loadSocialData();
+ }catch(e){
+  setStatus("数据中心连接失败");
+  $("#system-notice").innerHTML="<b>数据索引读取失败</b><span>"+escapeHtml(e.message)+"。请检查数据仓库公开读取权限。</span>";
+  render();
+ }
+}
 function groupType(rec){const t=String(rec.type||"").toLowerCase();if(/个人|solo|歌手/.test(t)&&!/组合|团体/.test(t))return false;if(/多团体|厂牌|label/.test(t))return false;if(/团|组合|乐队|group|band|duo|企划/.test(t))return true;const m=String(rec.mem||rec.members||"").split(/[、·,，/\s]+/).filter(Boolean);return m.length>=2;}
 function getDebut(rec){const v=String(rec.deb||rec.debut||rec.official_debut_date||"").trim();const m=v.match(/(19|20)\d{2}/);return m?{year:Number(m[0]),raw:v,precision:/^\d{4}$/.test(v)?"year":/\d{4}[-/.年]\d{1,2}/.test(v)?"month-or-better":"partial"}:null;}
 function gen(rec){const d=getDebut(rec);if(!d)return {n:null,label:"待核实",status:"warn"};const g=(state.policy?.generations||[]).find(x=>x.start&&d.year>=Number(x.start.slice(0,4))&&(!x.end||d.year<=Number(x.end.slice(0,4))));if(!g)return {n:null,label:"待划分",status:"warn"};return {n:g.number,label:g.label_zh,precision:d.precision,status:d.precision==="year"?"warn":"ok"};}
