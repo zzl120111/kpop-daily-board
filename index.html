@@ -4056,6 +4056,7 @@ function artistView(name){
     const addGeneration=(name,rec,sourceKey)=>{
       if(!rec||typeof rec!=='object')return;
       const typ=String(rec.type||'').toLowerCase();
+      if(/多团体|multi-group/.test(typ))return; /* 厂牌/多团体项目容器不是单一出道团体 */
       const members=String(rec.members||rec.mem||'').trim();
       const isGroup=/(团|组合|樂隊|乐队|企划|企劃|group|band|duo)/i.test(typ)||members.split(/[、·,，/\s]+/).filter(Boolean).length>=2;
       if(!isGroup)return;
@@ -4165,7 +4166,7 @@ function artistView(name){
       <button class="lx" id="libX" aria-label="关闭">×</button></div>
     <div class="lbar">
       <div class="lsearch"><span style="color:var(--tx4)">⌕</span><input id="libQ" placeholder="搜团体 / 成员 / 公司 / 英文名…" autocomplete="off"><button class="lgo" id="libGo" type="button">搜索</button></div>
-      <span class="lchip on" data-mode="group">团体</span>
+      <span class="lchip on" data-mode="group">艺人/团体</span>
       <span class="lchip" data-mode="member">成员</span>
     </div>
     <div class="lbar">
@@ -5094,7 +5095,7 @@ document.addEventListener('click',async e=>{
       else a.sort((x,y)=>String(x.name).localeCompare(String(y.name),'zh'));
       cnt.innerHTML=(!groups().length&&window.__LIBERR)
         ? '资料库未就绪 · <span class="clink" id="libRetry">重试</span>'
-        : (!groups().length? '资料库加载中…' : `${groups().length} 组 · 当前 ${a.length}${gn==='all'?'':' · '+(window.__gen.lab[gn]||'未定世代')}`);
+        : (!groups().length? '资料库加载中…' : `${groups().length} 个艺人/团体实体 · 当前 ${a.length}${gn==='all'?'':' · '+(window.__gen.lab[gn]||'未定世代')}`);
       drawDist();
       grid.innerHTML=(a.length?a.map(x=>{
         const mc=memOfGroup(x).length;
