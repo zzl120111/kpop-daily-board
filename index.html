@@ -4082,6 +4082,9 @@ function artistView(name){
     window.__GEN_AUDIT=genAudit;
     GENG_LAB.pre5='五代以前';GENG_LAB.gen5='五代';GENG_LAB.gen6='六代';GENG_LAB.none='待核实';
     window.__gen={genOf:genOf,genPeers:genPeers,lab:GENG_LAB,m:GENM,audit:genAudit};
+    /* The encrypted standalone library is authoritative. Clear bundled/previous
+       snapshots before loading it; Object.assign alone leaves removed records behind. */
+    [BK,NAVER,MEMBK,PROF,EX,MEMX].forEach(t=>{Object.keys(t).forEach(k=>delete t[k]);});
     Object.assign(BK,db.bk||{}); Object.assign(NAVER,db.naver||{}); Object.assign(MEMBK,db.membk||{});
     window.__MEMBK=MEMBK;
     Object.assign(PROF,db.prof||{}); Object.assign(EX,db.ex||{}); Object.assign(MEMX,db.memx||{});
@@ -4095,7 +4098,7 @@ function artistView(name){
     Object.keys(SONGS).forEach(k=>{ const _t=_skey((SONGS[k]||{}).t); if(!_t) return;
       if(!SONGSI.has(_t)) SONGSI.set(_t,[]); SONGSI.get(_t).push(k); });
     MCHG_D.items=(db.mchg&&db.mchg.items)||[]; MCHG_D.updated=(db.mchg&&db.mchg.updated)||'';
-    if(!BIO_RAW.length&&db.bio) BIO_RAW.push.apply(BIO_RAW,db.bio);
+    BIO_RAW.length=0; if(Array.isArray(db.bio)) BIO_RAW.push.apply(BIO_RAW,db.bio);
     EXM.clear(); Object.keys(EX).forEach(k=>EXM.set(_exk(k),EX[k]));
     BIO_RAW.forEach(b=>{ const e=_exHit(b); if(e){ if(e.keys2) b.keys=(b.keys||[]).concat(e.keys2); Object.assign(b,e); } });
     BIOM.clear(); BIO_RAW.forEach(b=>{ (b.keys||[]).forEach(k=>BIOM.set(String(k).toLowerCase().trim(),b)); });
