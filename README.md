@@ -18,8 +18,8 @@
 ## 每日巡检
 
 - GitHub Actions 工作流：`.github/workflows/nightly-kpulse-audit.yml`
-- 计划触发：每天新加坡时间 23:00（UTC 15:00；GitHub Actions 实际启动可能延迟）
-- 检查内容：当日日报快照、加密数据仓库清单、Pages 首页可访问性、未关闭的用户上报 Issue。
+- 计划触发：每天新加坡时间 23:30（UTC 15:30；晚于文档约定的 23:10 日报构建时间，GitHub Actions 实际启动可能延迟）
+- 检查内容：当日日报快照、加密数据仓库清单、最新 .enc 对象的 KPD1 文件头与字节数、加密元数据、Pages 首页可访问性、未关闭的用户上报 Issue。
 - 巡检报告：每次运行生成 Markdown 摘要并保存为 30 天的 Actions Artifact。
 - 用户反馈：通过 GitHub 的「K-PULSE 用户反馈 / 数据纠错」Issue 模板提交。
 
