@@ -2,14 +2,14 @@
   "schema_version": 2,
   "entity_type": "group",
   "chunk": "03",
-  "count": 29,
+  "count": 30,
   "records": [
     {
       "entity_id": "social:illit",
       "display_name": "ILLIT",
       "entity_type": "group",
-      "generation": "待核实",
-      "agency": null,
+      "generation": "6代",
+      "agency": "BELIFT LAB",
       "source": {
         "url": "https://www.youtube.com/watch?v=V2V9-9VhYJo",
         "method": "Artist name associated with a configured public YouTube comment target; official account mapping remains unverified.",
@@ -17,7 +17,8 @@
       },
       "notes": "Entity placeholder for comment attribution only. No platform handle or generation has been assigned.",
       "generation_rule": "official_group_debut_date",
-      "generation_note": "缺少可核实的正式团体出道日期；不按网络常见代际标签推断。"
+      "official_debut_date": "2024-03-25",
+      "generation_source": "https://kprofiles.com/kpop-groups-debut-dates/"
     },
     {
       "entity_id": "social:triple-s",
@@ -466,6 +467,22 @@
         "checked_at": "2026-12-18"
       },
       "notes": "Newly added to the artist library. Official social handles are not assigned until account identity is independently verified."
+    },
+    {
+      "entity_id": "social:a2o-soul",
+      "display_name": "A2O SOUL",
+      "entity_type": "group",
+      "generation": "6代",
+      "agency": "A2O Entertainment",
+      "official_debut_date": "2026-10-13",
+      "generation_rule": "official_group_debut_date",
+      "generation_source": "https://www.soompi.com/article/1878286wpp/lee-soo-mans-new-group-a2o-lite-hits-no-1-on-melon-top-100-just-one-day-after-debut",
+      "source": {
+        "url": "https://www.soompi.com/article/1878286wpp/lee-soo-mans-new-group-a2o-lite-hits-no-1-on-melon-top-100-just-one-day-after-debut",
+        "method": "Debut date confirmed in report citing official simultaneous debut release; group is included as a separate team, not merged with A2O LITE.",
+        "checked_at": "2026-12-18"
+      },
+      "notes": "Multinational/project group; separate entity from A2O LITE despite shared universe and simultaneous debut."
     }
   ]
 }
