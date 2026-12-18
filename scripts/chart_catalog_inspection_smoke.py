@@ -26,7 +26,7 @@ def run(url,args):
             errors=[]
             pg.on("pageerror",lambda e:errors.append(str(e)))
             pg.route("**/*",lambda r:r.continue_() if urlparse(r.request.url).netloc==urlparse(url).netloc else r.abort())
-            pg.goto(url,wait_until="domcontentloaded")
+            pg.goto(url+"?view=dashboard",wait_until="domcontentloaded")
             pg.add_style_tag(content="*,*::before,*::after{transition:none!important;animation:none!important}")
             for selector in ["#sound","#newsenh","#quality","#yt"]:
                 pg.locator(selector).evaluate("(el)=>el.classList.add('in')")
@@ -85,7 +85,7 @@ def run(url,args):
             expect(pg.locator("#artist-9muses summary")).to_contain_text("9MUSES")
             pg.locator("#artist-9muses summary").click()
             assert "55tJwpPIz9BMrSLM45iEXX" in pg.locator("#artist-9muses").get_by_role("link",name="Spotify 艺人主页").get_attribute("href")
-            pg.goto(url,wait_until="domcontentloaded")
+            pg.goto(url+"?view=dashboard",wait_until="domcontentloaded")
             pg.evaluate("openNotice()")
             expect(pg.locator("#nfBody")).to_contain_text("最新已发布快照：2026-12-17")
             expect(pg.locator("#nfBody")).not_to_contain_text("今日快照已生成")

@@ -16,6 +16,10 @@ split a collaboration, or collapse member IDs. See docs/home-artist-identities.m
  [
   "BTS",
   "방탄소년단",
+  // Search aliases attested by Weverse Magazine in Apple Music (zh-Hant-TW), not replacement chart credits.
+  // https://music.apple.com/tw/playlist/pl.360ad7f478f2409a81bb4525e03fe1e8
+  "防彈少年團",
+  "防弹少年团",
   "BTS (방탄소년단)",
   "방탄소년단 (BTS)"
  ],

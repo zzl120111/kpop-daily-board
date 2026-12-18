@@ -24,7 +24,7 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=ROOT)) as s,syn
     for width in (320,1280):
         page=browser.new_page(viewport={"width":width,"height":840})
         page.route("**/*",lambda r:r.continue_() if urlparse(r.request.url).netloc==urlparse(base).netloc else r.abort())
-        page.goto(base,wait_until="domcontentloaded")
+        page.goto(base+"/?view=dashboard",wait_until="domcontentloaded")
         expect(page.get_by_role("link",name="查看补刊")).to_have_attribute("href","./daily/2026-12-18.html")
         page.goto(base+"/daily/2026-12-18.html",wait_until="domcontentloaded")
         expect(page.get_by_role("heading",name="12 月 18 日 · 日报补刊")).to_be_visible()

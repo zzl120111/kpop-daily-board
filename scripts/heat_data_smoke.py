@@ -22,7 +22,7 @@ def test(base, args):
         for path, width in (("", 1280), ("", 375), ("daily/2026-12-17.html", 390)):
             page = chromium.new_page(viewport={"width": width, "height": 820})
             page.route("**/*", lambda r: r.continue_() if urlparse(r.request.url).netloc == urlparse(base).netloc else r.abort())
-            page.goto(base + path, wait_until="domcontentloaded")
+            page.goto(base + (path or "?view=dashboard"), wait_until="domcontentloaded")
             page.locator("#index").evaluate("e=>e.classList.add('in')")
             chart = page.locator("#ixChart svg")
             expect(chart).to_be_visible()
@@ -62,7 +62,7 @@ def test(base, args):
             assert row in s
             r.fulfill(response=result, body=s.replace(row, '"v": [41, null, 0, 42, 42]', 1))
         page.route("**/siteassets/kp/artist-details-v*.js", mutate)
-        page.goto(base, wait_until="domcontentloaded")
+        page.goto(base+"?view=dashboard", wait_until="domcontentloaded")
         row = page.locator("#ixData tbody tr").filter(has_text="ILLIT")
         assert row.locator("td").all_text_contents()[:3] == ["41", "—", "0"]
         assert page.locator("#ixChart svg path").nth(1).get_attribute("d").count("M") == 2

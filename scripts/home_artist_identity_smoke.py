@@ -24,7 +24,7 @@ def test(url, executable):
         page.route("**/*", lambda r: r.continue_() if urlparse(r.request.url).netloc == domain else r.abort())
         errors = []
         page.on("pageerror", lambda err: errors.append(str(err)))
-        page.goto(url, wait_until="domcontentloaded")
+        page.goto(url+"?view=dashboard", wait_until="domcontentloaded")
         expect(page.get_by_role("dialog", name="更新日志")).to_be_visible()
         page.get_by_role("button", name="知道了").click()
         # Test actual choices, not just the registry. Each selector represents one artist-level list.

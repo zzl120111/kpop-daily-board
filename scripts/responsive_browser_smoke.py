@@ -47,7 +47,7 @@ def test(base, args):
             errors.append({"action": phase, "url": page.url, "message": e.message, "stack": e.stack})
         page.on("pageerror", record_error)
         try:
-            response = page.goto(base + "/", wait_until="domcontentloaded")
+            response = page.goto(base + "/?view=dashboard", wait_until="domcontentloaded")
             assert response.status == 200 and urlparse(page.url).path == "/"
             expect(page.locator("main h1").first).to_contain_text("每日音源")
             log = page.get_by_role("dialog", name="更新日志")

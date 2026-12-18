@@ -1,0 +1,53 @@
+{
+  "schema": "kpulse-daily-editions.v1",
+  "editions": [
+    {
+      "date": "2026-12-18",
+      "status": "supplement"
+    },
+    {
+      "date": "2026-12-17",
+      "status": "formal"
+    },
+    {
+      "date": "2026-12-16",
+      "status": "formal"
+    },
+    {
+      "date": "2026-12-15",
+      "status": "formal"
+    },
+    {
+      "date": "2026-12-14",
+      "status": "formal"
+    },
+    {
+      "date": "2026-12-13",
+      "status": "formal"
+    },
+    {
+      "date": "2026-12-12",
+      "status": "formal"
+    },
+    {
+      "date": "2026-12-11",
+      "status": "formal"
+    },
+    {
+      "date": "2026-12-10",
+      "status": "formal"
+    },
+    {
+      "date": "2026-12-09",
+      "status": "formal"
+    },
+    {
+      "date": "2026-12-08",
+      "status": "formal"
+    },
+    {
+      "date": "2026-10-10",
+      "status": "formal"
+    }
+  ]
+}

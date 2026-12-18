@@ -1,13 +1,40 @@
 {
-  "title": "12 月 18 日补刊与新版排版",
+  "title": "最新日报直达、四语界面与资料库搜索",
   "published_scope": "formal-pages",
   "daily_snapshot": {
     "date": "2026-12-17",
     "version": "26.12.17(32)"
   },
   "notes": [
-    "首页增加 12 月 18 日日报补刊入口；封面和栏目标题采用独立字体和艺术字，排行、歌名和出处保留清晰读数。",
-    "补刊收录 8 个榜单、950 条榜单记录和 3 条发行或艺人动态；留存快照、已公布日榜、周榜分开标记。",
-    "补刊不替换 12 月 17 日的正式总览快照；缺少同日来源的播放量不填，也不使用次日值。"
-  ]
+    "默认打开正式站直达最近已发布的日报或补刊，现指向 12 月 18 日；点 K-PULSE 标志可用原日期目录选旧刊。有新一期发布时，仍开着的旧刊会自动回到最新。日报模板不变。",
+    "资料库分类和成员百科分段兼容简繁标题、常见旧标签及半角冒号，栏目用简体显示，保留艺名、作品、来源和原始正文。",
+    "默认日报入口保留首次打开的更新日志提示，读过同一版本后不重复弹出。",
+    "12 月 18 日补刊及日期目录增加简中、繁中、英文、韩文切换，沿用原有布局。多语言搜索与界面语言独立，结果说明用当前语言，榜单原始署名保持原样。"
+  ],
+  "localized_notes": {
+    "zh-TW": {
+      "title": "最新日報直達、四語介面與資料庫搜尋",
+      "items": [
+        "開啟網站即進入最新已發布的一期。按 K-PULSE 標誌可選日期；新刊發布後，正在瀏覽的舊刊會回到最新。",
+        "補刊和日期目錄支援簡中、繁中、英文及韓文。搜尋結果的介面文字跟隨所選語言，藝名、歌名與榜單原署名不改。",
+        "資料庫分區支援簡繁標題及常見舊稱，正式日報模板保持原樣。"
+      ]
+    },
+    "en": {
+      "title": "Latest edition, four languages and better search",
+      "items": [
+        "Opening the site takes you to the newest published edition. Select an older date via the K-PULSE logo. If a new edition arrives while you read an archived one, the page moves to the latest.",
+        "The supplement and date chooser support Simplified Chinese, Traditional Chinese, English and Korean. Search feedback follows your selected language; names, titles and chart credits stay unchanged.",
+        "Archive titles and category filters recognize both Chinese scripts. The regular report layout stays intact."
+      ]
+    },
+    "ko": {
+      "title": "최신 일보 바로가기 · 4개 언어 · 검색 개선",
+      "items": [
+        "사이트를 열면 가장 최근에 공개된 일보가 표시됩니다. K-PULSE 로고를 누르면 날짜를 고를 수 있습니다. 이전 일보를 읽는 중 새 판이 나오면 최신판으로 이동합니다.",
+        "보충판과 날짜 선택 화면은 중국어 간체·번체, 영어, 한국어를 지원합니다. 검색 결과 안내는 선택한 언어로 표시되며 아티스트명과 곡명은 원문을 유지합니다.",
+        "자료 분류는 중국어 간체와 번체 제목을 모두 인식합니다. 정식 일보의 레이아웃은 그대로입니다."
+      ]
+    }
+  }
 }

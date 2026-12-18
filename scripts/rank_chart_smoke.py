@@ -39,7 +39,7 @@ def run(url, args):
                     return r.continue_()
                 return r.abort()
             page.route("**/*", route)
-            page.goto(url + path, wait_until="domcontentloaded")
+            page.goto(url + (path or "?view=dashboard"), wait_until="domcontentloaded")
             ok = page.get_by_role("button", name="知道了")
             try:
                 ok.click(timeout=2000)

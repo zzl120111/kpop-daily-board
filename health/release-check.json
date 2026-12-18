@@ -1,8 +1,8 @@
 {
-  "version": "23.0.4",
-  "counter": 453,
+  "version": "23.0.5",
+  "counter": 454,
   "status": "PASS",
-  "checked_at": "2026-12-19 00:36:53",
+  "checked_at": "2026-12-19 00:46:55",
   "scope": "formal-pages / public artist data, not daily ingestion",
   "checks": [
     {
@@ -15,6 +15,10 @@
     },
     {
       "name": "12 月 18 日补刊、可搜榜单与排版",
+      "status": "PASS"
+    },
+    {
+      "name": "最新日报、日期归档、四语和繁简分类",
       "status": "PASS"
     },
     {

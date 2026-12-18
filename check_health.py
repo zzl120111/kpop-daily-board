@@ -71,6 +71,7 @@ def render(version, cfg, artists, count, stamp, provisional):
             html=script_value(html,"clogReleaseNotes",{"title":cfg["title"],"date":day,"ver":version,"counter":count,"items":cfg["notes"]})
             html=re.sub(r'data-release="[^"]+"',f'data-release="{version}-{count}"',html,count=1)
         path.write_text(html,encoding="utf-8")
+    save(ROOT/"release-note.json",{"schema":"kpulse-release-note.v1","id":f"{version}-{count}","title":cfg["title"],"items":cfg["notes"],"localizations":cfg.get("localized_notes",{})})
     entry="## "+version+" — "+stamp+"\n\n"+"\n".join("- "+item for item in cfg["notes"])+"\n\n"
     change=ROOT/"CHANGELOG.md"
     old=change.read_text(encoding="utf-8")
@@ -90,6 +91,19 @@ def verify(preview=False):
     assert re.fullmatch(r"\d+\.\d+\.\d+",version)
     assert v["v"]==version and v["artist_library"]==artists and v["daily_snapshot"]==cfg["daily_snapshot"]
     assert v["provisional"] is preview
+    front=get(ROOT/"latest-daily.json")
+    assert front["schema"]=="kpulse-latest-daily.v1" and re.fullmatch(r"\d{4}-\d{2}-\d{2}",front["date"])
+    assert front["path"]=="daily/"+front["date"]+".html" and front["status"] in {"formal","supplement"}
+    assert (ROOT/front["path"]).is_file()
+    editions=get(ROOT/"daily/editions.json")
+    assert editions["schema"]=="kpulse-daily-editions.v1"
+    listed=editions["editions"]
+    assert [d["date"] for d in listed]==sorted({d["date"] for d in listed},reverse=True)
+    assert listed[0]=={"date":front["date"],"status":front["status"]}
+    assert all(re.fullmatch(r"\d{4}-\d{2}-\d{2}",d["date"]) and d["status"] in {"formal","supplement"}
+                 and (ROOT/"daily"/(d["date"]+".html")).is_file() for d in listed)
+    release=get(ROOT/"release-note.json")
+    assert release["id"]==f"{version}-{v['chk']}" and release["items"]==cfg["notes"]
     assert hashlib.sha256(data).hexdigest()==artists["members"]["sha256"]
     assert len(records)==artists["members"]["count"] and len({r["group_id"] for r in records})==artists["members"]["groups"]
     assert len({r["id"] for r in records})==len(records)
@@ -144,6 +158,7 @@ def main():
     tests=[
         ("正式网页静态检查",["scripts/responsive_audit.py"]),
         ("12 月 18 日补刊、可搜榜单与排版",["scripts/daily_supplement_smoke.py",*flags]),
+        ("最新日报、日期归档、四语和繁简分类",["scripts/latest_locale_smoke.py",*flags]),
         ("正式站九屏宽与搜索导航",["scripts/responsive_browser_smoke.py",*flags,*fixtures,"--no-screens"]),
         ("更新日志及版本提醒",["scripts/home_changelog_smoke.py",*flags]),
         ("首页艺人身份及原始榜位",["scripts/home_artist_identity_smoke.py",*flags]),
