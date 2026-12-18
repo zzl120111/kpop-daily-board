@@ -4038,16 +4038,16 @@ function artistView(name){
     const genAudit={groups:0,fifth:0,sixth:0,preFifth:0,missingDate:0,aliasCollisions:[]};
     const parseDebut=v=>{
       const raw=String(v||'').trim();
-      const m=raw.match(/(?:19|20)\\d{2}(?:[-./年]\\s*\\d{1,2})?(?:[-./月]\\s*\\d{1,2}日?)?/);
+      const m=raw.match(/(?:19|20)\d{2}(?:[-./年]\s*\d{1,2})?(?:[-./月]\s*\d{1,2}日?)?/);
       if(!m)return '';
-      const y=Number(m[0].match(/^(?:19|20)\\d{2}/)?.[0]||0);
+      const y=Number(m[0].match(/^(?:19|20)\d{2}/)?.[0]||0);
       return y?String(y).padStart(4,'0')+'-01-01':'';
     };
     const addGeneration=(name,rec,sourceKey)=>{
       if(!rec||typeof rec!=='object')return;
       const typ=String(rec.type||'').toLowerCase();
       const members=String(rec.members||rec.mem||'').trim();
-      const isGroup=/(团|组合|樂隊|乐队|企划|企劃|group|band|duo)/i.test(typ)||members.split(/[、·,，/\\s]+/).filter(Boolean).length>=2;
+      const isGroup=/(团|组合|樂隊|乐队|企划|企劃|group|band|duo)/i.test(typ)||members.split(/[、·,，/\s]+/).filter(Boolean).length>=2;
       if(!isGroup)return;
       const debut=parseDebut(rec.deb||rec.debut||rec.official_debut_date||rec.date);
       if(!debut){genAudit.missingDate++;return;}
