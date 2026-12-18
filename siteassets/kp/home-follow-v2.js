@@ -164,7 +164,7 @@
   })();
   let rows=[], cur=-1;
 
-  const FZ=(h,q)=>window.__fz(h,q);
+  const FZ=(h,q)=>window.KPSearch.score(q,h,[],false);
   function hl(txt,q){
     const t=String(txt==null?'':txt), k=String(q||'').trim();
     if(!k) return esc(t);
@@ -181,11 +181,11 @@
     let art=[], song=[], news=[];
     if(q){
       const _ah=a=>{try{return [a.name].concat(artistAliases(a.name)).join(' ');}catch(e){return a.name;}};
-      art=[...ARTS.values()].map(a=>({a,s:FZ(_ah(a),q)})).filter(x=>x.s>0)
+      art=[...ARTS.values()].map(a=>({a,s:window.KPSearch.score(q,artistAliases(a.name))})).filter(x=>x.s>0)
         .sort((x,y)=>y.s-x.s||x.a.best-y.a.best).slice(0,6).map(x=>x.a);
       const seen=new Set();
       const _sh=x=>{try{return songAliases(x.t).join(' ')+' '+_fold(x.a);}catch(e){return x.t+' '+x.a;}};
-      song=SONGS.map(x=>({x,s:FZ(_sh(x),q)})).filter(o=>o.s>0&&!seen.has(o.x.t+o.x.a)&&seen.add(o.x.t+o.x.a))
+      song=SONGS.map(x=>({x,s:rowScore({title:x.t,artist:x.a},q)})).filter(o=>o.s>0&&!seen.has(o.x.t+o.x.a)&&seen.add(o.x.t+o.x.a))
         .sort((x,y)=>y.s-x.s||x.x.rk-y.x.rk).slice(0,8).map(o=>o.x);
       news=NEWSIDX.map((n,gi)=>({n,gi,s:Math.max(FZ(n.t,q),FZ(n.k,q))})).filter(o=>o.s>0)
         .sort((x,y)=>y.s-x.s).slice(0,6);
@@ -197,8 +197,8 @@
         DD.forEach(d=>evs.push({type:'d',name:d.name,label:'出道纪念 · '+(d.co||''),md:d.date}));
         CB.forEach(c=>evs.push({type:'c',name:c.title,label:c.kind||'回归',md:c.date}));
         const typeKw=/生日|birthday|생일/i.test(q)?'b':/回归|comeback|컴백/i.test(q)?'c':/出道|debut|데뷔|周年|anniv/i.test(q)?'d':'';
-        cal=evs.map(e=>({e,s:Math.max(FZ(e.name,q),typeKw&&e.type===typeKw?1:0)}))
-          .filter(x=>x.s>0).slice(0,6).map(x=>x.e);
+        cal=evs.map(e=>({e,s:window.KPSearch.score(q,e.name,[e.label,e.md],false)||(typeKw&&e.type===typeKw&&/^(生日|birthday|생일|回归|comeback|컴백|出道|debut|데뷔|周年|anniv)$/i.test(q)?1:0)}))
+          .filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,6).map(x=>x.e);
       }
       const _dbAll=window.__dbFuzzy?window.__dbFuzzy(q,40):[];
       if(!window.__LIBV&&window.__ensureLib)warmSearchLibrary();

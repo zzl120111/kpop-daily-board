@@ -91,25 +91,16 @@
   /* 统一模糊索引：所有搜索框共用，含简介、公司、成员、状态 */
   window.__dbFuzzy=(q,lim)=>{
     q=String(q||'').trim(); if(!q) return [];
-    const out=[]; let bioFn=null;
-    try{ bioFn=window.bioOf||bioOf; }catch(e){}
+    const out=[], query=window.KPSearch.query(q), S=window.KPSearch.score;
     groups().forEach(g=>{
-      let sc=0, why='';
-      const N=x=>String(x==null?'':x).normalize('NFKC').toLowerCase().replace(/[\s\u00b7\-_.,'"“”‘’()\[\]{}（）【】·・\/]+/g,'');
-      const nq=N(q);
-      const nm=[g.name,g.en,(g.keys||[]).join(' ')].join(' ');
-      const info=[g.co,g.mem,g.type,g.status,g.style,g.sub].join(' ');
-      if(nq&&N(nm).includes(nq)){ sc=3; why='名称'; }
-      else if(nq&&N(info).includes(nq)){ sc=2; why='资料'; }
-      else if(q.length>=4&&window.__fz(nm,q)>=2){ sc=2.6; why='模糊'; }
-      else { try{ const b=bioFn?bioFn(g.name):''; if(nq&&b&&N(b).includes(nq)){ sc=1.6; why='简介'; } }catch(e){} }
-      if(sc) out.push({name:g.name,key:g.key,type:g.type||'',status:g.status||'',why,score:sc});
+      const names=[g.name,g.en,...(g.keys||[]),...window.KPHomeArtists.aliases(g.name)];
+      const info=[g.co,g.mem,g.type,g.status,g.style,g.sub];
+      const sc=S(query,names,info);
+      if(sc)out.push({name:g.name,key:g.key,type:g.type||'',status:g.status||'',why:sc>=60?'名称':sc>=45?'资料':'近似名称',score:sc});
     });
-    const NQ=String(q).normalize('NFKC').toLowerCase().replace(/\s+/g,'');
     members().forEach(m=>{
-      const body=[m.name,m.en,m.zh,m.g].join(' ').normalize('NFKC').toLowerCase().replace(/\s+/g,'');
-      if(NQ&&body.includes(NQ))
-        out.push({name:m.name,key:artistKey(m.g||m.name),mid:String(m.id),type:'成员',status:m.g||'',why:'成员 '+(m.name||m.en),score:2.4});
+      const sc=S(query,[m.name,m.en,m.zh],[m.g]);
+      if(sc)out.push({name:m.name,key:artistKey(m.g||m.name),mid:String(m.id),type:'成员',status:m.g||'',why:'成员 '+(m.name||m.en),score:sc});
     });
     return out.sort((a,b)=>b.score-a.score).slice(0,lim||12);
   };
@@ -119,7 +110,8 @@
 
   const _hay=x=>Object.keys(x).map(k=>x[k]).filter(v=>typeof v==='string').join(' ');
   const _nm=x=>[x.name,x.en,x.aka,x.fan,x.co,x.members,x.g,x.zh,x.cn,x.type,x.status,x.style,x.lead].filter(Boolean).join(' ');
-  const _hit=(x,kw)=>{ if(!kw) return true; return window.__fz(_nm(x),kw)>=2 || window.__fz(_hay(x),kw)===3; };
+  const libraryScore=(x,kw)=>window.KPSearch.score(kw,[x.name,x.en,x.zh,x.cn,...(x.keys||[])],[_nm(x)]);
+  const _hit=(x,kw)=>!kw||libraryScore(x,kw)>0;
   const lib=document.getElementById('lib');
   const grid=lib.querySelector('#libGrid'), cnt=lib.querySelector('#libCnt'), q=lib.querySelector('#libQ');
   const chk=lib.querySelector('#libChk'), dirtyEl=lib.querySelector('#libDirty');
@@ -156,8 +148,8 @@
       if(kw){ const sc=x=>{ const n=String(x.name||'').toLowerCase(), e=String(x.en||'').toLowerCase();
           if(n===kw||e===kw) return 0; if(n.startsWith(kw)||e.startsWith(kw)) return 1;
           if(n.includes(kw)||e.includes(kw)) return 2; return 3; };
-        a.sort((x,y)=>sc(x)-sc(y)||String(x.name).localeCompare(String(y.name),'zh')); }
-      else a.sort((x,y)=>String(x.name).localeCompare(String(y.name),'zh'));
+        a.sort((x,y)=>(kw?libraryScore(y,kw)-libraryScore(x,kw):0)||sc(x)-sc(y)||String(x.name).localeCompare(String(y.name),'zh')); }
+      else a.sort((x,y)=>(kw?libraryScore(y,kw)-libraryScore(x,kw):0)||String(x.name).localeCompare(String(y.name),'zh'));
       cnt.innerHTML=(!groups().length&&window.__LIBERR)
         ? '资料库未就绪 · <span class="clink" id="libRetry">重试</span>'
         : (!groups().length? '资料库加载中…' : `${groups().length} 组 · 当前 ${a.length}${gn==='all'?'':' · '+(window.__gen.lab[gn]||'未定世代')}`);
@@ -178,7 +170,7 @@
       if(gFilter){ const ks=new Set(gFilter.split('|')); a=a.filter(x=>ks.has(artistKey(x.g))||[...ks].some(k=>String(x.id).endsWith('@'+k))); }
       if(gn!=='all') a=a.filter(x=>{ if(window.isNonK(x.g)||window.isNonK(x.id)) return false; const g=genOfN(x.g)||genOfN(String(x.id).split('@').pop()||''); return gn==='none'?!g:g===gn; });
       if(kw) a=a.filter(x=>_hit(x,kw));
-      a.sort((x,y)=>String(x.g).localeCompare(String(y.g),'zh')||String(x.name).localeCompare(String(y.name),'zh'));
+      a.sort((x,y)=>(kw?libraryScore(y,kw)-libraryScore(x,kw):0)||String(x.g).localeCompare(String(y.g),'zh')||String(x.name).localeCompare(String(y.name),'zh'));
       drawDist();
       cnt.textContent=`${members().length} 位 · 当前 ${a.length}${gFilter?(' · 只看 '+gName):''}${gn==='all'?'':' · '+(window.__gen.lab[gn]||'未定世代')}`;
       grid.innerHTML=a.length?a.map(x=>`<div class="lcard ${OV.m[x.id]?'local':''}${x.__stage?' staged':''}" data-m="${esc(x.id)}">

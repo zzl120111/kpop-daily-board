@@ -20,16 +20,29 @@ def run(url,args):
         browser=pw.chromium.launch(executable_path=args.chromium)
         for width in [390,1280]:
             pg=browser.new_page(viewport={"width":width,"height":860})
+            pg.emulate_media(reduced_motion="reduce")
             errors=[]
             pg.on("pageerror",lambda e:errors.append(str(e)))
             pg.route("**/*",lambda r:r.continue_() if urlparse(r.request.url).netloc==urlparse(url).netloc else r.abort())
             pg.goto(url,wait_until="domcontentloaded")
+            pg.add_style_tag(content="*,*::before,*::after{transition:none!important;animation:none!important}")
             for selector in ["#sound","#newsenh","#quality","#yt"]:
                 pg.locator(selector).evaluate("(el)=>el.classList.add('in')")
             expect(pg.locator("#kpCatalogAudit")).to_contain_text("89/125")
-            source=pg.locator("#kpCatalogAudit").get_by_role("button",name="团体获本轮带来源校对",exact=False)
+            source=pg.locator("#kpCatalogAudit").get_by_role("button",name="本轮有来源的团体复核",exact=False)
             source.evaluate("e=>e.click()")
             expect(pg.locator("#kpCatalogAudit .kp-radar-reading")).to_contain_text("45/125")
+            expect(pg.locator("#kpCatalogAudit .kp-radar-reading")).to_contain_text("80 份尚未纳入本轮来源复核")
+            for theme in ("dark","light"):
+                pg.locator("html").evaluate("(e,t)=>e.dataset.theme=t",theme)
+                pg.locator('#gvBar [data-code="gen3"]').evaluate("e=>e.click()")
+                artist=pg.locator("#gvList button[data-artist]").first
+                assert artist.evaluate("e=>getComputedStyle(e).backgroundColor")=="rgba(0, 0, 0, 0)"
+                assert artist.evaluate("e=>getComputedStyle(e).textDecorationStyle")=="dotted"
+                for region in ("#sdChips","#cmChips","#ixChips"):
+                    active=pg.locator(region+' :is(.sdc2,.cmchip,.ixc)[aria-pressed=true]').first
+                    passive=pg.locator(region+' :is(.sdc2,.cmchip,.ixc)[aria-pressed=false]').first
+                    assert active.evaluate("e=>getComputedStyle(e).backgroundColor")!=passive.evaluate("e=>getComputedStyle(e).backgroundColor"),(region,theme,active.evaluate("e=>[e.outerHTML,getComputedStyle(e).backgroundColor]"),passive.evaluate("e=>[e.outerHTML,getComputedStyle(e).backgroundColor]"))
             metric=pg.locator("#sdRadar").get_by_role("button",name="在榜曲数",exact=False)
             metric.evaluate("e=>e.click()")
             expect(pg.locator("#sdRadar .kp-radar-reading")).to_contain_text("11 首")
@@ -37,7 +50,19 @@ def run(url,args):
                 expect(pg.locator("#"+id)).to_be_attached()
             expect(pg.locator("#kp-media-spBox")).to_contain_text("播放")
             expect(pg.locator("#newsenh")).to_contain_text("未采集")
+            assert pg.evaluate("""() => KPSearch.score('ＢＴＳ',['BTS'])===100 &&
+                KPSearch.score('BIGNIT','BIGHIT MUSIC') > 0 &&
+                KPSearch.score('LITE A2O',['A2O LITE']) > KPSearch.score('LITE A2O',['A2O']) &&
+                KPSearch.score('rose',['ROSÉ'])===100""")
+            pg.locator("#bq2").fill("Ａ２Ｏ NEON")
+            expect(pg.locator("#boardBox")).to_contain_text("NEON")
+            pg.locator("#q").fill("리센느")
+            expect(pg.locator("#mbody")).to_contain_text("RESCENE")
             pg.goto(url+"artists/organizations.html",wait_until="domcontentloaded")
+            pg.locator("#org-q").fill("BIGNIT")
+            expect(pg.locator("#bighit")).to_be_visible()
+            expect(pg.locator("#belift")).to_be_hidden()
+            pg.locator("#org-q").fill("")
             pg.locator("#org-role").select_option("label")
             expect(pg.locator("#org-status")).to_have_text("显示 2 条已核实关系")
             expect(pg.locator("#a2o-entertainment")).to_be_hidden()
@@ -46,6 +71,9 @@ def run(url,args):
             pg.locator("#neon-distribution summary").click()
             expect(pg.locator("#neon-distribution")).to_contain_text("Genie Music")
             pg.goto(url+"artists/",wait_until="domcontentloaded")
+            pg.locator("#q").fill("나인뮤지스")
+            expect(pg.locator("#artist-9muses")).to_be_visible()
+            expect(pg.locator("#artist-9muses summary")).to_contain_text("9MUSES")
             pg.locator("#artist-9muses summary").click()
             assert "55tJwpPIz9BMrSLM45iEXX" in pg.locator("#artist-9muses").get_by_role("link",name="Spotify 艺人主页").get_attribute("href")
             assert not errors, errors

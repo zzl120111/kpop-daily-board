@@ -17,11 +17,11 @@
   const value=mk('p'); value.className='kp-radar-reading';value.setAttribute('aria-live','polite');
   const pick=(row,button)=>{
     body.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-    value.textContent=row.label+'：'+row.present+'/'+row.total+' 有记录，'+(row.total-row.present)+' 未填或未纳入这项口径。';
+    value.textContent=row.label+'：'+row.present+'/'+row.total+'。'+(row.total-row.present)+' 份'+(row.gap||'尚未填写')+'。'+(row.meaning||'');
   };
   body.append(value);
   const fields=[...q.fields.map(x=>({...x,total:q.groups})),
-    {label:'团体获本轮带来源校对',present:q.curated_groups,total:q.groups},
+    {label:'本轮有来源的团体复核',present:q.curated_groups,total:q.groups,gap:'尚未纳入本轮来源复核',meaning:'不代表旧档案完全没有来源。'},
     {label:'已发布成员档案带来源',present:q.sourced_member_cards,total:q.member_cards}];
   let first;
   for(const row of fields){
@@ -30,7 +30,7 @@
     b.addEventListener('click',()=>pick(row,b));body.append(b);if(!first)first=b;
   }
   pick(fields[0],first);
-  const note=mk('p','公司原始字段可能混有厂牌或版权署名，正在逐条核对；年份不等于精确出道日。成员档案的来源比例只针对已发布子集。');
+  const note=mk('p','有公司字段不代表经纪关系已核实；有成员链接不代表名单完整；曲风缺项不从团体代际推断。已发布成员的来源比例只覆盖已发布子集。');
   const link=mk('a','查看全库缺项与复核队列');link.href=source;link.target='_blank';link.rel='noopener noreferrer';
   body.append(note,link);host.replaceChildren(body);
   if(tile){tile.querySelector('.pt-v').textContent=q.core_fields+'/'+q.groups;tile.querySelector('.pt-n').textContent='团体三项字段有值 · 不是复核率';}

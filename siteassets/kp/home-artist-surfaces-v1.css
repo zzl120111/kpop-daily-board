@@ -1,0 +1,67 @@
+/* Name links belong to the enclosing card. Only selectable filters get a fill. */
+#wrapmain {
+  --artist-rest: rgba(212,223,255,.055);
+  --artist-edge: rgba(212,223,255,.18);
+  --artist-active: rgba(181,167,242,.19);
+  --artist-active-edge: rgba(197,183,255,.64);
+  --artist-focus: #d1baff;
+}
+html[data-theme="light"] #wrapmain {
+  --artist-rest: rgba(52,44,83,.045);
+  --artist-edge: rgba(52,44,83,.23);
+  --artist-active: rgba(101,73,168,.13);
+  --artist-active-edge: #675098;
+  --artist-focus: #5a408c;
+}
+#wrapmain :is(.alink,.ar,.aname,.nm)[data-artist] {
+  background: transparent;
+  color: var(--tx);
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--artist-active-edge);
+  text-underline-offset: .23em;
+}
+#generations .gv-row button.alink[data-artist] {
+  appearance: none;
+  border: 0;
+  box-shadow: none;
+  border-radius: 4px;
+  font: inherit;
+  text-align: start;
+  padding: 2px 1px;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#wrapmain :is(.alink,.ar,.aname,.nm)[data-artist]:hover {
+  text-decoration-style: solid;
+  text-decoration-color: var(--artist-focus);
+}
+#wrapmain :is(.sdc2,.ixc,.cmchip,:where(.dbhint) .chip) {
+  appearance:none;
+  max-inline-size:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  background:var(--artist-rest);
+  border-color:var(--artist-edge);
+  color:var(--tx2);
+  box-shadow:none;
+}
+#wrapmain .dbhint button.chip { text-align:start; }
+#wrapmain .dbhint button.chip b { color:var(--tx); }
+#wrapmain :is(.sdc2,.ixc,.cmchip,:where(.dbhint) .chip):hover {
+  border-color:var(--artist-active-edge);
+  color:var(--tx);
+}
+#wrapmain :is(.sdc2,.ixc,.cmchip)[aria-pressed="true"]:not(:disabled) {
+  background:var(--artist-active);
+  border-color:var(--artist-active-edge);
+  color:var(--tx);
+  font-weight:650;
+  box-shadow:none;
+}
+#wrapmain :is(.alink,.ar,.aname,.nm)[data-artist]:focus-visible,
+#wrapmain :is(.sdc2,.ixc,.cmchip,:where(.dbhint) .chip):focus-visible {
+  outline:2px solid var(--artist-focus);
+  outline-offset:2px;
+}

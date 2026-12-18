@@ -116,7 +116,6 @@ function nameVariants(name){
   const FANX=new Map(); Object.keys(FAN).forEach(k=>{FANX.set(k,FAN[k]);FANX.set(_fold(k),FAN[k]);});
   function fanOf(name){ const b=bioOf(name); const cands=[name].concat(b&&b.keys?b.keys:[]);
     for(const c of cands){ const v=FANX.get(_fold(c))||FANX.get(String(c).toLowerCase()); if(v) return v; } return ''; }
-  const _sub=(q,t)=>{ if(!q||!t) return false; let i=0; for(const c of t){ if(c===q[i]){ i++; if(i===q.length) return true; } } return false; };
   const _ALC=new Map();
   function songAliases(t){
     const k=_fold(String(t||'').replace(/[（(][^)）]*[)）]/g,''));
@@ -125,26 +124,11 @@ function nameVariants(name){
     if(SONG_AL[k]) out.push(...SONG_AL[k]);
     _ALC.set(k,out); return out;
   }
-  /* 单条字符串打分：3=连续命中 2=跳字模糊 */
-  function _s1(alias,q){
-    const f=_fold(alias);
-    if(!f) return 0;
-    if(f.includes(q)) return 3;
-    if(q.length>=3 && _sub(q,f)) return 2;
-    return 0;
-  }
-  /* 一组别名打分 */
-  function _scr(aliases,q){
-    if(!q) return 0; let best=0;
-    const toks=String(q).split(/\s+/).filter(Boolean);
-    for(const a of aliases){ const s=_s1(a,q); if(s>best) best=s; if(best===3) return 3; }
-    if(toks.length>1 && toks.every(t=>aliases.some(a=>_fold(a).includes(_fold(t))))) return 2.5;
-    return best;
-  }
-  function artistAliases(name){ return String(aliasBlob(name)).split(' ').concat([name, cleanArtist(name),...window.KPHomeArtists.aliases(name)]); }
+  const _scr=(aliases,q)=>window.KPSearch.score(q,aliases);
+  function artistAliases(name){ return [name,cleanArtist(name),...window.KPHomeArtists.aliases(name),...aliasesOf(name),...nameVariants(name)]; }
   function rowScore(r,qRaw){
-    const s1=_scr(songAliases(r.title),qRaw), s2=_scr(artistAliases(r.artist),qRaw);
-    return Math.max(s1,s2);
+    const artists=artistAliases(r.artist),songs=songAliases(r.title);
+    return Math.max(window.KPSearch.score(qRaw,songs,artists),window.KPSearch.score(qRaw,artists,songs));
   }
 function aliasBlob(name){
   const ak=_ak(name);
@@ -418,7 +402,7 @@ function heat(color,rank){ if(!rank) return 'transparent';
   return hexA(color, Math.max(.07, Math.min(.5, 1-(rank-1)/40))); }
 function renderMatrix(){
   const q = document.getElementById('q').value.trim().toLowerCase();
-  const rows = homeMatrix.filter(r=>!q || _scr([...(r.names||[]),...artistAliases(r.name)],q)>0 || Object.values(r.titles).some(t=>_scr(songAliases(t),q)>0)).slice(0,limit);
+  const rows = (q?homeMatrix.map(r=>({r,s:Math.max(...Object.values(r.titles).filter(Boolean).map(t=>rowScore({title:t,artist:r.name},q)),_scr([...(r.names||[]),...artistAliases(r.name)],q))})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).map(x=>x.r):homeMatrix).slice(0,limit);
   document.getElementById('mbody').innerHTML = rows.map((r,i)=>{
     const cells = CH.map(c=>{
       const rk=r.ranks[c.id], tt=r.titles[c.id];
@@ -510,10 +494,10 @@ function rowsFor(i){
   if(bq){
     const q=_fold(bq);
     let hit=out.map(r=>({r,s:rowScore(r,String(bq))})).filter(x=>x.s>0);
-    if(hit.some(x=>x.s>=2.5)) hit=hit.filter(x=>x.s>=2.5);
+    if(hit.some(x=>x.s>=45)) hit=hit.filter(x=>x.s>=45);
     hit.sort((a,b)=>b.s-a.s||a.r.rank-b.r.rank);
     out=hit.map(x=>x.r);
-    fuzzyHit=hit.some(x=>x.s<2.5);
+    fuzzyHit=hit.some(x=>x.s<45);
   } else fuzzyHit=false;
   if(bsort==='up') out=out.filter(r=>typeof r.d==='number'&&r.d>0).sort((a,b)=>b.d-a.d);
   if(bsort==='down') out=out.filter(r=>typeof r.d==='number'&&r.d<0).sort((a,b)=>a.d-b.d);
