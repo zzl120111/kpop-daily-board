@@ -49,9 +49,9 @@ async function refresh(){
    getJson(DATA_BASE+"/public/artist-library.json"),
    getJson(DATA_BASE+"/public/artist-library-manifest.json")
   ]);
-  state.db=library.status==="fulfilled"?library.value:null;
+  if(!state.db&&library.status==="fulfilled"){state.db=library.value;state.entities=buildEncyclopedia(state.db);}
   state.publicMeta=meta.status==="fulfilled"?meta.value:null;
-  state.groups=state.db?loadGroups(state.db):[];
+  if(state.db)state.groups=loadGroups(state.db);
   setStatus("数据中心已连接",true);
   $("#system-notice").innerHTML=state.db
    ?"<b>数据中心与公开艺人资料库已连接</b><span>日报索引、历史观测和公开艺人资料均已读取。</span>"
