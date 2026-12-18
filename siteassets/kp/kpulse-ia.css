@@ -57,3 +57,12 @@ body.kp-compact .kp-ia-overview>span{display:none}
  .kp-section-group .kp-group-count{font-size:9px;padding:2px 6px}
 }
 @media(prefers-reduced-motion:reduce){.kp-section-group[open] .kp-group-body{animation:none}}
+
+/* Navigation is intentionally button-based: dropdowns inside the legacy overflow-clipped nav
+   would be inaccessible on touch devices. Detailed destinations live in the section groups. */
+.kp-ia-nav{flex:0 0 auto;min-width:0;overflow:visible;gap:4px;padding:0}
+.kp-ia-nav-btn{border:1px solid var(--kp-ia-border);border-radius:999px;background:var(--kp-ia-bg);color:var(--tx,var(--ink,#e6ebf7));padding:7px 10px;font-size:11.5px;font-weight:650;white-space:nowrap}
+.kp-ia-nav-btn:hover,.kp-ia-nav-btn:focus-visible{background:rgba(139,125,255,.17);border-color:rgba(139,125,255,.5);outline:none}
+.kp-ia-menu,.kp-ia-nav-group{display:none!important}
+.kp-ia-util{display:flex;flex:none;align-items:center}
+@media(max-width:650px){.kp-ia-nav{gap:4px}.kp-ia-nav-btn{padding:7px 9px;font-size:10.5px}.kp-ia-util button{padding:6px 8px}}
