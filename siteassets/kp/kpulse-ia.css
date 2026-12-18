@@ -86,3 +86,19 @@ body.kp-compact .kp-ia-overview>span{display:none}
  #homeSocial .hs-status-row span:last-child{max-width:58%}
  #homeSocial .hs-entity{min-width:0}
 }
+
+
+/* Fluid UI sizing: let the dashboard use the available viewport instead of a fixed desktop canvas. */
+:root{--kp-fluid-gutter:clamp(10px,2.2vw,28px)}
+html,body{width:100%;max-width:100%;min-width:0}
+.wrap,.wrapmain,main.wrap,main.wrapmain{width:100%;max-width:none;min-width:0;margin-inline:auto;box-sizing:border-box}
+.wrap,.wrapmain{padding-inline:var(--kp-fluid-gutter)}
+.wrap>section,.wrapmain>section,.kp-section-group,.kp-group-body{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+:where(.panel,.glass,.reveal,.kp-section-group,.kp-group-body,.kp-ia-overview,.kp-ia-nav){min-width:0;max-width:100%;box-sizing:border-box}
+:where(.kp-section-group,.kp-group-body) :where(.grid,.two,.insgrid,.cmpgrid,.hs-grid,.hs-kpis,.hs-directory){grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));min-width:0;max-width:100%}
+#homeSocial .hs-directory{max-height:none;overflow:visible;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+#homeSocial .hs-kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+#homeSocial .hs-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+:where(.kp-section-group,.kp-group-body) :where(img,video,canvas,svg,iframe){max-width:100%;height:auto}
+@media(max-width:760px){.wrap,.wrapmain{padding-inline:clamp(10px,3vw,18px)}.kp-section-group .kp-group-body{padding-inline:clamp(8px,2vw,12px)}}
+@media(max-width:420px){.wrap,.wrapmain{padding-inline:9px}.kp-section-group .kp-group-body{padding-inline:6px}}
