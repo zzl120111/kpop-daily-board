@@ -806,6 +806,7 @@
   "12월 18일 차트 자료 미확인"
  ]
 });
+ Object.assign(names,{"调节显示效果":["Display settings","화면 설정"],"更换照片":["Change photo","사진 변경"],"更换背景照片":["Change background photo","배경 사진 변경"],"回到顶部":["Back to top","맨 위로"]});
  const labels=Object.keys(names).sort((a,b)=>b.length-a.length);
  const escRE=x=>[...x].map(c=>'.?*+^$()[]{}|\\'.includes(c)?'\\'+c:c).join('');
  const table=new Map(labels.flatMap(k=>[[k,names[k]],[tw(k),names[k]]]));
@@ -864,7 +865,7 @@
    "main section>.head","main section>h2","main section>h3","main section .kp-edition-missing","main section .footnote",
    "#official-evidence h2","#official-evidence p","#official-evidence a","#boards .hint","#b2more","#bhi","#kpi h3",
    "#kpSectionsTitle","#kpSections [data-kp-menu-close]","#kpSections button","#kpSections a",
-   ".lchip",".lhead > b",".kp-edition-language",".navin",".lbar button","#libCnt",".lt>em",".lt>.lgen",".lmem:not([data-lg])",".gtrack .gs",".nfilter button",
+   ".lchip",".lhead > b",".kp-edition-language",".navin","#gfloat",".lbar button","#libCnt",".lt>em",".lt>.lgen",".lmem:not([data-lg])",".gtrack .gs",".nfilter button",
    ".wsec h3",".winfobox .ih",".ir>b",".wlead+.wpill",".whero .wgen",".dlgbox h3",".dlgbox .sub",
    "th[scope=col]","h1","main label:not(.ignore-i18n)","summary>small",".sgrp","#sCnt",".semp","#clog h3",
    "#clog .cnote","#clog .clogEmpty","#clog button","#clog a","#clog li","#clog .cver",
@@ -914,25 +915,29 @@
      try{localStorage.setItem(key,code);}catch(_){}
      if(valid(new URLSearchParams(location.search).get("lang"))){const url=new URL(location.href);url.searchParams.set("lang",code);history.replaceState(history.state,"",url);}
    }
-   const picker=document.getElementById("kp-edition-language");if(picker){picker.value=code;picker.setAttribute("aria-label",{"zh-CN":"语言","zh-TW":"語言",en:"Language",ko:"언어"}[code]);}
-   const label=document.querySelector(".kp-edition-language>span");if(label)label.textContent={"zh-CN":"语言","zh-TW":"語言",en:"Language",ko:"언어"}[code];
+   const caption={"zh-CN":"语言","zh-TW":"語言",en:"Language",ko:"언어"}[code];
+   document.querySelectorAll(".kp-edition-language select").forEach(picker=>{picker.value=code;picker.setAttribute("aria-label",caption);});
+   document.querySelectorAll(".kp-edition-language>span").forEach(label=>{label.textContent=caption;});
    if(document.body)scan(document.body);
+ }
+ function addPicker(target,id,settings=false){
+   if(!target||document.getElementById(id))return;
+   const label=document.createElement("label");
+   label.className=settings?"grow kp-edition-language kp-settings-language":"kp-edition-language";
+   if(!settings)label.style.cssText="display:inline-flex;align-items:center;gap:.4rem;flex:none";
+   const text=document.createElement("span"),choose=document.createElement("select");choose.id=id;
+   if(settings)choose.style.cssText="font:inherit;min-width:0;max-width:100%;color:inherit;background:var(--bg2,#29223f);border:1px solid currentColor;border-radius:.35rem;padding:.2rem .28rem";
+   for(const [value,name] of [["zh-CN","简体中文"],["zh-TW","繁體中文"],["en","English"],["ko","한국어"]]){
+    const opt=document.createElement("option");opt.value=value;opt.textContent=name;choose.append(opt);
+   }
+   choose.addEventListener("change",()=>set(choose.value,true));
+   label.append(text,choose);target.append(label);
  }
  function start(){
    const hub=document.documentElement.dataset.kpPage==="archive";
-   if(!hub&&!document.getElementById("kp-edition-language")){
-    const target=document.querySelector(".navin")||document.querySelector("main header nav, main header, main nav, header");
-    if(target){
-     const label=document.createElement("label");label.className="kp-edition-language";
-     label.style.cssText="display:inline-flex;align-items:center;gap:.4rem;flex:none";
-     const text=document.createElement("span"),choose=document.createElement("select");choose.id="kp-edition-language";
-     choose.setAttribute("aria-label",{ "zh-CN":"语言","zh-TW":"語言",en:"Language",ko:"언어"}[lang]);
-     for(const [value,name] of [["zh-CN","简体中文"],["zh-TW","繁體中文"],["en","English"],["ko","한국어"]]){
-      const opt=document.createElement("option");opt.value=value;opt.textContent=name;choose.append(opt);
-     }
-     choose.addEventListener("change",()=>set(choose.value,true));
-     label.append(text,choose);target.append(label);
-    }
+   if(!hub){
+    addPicker(document.querySelector(".navin")||document.querySelector("main header nav, main header, main nav, header"),"kp-edition-language");
+    addPicker(document.getElementById("gfloat"),"kp-settings-language",true);
    }
    set(lang);
    document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(a)reportLink(a);},true);

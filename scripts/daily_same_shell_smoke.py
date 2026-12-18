@@ -69,6 +69,18 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=ROOT)) as serve
   expect(foreign.locator("html")).to_have_attribute("lang","ko")
   assert foreign.evaluate("localStorage.getItem('kpulse.ui-language.v1')")=="en"
   expect(page.locator("#open")).to_have_attribute("href","daily/2026-12-18.html?lang=en")
+  if foreign.locator("#gfloat").evaluate("e=>e.classList.contains('fold')"):
+   foreign.locator("#gtog").dispatch_event("click")
+  expect(foreign.locator("#kp-settings-language")).to_be_visible()
+  expect(foreign.locator("#kp-settings-language")).to_have_value("ko")
+  foreign.locator("#kp-settings-language").select_option("en")
+  expect(foreign.locator("#kp-edition-language")).to_have_value("en")
+  expect(foreign).to_have_url(re.compile(r"2026-12-17\.html\?lang=en"))
+  foreign.goto(base+"daily/2026-12-16.html?lang=zh-TW",wait_until="domcontentloaded")
+  if foreign.locator("#gfloat").evaluate("e=>e.classList.contains('fold')"):
+   foreign.locator("#gtog").dispatch_event("click")
+  expect(foreign.locator("#kp-settings-language")).to_be_visible()
+  expect(foreign.locator("#kp-settings-language")).to_have_value("zh-TW")
   foreign.close()
   with page.expect_popup() as popup:
    page.locator("#open").click()
@@ -81,7 +93,11 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=ROOT)) as serve
   expect(new.locator("#quality")).to_contain_text("Genre")
   expect(new.locator("#focus th").first).to_have_text("Platform")
   expect(new.locator("html")).to_have_attribute("data-report-date","2026-12-18")
-  new.locator("#kp-edition-language").evaluate("(e)=>{e.value='ko';e.dispatchEvent(new Event('change',{bubbles:true}));}")
+  if new.locator("#gfloat").evaluate("e=>e.classList.contains('fold')"):
+   new.locator("#gtog").dispatch_event("click")
+  expect(new.locator("#kp-settings-language")).to_be_visible()
+  new.locator("#kp-settings-language").select_option("ko")
+  expect(new.locator("#kp-edition-language")).to_have_value("ko")
   expect(new.locator("#boards .head h2")).to_contain_text("차트별 전체 순위")
   expect(new.locator("html")).to_have_attribute("lang","ko")
   expect(new.locator("#official-evidence h2")).to_have_text("공식 차트 검증")
