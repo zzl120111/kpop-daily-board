@@ -146,6 +146,9 @@ def main() -> int:
                 "() => document.querySelector('#hsKpis .hs-kpi-n') && document.querySelector('#hsKpis .hs-kpi-n').textContent === '61'",
                 timeout=20000,
             )
+            # The new version changelog auto-opens on first visit; close it before interaction tests.
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(120)
             home_social = page.evaluate("""() => ({
               entities: document.querySelectorAll('#hsDirectory .hs-entity').length,
               kpis: [...document.querySelectorAll('#hsKpis .hs-kpi-n')].map(x=>x.textContent),
