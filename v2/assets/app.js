@@ -153,7 +153,16 @@ function buildEncyclopedia(db){
   if(!r||typeof r!=="object")return;
   const raw=[k,r.zh,r.name,r.en,r.aka,...(Array.isArray(r.keys)?r.keys:[]),...(Array.isArray(meta.aliases)?meta.aliases:[])].filter(Boolean);
   for(const v of [...raw]){const n=norm(v);if(n)for(const alias of aliasesByCanonical.get(n)||[])raw.push(alias);}
-  if(!id){for(const v of raw){const n=norm(v);if(safeAlias(n)&&aliasIndex.has(n)){id=aliasIndex.get(n);break;}}}
+  if(!id){for(const v of raw){
+   const n=norm(v),candidate=safeAlias(n)&&aliasIndex.get(n),prior=candidate&&map.get(candidate);
+   if(!prior)continue;
+   const datePrefix=d=>d.match(/^(?:19|20)\d{2}(?:-\d{2}(?:-\d{2})?)?/)?.[0]||"";
+   const companyKey=c=>norm(c).replace(/(?:entertainment|娱乐|娛樂|엔터테인먼트)$/u,"");
+   const a=datePrefix(prior.debut||""),b=datePrefix(entityDebut(r));
+   const aCompany=companyKey(prior.company),bCompany=companyKey(r.co||r.company||r.label);
+   if(a&&b&&!a.startsWith(b)&&!b.startsWith(a)&&aCompany&&bCompany&&aCompany!==bCompany)continue;
+   id=candidate;break;
+  }}
   id=String(id||"kp:"+t+":"+k);
   if(!map.has(id))map.set(id,{id,name:meta.name||r.zh||r.name||r.en||k,aliases:new Set(),records:[],tables:new Set(),debut:meta.debut||entityDebut(r),type:meta.type||r.type||"",company:"",members:"",site:"",kind:"artist",genScope:r.gen_scope||meta.gen_scope||"unverified"});
   const e=map.get(id);if(e.genScope==="unverified"&&r.gen_scope)e.genScope=r.gen_scope;
@@ -163,7 +172,13 @@ function buildEncyclopedia(db){
  }
  for(const r of registry){const t=String(r.source_table||""),k=String(r.source_key||""),rec=db?.[t]?.[k];if(rec)add(r.entity_id,t,k,rec,r);else if(r.entity_id)add(r.entity_id,t||"registry",k||r.name,r,r);}
  for(const t of ["bk","prof"]){const table=db?.[t];if(table&&typeof table==="object")for(const [k,r] of Object.entries(table))if(!seen.has(t+":"+k))add(linkMap.get(t+":"+k),t,k,r);}
- for(const e of map.values()){e.aliases=[...e.aliases];e.kind=entityKind({type:e.type,mem:e.members});e.generation=entityGeneration(e);e.searchText=[e.name,e.type,e.company,e.debut,...e.aliases].join(" ").toLowerCase();e.bio=findBio(db,e);e.membersList=findMembers(db,e);e.songs=findSongs(db,e);e.conflicts=entityConflicts(e);e.image=entityImage(e);}
+ const creditOwners=new Map();
+ for(const e of map.values())for(const name of [e.name,...e.aliases]){
+  const key=songCreditKey(name);if(!key||ambiguous.has(norm(name)))continue;
+  if(!creditOwners.has(key))creditOwners.set(key,new Set());
+  creditOwners.get(key).add(e.id);
+ }
+ for(const e of map.values()){e.aliases=[...e.aliases];e.kind=entityKind({type:e.type,mem:e.members});e.generation=entityGeneration(e);e.searchText=[e.name,e.type,e.company,e.debut,...e.aliases].join(" ").toLowerCase();e.bio=findBio(db,e);e.membersList=findMembers(db,e);e.songs=findSongs(db,e,creditOwners);e.conflicts=entityConflicts(e);e.image=entityImage(e);}
  return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name));
 }
 function findBio(db,e){const keys=new Set([e.name,...e.aliases].map(x=>String(x).toLowerCase())),rows=db?.bio;if(Array.isArray(rows))return rows.filter(x=>keys.has(String(x?.name||x?.artist||x?.key||"").toLowerCase())||(Array.isArray(x?.keys)&&x.keys.some(k=>keys.has(String(k).toLowerCase()))));if(rows&&typeof rows==="object")return Object.entries(rows).filter(([k,v])=>keys.has(k.toLowerCase())||keys.has(String(v?.name||v?.artist||"").toLowerCase())).map(([key,v])=>({key,...(v&&typeof v==="object"?v:{text:v})}));return [];}
@@ -190,7 +205,21 @@ function findMembers(db,e){
  }
  return [...found.values()].map(x=>({name:x.name,detail:x.detail}));
 }
-function findSongs(db,e){const src=db?.songs?.s||db?.songs,rows=Array.isArray(src)?src:Object.entries(src||{}).map(([key,v])=>({key,...(v&&typeof v==="object"?v:{title:v})})),ids=[e.id,e.name,...e.aliases].map(x=>String(x).toLowerCase());return rows.filter(r=>{const v=[r.group_id,r.group,r.artist,r.artist_name,r.entity_id,...(Array.isArray(r.artists)?r.artists:[]),...(Array.isArray(r.ar)?r.ar:[]),...(Array.isArray(r.al)?r.al:[])].map(x=>typeof x==="object"?x.name||x.entity_id||"":x).join("|").toLowerCase();return ids.some(id=>id&&v.includes(id));}).slice(0,100);}
+// Track-title aliases (songs.s[].al) are never artist credits.
+function songCreditKey(value){return typeof value==="string"?value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu,""):"";}
+function findSongs(db,e,owners){
+ const src=db?.songs?.s||db?.songs,rows=Array.isArray(src)?src:Object.entries(src||{}).map(([key,v])=>({key,...(v&&typeof v==="object"?v:{title:v})}));
+ const isIdentity=name=>String(name||"")===e.id;
+ const isUniqueName=name=>{const ids=owners.get(songCreditKey(name));return ids?.size===1&&ids.has(e.id);};
+ return rows.filter(r=>{
+  if(!r||typeof r!=="object")return false;
+  if([r.entity_id,r.group_id,r.artist_id].some(isIdentity))return true;
+  const credits=[r.group,r.artist,r.artist_name,...(Array.isArray(r.artists)?r.artists:[]),...(Array.isArray(r.ar)?r.ar:[])];
+  return credits.some(credit=>credit&&typeof credit==="object"
+   ? [credit.entity_id,credit.group_id,credit.artist_id].some(isIdentity)||isUniqueName(credit.name)
+   : isUniqueName(credit));
+ }).slice(0,100);
+}
 function entityConflicts(e){const out=[];for(const field of ["deb","type","co","mem","style","site","name","zh","en"]){const vals=e.records.map(x=>({table:x.table,key:x.key,value:x.rec[field]})).filter(x=>x.value!=null&&String(x.value).trim());if(new Set(vals.map(x=>String(x.value))).size>1)out.push({field,values:vals});}return out;}
 function entityImage(e){for(const x of e.records){const v=x.rec.img||x.rec.image||x.rec.photo||x.rec.pic||x.rec.avatar||x.rec.cover;if(typeof v==="string"&&(v.startsWith("https://")||v.startsWith("http://")))return v;}return "";}
 function entityField(e,fs){for(const x of e.records)for(const f of fs)if(x.rec[f]!=null&&String(x.rec[f]).trim())return String(x.rec[f]);return "";}
@@ -238,6 +267,30 @@ function quality(){
 }
 async function fetchText(url){return fetchResource(url,"text");}
 function parseJsonl(t){return t.split(/\r?\n/).filter(Boolean).map(line=>{try{return JSON.parse(line)}catch(e){return null}}).filter(Boolean);}
+function chartCopyKey(row){
+ if(row.metric!=="rank"||!Number.isInteger(row.value)||typeof row.entity_name!=="string"||!row.entity_name.trim())return null;
+ return JSON.stringify([row.platform_id,row.event_date,row.value,row.entity_name.normalize("NFKC").trim().toLowerCase()]);
+}
+function joinObservationPartitions(parts){
+ const archiveCopies=new Set();
+ for(const part of parts)if(/^archive\/\d{4}-\d{2}-\d{2}\.jsonl$/.test(part.path)){
+  for(const row of part.rows){const key=chartCopyKey(row);if(key)archiveCopies.add(key);}
+ }
+ const dedup=new Map();
+ let suppressed=0;
+ for(const part of parts)for(const row of part.rows){
+  if(!row.entity_id||!row.platform_id||!row.metric||!row.event_date)continue;
+  // A backfill from the old daily HTML is a copy, not a second occurrence of an identical rank.
+  const copy=chartCopyKey(row);
+  if(copy&&String(row.observation_id||"").startsWith("legacy:")&&archiveCopies.has(copy)){suppressed++;continue;}
+  const ids=[row.entity_id,row.platform_id,row.metric,row.event_date];
+  // Preserve separate ranked entries without merging on the song's canonical ID alone.
+  if(row.metric==="rank")ids.push(row.value,row.chart_entry_id||"");
+  const key=JSON.stringify(ids),old=dedup.get(key);
+  if(!old||String(row.collected_at||"")>String(old.collected_at||""))dedup.set(key,row);
+ }
+ return {rows:[...dedup.values()],suppressed};
+}
 async function loadChartData(){
  if(state.chartLoaded||state.chartLoading||state.chartAttempted||!state.obsManifest)return;
  state.chartLoading=true;state.chartAttempted=true;
@@ -248,16 +301,11 @@ async function loadChartData(){
    catch(e){return {path:f.path,rows:[],error:e.message};}
   }));
   const failures=results.filter(x=>x.error),loaded=results.filter(x=>!x.error);
-  const dedup=new Map();
-  for(const part of results)for(const r of part.rows){
-   if(!r.entity_id||!r.platform_id||!r.metric||!r.event_date)continue;
-   const k=[r.entity_id,r.platform_id,r.metric,r.event_date].join("|"),old=dedup.get(k);
-   if(!old||String(r.collected_at||"")>String(old.collected_at||""))dedup.set(k,r);
-  }
-  const observations=[...dedup.values()].filter(r=>String(r.event_date)>="2026-11-01").sort((a,b)=>a.event_date.localeCompare(b.event_date));
+  const joined=joinObservationPartitions(results);
+  const observations=joined.rows.filter(r=>String(r.event_date)>="2026-11-01").sort((a,b)=>a.event_date.localeCompare(b.event_date));
   if(!observations.length)throw new Error("公开历史分区未读取到有效记录；成功文件 "+loaded.length+"/"+files.length+(failures.length?"；失败："+failures.slice(0,5).map(x=>x.path).join("、"):""));
   state.observations=observations;
-  state.chartLoadSummary={files:files.length,loaded:loaded.length,failed:failures.length,failedPaths:failures.map(x=>x.path),records:observations.length};
+  state.chartLoadSummary={files:files.length,loaded:loaded.length,failed:failures.length,failedPaths:failures.map(x=>x.path),records:observations.length,suppressedArchiveCopies:joined.suppressed};
   state.chartLoaded=true;
  }catch(e){state.chartError=e.message;state.chartLoaded=false;}
  finally{state.chartLoading=false;if(["charts","songs"].includes(state.view))render();}
