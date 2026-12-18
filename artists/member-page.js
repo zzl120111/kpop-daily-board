@@ -29,7 +29,13 @@
     add("官方公开生日",person.birthday || "暂未核实");
     add("所属团体",link(groupLink(group),person.group));
     add("资料发布方",person.publisher);
-    add("身份／定位",person.role || "团体成员；分工暂未核实");
+    const evidence=window.KPRoleEvidence?.get(person.id);
+    const roleSrc=own(evidence?.source||person.role_source);
+    if(roleSrc&&(evidence?.position||person.role)){
+      const line=get("span");
+      line.append(get("span",evidence?.position||person.role),document.createTextNode(" · "),link(roleSrc,evidence?.label||"队内担当来源",true));
+      add("队内担当",line);
+    }else add("队内担当","公开资料暂未收录；不等于没有分工");
     if (person.public_skill) add("官网列出的特长",person.public_skill);
     article.append(fill);
     if (group.date_precision === "day") article.append(get("p","团体出道： "+group.date+"。团体出道日不等同于个人出道日。","muted"));
@@ -51,7 +57,7 @@
     }
     article.append(get("h2","来源"));
     const u=own(person.source);if(u)article.append(link(u,"查看官方成员资料",true));
-    const p=own(person.role_source);if(p&&p!==u){article.append(document.createTextNode(" · "),link(p,"身份／定位来源",true));}
+
     article.append(get("p","只整理已公开的演艺资料；未经核实的中文本名、联系方式等不收录。","muted"));
     view.replaceChildren(article);
     document.title = "K-PULSE · "+person.stage+"（"+person.group+"）";

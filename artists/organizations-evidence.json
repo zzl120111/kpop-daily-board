@@ -1,0 +1,99 @@
+{
+  "schema": "kpulse-organizations-evidence.v2",
+  "notes": "Verified additions only. Scope in each entry distinguishes roster samples and historical reports; these are not a full catalog.",
+  "records": [
+    {
+      "id": "sourcemusic",
+      "name": "SOURCE MUSIC",
+      "role": "label",
+      "label": "运营厂牌",
+      "parent": "HYBE",
+      "scope": "官网列出 LE SSERAFIM。本目录只列可查的样例。",
+      "source": "https://sourcemusic.com/en/lesserafim/profile/",
+      "artists": [
+        "LE SSERAFIM"
+      ]
+    },
+    {
+      "id": "pledis",
+      "name": "PLEDIS Entertainment",
+      "role": "label",
+      "label": "运营厂牌",
+      "parent": "HYBE",
+      "scope": "官网艺人目录可核对 SEVENTEEN 等团体。",
+      "source": "https://pledis.co.kr/en/artist/all/",
+      "artists": [
+        "SEVENTEEN",
+        "TWS"
+      ]
+    },
+    {
+      "id": "ador",
+      "name": "ADOR",
+      "role": "label",
+      "label": "运营厂牌",
+      "parent": "HYBE",
+      "scope": "HYBE 的业务目录列出 ADOR。NewJeans 的官方社区中有 ADOR 署名的公告。",
+      "source": "https://hybecorp.com/en/company/business",
+      "artists": [
+        "NewJeans"
+      ]
+    },
+    {
+      "id": "koz",
+      "name": "KOZ Entertainment",
+      "role": "label",
+      "label": "运营厂牌",
+      "parent": "HYBE",
+      "scope": "BOYNEXTDOOR 官网将其介绍为 KOZ 的首个男子组合。",
+      "source": "https://kozofficial.com/artist/profile/BOYNEXTDOOR",
+      "artists": [
+        "BOYNEXTDOOR"
+      ]
+    },
+    {
+      "id": "jyp",
+      "name": "JYP Entertainment",
+      "role": "agency",
+      "label": "经纪与运营公司",
+      "parent": null,
+      "scope": "官网艺人目录列有 TWICE、Stray Kids、ITZY、NMIXX 和 KickFlip。名单可能变更。",
+      "source": "https://www.jype.com/zh/Artist",
+      "artists": [
+        "TWICE",
+        "Stray Kids",
+        "ITZY",
+        "NMIXX",
+        "KickFlip"
+      ]
+    },
+    {
+      "id": "yg",
+      "name": "YG Entertainment",
+      "role": "agency",
+      "label": "经纪与运营公司",
+      "parent": null,
+      "scope": "官方目录列出 BLACKPINK、TREASURE 和 BABYMONSTER。团体的合作关系不等同于各成员的个人经纪关系。",
+      "source": "https://ygfamily.com/en/artists/list",
+      "artists": [
+        "BLACKPINK",
+        "TREASURE",
+        "BABYMONSTER"
+      ]
+    },
+    {
+      "id": "sm",
+      "name": "SM Entertainment",
+      "role": "agency",
+      "label": "经纪与运营公司",
+      "parent": null,
+      "scope": "2024 年官方可持续发展报告列有 aespa、RIIZE 和 NCT 的部分分队。这是历史名单，不代表 2026 年个别艺人的现行合约。",
+      "source": "https://cdn2.smentertainment.com/wp-content/uploads/2025/07/2024-SM-Entertainment-Sustainability-Report_EN.pdf#page=6",
+      "artists": [
+        "aespa",
+        "RIIZE",
+        "NCT"
+      ]
+    }
+  ]
+}

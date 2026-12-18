@@ -2,23 +2,23 @@
   "schema": "kpulse-locale-packs.v1",
   "default": "zh-CN",
   "shared_facts": "../daily/",
-  "release_revision": "23.0.15",
+  "release_revision": "23.0.16",
   "locales": {
     "zh-CN": {
       "edition_path": "zh-CN/daily/{date}.json",
-      "sha256": "b3222ec203f6e50c0cbc2c6cc6482fc289bc959a0af5444dee5a764589b5d4cf"
+      "sha256": "8b78b4cab20e63342dd8acc239a68afc08a26559a7802db6e8de9399d90712a5"
     },
     "zh-TW": {
       "edition_path": "zh-TW/daily/{date}.json",
-      "sha256": "5d406e9dba4aa48f058da06cf0c5aa11bbb75b2475abdf872b00c7d3f64a11b0"
+      "sha256": "74d77214a9782ca53b7870390cdf85f4ea2dc55bea9ee15ea7ff06f49055a6bb"
     },
     "en": {
       "edition_path": "en/daily/{date}.json",
-      "sha256": "30aa2bb2fc3a983ec5b7e001ba8131261fd31789ce0eb6653ce902d6dc18d26e"
+      "sha256": "80493c80674ee4a649e9773370cc1301332d30ac3a13de683119210383903123"
     },
     "ko": {
       "edition_path": "ko/daily/{date}.json",
-      "sha256": "406d67b6171bab528269951539e940b33efdfa62fc9727e4ac8ae5e1f61d6f79"
+      "sha256": "e9a124582e4f083191d025c16e7a7407382307c96cc3b298eb9a392c21bbab35"
     }
   },
   "publication": "Reviewed Pages copies only. Source repositories are private and browsers never fetch directly from them.",

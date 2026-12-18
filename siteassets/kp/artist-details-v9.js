@@ -619,6 +619,12 @@ function buildFormer(src){const m={};((src&&src.items)||[]).forEach(it=>{
   const SHAREABLE_MEMBER_PAGE=new URL('../../artists/member.html',document.currentScript?.src||location.href);
   const shareKey=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
   const shareGroup=(...names)=>{const keys=new Set(names.map(shareKey).filter(Boolean));return SHAREABLE_MEMBERS.find(g=>g.a.some(n=>keys.has(shareKey(n))));};
+  const shareMemberRecord=m=>{
+    const row=shareGroup(m.group,m.gkey);
+    const candidate=new Set([m.en,m.zh,m.cn,dispMemName(m)].map(shareKey).filter(Boolean));
+    return row?.r.find(p=>p.slice(1).some(n=>n&&candidate.has(shareKey(n))));
+  };
+  const roleRef=(e)=>esc(e.position)+' · <a href="'+esc(e.source)+'" target="_blank" rel="noopener noreferrer">'+esc(e.label)+'</a>';
   const shareHref=id=>SHAREABLE_MEMBER_PAGE.href+'?id='+encodeURIComponent(id);
 
 function artistView(name){
@@ -813,11 +819,13 @@ function artistView(name){
       }else{
       const rows=aMems.map(m=>{
         const x=memxOf(m)||{};
-        const y=(mbkOf(m)||{}).info||{};
+        const y=window.KPArtistLabels.fields((mbkOf(m)||{}).info);
         const bkl=bk&&bk.members?String(bk.members).split(/[、,，]/).map(s=>s.trim()):[];
         const zhm=mbkOf(m)?.name_verified?'':(m.zh||m.cn||x.zh||y['中文名']||'');
+        const found=window.KPRoleEvidence?.get(shareMemberRecord(m)?.[0])||null;
+        const prior=x.pos||y['队内职务']||'';
         return '<tr><td><span class="wsl" data-member="'+esc(m.id)+'">'+esc(m.en||m.zh)+'</span></td>'
-          +'<td>'+esc(zhm||'—')+'</td><td>'+esc(x.b||y['出生日期']||'—')+'</td><td>'+esc(x.pos||y['队内职务']||'—')+'</td><td>'+esc(x.nat||y['国籍']||'—')+'</td></tr>';
+          +'<td>'+esc(zhm||'—')+'</td><td>'+esc(x.b||y['出生日期']||'—')+'</td><td>'+(found?roleRef(found):prior?esc(prior)+' · 旧档案待复核':'—')+'</td><td>'+esc(x.nat||y['国籍']||'—')+'</td></tr>';
       }).join('');
       const _cands=m=>[m.en,m.zh,m.cn,m.name].map(_cl).filter(x=>x&&x.length>2);
       const extra=aNames.filter(n=>{const k=_cl(n);if(!k)return false;
@@ -949,6 +957,8 @@ function artistView(name){
     const shares=shareGroup(m.group,m.gkey);
     const titles=[disp,m.en,m.zh,mi['原文艺名']].map(shareKey).filter(Boolean);
     const profile=shares?.r.find(p=>p.slice(1).some(n=>n&&titles.includes(shareKey(n))));
+    const sourcedRole=window.KPRoleEvidence?.get(profile?.[0]);
+    const oldRole=(mi['队内职务']||x.pos||'');
     if(profile)add('public-profile','独立个人档案','<p><a data-public-member="1" href="'+esc(shareHref(profile[0]))+'">打开 '+esc(profile[1])+' 的公开档案</a></p>');
     add('gstat','团体今日成绩','<div class="dstats"><div>团体在榜曲目<b>'+gsongs.length+'</b></div><div>最好名次<b>'+(gbest?'#'+gbest:'—')+'</b></div>'
       +'<div>MV 累计<b>'+fN(gmvs.reduce((a,v)=>a+(+v.total||0),0))+'</b></div></div>'
@@ -1028,10 +1038,10 @@ function artistView(name){
       +'<div class="lgs" style="margin-top:10px">'+lgRow(prettyName(m.group)+' '+disp)+'</div>');
 
     return '<h1 class="wtitle">'+esc(disp)+((m.zh||m.cn)&&m.en&&disp!==m.en?'<em>'+esc(m.en)+'</em>':'')+'</h1>'
-      +'<div class="wmeta">'+esc(_fmo?'前成员（'+(_fmo.to||'')+' 退团）':(gp&&gp.type?gp.type+' 成员':'团体成员'))+' · '+esc(prettyName(m.group))+(x.pos?' · '+esc(x.pos):'')+'</div>'
+      +'<div class="wmeta">'+esc(_fmo?'前成员（'+(_fmo.to||'')+' 退团）':(gp&&gp.type?gp.type+' 成员':'团体成员'))+' · '+esc(prettyName(m.group))+(sourcedRole?' · '+esc(sourcedRole.position):'')+'</div>'
       +'<div class="wlead">'+(mbk.lead
-          ? esc(String(mbk.lead).split('。')[0])+'。'+(x.pos||mi['队内职务']?' 队内担当 '+esc(x.pos||mi['队内职务'])+'。':'')+' 下方为该成员的百科档案与所属团体当日打榜表现。'
-          : esc(disp)+' 是 '+esc(prettyName(m.group))+' 的成员'+(x.pos?'，队内担当 '+x.pos:'')+'。本页汇集个人档案、团体当日打榜表现与同团跳转；团体成绩按团体口径统计，个人作品单独标注。')
+          ? esc(String(mbk.lead).split('。')[0])+'。'+' 下方为该成员的百科档案与所属团体当日打榜表现。'
+          : esc(disp)+' 是 '+esc(prettyName(m.group))+' 的成员'+'。本页汇集个人档案、团体当日打榜表现与同团跳转；团体成绩按团体口径统计，个人作品单独标注。')
           +(career.length?'<div class="wlead" style="margin-top:6px;color:var(--tx2)"><b>演艺履历：</b>'+esc(careerTxt)+'</div>':'')+'</div>'
       +'<nav class="wtoc">'+TOC.join('')+'</nav>'
       +'<div class="wgrid"><div class="winfobox"><div class="ih">基本资料</div>'
@@ -1043,7 +1053,7 @@ function artistView(name){
       +ir('生日',(mi['出生日期']||x.b)?esc(mi['出生日期']||x.b):'')
       +ir('国籍',(mi['国籍']||x.nat)?esc(mi['国籍']||x.nat):'')
       +ir('出生地',mi['出生地']?esc(mi['出生地']):'')
-      +ir('队内担当',(mi['队内职务']||x.pos)?esc(mi['队内职务']||x.pos):'')
+      +ir('队内担当',sourcedRole?roleRef(sourcedRole):oldRole?esc(oldRole)+' · 旧档案待复核':'公开资料暂未收录；不等于没有分工')
       +ir('经纪公司',mi['经纪公司']?esc(mi['经纪公司']):'')
       +ir('出道',mi['出道时间']?esc(mi['出道时间']):'')
       +ir('代表作品',mi['代表作品']?esc(mi['代表作品']):'')
@@ -1053,7 +1063,7 @@ function artistView(name){
       +ir('团体出道',gp&&gp.deb?esc(gp.deb):'')
       +ir('团体今日最好',gbest?'#'+gbest:'')
       +'</div></div>'+SEC.join('')
-      +'<p class="wnote">成员归属与队内担当依据团体公开资料；未核实项标「—」。团体成绩为 '+esc(S.date)+' 当日七榜快照。</p>';
+      +'<p class="wnote">队内担当标明具体出处；旧档案记载与正式来源分开显示。团体成绩为 '+esc(S.date)+' 当日七榜快照。</p>';
   }
 
 /* ---------- 曲目档案：查找 + 走势图 ---------- */

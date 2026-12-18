@@ -13,105 +13,120 @@
       "summary": "BELIFT LAB 公布了节日版本的发行时间；这条是新版本发行，不代表原版榜位更新。",
       "source_label": "BELIFT LAB 发行公告",
       "source_tier": "B · 官方来源",
-      "time": "12/18 · 14:00 KST"
+      "time": "12/18 · 14:00 KST",
+      "headline": "ILLIT 发行《Pop (Holiday Ver.)》"
     },
     "1": {
       "tag": "迷你专辑",
       "summary": "结成一周年特别迷你专辑于 12 月 18 日发行。厂牌同时列出不同发行版本，选曲版不能当作完整曲目。",
       "source_label": "Warner Music Japan 唱片页",
       "source_tier": "B · 官方来源",
-      "time": "12/18 · 发行日"
+      "time": "12/18 · 发行日",
+      "headline": "H//PE Princess 发行《ARCH//PE 365》"
     },
     "2": {
       "tag": "粉丝内容",
       "summary": "官方公告列出数字内容上线时间，单独归入粉丝内容，不计为新歌或音源成绩。",
       "source_label": "Weverse 官方公告",
       "source_tier": "B · 官方来源",
-      "time": "12/18 · 10:00 KST"
+      "time": "12/18 · 10:00 KST",
+      "headline": "ILLIT 上线 2027 SEASON’S GREETINGS 数字内容"
     },
     "3": {
       "tag": "单曲发行",
       "summary": "官方频道确认数字单曲于韩国时间 14:00 发行。",
       "source_label": "WONHO 官方发行预告",
       "source_tier": "B · 官方来源",
-      "time": "12/18 · 14:00 KST"
+      "time": "12/18 · 14:00 KST",
+      "headline": "WONHO 发行《Blinded By Yellow》"
     },
     "4": {
       "tag": "先行曲",
       "summary": "日本出道迷你专辑的先行曲与 MV 于 18 日公开。",
       "source_label": "P NATION 官方 MV",
       "source_tier": "B · 官方来源",
-      "time": "12/18 · 18:00 KST"
+      "time": "12/18 · 18:00 KST",
+      "headline": "Baby DONT Cry 先行公开《DAYBREAK》"
     },
     "5": {
       "tag": "音乐节",
       "summary": "KBS 2TV 公布韩国时间 19:00 播出，Bang Jee Min（izna）和 Choo Young Woo 担任主持。",
       "source_label": "KBS 官方节目预告",
       "source_tier": "B · 官方来源",
-      "time": "12/18 · 19:00 KST"
+      "time": "12/18 · 19:00 KST",
+      "headline": "2026 KBS 歌谣大祝祭开播"
     },
     "6": {
       "tag": "演唱会",
       "summary": "经纪公司 Antenna 公布首尔场在奖忠体育馆于 12 月 18 日开演，演出安排为 18 至 20 日。",
       "source_label": "Antenna 官方演出公告",
       "source_tier": "B · 官方来源",
-      "time": "12/18 · 首尔首场"
+      "time": "12/18 · 首尔首场",
+      "headline": "KYUHYUN《CONTINUE》首尔站开演"
     },
     "7": {
       "tag": "演唱会",
       "summary": "DAY6 的特别演唱会在首尔 KSPO DOME 于 18 日开场，官方票务列出 18 至 20 日三天。",
       "source_label": "NOL 官方票务",
       "time": "12/18 · 首尔首场",
-      "source_tier": "B · 官方来源"
+      "source_tier": "B · 官方来源",
+      "headline": "DAY6《The Present》首尔演唱会开场"
     },
     "8": {
       "tag": "单曲发行",
       "summary": "Melon 把 DKB 成员 HARRY-JUNE 的《CANDY BODY》列为 18 日发行，共两首曲目；这里记录音源日期。",
       "source_label": "Melon 发行目录",
       "time": "12/18 · 音源发行",
-      "source_tier": "B · 官方来源"
+      "source_tier": "B · 官方来源",
+      "headline": "HARRY-JUNE (DKB) 发行《CANDY BODY》"
     },
     "9": {
       "tag": "单曲发行",
       "summary": "Melon 在 18 日的新发单曲中收录了 BEGRITZ 的这首歌。",
       "source_label": "Melon 发行目录",
       "time": "12/18 · 音源发行",
-      "source_tier": "B · 官方来源"
+      "source_tier": "B · 官方来源",
+      "headline": "BEGRITZ 发行《한여름에 쌓인 눈처럼 우리 사이도 다 녹았어》"
     },
     "10": {
       "tag": "迷你专辑",
       "summary": "Melon 专辑页标明《my seat》于 18 日发行，共五首歌，发行方为 Kakao Entertainment。",
       "source_label": "Melon 专辑页",
       "time": "12/18 · 音源发行",
-      "source_tier": "B · 官方来源"
+      "source_tier": "B · 官方来源",
+      "headline": "Joo Woo Jae 发行《my seat》"
     },
     "11": {
       "tag": "预告",
       "summary": "Newsen 18 日报道，IU 在社交平台分享了《Reels Tennis》MV 预告。这是预告，不是该歌曲上线。",
       "source_label": "Newsen 原文",
       "time": "12/18 · 媒体报道",
-      "source_tier": "C · 媒体报道"
+      "source_tier": "C · 媒体报道",
+      "headline": "IU 分享《릴스 테니스 (Reels Tennis)》MV 预告"
     },
     "12": {
       "tag": "演出阵容",
       "summary": "Newsen 18 日报道了节目日本场的阵容，包含 U-KNOW、NAYEON、TWS、ILLIT 等；活动定于 2027 年 3 月 13 日至 14 日在日本埼玉举行。",
       "source_label": "Newsen 原文",
       "time": "12/18 · 媒体报道",
-      "source_tier": "C · 媒体报道"
+      "source_tier": "C · 媒体报道",
+      "headline": "《쇼! 음악중심 in JAPAN》公布日本场阵容"
     },
     "13": {
       "tag": "法务与争议",
       "summary": "ADOR 18 日表示，已就针对艺人的部分网络帖文提出追加投诉，部分案件已交警方调查，并计划继续定期提交投诉。这是公司公布的处理进展，不是法院裁决。",
       "source_label": "ADOR 官方公告",
       "time": "12/18 · 官方声明",
-      "source_tier": "B · 官方来源"
+      "source_tier": "B · 官方来源",
+      "headline": "ADOR 公布 NewJeans 相关维权进展"
     },
     "14": {
       "tag": "法务与争议",
       "summary": "IBTimes Singapore 18 日跟进报道了这宗股东协议纠纷。首尔高等法院于 17 日举行首次上诉庭审；双方对协议终止的理由意见相左。上诉案尚无新判决。",
       "source_label": "IBTimes Singapore 18 日报道",
       "time": "12/18 · 跟进 12/17 庭审",
-      "source_tier": "C · 媒体报道"
+      "source_tier": "C · 媒体报道",
+      "headline": "HYBE 与 MIN HEE JIN 股东协议上诉案跟进"
     }
   },
   "news_insights": {

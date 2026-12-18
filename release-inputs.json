@@ -1,34 +1,35 @@
 {
-  "title": "新闻增强接入本期核实数据",
+  "title": "公司厂牌目录扩充，成员担当和新闻四语显示修复",
   "published_scope": "formal-pages",
   "daily_snapshot": {
     "date": "2026-12-18",
     "version": "26.12.18(1)"
   },
   "notes": [
-    "新闻增强从 18 日的 15 条新闻生成类别和来源分布：发行 7、演出及阵容 4、预告与粉丝内容 2、法务与争议 2。",
-    "点击计数可查对应条目。来源中 12 条为官方、授权票务或发行平台，3 条为具名媒体报道；没有核实的评论样本，留空而不是估算。"
+    "公司与厂牌目录扩至 11 家机构档案及 1 条发行实例，同一集团可以点进厂牌，能链接到的艺人可打开档案。",
+    "成员页和公开档案共用可追溯的队内担当；首批 6 位，区分官方、本人采访与维基记载。",
+    "18 日新闻的 15 条标题与摘要都按所选语言独立显示，艺人和作品署名保留；部分旧说明仍需逐项翻译。"
   ],
   "localized_notes": {
     "zh-TW": {
-      "title": "新聞分析接入本期已查證資料",
+      "title": "擴充公司廠牌目錄，改善成員定位與新聞切換",
       "items": [
-        "以 18 日 15 則新聞統計類別與來源，並可回看對應新聞。",
-        "沒有留言樣本就不顯示情緒數值。"
+        "目錄收錄 11 家機構和 1 則發行案例。",
+        "隊內角色保留個別來源；18 日 15 則新聞有獨立的各語標題與摘要。"
       ]
     },
     "en": {
-      "title": "News insights now uses this edition’s verified stories",
+      "title": "Expanded organization directory, shared member evidence, and independent news headlines",
       "items": [
-        "See clickable counts by topic and source across the 15 stories in the December 18 edition.",
-        "No comment sentiment is shown without a verified sample."
+        "Browse profiles for 11 organizations and one release example.",
+        "Both member views share sourced group positions. All 15 December 18 stories have separately edited headlines and summaries."
       ]
     },
     "ko": {
-      "title": "뉴스 분석에 이번 일보의 검증 자료 연결",
+      "title": "회사·레이블 목록 확대 및 멤버·뉴스 표기 수정",
       "items": [
-        "12월 18일 소식 15건을 주제와 출처별로 집계하고 해당 기사로 연결했습니다.",
-        "검증된 댓글 표본이 없으면 감성 점수를 표시하지 않습니다."
+        "기관 11곳과 발매 사례 1건을 수록했습니다.",
+        "멤버 역할은 같은 출처를 사용하고, 18일 뉴스 15건의 제목과 요약을 언어별로 제공합니다."
       ]
     }
   }

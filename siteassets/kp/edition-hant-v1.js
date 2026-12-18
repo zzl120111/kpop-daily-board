@@ -1599,6 +1599,7 @@
 };
  Object.assign(curatedUI,{"查看 18 日的 13 条发行与动态 →": ["View all 13 December 18 releases and updates →", "12월 18일 발매 및 소식 13건 보기 →", "查看 18 日的 13 則發行與動態 →"], "条已核对动态": ["checked news items", "확인한 소식", "則已查核動態"], "A = 多家独立来源确认；B = 官方或发行平台；C = 有出处的媒体报道，不等于官方确认。": ["A = multiple independent reports; B = official or release-platform source; C = attributed media reporting, not official confirmation.", "A: 복수의 독립 출처 확인, B: 공식 또는 발매 플랫폼, C: 출처가 명시된 언론 보도(공식 확인 아님).", "A 為多個獨立來源確認；B 為官方或發行平台；C 為附來源的媒體報導，不等同官方證實。"]});
  Object.assign(curatedUI,{"查看 18 日的 15 条发行与动态 →": ["View all 15 December 18 news items →", "12월 18일 소식 15건 보기 →", "查看 18 日的 15 則動態 →"], "法务与争议": ["Legal & disputes", "법무·분쟁", "法務與爭議"], "条已核对动态": ["checked news items", "확인한 소식", "則已查核動態"], "A = 多家独立来源确认；B = 官方或发行平台；C = 有出处的媒体报道，不等于官方确认。": ["A = multiple independent reports; B = official or release-platform source; C = attributed media reporting, not official confirmation.", "A: 복수의 독립 출처 확인, B: 공식 또는 발매 플랫폼, C: 출처가 명시된 언론 보도(공식 확인 아님).", "A 為多個獨立來源確認；B 為官方或發行平台；C 為附來源的媒體報導，不等同官方證實。"]});
+ Object.assign(curatedUI,{"队内担当": ["Position in the group", "팀 내 역할", "團內定位"], "队长": ["Leader", "리더", "隊長"], "队长、说唱": ["Leader, rapper", "리더·래퍼", "隊長、饒舌"], "官方出道资料": ["Official debut material", "공식 데뷔 자료", "官方出道資料"], "本人出道采访": ["Artist’s debut interview", "데뷔 당시 본인 인터뷰", "本人出道專訪"], "本人采访": ["Artist interview", "본인 인터뷰", "本人專訪"], "维基百科记载": ["Wikipedia reference", "위키백과 기록", "維基百科記載"], "旧档案待复核": ["Legacy record, not rechecked", "이전 기록, 재검토 대기", "舊檔案，待查核"], "公开资料暂未收录；不等于没有分工": ["No position listed in this public profile", "공개 프로필에 역할이 기록되지 않음", "公開檔案暫未收錄團內定位"], "队内担当来源": ["Source for this position", "팀 내 역할 출처", "團內定位來源"], "艺名": ["Stage name", "활동명", "藝名"], "原文艺名": ["Stage name in original script", "원어 활동명", "原文藝名"], "官方公开生日": ["Officially published birthday", "공식 공개 생일", "官方公開生日"], "所属团体": ["Group", "소속 그룹", "所屬團體"], "资料发布方": ["Profile publisher", "프로필 공개처", "資料發布方"], "官网列出的特长": ["Skills listed in the official profile", "공식 프로필에 기재된 특기", "官網列出的專長"], "来源": ["Sources", "출처", "資料來源"], "同团成员": ["Group members", "같은 그룹 멤버", "同團成員"], "所属团体的作品": ["Group releases", "소속 그룹의 음반", "所屬團體的作品"], "查看官方成员资料": ["View official member profile", "공식 멤버 프로필 보기", "查看官方成員資料"], "成员索引": ["Member index", "멤버 색인", "成員索引"], "正式日报": ["Official daily edition", "정식 일보", "正式日報"], "艺人资料库": ["Artist catalog", "아티스트 자료실", "藝人資料庫"], "正式首页": ["Official homepage", "정식 홈페이지", "正式首頁"], "集团": ["Parent group", "모기업", "集團"], "上层集团": ["Parent group", "모기업", "上層集團"], "全部角色": ["All roles", "전체 유형", "所有類型"], "运营厂牌": ["Operating label", "운영 레이블", "營運廠牌"], "艺人所属公司": ["Artist agency", "소속 기획사", "藝人所屬公司"], "经纪与运营公司": ["Agency and management", "매니지먼트 회사", "經紀與營運公司"], "平台所列所属公司": ["Agency listed by a platform", "플랫폼 표기 소속사", "平台列出的所屬公司"], "发行与版权": ["Distribution and rights", "유통 및 권리", "發行與版權"], "发行与录音版权": ["Distribution and recording rights", "유통 및 음원 권리", "發行與錄音版權"], "发行合作方": ["Distribution partners", "유통 협력사", "發行合作夥伴"], "关系说明": ["Relationship details", "관계 설명", "關係說明"], "可核对的艺人样例": ["Artist examples with sources", "출처를 확인할 수 있는 아티스트 예시", "可查證的藝人範例"], "官网可核对的艺人样例": ["Artist examples on official sites", "공식 사이트에서 확인할 수 있는 아티스트 예시", "官網可查證的藝人範例"], "查看原始来源 ↗": ["View original source ↗", "원출처 보기 ↗", "查看原始來源 ↗"], "搜索公司、厂牌或艺人": ["Search companies, labels or artists", "회사·레이블·아티스트 검색", "搜尋公司、廠牌或藝人"], "筛选角色": ["Filter by role", "유형별 필터", "依角色篩選"], "集团、厂牌和公司有 11 份档案，另有 1 条发行实例。点击卡片展开关系和出处；只列可追溯样例。集团、运营厂牌、艺人所属公司、发行合作方和录音版权署名分开记录；这些关系可能随时间变动。": ["Browse 11 organizations and one release example. Open a card for its sources. Parent groups, operating labels, artist agencies, distribution and recording rights are listed separately; relationships can change.", "기관 11곳과 발매 사례 1건을 수록했습니다. 카드를 열면 관계와 출처를 확인할 수 있습니다. 모기업·운영 레이블·소속사·유통·음원 권리는 구분하며 관계는 바뀔 수 있습니다.", "收錄 11 份機構檔案及 1 則發行案例。展開卡片即可查看關係與來源。集團、營運廠牌、經紀公司、發行與錄音版權分開記錄；關係可能隨時調整。"], "代际口径": ["Generation rules", "세대 분류 기준", "世代分類口徑"], "组合出道": ["Group debut", "그룹 데뷔", "團體出道"], "成员重名（跨团）": ["Same name in different groups", "다른 그룹의 동명이인", "不同團體的同名成員"], "艺人与成员同名": ["Artist and member share a name", "아티스트와 멤버의 이름 중복", "藝人與成員同名"], "复核 · 不同人 · 维持拆分": ["Reviewed · Different people, keep separate", "검토 완료 · 서로 다른 인물", "查核完成・不同人，維持分列"], "复核 · 同一人 · 建议归并": ["Reviewed · Same person, link profiles", "검토 완료 · 동일 인물, 프로필 연결 권장", "查核完成・同一人，建議互連"], "查看完整库稽核": ["View complete catalog audit", "전체 자료실 점검 보기", "查看完整資料庫稽核"], "查看成员姓名稽核": ["View member name audit", "멤버 이름 점검 보기", "查看成員姓名稽核"], "预告": ["Teaser", "티저", "預告"], "演出阵容": ["Lineup", "출연진", "演出陣容"], "法务与争议": ["Legal & disputes", "법무·분쟁", "法務與爭議"], "记录原文": ["Original records", "기록 원문", "原始記錄"]});
  const labels=Object.keys(names).sort((a,b)=>b.length-a.length);
  const escRE=x=>[...x].map(c=>'.?*+^$()[]{}|\\'.includes(c)?'\\'+c:c).join('');
  const table=new Map(labels.flatMap(k=>[[k,names[k]],[tw(k),names[k]]]));
@@ -1629,8 +1630,9 @@
   [/^(\d{4}-\d\d-\d\d) · 跨榜加权$/,(d)=>[d+" · Weighted across charts",d+" · 차트 통합 가중치"]],
  ];
  fmt.push(
-  [/^第 ([一二三四五六七八九十]+) 世代(?: (\d+)| · 预留)$/,(g,n)=>{const d="一二三四五六七八九十".indexOf(g)+1;return ["Generation "+d+(n!=null?" · "+n:" · Reserved"),d+"세대"+(n!=null?" · "+n:" · 예약")];}],
+  [/^第([一二三四五六七八九十]+)世代(?: (\d+)| · 预留)$/,(g,n)=>{const d="一二三四五六七八九十".indexOf(g)+1;return ["Generation "+d+(n!=null?" · "+n:" · Reserved"),d+"세대"+(n!=null?" · "+n:" · 예약")];}],
   [/^(\d+) 组 · 按出道年排序$/,(n)=>[n+" groups · By debut year",n+"팀 · 데뷔 연도 순"]],
+  [/^显示 (\d+) 张档案卡$/,(n)=>[n+" profile cards",n+"개 프로필 카드"]],
   [/^(\d{4}) 年 (\d{1,2}) 月$/,(y,m)=>[new Intl.DateTimeFormat("en",{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(y,m-1,1))),y+"년 "+m+"월"]],
   [/^([日一二三四五六])$/,(d)=>{const n="日一二三四五六".indexOf(d);return [["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][n],["일","월","화","수","목","금","토"][n]];}],
   [/^(\d{4}-\d\d-\d\d) 星期([日一二三四五六])$/,(d,w)=>{const n="日一二三四五六".indexOf(w);return [d+" "+["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][n],d+" "+["일","월","화","수","목","금","토"][n]+"요일"]; }],
@@ -1640,6 +1642,7 @@
   [/^热度覆盖 · 图谱 (\d+) 节点$/,(n)=>["Popularity coverage · "+n+" graph nodes","인기도 집계 범위 · 그래프 노드 "+n+"개"]]
  );
  const twUI=[
+  [/^显示 (\d+) 张档案卡$/,n=>"顯示 "+n+" 張檔案卡"],
   [/^当前刊期 (\d{4}-\d\d-\d\d)。实时榜、日榜与周榜按各平台的统计期分开列出；未核实的数据留空。$/,d=>"本期日期 "+d+"。即時榜、日榜和週榜按各平台實際期間分開列出，未查證的數值留空。"],
   [/^v([\d.]+\(\d+\)) · 正式版$/,v=>"v"+v+"・正式版"],
   [/^正式站 v([\d.]+\(\d+\)) · 日报快照 (\d{4}-\d\d-\d\d)（data ([\d.()]+)） · 艺人资料库 v([\d.]+)$/, (v,d,b,l)=>"正式站 v"+v+"・日報資料 "+d+"（"+b+"）・藝人資料庫 v"+l],
@@ -1721,7 +1724,20 @@
     u.searchParams.set("lang",lang);a.href=u.href;
   }catch(_){}
  }
- const copyCache=new Map();
+ const copyCache=new Map(), headlines=new WeakMap();
+ let selectedNews=null;
+ function translateNewsLinks(root){
+   if(!root||!selectedNews)return;
+   const sels="#tl .ttn, #portal .ttt, #newsenh a[data-kp-insight-target]";
+   const all=root.nodeType===1?[...(root.matches(sels)?[root]:[]),...root.querySelectorAll(sels)]:[];
+   for(const el of all){
+     if(!headlines.has(el))headlines.set(el,el.textContent);
+     const original=headlines.get(el);
+     const pos=el.dataset.kpInsightTarget??selectedNews.byHeadline.get(original);
+     const title=selectedNews.news[pos]?.headline;
+     if(title&&el.textContent!==title)el.textContent=title;
+   }
+ }
  let copySequence=0;
  function loadEditorial(code){
    const root=document.documentElement;
@@ -1730,7 +1746,7 @@
    if(!/^\d{4}-\d\d-\d\d$/.test(day||""))return;
    const ticket=++copySequence, key=day+"/"+code;
    const cards=[...document.querySelectorAll("#news article[data-nid]")];
-   const els=(card)=>[".ntop .tag",".ntop .time",".ntop .badge",".nsum",".ninner p",".srcs a"].map(q=>card.querySelector(q)).filter(Boolean);
+   const els=(card)=>[".ntop .tag",".ntop .time",".ntop .badge",".nttl",".nsum",".ninner p",".srcs a"].map(q=>card.querySelector(q)).filter(Boolean);
    const insightCopy=[...document.querySelectorAll("[data-kp-insight-copy]")];
    const owned=[...document.querySelectorAll("#official-evidence h2,#official-evidence p"),...cards.flatMap(els),...insightCopy];
    owned.forEach(e=>e.dataset.kpCopyOwned="yes");
@@ -1744,7 +1760,7 @@
    if(state){state.textContent=stateText[0];state.hidden=false;}
    const missing={"zh-CN":"暂无译稿","zh-TW":"暫無譯稿",en:"Copy unavailable",ko:"번역 원고 없음"}[code];
    const source={"zh-CN":"打开官方出处","zh-TW":"開啟官方原文",en:"Open original source",ko:"공식 원문 보기"}[code];
-   if(!copyCache.has(key))copyCache.set(key,fetch(new URL("locales/"+code+"/daily/"+day+".json?v=23.0.15",document.baseURI))
+   if(!copyCache.has(key))copyCache.set(key,fetch(new URL("locales/"+code+"/daily/"+day+".json?v=23.0.16",document.baseURI))
       .then(res=>{if(!res.ok)throw Error(String(res.status));return res.json();})
       .then(d=>{
         if(d.schema!=="kpulse-edition-copy.v1"||d.edition!==day||d.locale!==code||
@@ -1761,12 +1777,15 @@
     for(const card of cards){
       const n=d.news[card.dataset.nid];
       assign(card.querySelector(".ntop .tag"),n.tag);
+      if(n.headline)assign(card.querySelector(".nttl"),n.headline);
       if(n.time)assign(card.querySelector(".ntop .time"),n.time);
       if(n.source_tier)assign(card.querySelector(".ntop .badge"),n.source_tier);
       assign(card.querySelector(".nsum"),n.summary);
       assign(card.querySelector(".ninner p"),n.summary);
       assign(card.querySelector(".srcs a"),n.source_label);
     }
+    selectedNews={news:d.news,byHeadline:new Map((window.KPReport?.NEWSIDX??[]).map((item,i)=>[item.t,String(i)]))};
+    translateNewsLinks(document.body);
     for(const el of insightCopy)assign(el,d.news_insights?.[el.dataset.kpInsightCopy]??missing);
     for(const el of document.querySelectorAll("[data-kp-insight-meter]"))el.setAttribute("aria-label",d.news_insights?.[el.dataset.kpInsightMeter]??missing);
     if(state){state.hidden=true;state.textContent="";}
@@ -1777,7 +1796,7 @@
    });
  }
  const historicText=[
-   ".drvbox",".ixnote","#wikienh .qnote","#wikienh .ixlist .t"
+   ".drvbox",".ixnote","#wikienh .qnote","#wikienh .ixlist .t","#wikienh .raudit","#wikienh .revlog"
  ].join(",");
  function manageSourceLanguage(code){
   if(code==="zh-CN"){document.querySelectorAll("[data-kp-original-drawer]").forEach(el=>el.open=true);return;}
@@ -1840,7 +1859,7 @@
    const obs=new MutationObserver(changes=>{for(const c of changes){
     if(c.type==="attributes"){attrs(c.target);continue;}
     if(c.type==="characterData"){node(c.target);continue;}
-    for(const n of c.addedNodes)scan(n);
+    for(const n of c.addedNodes){scan(n);translateNewsLinks(n);}
    }});
    obs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["aria-label","placeholder","title"]});
  }
