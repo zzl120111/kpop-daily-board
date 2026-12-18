@@ -3192,14 +3192,16 @@ function genOf(name,belong){
   const p=_genProfile(belong)||_genProfile(name);
   if(!p)return 'none';
   if(p.gen_scope==='non_kpop'||p.gen_scope==='project_parent'||p.gen==='不适用')return 'na';
-  if(!/团|组合|乐队/.test(String(p.type||'')))return 'na';
-  const m=String(p.deb||'').match(/^(\\d{4})/);if(!m)return 'none';
-  const y=Number(m[1]);if(y>=2023)return 'gen6';if(y>=2018)return 'gen5';return 'pre5';
+  if(!/(团|组合|团体|混声|乐队|企划团|group|band|duo)/i.test(String(p.type||'')))return 'na';
+  const m=String(p.deb||'').match(/^(\d{4})/);if(!m)return 'none';
+  const y=Number(m[1]),policy=window.__GEN_POLICY||{fifth_start:'2018-01-01',fifth_end:'2022-12-31',sixth_start:'2023-01-01'};
+  const f=Number(String(policy.fifth_start).slice(0,4)),e=Number(String(policy.fifth_end).slice(0,4)),sixth=Number(String(policy.sixth_start).slice(0,4));
+  if(y>=sixth)return 'gen6';if(y>=f&&y<=e)return 'gen5';return 'pre5';
 }
 function genPeers(code,selfName){
   if(!code)return [];
   const P=(window.__LIB&&window.__LIB.PROF)||{},self=_gnk(selfName),out=[];
-  for(const k in P){const p=P[k];if(!p||!/团|组合|乐队/.test(String(p.type||'')))continue;if(genOf(k)===code&&_gnk(k)!==self)out.push((p.keys&&p.keys[0])||k);}
+  for(const k in P){const p=P[k];if(!p||!/团|组合|团体|混声|乐队|企划团|group|band|duo/i.test(String(p.type||'')))continue;if(genOf(k)===code&&_gnk(k)!==self)out.push((p.keys&&p.keys[0])||k);}
   return [...new Set(out)];
 }
 let FORMER={};
@@ -4043,6 +4045,7 @@ function artistView(name){
     /* Generation policy comes from the independent encrypted artist-library manifest.
        Do not inherit the old media-generation labels from the hard-coded legacy map. */
     const gp=(dbMeta&&dbMeta.generation_policy)||{fifth_start:'2018-01-01',fifth_end:'2022-12-31',sixth_start:'2023-01-01'};
+    window.__GEN_POLICY=gp;
     Object.keys(GENM).forEach(k=>delete GENM[k]);
     const genAudit={groups:0,fifth:0,sixth:0,preFifth:0,missingDate:0,aliasCollisions:[]};
     const classifiedEntities=new Set();
