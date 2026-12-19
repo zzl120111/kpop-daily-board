@@ -4,8 +4,8 @@
   "assembled_at": "2026-12-19T16:43:48.124Z",
   "timezone": "Asia/Seoul",
   "release_status": "published_daily",
-  "source_count": 1,
-  "row_count": 10,
+  "source_count": 2,
+  "row_count": 60,
   "news": [
     {
       "id": "rescene",
@@ -187,6 +187,368 @@
           "delta_hour": 0
         }
       ]
+    },
+    {
+      "key": "spotify_kr",
+      "name": "Spotify Top 50 - South Korea",
+      "kind": "dated_playlist_snapshot",
+      "period": "Spotify 官方滚动歌单 · 页面标记 2026-12-19 · 只收录名次，不是 Top 200 结算榜",
+      "url": "https://open.spotify.com/playlist/37i9dQZEVXbNxXF4SkHj9F",
+      "evidence": "https://open.spotify.com/playlist/37i9dQZEVXbNxXF4SkHj9F",
+      "source_is_rolling": true,
+      "displayed_date": "2026-12-19",
+      "rows": [
+        {
+          "rank": 1,
+          "title": "Love Options",
+          "artist": "BESTie",
+          "track_id": "63gCdrDtZlt1PMIGrzYEqt",
+          "url": "https://open.spotify.com/track/63gCdrDtZlt1PMIGrzYEqt"
+        },
+        {
+          "rank": 2,
+          "title": "You're Under Arrest",
+          "artist": "ILLIT",
+          "track_id": "7IY0j2xsQqaWtVqb17xpJG",
+          "url": "https://open.spotify.com/track/7IY0j2xsQqaWtVqb17xpJG"
+        },
+        {
+          "rank": 3,
+          "title": "Love is Blind (Feat. Jung Kook of BTS)",
+          "artist": "CODE KUNST, Jung Kook",
+          "track_id": "6DBSLZM0XwIeRtlb5RaFw7",
+          "url": "https://open.spotify.com/track/6DBSLZM0XwIeRtlb5RaFw7"
+        },
+        {
+          "rank": 4,
+          "title": "The Adult I Dreamed Of",
+          "artist": "머무르",
+          "track_id": "67bXdWqZFre6lPaBIaZHlO",
+          "url": "https://open.spotify.com/track/67bXdWqZFre6lPaBIaZHlO"
+        },
+        {
+          "rank": 5,
+          "title": "NEON",
+          "artist": "A2O LITE, A2O",
+          "track_id": "5PvLNQRNRj61y3CU4SFIY4",
+          "url": "https://open.spotify.com/track/5PvLNQRNRj61y3CU4SFIY4"
+        },
+        {
+          "rank": 6,
+          "title": "Who",
+          "artist": "Jimin",
+          "track_id": "7tI8dRuH2Yc6RuoTjxo4dU",
+          "url": "https://open.spotify.com/track/7tI8dRuH2Yc6RuoTjxo4dU"
+        },
+        {
+          "rank": 7,
+          "title": "With",
+          "artist": "RESCENE",
+          "track_id": "6GNvsmhrkdPp5skYLq42nY",
+          "url": "https://open.spotify.com/track/6GNvsmhrkdPp5skYLq42nY"
+        },
+        {
+          "rank": 8,
+          "title": "REDRED",
+          "artist": "CORTIS",
+          "track_id": "34YVCoqIm08nbsxFSPL0Uh",
+          "url": "https://open.spotify.com/track/34YVCoqIm08nbsxFSPL0Uh"
+        },
+        {
+          "rank": 9,
+          "title": "LOVE ATTACK",
+          "artist": "RESCENE",
+          "track_id": "6uosenLUNFZtOIih5T0qfV",
+          "url": "https://open.spotify.com/track/6uosenLUNFZtOIih5T0qfV"
+        },
+        {
+          "rank": 10,
+          "title": "If I have you only (My love X Nerd Connection)",
+          "artist": "Nerd Connection",
+          "track_id": "3TQHPUEVdvdq8ejwEcHUlL",
+          "url": "https://open.spotify.com/track/3TQHPUEVdvdq8ejwEcHUlL"
+        },
+        {
+          "rank": 11,
+          "title": "Inside Out",
+          "artist": "RESCENE",
+          "track_id": "6t45ZC1w8QADl5HpeyJ3Rr",
+          "url": "https://open.spotify.com/track/6t45ZC1w8QADl5HpeyJ3Rr"
+        },
+        {
+          "rank": 12,
+          "title": "Forever Has Always Been",
+          "artist": "Redoor",
+          "track_id": "3tbHqU6PKS2bIGWx9cn082",
+          "url": "https://open.spotify.com/track/3tbHqU6PKS2bIGWx9cn082"
+        },
+        {
+          "rank": 13,
+          "title": "KISS N TELL",
+          "artist": "aespa",
+          "track_id": "3rBuvPQL8wiW5fBXKflqyN",
+          "url": "https://open.spotify.com/track/3rBuvPQL8wiW5fBXKflqyN"
+        },
+        {
+          "rank": 14,
+          "title": "Seven (feat. Latto) (Explicit Ver.)",
+          "artist": "Jung Kook, Latto",
+          "track_id": "2HRgqmZQC0MC7GeNuDIXHN",
+          "url": "https://open.spotify.com/track/2HRgqmZQC0MC7GeNuDIXHN"
+        },
+        {
+          "rank": 15,
+          "title": "When I stop thinking",
+          "artist": "Choi Yu Ree",
+          "track_id": "2lC9w6JGMzBkiQrx8Wy6uM",
+          "url": "https://open.spotify.com/track/2lC9w6JGMzBkiQrx8Wy6uM"
+        },
+        {
+          "rank": 16,
+          "title": "It's Me",
+          "artist": "ILLIT",
+          "track_id": "1D5L58KLBbceOynTP4DQnY",
+          "url": "https://open.spotify.com/track/1D5L58KLBbceOynTP4DQnY"
+        },
+        {
+          "rank": 17,
+          "title": "RUDE!",
+          "artist": "Hearts2Hearts",
+          "track_id": "2bAQsNqdo62T8akkIvWzGl",
+          "url": "https://open.spotify.com/track/2bAQsNqdo62T8akkIvWzGl"
+        },
+        {
+          "rank": 18,
+          "title": "All I Want for Christmas Is You",
+          "artist": "Mariah Carey",
+          "track_id": "0bYg9bo50gSsH3LtXe2SQn",
+          "url": "https://open.spotify.com/track/0bYg9bo50gSsH3LtXe2SQn"
+        },
+        {
+          "rank": 19,
+          "title": "Heavy Serenade",
+          "artist": "NMIXX",
+          "track_id": "1404zSB6dqMIiStHLI7gg4",
+          "url": "https://open.spotify.com/track/1404zSB6dqMIiStHLI7gg4"
+        },
+        {
+          "rank": 20,
+          "title": "BAD",
+          "artist": "ATEEZ",
+          "track_id": "55UDXtbNJBAdTdUdbRu8T3",
+          "url": "https://open.spotify.com/track/55UDXtbNJBAdTdUdbRu8T3"
+        },
+        {
+          "rank": 21,
+          "title": "Looks Can Kill",
+          "artist": "IVE",
+          "track_id": "79kqYxIkS29va2I9AeL9ak",
+          "url": "https://open.spotify.com/track/79kqYxIkS29va2I9AeL9ak"
+        },
+        {
+          "rank": 22,
+          "title": "GiiiRIP",
+          "artist": "BIGBANG",
+          "track_id": "4i115Ijs5MbfNBYpNsM0Sq",
+          "url": "https://open.spotify.com/track/4i115Ijs5MbfNBYpNsM0Sq"
+        },
+        {
+          "rank": 23,
+          "title": "Landing in Love",
+          "artist": "HANRORO",
+          "track_id": "3WvM2dIR9iIxMGNMP7WsNw",
+          "url": "https://open.spotify.com/track/3WvM2dIR9iIxMGNMP7WsNw"
+        },
+        {
+          "rank": 24,
+          "title": "0+0",
+          "artist": "HANRORO",
+          "track_id": "3sOAwRg5esaxDcWnUigWPv",
+          "url": "https://open.spotify.com/track/3sOAwRg5esaxDcWnUigWPv"
+        },
+        {
+          "rank": 25,
+          "title": "Snowman",
+          "artist": "Sia",
+          "track_id": "7uoFMmxln0GPXQ0AcCBXRq",
+          "url": "https://open.spotify.com/track/7uoFMmxln0GPXQ0AcCBXRq"
+        },
+        {
+          "rank": 26,
+          "title": "Deja Vu",
+          "artist": "RESCENE",
+          "track_id": "1pBUzZE9PoKLoPxo6QxsG6",
+          "url": "https://open.spotify.com/track/1pBUzZE9PoKLoPxo6QxsG6"
+        },
+        {
+          "rank": 27,
+          "title": "Pretty Girl",
+          "artist": "RESCENE",
+          "track_id": "26GehcyfHwgzfS0ok9yDYk",
+          "url": "https://open.spotify.com/track/26GehcyfHwgzfS0ok9yDYk"
+        },
+        {
+          "rank": 28,
+          "title": "Drowning",
+          "artist": "WOODZ",
+          "track_id": "4xeugB5MqWh0jwvXZPxahq",
+          "url": "https://open.spotify.com/track/4xeugB5MqWh0jwvXZPxahq"
+        },
+        {
+          "rank": 29,
+          "title": "LEMONADE",
+          "artist": "aespa",
+          "track_id": "1Hv8KIKhK6Dz02ROKT63lV",
+          "url": "https://open.spotify.com/track/1Hv8KIKhK6Dz02ROKT63lV"
+        },
+        {
+          "rank": 30,
+          "title": "Ling Ling",
+          "artist": "The Black Skirts",
+          "track_id": "5BGxDtIEw8zxoP29Fid69a",
+          "url": "https://open.spotify.com/track/5BGxDtIEw8zxoP29Fid69a"
+        },
+        {
+          "rank": 31,
+          "title": "NO FUCKERY (Feat. YANGHONGWON, ARAHEUN)",
+          "artist": "Sik-K, Lil Moshpit, YANGHONGWON, ARAHEUN",
+          "track_id": "3kMSoC54YsDrFnGq9DyUPW",
+          "url": "https://open.spotify.com/track/3kMSoC54YsDrFnGq9DyUPW"
+        },
+        {
+          "rank": 32,
+          "title": "I’m gonna TOESA (feat. Kian84)",
+          "artist": "SOYEON, Kian84",
+          "track_id": "3Vqe75qMPQP62qE3zr9WLg",
+          "url": "https://open.spotify.com/track/3Vqe75qMPQP62qE3zr9WLg"
+        },
+        {
+          "rank": 33,
+          "title": "Santa Tell Me",
+          "artist": "Ariana Grande",
+          "track_id": "0lizgQ7Qw35od7CYaoMBZb",
+          "url": "https://open.spotify.com/track/0lizgQ7Qw35od7CYaoMBZb"
+        },
+        {
+          "rank": 34,
+          "title": "‎Good Night Good Dream",
+          "artist": "Nerd Connection",
+          "track_id": "3s761CQaziQ0GEN1yUkIsG",
+          "url": "https://open.spotify.com/track/3s761CQaziQ0GEN1yUkIsG"
+        },
+        {
+          "rank": 35,
+          "title": "Let Me Love My Youth",
+          "artist": "HANRORO",
+          "track_id": "4KA9VMFIKUUMjEcnwiylr1",
+          "url": "https://open.spotify.com/track/4KA9VMFIKUUMjEcnwiylr1"
+        },
+        {
+          "rank": 36,
+          "title": "Suddenly",
+          "artist": "I.O.I",
+          "track_id": "7u0yW2XPSJozIGdUSRET19",
+          "url": "https://open.spotify.com/track/7u0yW2XPSJozIGdUSRET19"
+        },
+        {
+          "rank": 37,
+          "title": "When it snows(Feat.Heize)",
+          "artist": "LEE MU JIN, Heize",
+          "track_id": "2vA5M8uXee4amGQajyUMFR",
+          "url": "https://open.spotify.com/track/2vA5M8uXee4amGQajyUMFR"
+        },
+        {
+          "rank": 38,
+          "title": "seesaw (Feat. IU)",
+          "artist": "Crush, IU",
+          "track_id": "3lTdjfpGVeYLeHfrczXw1a",
+          "url": "https://open.spotify.com/track/3lTdjfpGVeYLeHfrczXw1a"
+        },
+        {
+          "rank": 39,
+          "title": "404 (New Era)",
+          "artist": "KiiiKiii",
+          "track_id": "24rDDbSlFY9OHrlJb48CRh",
+          "url": "https://open.spotify.com/track/24rDDbSlFY9OHrlJb48CRh"
+        },
+        {
+          "rank": 40,
+          "title": "A Letter For You",
+          "artist": "Kim Na Young",
+          "track_id": "4vfO4uu5VObHhGSrdV6TC5",
+          "url": "https://open.spotify.com/track/4vfO4uu5VObHhGSrdV6TC5"
+        },
+        {
+          "rank": 41,
+          "title": "How can I love the heartbreak, you're the one I love",
+          "artist": "AKMU",
+          "track_id": "0hqj5JBnFt1BHEz2UCFwrl",
+          "url": "https://open.spotify.com/track/0hqj5JBnFt1BHEz2UCFwrl"
+        },
+        {
+          "rank": 42,
+          "title": "yours",
+          "artist": "데이먼스 이어 Damons year",
+          "track_id": "7JQH2lBMZ10ztDnpoeq6Ki",
+          "url": "https://open.spotify.com/track/7JQH2lBMZ10ztDnpoeq6Ki"
+        },
+        {
+          "rank": 43,
+          "title": "Catch Catch",
+          "artist": "YENA",
+          "track_id": "2O9bMJticxbQ8FH3NiQ7Xh",
+          "url": "https://open.spotify.com/track/2O9bMJticxbQ8FH3NiQ7Xh"
+        },
+        {
+          "rank": 44,
+          "title": "for lovers who hesitate",
+          "artist": "JANNABI",
+          "track_id": "5BqwC9kOBbqYkzdOKeXFFk",
+          "url": "https://open.spotify.com/track/5BqwC9kOBbqYkzdOKeXFFk"
+        },
+        {
+          "rank": 45,
+          "title": "Every moment of you",
+          "artist": "Sung Si Kyung",
+          "track_id": "6piGysTzX1hCj2l0mygEl9",
+          "url": "https://open.spotify.com/track/6piGysTzX1hCj2l0mygEl9"
+        },
+        {
+          "rank": 46,
+          "title": "Last Christmas",
+          "artist": "Wham!",
+          "track_id": "2FRnf9qhLbvw8fu4IBXx78",
+          "url": "https://open.spotify.com/track/2FRnf9qhLbvw8fu4IBXx78"
+        },
+        {
+          "rank": 47,
+          "title": "We Are",
+          "artist": "Woo, Loco, GRAY",
+          "track_id": "2SMq0lOqCTHayWa9juoI0d",
+          "url": "https://open.spotify.com/track/2SMq0lOqCTHayWa9juoI0d"
+        },
+        {
+          "rank": 48,
+          "title": "OK OK OK (Feat. ZICO)",
+          "artist": "Sik-K, Lil Moshpit, ZICO",
+          "track_id": "2fs8LHfmOg1hwkIMiU3Epw",
+          "url": "https://open.spotify.com/track/2fs8LHfmOg1hwkIMiU3Epw"
+        },
+        {
+          "rank": 49,
+          "title": "Angel Bite",
+          "artist": "TOMORROW X TOGETHER",
+          "track_id": "7IxaMPg9lL86fszI8oHZgr",
+          "url": "https://open.spotify.com/track/7IxaMPg9lL86fszI8oHZgr"
+        },
+        {
+          "rank": 50,
+          "title": "The End Of The World - From “Avengers: Doomsday”",
+          "artist": "SIENNA SPIRO",
+          "track_id": "5TD9DWILo3k2FG7GmxyXML",
+          "url": "https://open.spotify.com/track/5TD9DWILo3k2FG7GmxyXML"
+        }
+      ]
     }
   ],
   "coverage_status": "available_sources_only",
@@ -196,12 +558,13 @@
   "localizations": {
     "zh-CN": {
       "title": "12 月 19 日日报",
-      "summary": "已核实 11 条动态和 Melon 23:00 KST 快照前十。正式日榜和跨平台数据不拿昨日补位。",
+      "summary": "已核实 11 条动态和 Melon 23:00 KST 快照前十。正式日榜和跨平台数据不拿昨日补位。 Spotify 官方韩国 Top 50：页面标记 12 月 19 日，50 个原始名次，不计播放量、不当成 Top 200。",
       "note": [
         "本期已上架。结算榜和其他缺项核实后补录。"
       ],
       "period_by_platform": {
-        "melon": "2026-12-19 · 23:00 KST"
+        "melon": "2026-12-19 · 23:00 KST",
+        "spotify_kr": "Spotify 官方韩国 Top 50：页面标记 12 月 19 日，50 个原始名次，不计播放量、不当成 Top 200。"
       },
       "news": [
         [
@@ -263,12 +626,13 @@
     },
     "zh-TW": {
       "title": "12 月 19 日日報",
-      "summary": "已查證 11 則動態和 Melon 23:00 KST 快照前十名。正式日榜與跨平台資料不以昨日數據補位。",
+      "summary": "已查證 11 則動態和 Melon 23:00 KST 快照前十名。正式日榜與跨平台資料不以昨日數據補位。 Spotify 官方韓國 Top 50：頁面標示 12 月 19 日，保留 50 個原始名次，不計播放次數，也不是 Top 200。",
       "note": [
         "本期已刊登，結算榜及其餘缺項查核後補列。"
       ],
       "period_by_platform": {
-        "melon": "2026-12-19 · 23:00 KST"
+        "melon": "2026-12-19 · 23:00 KST",
+        "spotify_kr": "Spotify 官方韓國 Top 50：頁面標示 12 月 19 日，保留 50 個原始名次，不計播放次數，也不是 Top 200。"
       },
       "news": [
         [
@@ -330,12 +694,13 @@
     },
     "zh-HK": {
       "title": "12 月 19 日日報",
-      "summary": "已核實 11 則消息及 Melon 23:00 KST 快照首十位。正式日榜及其他平台數據不採用昨日數字補上。",
+      "summary": "已核實 11 則消息及 Melon 23:00 KST 快照首十位。正式日榜及其他平台數據不採用昨日數字補上。 Spotify 官方南韓 Top 50：頁面標示 12 月 19 日，保留首 50 位，不計播放次數，並非 Top 200。",
       "note": [
         "本期已刊登；結算榜及尚欠的數據核實後再補。"
       ],
       "period_by_platform": {
-        "melon": "2026-12-19 · 23:00 KST"
+        "melon": "2026-12-19 · 23:00 KST",
+        "spotify_kr": "Spotify 官方南韓 Top 50：頁面標示 12 月 19 日，保留首 50 位，不計播放次數，並非 Top 200。"
       },
       "news": [
         [
@@ -397,12 +762,13 @@
     },
     "zh-MO": {
       "title": "12 月 19 日日報",
-      "summary": "已核實 11 則消息及 Melon 23:00 KST 快照首十名，不以昨日數據填補尚未核實的資料。",
+      "summary": "已核實 11 則消息及 Melon 23:00 KST 快照首十名，不以昨日數據填補尚未核實的資料。 Spotify 官方韓國 Top 50：頁面標示 12 月 19 日，收錄原排行首 50 位，不計播放次數，並非 Top 200。",
       "note": [
         "本期已刊登；結算榜及其餘資料核實後補錄。"
       ],
       "period_by_platform": {
-        "melon": "2026-12-19 · 23:00 KST"
+        "melon": "2026-12-19 · 23:00 KST",
+        "spotify_kr": "Spotify 官方韓國 Top 50：頁面標示 12 月 19 日，收錄原排行首 50 位，不計播放次數，並非 Top 200。"
       },
       "news": [
         [
@@ -464,12 +830,13 @@
     },
     "en": {
       "title": "December 19 Daily",
-      "summary": "Five verified stories and the top 10 from Melon’s 23:00 KST snapshot. No prior-day data is substituted for missing daily results.",
+      "summary": "Five verified stories and the top 10 from Melon’s 23:00 KST snapshot. No prior-day data is substituted for missing daily results. Spotify’s official South Korea Top 50 showed December 19. All 50 playlist ranks are included; this is not the finalized Top 200 and no stream totals are reported.",
       "note": [
         "This edition is live. Missing finalized charts and other data will be added once verified."
       ],
       "period_by_platform": {
-        "melon": "2026-12-19 · 23:00 KST"
+        "melon": "2026-12-19 · 23:00 KST",
+        "spotify_kr": "Spotify’s official South Korea Top 50 showed December 19. All 50 playlist ranks are included; this is not the finalized Top 200 and no stream totals are reported."
       },
       "news": [
         [
@@ -531,12 +898,13 @@
     },
     "ko": {
       "title": "12월 19일 데일리",
-      "summary": "확인한 소식 11건과 멜론 23:00 KST 실시간 차트 상위 10곡을 먼저 공개합니다. 미확인 결과를 전날 수치로 대체하지 않습니다.",
+      "summary": "확인한 소식 11건과 멜론 23:00 KST 실시간 차트 상위 10곡을 먼저 공개합니다. 미확인 결과를 전날 수치로 대체하지 않습니다. 스포티파이 공식 한국 Top 50에 12월 19일로 표시된 50곡의 순위를 수록했습니다. Top 200 확정 차트나 재생 횟수는 아닙니다.",
       "note": [
         "정식으로 발행했습니다. 일간 확정 차트와 누락 자료는 검증 후 추가합니다."
       ],
       "period_by_platform": {
-        "melon": "2026-12-19 · 23:00 KST"
+        "melon": "2026-12-19 · 23:00 KST",
+        "spotify_kr": "스포티파이 공식 한국 Top 50에 12월 19일로 표시된 50곡의 순위를 수록했습니다. Top 200 확정 차트나 재생 횟수는 아닙니다."
       },
       "news": [
         [
