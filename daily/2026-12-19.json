@@ -1441,6 +1441,36 @@
           "artist": "CODE KUNST"
         }
       ]
+    },
+    {
+      "kind": "dated_third_party_sales_snapshot",
+      "platform": "hanteo_kr",
+      "chart_name": "Hanteo Daily Album Chart",
+      "market": "KR",
+      "period_date": "2026-12-19",
+      "observed_update_at": "2026-12-20T04:22:00+09:00",
+      "source": "https://www.chartradar.app/charts/hanteo",
+      "scope": "ChartRadar attributed Hanteo physical album sales snapshot, top three at reported refresh; not verified final and not Circle or song streams",
+      "rows": [
+        {
+          "rank": 1,
+          "title": "GREENGREEN_playextended",
+          "artist": "CORTIS",
+          "copies": 1272
+        },
+        {
+          "rank": 2,
+          "title": "NOISE IN BLUE",
+          "artist": "KIM JI WOONG",
+          "copies": 1234
+        },
+        {
+          "rank": 3,
+          "title": "CONTINUE",
+          "artist": "KYUHYUN",
+          "copies": 956
+        }
+      ]
     }
   ]
 }
