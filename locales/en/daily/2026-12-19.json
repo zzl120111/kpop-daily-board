@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "Verified chart evidence",
-    "summary": "This edition has five verified updates and the top 10 from Melon’s Dec 19 23:00 KST snapshot. Finalized daily charts and other unverified sources are pending. No prior-day data were substituted."
+    "summary": "This edition has eleven verified updates and the top 10 from Melon’s Dec 19 23:00 KST snapshot. Finalized daily charts and other unverified sources are pending. No prior-day data were substituted."
   },
   "news": {
     "0": {
@@ -44,9 +44,57 @@
       "tag": "Fan event",
       "summary": "Official notices listed December 19 signing events at 1 p.m. and 6 p.m. KST. They are one news item here, not two releases.",
       "source_label": "FIFTY FIFTY · Weverse",
-      "source_tier": "A · Corroborated",
+      "source_tier": "B · Official schedule",
       "time": "13:00 / 18:00 KST",
       "headline": "FIFTY FIFTY: Imperfect-I fan event"
+    },
+    "5": {
+      "headline": "LE SSERAFIM · PUREFLOW",
+      "tag": "Concert schedule",
+      "time": "12/19 · 17:00 JST/KST",
+      "source_label": "Weverse",
+      "source_tier": "B · Official or ticketing",
+      "summary": "The official schedule lists the first added Kyocera Dome Osaka show for 5 p.m. on December 19."
+    },
+    "6": {
+      "headline": "AKMU · 소문의 낙원",
+      "tag": "Concert schedule",
+      "time": "12/19 · 17:00 KST",
+      "source_label": "Weverse",
+      "source_tier": "B · Official or ticketing",
+      "summary": "AKMU’s official tour schedule lists the first Busan show at BEXCO for 5 p.m. on December 19."
+    },
+    "7": {
+      "headline": "LEE MU JIN · 겨울 인사 : From Winter",
+      "tag": "Concert schedule",
+      "time": "12/19–20 KST",
+      "source_label": "Interpark",
+      "source_tier": "B · Official or ticketing",
+      "summary": "The ticketing page lists Lee Mu Jin’s Daegu concerts for December 19–20 at Kyungpook National University Auditorium."
+    },
+    "8": {
+      "headline": "GUMMY · LOVE",
+      "tag": "Concert schedule",
+      "time": "12/19–20 KST",
+      "source_label": "Ticketlink",
+      "source_tier": "B · Official or ticketing",
+      "summary": "Ticketlink lists GUMMY’s Daegu tour stop for December 19–20 at the EXCO fifth-floor convention hall."
+    },
+    "9": {
+      "headline": "MY:RAKL · 매듭달의 우리는",
+      "tag": "Release schedule",
+      "time": "12/19 · 18:00 KST",
+      "source_label": "Xports News",
+      "source_tier": "C · Media report",
+      "summary": "Xports News reported that virtual idol group MY:RAKL scheduled the digital single for 6 p.m. KST on December 19, the 12th installment in its monthly project."
+    },
+    "10": {
+      "headline": "MAMAMOO · KBS 가요대축제",
+      "tag": "Media follow-up",
+      "time": "12/19 · 08:22 KST",
+      "source_label": "OSEN",
+      "source_tier": "C · Media report",
+      "summary": "OSEN reported on December 19 that all four MAMAMOO members performed at KBS’s year-end festival. The performance took place on December 18."
     }
   },
   "news_insights": {

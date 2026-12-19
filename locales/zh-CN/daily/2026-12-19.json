@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "官方榜单核验",
-    "summary": "已确认 Melon 19 日 23:00 韩国时间的实时榜前十和 5 条动态。日榜结算及其他未核实平台待补，不沿用前一日数据。"
+    "summary": "已确认 Melon 19 日 23:00 韩国时间的实时榜前十和 11 条动态。日榜结算及其他未核实平台待补，不沿用前一日数据。"
   },
   "news": {
     "0": {
@@ -44,9 +44,57 @@
       "tag": "粉丝活动",
       "summary": "两则官方公告分别列出 19 日下午 1 点和 6 点的签售活动。合为一条活动动态，不算两次发行。",
       "source_label": "FIFTY FIFTY · Weverse",
-      "source_tier": "A · 交叉来源",
+      "source_tier": "B · 官方排期",
       "time": "13:00 / 18:00 KST",
       "headline": "FIFTY FIFTY《Imperfect-I》活动"
+    },
+    "5": {
+      "headline": "LE SSERAFIM · PUREFLOW",
+      "tag": "演出安排",
+      "time": "12/19 · 17:00 JST/KST",
+      "source_label": "Weverse",
+      "source_tier": "B · 官方或票务",
+      "summary": "官方排期显示，大阪京瓷巨蛋加场首场为 19 日 17:00。"
+    },
+    "6": {
+      "headline": "AKMU · 소문의 낙원",
+      "tag": "演出安排",
+      "time": "12/19 · 17:00 KST",
+      "source_label": "Weverse",
+      "source_tier": "B · 官方或票务",
+      "summary": "AKMU 巡演釜山站首场安排在 BEXCO，官方公布开演时间为 19 日 17:00。"
+    },
+    "7": {
+      "headline": "LEE MU JIN · 겨울 인사 : From Winter",
+      "tag": "演出安排",
+      "time": "12/19–20 KST",
+      "source_label": "Interpark",
+      "source_tier": "B · 官方或票务",
+      "summary": "票务页面列出李茂珍冬季巡演大邱站于 19 至 20 日在庆北大学大讲堂举行。"
+    },
+    "8": {
+      "headline": "GUMMY · LOVE",
+      "tag": "演出安排",
+      "time": "12/19–20 KST",
+      "source_label": "Ticketlink",
+      "source_tier": "B · 官方或票务",
+      "summary": "Ticketlink 列出 GUMMY 巡演大邱站为 19 至 20 日，地点为 EXCO 五楼会议厅。"
+    },
+    "9": {
+      "headline": "MY:RAKL · 매듭달의 우리는",
+      "tag": "发行安排",
+      "time": "12/19 · 18:00 KST",
+      "source_label": "Xports News",
+      "source_tier": "C · 媒体报道",
+      "summary": "Xports News 报道，虚拟偶像 MY:RAKL 的数字单曲排定于 19 日 18:00 发行，是其月度音乐企划的第 12 首。"
+    },
+    "10": {
+      "headline": "MAMAMOO · KBS 가요대축제",
+      "tag": "媒体回顾",
+      "time": "12/19 · 08:22 KST",
+      "source_label": "OSEN",
+      "source_tier": "C · 媒体报道",
+      "summary": "OSEN 于 19 日报道 MAMAMOO 四人参加 KBS 年末音乐节的演出；演出发生在 18 日，不是 19 日的新场次。"
     }
   },
   "news_insights": {

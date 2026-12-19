@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "차트 출처 확인",
-    "summary": "12월 19일 한국 시간 23시 멜론 실시간 차트 상위 10곡과 소식 5건을 확인했습니다. 일간 확정 차트와 다른 미검증 자료는 확인 후 추가하며, 전날 수치로 대체하지 않습니다."
+    "summary": "12월 19일 한국 시간 23시 멜론 실시간 차트 상위 10곡과 소식 11건을 확인했습니다. 일간 확정 차트와 다른 미검증 자료는 확인 후 추가하며, 전날 수치로 대체하지 않습니다."
   },
   "news": {
     "0": {
@@ -44,9 +44,57 @@
       "tag": "팬 행사",
       "summary": "공식 공지 두 건은 각각 19일 오후 1시와 6시 팬사인회 일정을 안내했습니다. 발매 두 건이 아닌 행사 소식 한 건으로 집계했습니다.",
       "source_label": "FIFTY FIFTY · Weverse",
-      "source_tier": "A · 교차 확인",
+      "source_tier": "B · 공식 일정",
       "time": "13:00 / 18:00 KST",
       "headline": "FIFTY FIFTY ‘Imperfect-I’ 팬 행사"
+    },
+    "5": {
+      "headline": "LE SSERAFIM · PUREFLOW",
+      "tag": "공연 일정",
+      "time": "12/19 · 17:00 JST/KST",
+      "source_label": "Weverse",
+      "source_tier": "B · 공식 또는 예매처",
+      "summary": "공식 일정에 따르면 교세라 돔 오사카 추가 공연 첫 회차는 19일 오후 5시다."
+    },
+    "6": {
+      "headline": "AKMU · 소문의 낙원",
+      "tag": "공연 일정",
+      "time": "12/19 · 17:00 KST",
+      "source_label": "Weverse",
+      "source_tier": "B · 공식 또는 예매처",
+      "summary": "공식 일정에 따르면 AKMU 부산 투어 첫 공연은 19일 오후 5시 벡스코에서 열린다."
+    },
+    "7": {
+      "headline": "LEE MU JIN · 겨울 인사 : From Winter",
+      "tag": "공연 일정",
+      "time": "12/19–20 KST",
+      "source_label": "Interpark",
+      "source_tier": "B · 공식 또는 예매처",
+      "summary": "예매처는 이무진 전국투어 대구 공연을 19~20일 경북대학교 대강당 일정으로 안내했다."
+    },
+    "8": {
+      "headline": "GUMMY · LOVE",
+      "tag": "공연 일정",
+      "time": "12/19–20 KST",
+      "source_label": "Ticketlink",
+      "source_tier": "B · 공식 또는 예매처",
+      "summary": "티켓링크는 거미 대구 투어 공연을 19~20일 엑스코 5층 컨벤션홀 일정으로 안내했다."
+    },
+    "9": {
+      "headline": "MY:RAKL · 매듭달의 우리는",
+      "tag": "발매 일정",
+      "time": "12/19 · 18:00 KST",
+      "source_label": "Xports News",
+      "source_tier": "C · 언론 보도",
+      "summary": "엑스포츠뉴스는 버추얼 아이돌 미라클의 월간 프로젝트 12번째 디지털 싱글이 19일 오후 6시 발매 예정이라고 보도했다."
+    },
+    "10": {
+      "headline": "MAMAMOO · KBS 가요대축제",
+      "tag": "언론 후속 보도",
+      "time": "12/19 · 08:22 KST",
+      "source_label": "OSEN",
+      "source_tier": "C · 언론 보도",
+      "summary": "OSEN은 19일 마마무 네 멤버의 KBS 연말 무대를 보도했다. 실제 공연은 18일에 열렸다."
     }
   },
   "news_insights": {

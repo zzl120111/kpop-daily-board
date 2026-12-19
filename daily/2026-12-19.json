@@ -54,6 +54,66 @@
       "source": "https://weverse.io/fiftyfifty/notice/41572",
       "source_text": "FIFTY FIFTY · Weverse",
       "corroboration": "https://weverse.io/fiftyfifty/notice/41673"
+    },
+    {
+      "id": "lesserafim-osaka",
+      "title": "LE SSERAFIM · PUREFLOW",
+      "time": "12/19 · 17:00 JST/KST",
+      "tag": "演出安排",
+      "summary": "官方排期显示，大阪京瓷巨蛋加场首场为 19 日 17:00。",
+      "source": "https://weverse.io/lesserafim/notice/38889",
+      "source_text": "Weverse",
+      "source_tier": "B"
+    },
+    {
+      "id": "akmu-busan",
+      "title": "AKMU · 소문의 낙원",
+      "time": "12/19 · 17:00 KST",
+      "tag": "演出安排",
+      "summary": "AKMU 巡演釜山站首场安排在 BEXCO，官方公布开演时间为 19 日 17:00。",
+      "source": "https://weverse.io/akmu/notice/39010",
+      "source_text": "Weverse",
+      "source_tier": "B"
+    },
+    {
+      "id": "lee-mu-jin-daegu",
+      "title": "LEE MU JIN · 겨울 인사 : From Winter",
+      "time": "12/19–20 KST",
+      "tag": "演出安排",
+      "summary": "票务页面列出李茂珍冬季巡演大邱站于 19 至 20 日在庆北大学大讲堂举行。",
+      "source": "https://ticket.interpark.com/partner/Daegubank/Goods/GoodsInfo.asp?GoodsCode=26015445",
+      "source_text": "Interpark",
+      "source_tier": "B"
+    },
+    {
+      "id": "gummy-love-daegu",
+      "title": "GUMMY · LOVE",
+      "time": "12/19–20 KST",
+      "tag": "演出安排",
+      "summary": "Ticketlink 列出 GUMMY 巡演大邱站为 19 至 20 日，地点为 EXCO 五楼会议厅。",
+      "source": "https://www.ticketlink.co.kr/bridge/1559",
+      "source_text": "Ticketlink",
+      "source_tier": "B"
+    },
+    {
+      "id": "myrakl-dec-single",
+      "title": "MY:RAKL · 매듭달의 우리는",
+      "time": "12/19 · 18:00 KST",
+      "tag": "发行安排",
+      "summary": "Xports News 报道，虚拟偶像 MY:RAKL 的数字单曲排定于 19 日 18:00 发行，是其月度音乐企划的第 12 首。",
+      "source": "https://www.xportsnews.com/article/2230067",
+      "source_text": "Xports News",
+      "source_tier": "C"
+    },
+    {
+      "id": "mamamoo-kbs-followup",
+      "title": "MAMAMOO · KBS 가요대축제",
+      "time": "12/19 · 08:22 KST",
+      "tag": "媒体回顾",
+      "summary": "OSEN 于 19 日报道 MAMAMOO 四人参加 KBS 年末音乐节的演出；演出发生在 18 日，不是 19 日的新场次。",
+      "source": "https://www2.osen.co.kr/article/G1112925166",
+      "source_text": "OSEN",
+      "source_tier": "C"
     }
   ],
   "platforms": [
@@ -136,43 +196,271 @@
   "localizations": {
     "zh-CN": {
       "title": "12 月 19 日日报",
-      "summary": "已核实 5 条动态和 Melon 23:00 KST 快照前十。正式日榜和跨平台数据不拿昨日补位。",
+      "summary": "已核实 11 条动态和 Melon 23:00 KST 快照前十。正式日榜和跨平台数据不拿昨日补位。",
       "note": [
         "本期已上架。结算榜和其他缺项核实后补录。"
       ],
       "period_by_platform": {
         "melon": "2026-12-19 · 23:00 KST"
-      }
+      },
+      "news": [
+        [
+          "12/19 KST",
+          "两家韩媒援引经纪公司说明：WONI 不参加 19 日签售。公告只针对这场活动，不等于宣布暂停所有活动。",
+          "Xports News · News1"
+        ],
+        [
+          "12/19 KST",
+          "韩媒 19 日援引 STARSHIP 确认，2027 年 1 月 29 至 31 日首尔加演三场门票售罄。19 日是报道日，不是演出日。",
+          "Sports Kyunghyang · Edaily"
+        ],
+        [
+          "13:00 / 18:30 KST",
+          "YES24 公告列出 19 日在 KINTEX 第 7 展厅的两场演出。这是官方排期，不代表已核实现场情况。",
+          "YES24 Ticket"
+        ],
+        [
+          "18:00 JST / KST",
+          "主办方列出 19 日爱媛松山站，并安排影院同步放映。日本与韩国同为 UTC+9。",
+          "HYBE JAPAN"
+        ],
+        [
+          "13:00 / 18:00 KST",
+          "两则官方公告分别列出 19 日下午 1 点和 6 点的签售活动。合为一条活动动态，不算两次发行。",
+          "FIFTY FIFTY · Weverse"
+        ],
+        [
+          "12/19 · 17:00 JST/KST",
+          "官方排期显示，大阪京瓷巨蛋加场首场为 19 日 17:00。",
+          "Weverse"
+        ],
+        [
+          "12/19 · 17:00 KST",
+          "AKMU 巡演釜山站首场安排在 BEXCO，官方公布开演时间为 19 日 17:00。",
+          "Weverse"
+        ],
+        [
+          "12/19–20 KST",
+          "票务页面列出李茂珍冬季巡演大邱站于 19 至 20 日在庆北大学大讲堂举行。",
+          "Interpark"
+        ],
+        [
+          "12/19–20 KST",
+          "Ticketlink 列出 GUMMY 巡演大邱站为 19 至 20 日，地点为 EXCO 五楼会议厅。",
+          "Ticketlink"
+        ],
+        [
+          "12/19 · 18:00 KST",
+          "Xports News 报道，虚拟偶像 MY:RAKL 的数字单曲排定于 19 日 18:00 发行，是其月度音乐企划的第 12 首。",
+          "Xports News"
+        ],
+        [
+          "12/19 · 08:22 KST",
+          "OSEN 于 19 日报道 MAMAMOO 四人参加 KBS 年末音乐节的演出；演出发生在 18 日，不是 19 日的新场次。",
+          "OSEN"
+        ]
+      ]
     },
     "zh-TW": {
       "title": "12 月 19 日日報",
-      "summary": "已查證 5 則動態和 Melon 23:00 KST 快照前十名。正式日榜與跨平台資料不以昨日數據補位。",
+      "summary": "已查證 11 則動態和 Melon 23:00 KST 快照前十名。正式日榜與跨平台資料不以昨日數據補位。",
       "note": [
         "本期已刊登，結算榜及其餘缺項查核後補列。"
       ],
       "period_by_platform": {
         "melon": "2026-12-19 · 23:00 KST"
-      }
+      },
+      "news": [
+        [
+          "12/19 KST",
+          "兩家韓媒援引經紀公司說明：WONI 不參加 19 日簽售。公告只針對這場活動，不代表暫停所有行程。",
+          "Xports News · News1"
+        ],
+        [
+          "12/19 KST",
+          "韓媒 19 日引述 STARSHIP 證實，2027 年 1 月 29 至 31 日首爾加演三場門票售罄。19 日是報導日期，不是演出日期。",
+          "Sports Kyunghyang · Edaily"
+        ],
+        [
+          "13:00 / 18:30 KST",
+          "YES24 公告列出 19 日於 KINTEX 第 7 展廳舉辦兩場演出。此為官方場次資訊，未核實現場情況。",
+          "YES24 Ticket"
+        ],
+        [
+          "18:00 JST / KST",
+          "主辦方公布 19 日愛媛松山場，並安排戲院同步轉播。日本與韓國同為 UTC+9。",
+          "HYBE JAPAN"
+        ],
+        [
+          "13:00 / 18:00 KST",
+          "兩則官方公告分別列出 19 日下午 1 點、6 點的簽售場次。合併為一則活動消息，不列作兩次發行。",
+          "FIFTY FIFTY · Weverse"
+        ],
+        [
+          "12/19 · 17:00 JST/KST",
+          "官方場次公告顯示，大阪京瓷巨蛋加場首場訂於 19 日 17:00。",
+          "Weverse"
+        ],
+        [
+          "12/19 · 17:00 KST",
+          "AKMU 巡演釜山站首場訂於 19 日 17:00，在 BEXCO 舉行。",
+          "Weverse"
+        ],
+        [
+          "12/19–20 KST",
+          "售票頁列出李茂珍冬季巡演大邱站於 19 至 20 日在慶北大學大講堂舉行。",
+          "Interpark"
+        ],
+        [
+          "12/19–20 KST",
+          "Ticketlink 列出 GUMMY 巡演大邱場於 19 至 20 日在 EXCO 五樓會議廳舉行。",
+          "Ticketlink"
+        ],
+        [
+          "12/19 · 18:00 KST",
+          "Xports News 報導，虛擬偶像 MY:RAKL 的數位單曲訂於 19 日 18:00 發行，為每月音樂企劃第 12 首。",
+          "Xports News"
+        ],
+        [
+          "12/19 · 08:22 KST",
+          "OSEN 於 19 日報導 MAMAMOO 四人登上 KBS 年末歌謠祭；演出日期是 18 日，並非 19 日新場次。",
+          "OSEN"
+        ]
+      ]
     },
     "zh-HK": {
       "title": "12 月 19 日日報",
-      "summary": "已核實 5 則消息及 Melon 23:00 KST 快照首十位。正式日榜及其他平台數據不採用昨日數字補上。",
+      "summary": "已核實 11 則消息及 Melon 23:00 KST 快照首十位。正式日榜及其他平台數據不採用昨日數字補上。",
       "note": [
         "本期已刊登；結算榜及尚欠的數據核實後再補。"
       ],
       "period_by_platform": {
         "melon": "2026-12-19 · 23:00 KST"
-      }
+      },
+      "news": [
+        [
+          "12/19 KST",
+          "兩家韓國傳媒引述經紀公司指，WONI 不出席 19 日簽售會。這只涉及該場活動，並非全面暫停工作。",
+          "Xports News · News1"
+        ],
+        [
+          "12/19 KST",
+          "韓國傳媒 19 日引述 STARSHIP 證實，2027 年 1 月 29 至 31 日首爾三場安哥演唱會門票售罄。19 日為報道日期。",
+          "Sports Kyunghyang · Edaily"
+        ],
+        [
+          "13:00 / 18:30 KST",
+          "YES24 公布 19 日在 KINTEX 第 7 展館安排兩場演出。此處只列官方場次，未核實現場情況。",
+          "YES24 Ticket"
+        ],
+        [
+          "18:00 JST / KST",
+          "主辦方公布 19 日愛媛松山站，並安排戲院同步放映。日本與韓國同為 UTC+9。",
+          "HYBE JAPAN"
+        ],
+        [
+          "13:00 / 18:00 KST",
+          "兩則官方公告分別列出 19 日下午 1 時和 6 時的簽售會。合併為一則活動消息，不當成兩次發行。",
+          "FIFTY FIFTY · Weverse"
+        ],
+        [
+          "12/19 · 17:00 JST/KST",
+          "官方日程列明，大阪京瓷巨蛋加場首場於 19 日下午 5 時開始。",
+          "Weverse"
+        ],
+        [
+          "12/19 · 17:00 KST",
+          "AKMU 的釜山站首場按官方日程於 19 日下午 5 時在 BEXCO 開演。",
+          "Weverse"
+        ],
+        [
+          "12/19–20 KST",
+          "售票資料顯示，李茂珍冬季巡演大邱站排於 19 至 20 日，在慶北大學大講堂舉行。",
+          "Interpark"
+        ],
+        [
+          "12/19–20 KST",
+          "按 Ticketlink 的安排，GUMMY 巡演大邱場在 19 至 20 日於 EXCO 五樓會議廳舉行。",
+          "Ticketlink"
+        ],
+        [
+          "12/19 · 18:00 KST",
+          "據 Xports News 報道，虛擬偶像 MY:RAKL 的數碼單曲定於 19 日下午 6 時推出，是每月企劃第 12 首。",
+          "Xports News"
+        ],
+        [
+          "12/19 · 08:22 KST",
+          "OSEN 在 19 日報道 MAMAMOO 四人亮相 KBS 年末音樂節；演出在 18 日舉行，並非 19 日的場次。",
+          "OSEN"
+        ]
+      ]
     },
     "zh-MO": {
       "title": "12 月 19 日日報",
-      "summary": "已核實 5 則消息及 Melon 23:00 KST 快照首十名，不以昨日數據填補尚未核實的資料。",
+      "summary": "已核實 11 則消息及 Melon 23:00 KST 快照首十名，不以昨日數據填補尚未核實的資料。",
       "note": [
         "本期已刊登；結算榜及其餘資料核實後補錄。"
       ],
       "period_by_platform": {
         "melon": "2026-12-19 · 23:00 KST"
-      }
+      },
+      "news": [
+        [
+          "12/19 KST",
+          "兩家韓國傳媒引述經紀公司表示，WONI 不參加 19 日簽售會；通知只適用於該場活動，並非全面暫停行程。",
+          "Xports News · News1"
+        ],
+        [
+          "12/19 KST",
+          "韓國傳媒 19 日引述 STARSHIP 表示，2027 年 1 月 29 至 31 日首爾三場加演門票售罄。19 日是報道日期。",
+          "Sports Kyunghyang · Edaily"
+        ],
+        [
+          "13:00 / 18:30 KST",
+          "YES24 公佈 19 日在 KINTEX 第 7 展館安排兩場演出；本文只列場次，未核實現場情況。",
+          "YES24 Ticket"
+        ],
+        [
+          "18:00 JST / KST",
+          "主辦方公佈 19 日愛媛松山站，另有影院同步放映。日本和韓國同為 UTC+9。",
+          "HYBE JAPAN"
+        ],
+        [
+          "13:00 / 18:00 KST",
+          "兩則官方公告分別列出 19 日下午 1 時和 6 時簽售場次。合併為一則活動消息，不計作兩次發行。",
+          "FIFTY FIFTY · Weverse"
+        ],
+        [
+          "12/19 · 17:00 JST/KST",
+          "官方排期顯示，大阪京瓷巨蛋加演首場安排在 19 日 17:00。",
+          "Weverse"
+        ],
+        [
+          "12/19 · 17:00 KST",
+          "AKMU 巡演釜山站首場在 BEXCO，官方排期為 19 日 17:00。",
+          "Weverse"
+        ],
+        [
+          "12/19–20 KST",
+          "票務資料列明，李茂珍冬季巡演大邱站於 19 至 20 日安排在慶北大學大講堂。",
+          "Interpark"
+        ],
+        [
+          "12/19–20 KST",
+          "Ticketlink 公布 GUMMY 巡演大邱站為 19 至 20 日，地點是 EXCO 五樓會議廳。",
+          "Ticketlink"
+        ],
+        [
+          "12/19 · 18:00 KST",
+          "據 Xports News 報道，虛擬偶像 MY:RAKL 的數碼單曲訂於 19 日 18:00 發行，為每月音樂企劃第 12 首。",
+          "Xports News"
+        ],
+        [
+          "12/19 · 08:22 KST",
+          "OSEN 於 19 日報道 MAMAMOO 四人登上 KBS 年末音樂節；實際演出日期為 18 日。",
+          "OSEN"
+        ]
+      ]
     },
     "en": {
       "title": "December 19 Daily",
@@ -182,17 +470,131 @@
       ],
       "period_by_platform": {
         "melon": "2026-12-19 · 23:00 KST"
-      }
+      },
+      "news": [
+        [
+          "12/19 KST",
+          "Two Korean outlets quoted the agency as saying WONI would miss the December 19 signing. The announcement concerned that event only, not a wider hiatus.",
+          "Xports News · News1"
+        ],
+        [
+          "12/19 KST",
+          "Korean outlets quoted STARSHIP on Dec. 19 confirming that all three Seoul encore dates, Jan. 29–31, 2027, were sold out. Dec. 19 is the report date, not the performance date.",
+          "Sports Kyunghyang · Edaily"
+        ],
+        [
+          "13:00 / 18:30 KST",
+          "YES24 listed two December 19 shows at KINTEX Hall 7. This is ticketing schedule information, not a report from the venue.",
+          "YES24 Ticket"
+        ],
+        [
+          "18:00 JST / KST",
+          "The promoter listed the December 19 Matsuyama, Ehime stop with a live cinema screening. JST and KST both use UTC+9.",
+          "HYBE JAPAN"
+        ],
+        [
+          "13:00 / 18:00 KST",
+          "Official notices listed December 19 signing events at 1 p.m. and 6 p.m. KST. They are one news item here, not two releases.",
+          "FIFTY FIFTY · Weverse"
+        ],
+        [
+          "12/19 · 17:00 JST/KST",
+          "The official schedule lists the first added Kyocera Dome Osaka show for 5 p.m. on December 19.",
+          "Weverse"
+        ],
+        [
+          "12/19 · 17:00 KST",
+          "AKMU’s official tour schedule lists the first Busan show at BEXCO for 5 p.m. on December 19.",
+          "Weverse"
+        ],
+        [
+          "12/19–20 KST",
+          "The ticketing page lists Lee Mu Jin’s Daegu concerts for December 19–20 at Kyungpook National University Auditorium.",
+          "Interpark"
+        ],
+        [
+          "12/19–20 KST",
+          "Ticketlink lists GUMMY’s Daegu tour stop for December 19–20 at the EXCO fifth-floor convention hall.",
+          "Ticketlink"
+        ],
+        [
+          "12/19 · 18:00 KST",
+          "Xports News reported that virtual idol group MY:RAKL scheduled the digital single for 6 p.m. KST on December 19, the 12th installment in its monthly project.",
+          "Xports News"
+        ],
+        [
+          "12/19 · 08:22 KST",
+          "OSEN reported on December 19 that all four MAMAMOO members performed at KBS’s year-end festival. The performance took place on December 18.",
+          "OSEN"
+        ]
+      ]
     },
     "ko": {
       "title": "12월 19일 데일리",
-      "summary": "확인한 소식 5건과 멜론 23:00 KST 실시간 차트 상위 10곡을 먼저 공개합니다. 미확인 결과를 전날 수치로 대체하지 않습니다.",
+      "summary": "확인한 소식 11건과 멜론 23:00 KST 실시간 차트 상위 10곡을 먼저 공개합니다. 미확인 결과를 전날 수치로 대체하지 않습니다.",
       "note": [
         "정식으로 발행했습니다. 일간 확정 차트와 누락 자료는 검증 후 추가합니다."
       ],
       "period_by_platform": {
         "melon": "2026-12-19 · 23:00 KST"
-      }
+      },
+      "news": [
+        [
+          "12/19 KST",
+          "두 한국 매체가 소속사 입장을 인용해 원이가 19일 팬사인회에 불참한다고 보도했습니다. 이 공지는 해당 행사에 한하며 전체 활동 중단 발표는 아닙니다.",
+          "Xports News · News1"
+        ],
+        [
+          "12/19 KST",
+          "19일 한국 매체는 스타쉽을 인용해 2027년 1월 29~31일 서울 앙코르 공연 3회가 매진됐다고 전했습니다. 19일은 보도일이며 공연일이 아닙니다.",
+          "Sports Kyunghyang · Edaily"
+        ],
+        [
+          "13:00 / 18:30 KST",
+          "YES24는 19일 킨텍스 제7홀에서 두 차례 공연을 안내했습니다. 예매 일정이며 현장 진행 여부를 확인한 것은 아닙니다.",
+          "YES24 Ticket"
+        ],
+        [
+          "18:00 JST / KST",
+          "주최 측은 19일 에히메 마쓰야마 공연과 영화관 생중계 일정을 안내했습니다. 일본과 한국은 모두 UTC+9입니다.",
+          "HYBE JAPAN"
+        ],
+        [
+          "13:00 / 18:00 KST",
+          "공식 공지 두 건은 각각 19일 오후 1시와 6시 팬사인회 일정을 안내했습니다. 발매 두 건이 아닌 행사 소식 한 건으로 집계했습니다.",
+          "FIFTY FIFTY · Weverse"
+        ],
+        [
+          "12/19 · 17:00 JST/KST",
+          "공식 일정에 따르면 교세라 돔 오사카 추가 공연 첫 회차는 19일 오후 5시다.",
+          "Weverse"
+        ],
+        [
+          "12/19 · 17:00 KST",
+          "공식 일정에 따르면 AKMU 부산 투어 첫 공연은 19일 오후 5시 벡스코에서 열린다.",
+          "Weverse"
+        ],
+        [
+          "12/19–20 KST",
+          "예매처는 이무진 전국투어 대구 공연을 19~20일 경북대학교 대강당 일정으로 안내했다.",
+          "Interpark"
+        ],
+        [
+          "12/19–20 KST",
+          "티켓링크는 거미 대구 투어 공연을 19~20일 엑스코 5층 컨벤션홀 일정으로 안내했다.",
+          "Ticketlink"
+        ],
+        [
+          "12/19 · 18:00 KST",
+          "엑스포츠뉴스는 버추얼 아이돌 미라클의 월간 프로젝트 12번째 디지털 싱글이 19일 오후 6시 발매 예정이라고 보도했다.",
+          "Xports News"
+        ],
+        [
+          "12/19 · 08:22 KST",
+          "OSEN은 19일 마마무 네 멤버의 KBS 연말 무대를 보도했다. 실제 공연은 18일에 열렸다.",
+          "OSEN"
+        ]
+      ]
     }
   },
   "dated_supplements": [
