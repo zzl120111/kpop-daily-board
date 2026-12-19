@@ -1,39 +1,39 @@
 {
   "schema": "kpulse-release-note.v1",
-  "id": "23.0.39-488",
-  "title": "同步共享艺人和成员资料",
+  "id": "23.0.40-489",
+  "title": "柔化日刊面板配色",
   "items": [
-    "正式站接入共享库 v7.2.17，成员资料由 88 条增加到 131 条。发行与曲目明细可在共享曲库查询；日报的日期、榜位和新闻不变。"
+    "深色面板采用低饱和的蓝紫，浅色面板采用淡雾紫；降低分块边框和高光强度。文字、图表颜色及日刊版式保持不变。"
   ],
   "localizations": {
     "en": {
-      "title": "Shared artist and member data updated",
+      "title": "Softer daily report panels",
       "items": [
-        "The site now uses shared library v7.2.17, with 131 sourced member entries instead of 88. Release and track listings are available in the shared catalog. The issue date, ranks and news are unchanged."
+        "Muted blue-violet panels in dark mode and pale lavender in light mode now blend with the background. Borders and highlights are subtler; text, chart colors and layout are unchanged."
       ]
     },
     "ko": {
-      "title": "공용 아티스트 및 멤버 자료 업데이트",
+      "title": "일보 패널 색감 개선",
       "items": [
-        "공용 자료실 v7.2.17을 연결해 출처가 있는 멤버 정보가 88건에서 131건으로 늘었습니다. 발매 및 수록곡 목록은 공용 카탈로그에서 확인할 수 있으며 일보 날짜, 순위, 뉴스는 그대로입니다."
+        "어두운 화면에는 채도를 낮춘 청보라색, 밝은 화면에는 옅은 라벤더색을 적용했습니다. 테두리와 빛 반사를 부드럽게 조정했으며 글자, 차트 색상, 레이아웃은 그대로입니다."
       ]
     },
     "zh-TW": {
-      "title": "同步共用藝人與成員資料",
+      "title": "柔化日報面板配色",
       "items": [
-        "正式站已接入共用資料庫 v7.2.17，成員資料從 88 筆增加到 131 筆。發行版本與曲目可在共用曲庫查詢，日報刊期、榜單名次與新聞不變。"
+        "深色模式改用低彩度藍紫，淺色模式採淡薰衣草色，讓區塊更貼合背景。邊框與亮光更柔和，文字、圖表配色及版面不變。"
       ]
     },
     "zh-HK": {
-      "title": "同步共用藝人及成員資料",
+      "title": "調柔日報面板配色",
       "items": [
-        "正式網站已接駁共用資料庫 v7.2.17，成員資料由 88 項增至 131 項。發行版本及歌曲列表可在共用曲庫查看，日報日期、排名和新聞維持不變。"
+        "深色介面採用低飽和度的藍紫色，淺色介面改用淡紫色，令分區更融入背景。邊框及高光更柔和，文字、圖表配色及版面維持不變。"
       ]
     },
     "zh-MO": {
-      "title": "同步共用藝人和成員資料",
+      "title": "柔化日報面板配色",
       "items": [
-        "正式站已接入共用資料庫 v7.2.17，成員資料由 88 條增至 131 條。發行及曲目資料可在共用曲庫查閱，日報日期、榜單名次和新聞不變。"
+        "深色介面採用低飽和度的藍紫色，淺色介面用上淡紫色。區塊邊框及高光更柔和，文字、圖表配色和版面維持原樣。"
       ]
     }
   }

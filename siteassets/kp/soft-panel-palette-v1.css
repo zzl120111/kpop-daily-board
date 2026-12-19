@@ -1,0 +1,43 @@
+/* Keep surfaces in the same muted lavender family as the aurora.
+   Scope to content panels; chart colors, controls and dialog surfaces stay intact. */
+html {
+  --kp-panel-start: rgb(34 33 54 / .91);
+  --kp-panel-end: rgb(25 27 43 / .94);
+  --kp-panel-flat: #202034;
+  --kp-panel-edge: rgb(179 183 231 / .17);
+  --kp-panel-hover-edge: rgb(181 190 247 / .24);
+  --kp-panel-shadow: rgb(6 8 22 / .34);
+}
+html[data-theme="light"] {
+  --kp-panel-start: rgb(250 248 255 / .96);
+  --kp-panel-end: rgb(240 242 252 / .97);
+  --kp-panel-flat: #f5f3fb;
+  --kp-panel-edge: rgb(106 101 152 / .19);
+  --kp-panel-hover-edge: rgb(106 101 152 / .27);
+  --kp-panel-shadow: rgb(79 70 122 / .14);
+}
+html main :is(.hero.glass,.glass.panel),
+html[data-theme="light"] main :is(.hero.glass,.glass.panel) {
+  background:linear-gradient(145deg,var(--kp-panel-start),var(--kp-panel-end));
+  border-color:var(--kp-panel-edge);
+  box-shadow:0 12px 32px -22px var(--kp-panel-shadow);
+}
+html main :is(.hero.glass,.glass.panel):hover,
+html[data-theme="light"] main :is(.hero.glass,.glass.panel):hover {
+  border-color:var(--kp-panel-hover-edge);
+  box-shadow:0 15px 36px -22px var(--kp-panel-shadow);
+}
+html main :is(.hero.glass,.glass.panel)::before,
+html[data-theme="light"] main :is(.hero.glass,.glass.panel)::before {opacity:.26}
+html main :is(.hero.glass,.glass.panel)::after,
+html[data-theme="light"] main :is(.hero.glass,.glass.panel)::after {
+  inset:0;
+  transform:none;
+  animation:none;
+}
+html.kp-mobile-saver main :is(.hero.glass,.glass.panel),
+html.kp-mobile-saver[data-theme="light"] main :is(.hero.glass,.glass.panel) {
+  background:var(--kp-panel-flat);
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
