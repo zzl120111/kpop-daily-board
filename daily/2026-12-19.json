@@ -1414,6 +1414,33 @@
           "artist": "Yim Siwan"
         }
       ]
+    },
+    {
+      "kind": "dated_third_party_chart_archive",
+      "platform": "apple_music_kr",
+      "chart_name": "Apple Music South Korea Top 100",
+      "market": "KR",
+      "period_date": "2026-12-19",
+      "source": "https://captunes.com/charts/kr/songs?date=2026-12-19",
+      "original_listing": "https://music.apple.com/kr/playlist/top-100-south-korea/pl.d3d10c32fbc540b38e266367dc8cb00c",
+      "scope": "Captunes dated archive of Apple Music chart positions; top three excerpt, exact sampling time and streams unavailable",
+      "rows": [
+        {
+          "rank": 1,
+          "title": "Love Options",
+          "artist": "베스티"
+        },
+        {
+          "rank": 2,
+          "title": "체포하겠어",
+          "artist": "아일릿"
+        },
+        {
+          "rank": 3,
+          "title": "Love is Blind (feat. Jung Kook)",
+          "artist": "CODE KUNST"
+        }
+      ]
     }
   ]
 }
