@@ -1,39 +1,39 @@
 {
   "schema": "kpulse-release-note.v1",
-  "id": "23.0.32-481",
-  "title": "补齐 I.O.I 成员的跨团经历",
+  "id": "23.0.33-482",
+  "title": "日报目录保留所选日期",
   "items": [
-    "核对七位艺人的 I.O.I 与其他团体经历，沿用同一个艺人档案。2016 年出道与 2026 年九人回归分别标注，不把姜美娜写进回归阵容。"
+    "点开未刊出的日期时显示状态，不再跳去别的一期。榜首统计期按平台匹配，调整榜单顺序也不串行。"
   ],
   "localizations": {
-    "en": {
-      "title": "I.O.I cross-group histories",
-      "items": [
-        "Seven artists’ I.O.I and other group histories are linked to their existing profiles. The 2016 debut and the nine-member 2026 reunion are distinguished; Kang Mina is not listed for the reunion."
-      ]
-    },
-    "ko": {
-      "title": "아이오아이 멤버의 그룹 활동 이력 보완",
-      "items": [
-        "7명의 아이오아이 및 다른 그룹 활동 이력을 기존 아티스트 페이지에 연결했습니다. 2016년 데뷔와 2026년 9인 재결합을 구분했으며 강미나는 재결합 명단에 넣지 않았습니다."
-      ]
-    },
     "zh-TW": {
-      "title": "補齊 I.O.I 成員的跨團經歷",
+      "title": "日報目錄保留選取日期",
       "items": [
-        "七位藝人的 I.O.I 與其他團體經歷整合至原有藝人頁。分開註明 2016 年出道及 2026 年九人回歸，姜美娜不列入回歸陣容。"
+        "開啟尚未發布的日期時顯示狀態，不跳到別期。榜首統計期間按平台配對，調整順序也不會錯置。"
       ]
     },
     "zh-HK": {
-      "title": "補充 I.O.I 成員的跨組合經歷",
+      "title": "日報目錄保留所選日期",
       "items": [
-        "七位藝人的 I.O.I 及其他組合經歷歸入原有藝人頁。2016 年出道和 2026 年九人重組分開標示，姜美娜不列入重組名單。"
+        "開啟尚未刊登的日期時會顯示狀態，不會跳到另一期；榜首的統計時段跟隨各個平台。"
       ]
     },
     "zh-MO": {
-      "title": "補充 I.O.I 成員的跨團體經歷",
+      "title": "日報目錄保留所選日期",
       "items": [
-        "七位藝人的 I.O.I 及其他團體經歷歸入原有藝人頁。2016 年出道與 2026 年九人回歸分開標示，姜美娜不列入回歸名單。"
+        "開啟尚未刊出的日期時會顯示狀態，不會切換至其他期數；榜首統計期間按平台配對。"
+      ]
+    },
+    "en": {
+      "title": "The daily archive keeps your selected date",
+      "items": [
+        "An unavailable issue now shows its status rather than redirecting to another date. Chart periods stay with their platforms when the order changes."
+      ]
+    },
+    "ko": {
+      "title": "일보 목록에서 선택한 날짜 유지",
+      "items": [
+        "발행되지 않은 날짜를 열면 다른 호로 이동하지 않고 상태를 표시합니다. 차트 순서를 바꿔도 플랫폼별 집계 기간은 그대로 유지됩니다."
       ]
     }
   }

@@ -87,6 +87,7 @@ footer a{color:#b9c0d6}
   .k span{max-width:150px;font-size:11.5px}
   iframe{height:calc(100vh - 300px);min-height:520px}
 }
+iframe[hidden],#open[hidden]{display:none}
 </style><style>.daily-language-control{display:inline-flex;gap:.38rem;align-items:center;margin:.3rem .25rem}.daily-language-control select{font:inherit;max-width:100%;color:inherit;background:#29223f;border:1px solid #806ba5;border-radius:.4rem;padding:.24rem .45rem}.daily-language-control select:focus-visible{outline:2px solid #ffdbb0;outline-offset:2px}</style><script defer src="./siteassets/kp/hub-locales-v1.js?v=archive-leaders-v1"></script></head>
 <body><div class="wrap">
 
@@ -105,8 +106,8 @@ footer a{color:#b9c0d6}
 
 <section class="glass frameBox" style="margin-top:14px">
   <div class="frameTop"><span class="t" id="lab">—</span>
-    <a id="open" href="daily/2026-12-18.html" target="_blank" rel="noopener">新窗口打开 ↗</a></div>
-  <iframe id="fr" src="daily/2026-12-18.html" loading="lazy" title="每日看板"></iframe>
+    <a id="open" hidden href="daily/2026-12-18.html" target="_blank" rel="noopener">新窗口打开 ↗</a></div>
+  <iframe id="fr" hidden loading="lazy" title="每日看板"></iframe>
 </section>
 
 <footer>
@@ -122,7 +123,30 @@ let chosen=[{date:"2026-12-18",status:"formal"},...Object.keys(DATA).map(date=>(
 let latestDate="2026-12-18";
 const chipBox=document.querySelector("#edition-bar");
 const readDate=()=>new URLSearchParams(location.search).get("d");
-const initial=readDate();let touched=false;
+const initial=readDate();let touched=false,manifestConfirmed=false;
+const dateKey=d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d);
+const hold={
+ "zh-CN":["这期尚未发布。","暂时无法确认这期是否已发布。"],
+ "zh-TW":["這一期尚未發布。","目前無法確認這一期是否已發布。"],
+ "zh-HK":["這一期尚未刊登。","暫時未能確認這一期是否已刊登。"],
+ "zh-MO":["本期尚未刊出。","暫時無法確認本期是否已刊出。"],
+ en:["This edition has not been published yet.","We could not confirm whether this edition is available."],
+ ko:["이 날짜의 일보는 아직 발행되지 않았습니다.","이 날짜의 일보가 발행됐는지 확인할 수 없습니다."]
+};
+function paintUnavailable(day,lang){
+ ++leaderTicket; selectedDate=null;
+ const status=(hold[lang]||hold["zh-CN"])[manifestConfirmed?0:1];
+ const fr=document.getElementById("fr"),open=document.getElementById("open"),kpi=document.getElementById("kpi");
+ fr.hidden=true;fr.removeAttribute("src");open.hidden=true;open.removeAttribute("href");
+ kpi.setAttribute("aria-busy","false");kpi.replaceChildren(el("p",status,"k"));
+ document.getElementById("leader-scope").textContent="";
+ document.getElementById("lab").textContent=day;
+ chipBox.querySelectorAll(".chip").forEach(c=>{c.classList.remove("on");c.removeAttribute("aria-current");});
+ setAddress(day,lang);
+}
+function setAddress(day,lang){
+ const u=new URL(location.href);u.searchParams.set("d",day);u.searchParams.set("lang",lang);history.replaceState(null,"",u);
+}
 const locale=()=>window.KPDailyLocale?.strings?.hub||["","","","","最新","补刊","正式日报","","已发布期数","此刊未提供单独的榜首摘要。"];
 const valid=x=>/^\d{4}-\d{2}-\d{2}$/.test(x?.date)&&["supplement","formal"].includes(x.status);
 // Every canonical daily edition uses the same payload as its own report.
@@ -167,7 +191,7 @@ async function paintLeaders(day){
    if(first.length!==1)return;
    names.add(p.key);
    // Existing v1 localized arrays follow report order, which may differ from raw JSON. Match known Dec18 wording to exact source periods.
-   const exactPeriod=indexed?.[p.key]||copy?.period_by_platform?.[p.key]||ui.period(p.period);
+   const exactPeriod=copy?.period_by_platform?.[p.key]||indexed?.[p.key]||ui.period(p.period);
    const localizedName=ui.platform(p.key,p.name);
    record(p.kind==="archive"?"archives":"periods",{key:p.key,n:localizedName,a:first[0].artist,t:first[0].title,period:exactPeriod||ui.originalPeriod,href:safeLink(p.evidence)});
   });
@@ -194,16 +218,15 @@ async function paintLeaders(day){
  if(!box.childElementCount)box.append(el("p",ui.empty,"k"));
 }
 function paint(day){
-  const edition=chosen.find(x=>x.date===day);if(!edition)return;
+  const lang=window.KPDailyLocale?.lang||"zh-CN";
+  const edition=chosen.find(x=>x.date===day);if(!edition){paintUnavailable(day,lang);return;}
   chipBox.querySelectorAll(".chip").forEach(c=>{const on=c.dataset.d===day;c.classList.toggle("on",on);if(on)c.setAttribute("aria-current","page");else c.removeAttribute("aria-current");});
   paintLeaders(day);
-  const lang=window.KPDailyLocale?.lang||"zh-CN";
   const url="daily/"+day+".html?lang="+encodeURIComponent(lang),fr=document.getElementById("fr");
   if(fr.getAttribute("src")!==url)fr.src=url;
-  document.getElementById("open").href=url;
+  fr.hidden=false;const open=document.getElementById("open");open.href=url;open.hidden=false;
   document.getElementById("lab").textContent=day+(day===latestDate?" · "+locale()[4]:"")+(edition.status==="supplement"?" · "+locale()[5]:"");
-  const historyURL=new URL(location.href);historyURL.searchParams.set("d",day);historyURL.searchParams.set("lang",lang);
-  history.replaceState(null,"",historyURL);
+  setAddress(day,lang);
 }
 function list(q){
   chipBox.replaceChildren();
@@ -213,14 +236,22 @@ function list(q){
    chipBox.append(a);
   }
   document.getElementById("edition-count").textContent=locale()[8]+" · "+chosen.length;
-  paint(chosen.some(x=>x.date===q)?q:latestDate);
+  paint(dateKey(q)?q:latestDate);
 }
 chipBox.addEventListener("click",e=>{const a=e.target.closest(".chip");if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();touched=true;paint(a.dataset.d);});
 document.addEventListener("kp-language-change",()=>list(touched?readDate():initial));
-Promise.all([fetch("daily/editions.json",{cache:"no-store"}).then(r=>r.json()),fetch("latest-daily.json",{cache:"no-store"}).then(r=>r.json())]).then(([all,latest])=>{
- if(all.schema!=="kpulse-daily-editions.v1"||!Array.isArray(all.editions)||!all.editions.every(valid)||latest.schema!=="kpulse-latest-daily.v1")return;
- if(!all.editions.some(x=>x.date===latest.date))return;
- chosen=all.editions.slice().sort((a,b)=>b.date.localeCompare(a.date));latestDate=latest.date;if(window.KPDailyLocale)list(touched?readDate():initial);
-}).catch(()=>{});
+const manifest=path=>fetch(path,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
+Promise.all([manifest("daily/editions.json"),manifest("latest-daily.json")]).then(([all,latest])=>{
+ const editionsOk=all?.schema==="kpulse-daily-editions.v1"&&Array.isArray(all.editions)&&all.editions.length>0&&all.editions.every(valid);
+ const latestOk=latest?.schema==="kpulse-latest-daily.v1"&&valid(latest)&&latest.path==="daily/"+latest.date+".html";
+ manifestConfirmed=!!editionsOk;
+ const fresh=new Map((editionsOk?all.editions:chosen).map(x=>[x.date,x]));
+ if(latestOk)fresh.set(latest.date,{date:latest.date,status:latest.status});
+ chosen=[...fresh.values()].sort((a,b)=>b.date.localeCompare(a.date));
+ if(latestOk)latestDate=latest.date;
+ else if(editionsOk)latestDate=(chosen.find(x=>x.status==="formal")||chosen[0]).date;
+ if(window.KPDailyLocale)list(touched?readDate():initial);
+});
+if(window.KPDailyLocale)list(initial);
 </script>
 </body></html>
