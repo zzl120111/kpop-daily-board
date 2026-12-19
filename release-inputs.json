@@ -1,42 +1,42 @@
 {
-  "title": "艺人旧文直接翻译",
+  "title": "Circle 周榜专区默认折叠",
   "published_scope": "formal-pages",
   "daily_snapshot": {
     "date": "2026-12-18",
     "version": "26.12.18(1)"
   },
   "notes": [
-    "从原文独立翻译首批艺人简介与履历；未译正文折叠在原文选项下，保留原始艺名、作品名和来源。"
+    "点击标题可展开数字榜、全球榜和统计区间；榜位、数据和来源不变。"
   ],
   "localized_notes": {
-    "en": {
-      "title": "Artist copy translated directly from the source",
-      "items": [
-        "A first batch of artist copy is translated directly from the original. Untranslated passages are kept under a separate original-text control, with names and sources unchanged."
-      ]
-    },
-    "ko": {
-      "title": "아티스트 원문을 직접 번역",
-      "items": [
-        "첫 아티스트 소개와 활동 이력을 원문에서 바로 번역했습니다. 번역되지 않은 문단은 원문 보기에서 따로 확인할 수 있으며 이름과 출처는 유지합니다."
-      ]
-    },
     "zh-TW": {
-      "title": "藝人舊文直接翻譯",
+      "title": "Circle 週榜區預設收合",
       "items": [
-        "首批藝人介紹與經歷由原文直接翻譯；尚未翻譯的段落另收在原文選項，藝名、作品名稱與來源不變。"
+        "點選標題可展開數位榜、全球榜及統計期間；名次、資料與來源不變。"
       ]
     },
     "zh-HK": {
-      "title": "藝人原文直接翻譯",
+      "title": "Circle 週榜預設收起",
       "items": [
-        "首批藝人簡介及經歷從原文直接翻譯；未譯段落可另行查閱，保留藝名、作品名及資料來源。"
+        "按標題可展開數碼榜、全球榜及統計時段；排名、數據及來源不變。"
       ]
     },
     "zh-MO": {
-      "title": "藝人原文直接翻譯",
+      "title": "Circle 週榜區預設收合",
       "items": [
-        "首批藝人簡介與經歷直接按原文翻譯；未譯段落另列於原文選項，保留藝名、作品名和資料來源。"
+        "點擊標題可展開數字榜、全球榜和統計期間；排名、數據與來源不變。"
+      ]
+    },
+    "en": {
+      "title": "Circle weekly charts are collapsed by default",
+      "items": [
+        "Select the heading to open the digital and global charts and their reporting period. Rankings, figures and sources are unchanged."
+      ]
+    },
+    "ko": {
+      "title": "써클 주간 차트를 기본으로 접어 둡니다",
+      "items": [
+        "제목을 누르면 디지털·글로벌 차트와 집계 기간이 펼쳐집니다. 순위, 수치, 출처는 변경하지 않았습니다."
       ]
     }
   }

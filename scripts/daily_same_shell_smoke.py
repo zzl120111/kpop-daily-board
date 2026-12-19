@@ -43,6 +43,22 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=ROOT)) as serve
   expect(page.locator('#kpiGrid [data-kb="Spotify KR"] .big')).to_have_text("—")
   expect(page.locator('#kpiGrid [data-kb="Apple Music KR"] .tt')).to_have_text("Love Options")
   expect(page.locator("#circle .src").first).to_contain_text("12/06–12/12")
+  disclosure=page.locator('#circle details.kp-circle-fold')
+  summary=disclosure.locator('summary')
+  expect(disclosure).not_to_have_attribute('open','')
+  expect(page.locator('#circBars')).to_be_hidden()
+  expect(page.locator('#circGl')).to_be_hidden()
+  before=page.locator('#circle .cbar .lab').all_text_contents()
+  assert len(before)>0
+  summary.press('Enter')
+  expect(disclosure).to_have_attribute('open','')
+  expect(page.locator('#circBars')).to_be_visible()
+  expect(page.locator('#circGl')).to_be_visible()
+  assert page.locator('#circle .cbar .lab').all_text_contents()==before
+  summary.press('Space')
+  expect(disclosure).not_to_have_attribute('open','')
+  expect(page.locator('#circBars')).to_be_hidden()
+
   expect(page.locator('#official-evidence a[href="#news"]')).to_have_count(1)
   assert page.evaluate("""() => {
     const b=S.tabs.find(x=>x.id==='melon');return S.date==='2026-12-18'&&b.rows.length===100&&b.rows[0].artist==='머무르'&&b.rows[0].rank===1&&
@@ -82,6 +98,22 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=ROOT)) as serve
   expect(page.locator('#kpiGrid [data-kb="Spotify KR"] .big')).to_have_text("—")
   expect(page.locator('#kpiGrid [data-kb="Apple Music KR"] .tt')).to_have_text("Love Options")
   expect(page.locator("#circle .src").first).to_contain_text("12/06–12/12")
+  disclosure=page.locator('#circle details.kp-circle-fold')
+  summary=disclosure.locator('summary')
+  expect(disclosure).not_to_have_attribute('open','')
+  expect(page.locator('#circBars')).to_be_hidden()
+  expect(page.locator('#circGl')).to_be_hidden()
+  before=page.locator('#circle .cbar .lab').all_text_contents()
+  assert len(before)>0
+  summary.press('Enter')
+  expect(disclosure).to_have_attribute('open','')
+  expect(page.locator('#circBars')).to_be_visible()
+  expect(page.locator('#circGl')).to_be_visible()
+  assert page.locator('#circle .cbar .lab').all_text_contents()==before
+  summary.press('Space')
+  expect(disclosure).not_to_have_attribute('open','')
+  expect(page.locator('#circBars')).to_be_hidden()
+
   expect(page.locator('#official-evidence a[href="#news"]')).to_have_count(1)
   expect(page.locator("html")).to_have_attribute("lang","zh-TW")
   page.goto(base+"hub.html",wait_until="domcontentloaded")
