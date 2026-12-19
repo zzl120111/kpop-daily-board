@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "차트 출처 확인",
-    "summary": "12월 19일 한국 시간 23시 멜론 실시간 차트 상위 10곡과 소식 11건을 확인했습니다. 일간 확정 차트와 다른 미검증 자료는 확인 후 추가하며, 전날 수치로 대체하지 않습니다. 스포티파이 공식 한국 Top 50에 12월 19일로 표시된 50곡의 순위를 수록했습니다. Top 200 확정 차트나 재생 횟수는 아닙니다."
+    "summary": "12월 19일 한국 시간 23시 멜론 실시간 차트 상위 10곡과 소식 20건을 확인했습니다. 일간 확정 차트와 다른 미검증 자료는 확인 후 추가하며, 전날 수치로 대체하지 않습니다. 스포티파이 공식 한국 Top 50에 12월 19일로 표시된 50곡의 순위를 수록했습니다. Top 200 확정 차트나 재생 횟수는 아닙니다."
   },
   "news": {
     "0": {
@@ -95,6 +95,78 @@
       "source_label": "OSEN",
       "source_tier": "C · 언론 보도",
       "summary": "OSEN은 19일 마마무 네 멤버의 KBS 연말 무대를 보도했다. 실제 공연은 18일에 열렸다."
+    },
+    "11": {
+      "headline": "TOMORROW X TOGETHER · STEAL THE WIND",
+      "tag": "행사 일정",
+      "time": "12/19 · 17:00 JST/KST",
+      "source_label": "NOL",
+      "source_tier": "B · NOL",
+      "summary": "공식 예매처는 일본 투어 19일 공연 시작 시간을 오후 5시로 안내했다."
+    },
+    "12": {
+      "headline": "NEXZ · MERRY MERRY NEX2Y！",
+      "tag": "행사 일정",
+      "time": "12/19 · 18:00 KST",
+      "source_label": "NOL",
+      "source_tier": "B · NOL",
+      "summary": "NEXZ의 두 번째 팬미팅 19일 회차는 오후 6시로 공지됐다."
+    },
+    "13": {
+      "headline": "JUNGWOO · Ding! : D_ing",
+      "tag": "행사 일정",
+      "time": "12/19 · 19:00 KST",
+      "source_label": "NOL",
+      "source_tier": "B · NOL",
+      "summary": "정우의 단독 공연 19일 회차는 오후 7시 일정으로 안내됐다."
+    },
+    "14": {
+      "headline": "XIA · Musical Concert with Orchestra Vol.9",
+      "tag": "행사 일정",
+      "time": "12/19 · 18:00 KST",
+      "source_label": "Ticketlink",
+      "source_tier": "B · Ticketlink",
+      "summary": "티켓링크는 XIA 뮤지컬 콘서트 19일 회차를 오후 6시로 안내했다."
+    },
+    "15": {
+      "headline": "Loco · EASY!",
+      "tag": "행사 일정",
+      "time": "12/19 · 17:00 KST",
+      "source_label": "NOL",
+      "source_tier": "B · NOL",
+      "summary": "로꼬의 ‘EASY!’ 공연은 19일 오후 5시 명화라이브홀 일정으로 안내됐다."
+    },
+    "16": {
+      "headline": "Dynamic Duo · 가끔씩 오래 보자",
+      "tag": "행사 일정",
+      "time": "12/19 · 18:00 KST",
+      "source_label": "NOL",
+      "source_tier": "B · NOL",
+      "summary": "다이나믹 듀오 대전 단독 공연은 19일 오후 6시로 안내됐다."
+    },
+    "17": {
+      "headline": "NOEL · 노을산장",
+      "tag": "행사 일정",
+      "time": "12/19 · 18:00 KST",
+      "source_label": "NOL",
+      "source_tier": "B · NOL",
+      "summary": "노을의 연말 콘서트 ‘노을산장’ 19일 회차는 오후 6시로 안내됐다."
+    },
+    "18": {
+      "headline": "MBC · 쇼! 음악중심 975",
+      "tag": "행사 일정",
+      "time": "12/19 KST",
+      "source_label": "MBC",
+      "source_tier": "B · MBC",
+      "summary": "MBC는 19일 방송된 ‘쇼! 음악중심’ 975회를 연말 결산으로 안내했다."
+    },
+    "19": {
+      "headline": "BESTie · Love Options",
+      "tag": "언론 보도",
+      "time": "12/19 · 08:00 KST",
+      "source_label": "ChosunBiz",
+      "source_tier": "C · ChosunBiz",
+      "summary": "조선비즈는 BESTie가 ‘Love Options’로 음악 방송 첫 1위를 차지했다고 19일 보도했다. KBS 순위는 18일 발표됐다."
     }
   },
   "news_insights": {

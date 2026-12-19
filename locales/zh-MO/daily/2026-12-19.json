@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "排行榜來源查核",
-    "summary": "已查核 Melon 19 日韓國時間 23:00 的即時榜首十名及 11 則動態；日榜結算及其餘平台尚待核實，不採用上一日數據。 Spotify 官方韓國 Top 50：頁面標示 12 月 19 日，收錄原排行首 50 位，不計播放次數，並非 Top 200。"
+    "summary": "已查核 Melon 19 日韓國時間 23:00 的即時榜首十名及 20 則動態；日榜結算及其餘平台尚待核實，不採用上一日數據。 Spotify 官方韓國 Top 50：頁面標示 12 月 19 日，收錄原排行首 50 位，不計播放次數，並非 Top 200。"
   },
   "news": {
     "0": {
@@ -95,6 +95,78 @@
       "source_label": "OSEN",
       "source_tier": "C・媒體報道",
       "summary": "OSEN 於 19 日報道 MAMAMOO 四人登上 KBS 年末音樂節；實際演出日期為 18 日。"
+    },
+    "11": {
+      "headline": "TOMORROW X TOGETHER · STEAL THE WIND",
+      "tag": "活動場次",
+      "time": "12/19 · 17:00 JST/KST",
+      "source_label": "NOL",
+      "source_tier": "B · NOL",
+      "summary": "售票資料顯示，日本巡演 19 日場於 17:00 開始。"
+    },
+    "12": {
+      "headline": "NEXZ · MERRY MERRY NEX2Y！",
+      "tag": "活動場次",
+      "time": "12/19 · 18:00 KST",
+      "source_label": "NOL",
+      "source_tier": "B · NOL",
+      "summary": "NEXZ 第二次粉絲見面會 19 日場安排在 18:00。"
+    },
+    "13": {
+      "headline": "JUNGWOO · Ding! : D_ing",
+      "tag": "活動場次",
+      "time": "12/19 · 19:00 KST",
+      "source_label": "NOL",
+      "source_tier": "B · NOL",
+      "summary": "票務資料顯示，JUNGWOO 個人演出的 19 日場於 19:00 開始。"
+    },
+    "14": {
+      "headline": "XIA · Musical Concert with Orchestra Vol.9",
+      "tag": "活動場次",
+      "time": "12/19 · 18:00 KST",
+      "source_label": "Ticketlink",
+      "source_tier": "B · Ticketlink",
+      "summary": "Ticketlink 公布 XIA 管弦樂音樂劇演出 19 日場安排於 18:00。"
+    },
+    "15": {
+      "headline": "Loco · EASY!",
+      "tag": "活動場次",
+      "time": "12/19 · 17:00 KST",
+      "source_label": "NOL",
+      "source_tier": "B · NOL",
+      "summary": "Loco《EASY!》專場安排在明華 Live Hall，19 日 17:00 開場。"
+    },
+    "16": {
+      "headline": "Dynamic Duo · 가끔씩 오래 보자",
+      "tag": "活動場次",
+      "time": "12/19 · 18:00 KST",
+      "source_label": "NOL",
+      "source_tier": "B · NOL",
+      "summary": "Dynamic Duo 大田專場的售票安排為 19 日 18:00。"
+    },
+    "17": {
+      "headline": "NOEL · 노을산장",
+      "tag": "活動場次",
+      "time": "12/19 · 18:00 KST",
+      "source_label": "NOL",
+      "source_tier": "B · NOL",
+      "summary": "NOEL 年末演唱會《노을산장》19 日場安排於 18:00。"
+    },
+    "18": {
+      "headline": "MBC · 쇼! 음악중심 975",
+      "tag": "活動場次",
+      "time": "12/19 KST",
+      "source_label": "MBC",
+      "source_tier": "B · MBC",
+      "summary": "MBC 節目頁將 19 日《音樂中心》第 975 集列為年終回顧，不是新榜單。"
+    },
+    "19": {
+      "headline": "BESTie · Love Options",
+      "tag": "媒體報道",
+      "time": "12/19 · 08:00 KST",
+      "source_label": "ChosunBiz",
+      "source_tier": "C · ChosunBiz",
+      "summary": "ChosunBiz 於 19 日報道 BESTie 憑〈Love Options〉首次取得音樂節目冠軍；KBS 榜單於 18 日公布。"
     }
   },
   "news_insights": {

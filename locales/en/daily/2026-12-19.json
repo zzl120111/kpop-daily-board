@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "Verified chart evidence",
-    "summary": "This edition has eleven verified updates and the top 10 from Melon’s Dec 19 23:00 KST snapshot. Finalized daily charts and other unverified sources are pending. No prior-day data were substituted. Spotify’s official South Korea Top 50 showed December 19. All 50 playlist ranks are included; this is not the finalized Top 200 and no stream totals are reported."
+    "summary": "This edition has twenty verified updates and the top 10 from Melon’s Dec 19 23:00 KST snapshot. Finalized daily charts and other unverified sources are pending. No prior-day data were substituted. Spotify’s official South Korea Top 50 showed December 19. All 50 playlist ranks are included; this is not the finalized Top 200 and no stream totals are reported."
   },
   "news": {
     "0": {
@@ -95,6 +95,78 @@
       "source_label": "OSEN",
       "source_tier": "C · Media report",
       "summary": "OSEN reported on December 19 that all four MAMAMOO members performed at KBS’s year-end festival. The performance took place on December 18."
+    },
+    "11": {
+      "headline": "TOMORROW X TOGETHER · STEAL THE WIND",
+      "tag": "Event schedule",
+      "time": "12/19 · 17:00 JST/KST",
+      "source_label": "NOL",
+      "source_tier": "B · NOL",
+      "summary": "The authorized ticketing page lists a December 19 Japan tour show starting at 5 p.m."
+    },
+    "12": {
+      "headline": "NEXZ · MERRY MERRY NEX2Y！",
+      "tag": "Event schedule",
+      "time": "12/19 · 18:00 KST",
+      "source_label": "NOL",
+      "source_tier": "B · NOL",
+      "summary": "NEXZ’s second fan meeting was scheduled for 6 p.m. KST on December 19."
+    },
+    "13": {
+      "headline": "JUNGWOO · Ding! : D_ing",
+      "tag": "Event schedule",
+      "time": "12/19 · 19:00 KST",
+      "source_label": "NOL",
+      "source_tier": "B · NOL",
+      "summary": "The ticket listing gives a 7 p.m. KST start for Jungwoo’s solo show on December 19."
+    },
+    "14": {
+      "headline": "XIA · Musical Concert with Orchestra Vol.9",
+      "tag": "Event schedule",
+      "time": "12/19 · 18:00 KST",
+      "source_label": "Ticketlink",
+      "source_tier": "B · Ticketlink",
+      "summary": "Ticketlink announced a 6 p.m. KST December 19 performance for XIA’s musical concert with orchestra."
+    },
+    "15": {
+      "headline": "Loco · EASY!",
+      "tag": "Event schedule",
+      "time": "12/19 · 17:00 KST",
+      "source_label": "NOL",
+      "source_tier": "B · NOL",
+      "summary": "Loco’s EASY! concert was listed for 5 p.m. KST at Myeonghwa Live Hall on December 19."
+    },
+    "16": {
+      "headline": "Dynamic Duo · 가끔씩 오래 보자",
+      "tag": "Event schedule",
+      "time": "12/19 · 18:00 KST",
+      "source_label": "NOL",
+      "source_tier": "B · NOL",
+      "summary": "The authorized ticketing page lists Dynamic Duo’s Daejeon concert for 6 p.m. KST on December 19."
+    },
+    "17": {
+      "headline": "NOEL · 노을산장",
+      "tag": "Event schedule",
+      "time": "12/19 · 18:00 KST",
+      "source_label": "NOL",
+      "source_tier": "B · NOL",
+      "summary": "NOEL’s year-end concert ‘노을산장’ was scheduled for 6 p.m. KST on December 19."
+    },
+    "18": {
+      "headline": "MBC · 쇼! 음악중심 975",
+      "tag": "Event schedule",
+      "time": "12/19 KST",
+      "source_label": "MBC",
+      "source_tier": "B · MBC",
+      "summary": "MBC lists the December 19 Music Core episode, No. 975, as a year-end retrospective rather than a new ranking round."
+    },
+    "19": {
+      "headline": "BESTie · Love Options",
+      "tag": "Media report",
+      "time": "12/19 · 08:00 KST",
+      "source_label": "ChosunBiz",
+      "source_tier": "C · ChosunBiz",
+      "summary": "ChosunBiz reported on December 19 that BESTie earned its first music-show win with ‘Love Options’ on the KBS chart released December 18."
     }
   },
   "news_insights": {
