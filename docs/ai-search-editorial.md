@@ -13,3 +13,7 @@ The public board remains a static site. Translating source passages, drafting la
 - `who is BTS`, `방탄소년단 프로필` and `防彈少年團的團體資料` target artist results.
 - `song: A2O LITE NEON` searches verified title and artist fields; `company: BIGNIT` opens the local company directory with that query.
 - `ㅂㅌㅅ` may suggest BTS. `小符` is a fan alias for ENHYPEN, not an official display name.
+
+### Long-form artist prose
+
+Translate the exact original source separately for each locale. Preserve confirmed stage names, release titles, dates, and source links. Prefer an artist or rights holder’s published localized spelling; show any AI-only rendering as a reference translation, not an official credit or fan alias. Untranslated prose stays collapsed behind a localized original-text control when the reader selects another language. No machine fallback may silently replace or mix the paragraph.

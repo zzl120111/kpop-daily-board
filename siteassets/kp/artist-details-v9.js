@@ -691,8 +691,9 @@ function artistView(name){
       ;nameVariants(name).forEach(v=>{const k=String(v).toLowerCase().trim();if(!k||seen.has(k))return;seen.add(k);out.push(v);});return out;})();
     const _bl=String((bk&&bk.lead)||''), _bt=String((b&&b.txt)||'');
     const _namesOfficial=(p?.roster_source||bk?.roster_source)?String(p?.mem||bk?.members||''):'';
-    const lead=(isA2OProject?'A2O 是 A2O Entertainment 的音乐企划及统一发行署名，A2O LITE、A2O SOUL 和 A2O MAY 是各自独立的团体。':(_namesOfficial?name+' 的成员名单按官方艺名显示：'+_namesOfficial+'。':(_bt.length>_bl.length?_bt:_bl)))
-      +` 截至 ${esc(S.date)} 当日快照，${isA2OProject?'以该企划署名':isGroup?'该团体':''}共 ${arr.length} 首曲目进入七榜、覆盖 ${boards.length} 个平台${best?`，最好位列第 ${best} 位`:''}`
+    const description=(isA2OProject?'A2O 是 A2O Entertainment 的音乐企划及统一发行署名，A2O LITE、A2O SOUL 和 A2O MAY 是各自独立的团体。':(_namesOfficial?name+' 的成员名单按官方艺名显示：'+_namesOfficial+'。':(_bt.length>_bl.length?_bt:_bl)))
+    ;
+    const lead=`截至 ${esc(S.date)} 当日快照，${isA2OProject?'以该企划署名':isGroup?'该团体':''}共 ${arr.length} 首曲目进入七榜、覆盖 ${boards.length} 个平台${best?`，最好位列第 ${best} 位`:''}`
       +(mvs.length?`；MV 累计播放 ${fN(mvTot)} 次。`:'。');
     const TOC=[],SEC=[];let idx=0;
     const add=(id,label,html)=>{idx++;TOC.push('<a data-toc="w-'+id+'">'+label+'</a>');SEC.push('<section class="wsec" id="w-'+id+'"><h3><i>'+idx+'</i>'+label+'</h3>'+html+'</section>');};
@@ -923,7 +924,7 @@ function artistView(name){
       +(genTxt?' · <b class="genbadge" style="display:inline-block;font-weight:600;padding:2px 8px;border-radius:7px;background:rgba(122,168,255,.14);color:#7aa8ff;letter-spacing:.02em">'+genTxt+'</b>':'')+'</div>'
       +evidenceBar(p,b)
       +((window.__AMBIG||{})[artistKey(name)]?'<p class="ambw">⚠ '+esc((window.__AMBIG||{})[artistKey(name)])+'</p>':'')
-      +'<div class="wlead">'+esc(lead)+'</div>'
+      +'<div class="wlead">'+(description?'<span class="kp-artist-source-copy">'+esc(description)+'</span> ':'')+'<span class="kp-artist-snapshot-copy">'+esc(lead)+'</span></div>'
       +'<nav class="wtoc">'+TOC.join('')+'</nav>'
       +'<div class="wgrid"><div class="winfobox"><div class="ih">基本资料</div>'
       +ir('类型',esc(kind))

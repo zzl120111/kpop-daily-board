@@ -1,39 +1,39 @@
 {
   "schema": "kpulse-release-note.v1",
-  "id": "23.0.33-482",
-  "title": "日报目录保留所选日期",
+  "id": "23.0.34-483",
+  "title": "艺人旧文直接翻译",
   "items": [
-    "点开未刊出的日期时显示状态，不再跳去别的一期。榜首统计期按平台匹配，调整榜单顺序也不串行。"
+    "从原文独立翻译首批艺人简介与履历；未译正文折叠在原文选项下，保留原始艺名、作品名和来源。"
   ],
   "localizations": {
-    "zh-TW": {
-      "title": "日報目錄保留選取日期",
-      "items": [
-        "開啟尚未發布的日期時顯示狀態，不跳到別期。榜首統計期間按平台配對，調整順序也不會錯置。"
-      ]
-    },
-    "zh-HK": {
-      "title": "日報目錄保留所選日期",
-      "items": [
-        "開啟尚未刊登的日期時會顯示狀態，不會跳到另一期；榜首的統計時段跟隨各個平台。"
-      ]
-    },
-    "zh-MO": {
-      "title": "日報目錄保留所選日期",
-      "items": [
-        "開啟尚未刊出的日期時會顯示狀態，不會切換至其他期數；榜首統計期間按平台配對。"
-      ]
-    },
     "en": {
-      "title": "The daily archive keeps your selected date",
+      "title": "Artist copy translated directly from the source",
       "items": [
-        "An unavailable issue now shows its status rather than redirecting to another date. Chart periods stay with their platforms when the order changes."
+        "A first batch of artist copy is translated directly from the original. Untranslated passages are kept under a separate original-text control, with names and sources unchanged."
       ]
     },
     "ko": {
-      "title": "일보 목록에서 선택한 날짜 유지",
+      "title": "아티스트 원문을 직접 번역",
       "items": [
-        "발행되지 않은 날짜를 열면 다른 호로 이동하지 않고 상태를 표시합니다. 차트 순서를 바꿔도 플랫폼별 집계 기간은 그대로 유지됩니다."
+        "첫 아티스트 소개와 활동 이력을 원문에서 바로 번역했습니다. 번역되지 않은 문단은 원문 보기에서 따로 확인할 수 있으며 이름과 출처는 유지합니다."
+      ]
+    },
+    "zh-TW": {
+      "title": "藝人舊文直接翻譯",
+      "items": [
+        "首批藝人介紹與經歷由原文直接翻譯；尚未翻譯的段落另收在原文選項，藝名、作品名稱與來源不變。"
+      ]
+    },
+    "zh-HK": {
+      "title": "藝人原文直接翻譯",
+      "items": [
+        "首批藝人簡介及經歷從原文直接翻譯；未譯段落可另行查閱，保留藝名、作品名及資料來源。"
+      ]
+    },
+    "zh-MO": {
+      "title": "藝人原文直接翻譯",
+      "items": [
+        "首批藝人簡介與經歷直接按原文翻譯；未譯段落另列於原文選項，保留藝名、作品名和資料來源。"
       ]
     }
   }

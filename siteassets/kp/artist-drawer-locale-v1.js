@@ -53,13 +53,58 @@ const known={
  '点成员进入独立公开档案。只列有可靠来源的成员资料。':['Select a member to open their public profile. Only reliably sourced member data is listed.','멤버를 선택하면 공개 프로필이 열립니다. 신뢰할 만한 출처가 있는 정보만 표시합니다.','點選成員即可開啟公開檔案。僅列出具可靠來源的資料。'],
  '发行日期、公开演出和正式出道分别处理。':['Release dates, public performances and official debuts are recorded separately.','발매일·공개 공연·공식 데뷔는 구분해서 기록합니다.','發行日期、公開演出和正式出道分開記錄。']
 };
+// AI-assisted translations keyed by the exact published source copy, not by a pivot translation.
+const sourceTranslations={
+ "NMIXX（엔믹스）是JYP Entertainment于2022年2月22日推出的韩国女子演唱团体，出道时由七名成员组成，现由队长吴海嫄（HAEWON）、队员朴珍（LILY）、薛仑娥（SULLYOON）、裴真率（BAE）、金智友（JIWOO）、张圭珍（KYUJIN）六名成员组成。所属 JYP 娱乐；2022-02-22 出道；女团；音乐风格 MIXX POP（多类型拼接）。": [
+  "NMIXX (엔믹스) is a South Korean girl group launched by JYP Entertainment on February 22, 2022. Originally a seven-member group, it now consists of leader HAEWON and members LILY, SULLYOON, BAE, JIWOO and KYUJIN. Their music is described as MIXX POP, a blend of different genres.",
+  "NMIXX(엔믹스)는 JYP Entertainment가 2022년 2월 22일 선보인 한국 걸그룹이다. 데뷔 당시 7인조였으며 현재는 리더 HAEWON과 LILY, SULLYOON, BAE, JIWOO, KYUJIN의 6인조다. 음악 스타일은 여러 장르를 결합한 MIXX POP이다.",
+  "NMIXX（엔믹스）是 JYP Entertainment 於 2022 年 2 月 22 日推出的韓國女子團體，出道時有七位成員，現由隊長 HAEWON 與 LILY、SULLYOON、BAE、JIWOO、KYUJIN 組成。她們的音樂風格稱為 MIXX POP，融合多種曲風。",
+  "NMIXX（엔믹스）是 JYP Entertainment 於 2022 年 2 月 22 日推出的韓國女子組合，出道時有七名成員，現由隊長 HAEWON 聯同 LILY、SULLYOON、BAE、JIWOO、KYUJIN 組成。音樂風格為結合多種曲風的 MIXX POP。",
+  "NMIXX（엔믹스）是 JYP Entertainment 於 2022 年 2 月 22 日推出的韓國女子團體，出道時有七名成員，現由隊長 HAEWON 與 LILY、SULLYOON、BAE、JIWOO、KYUJIN 組成，音樂風格為融合多種曲風的 MIXX POP。",
+  "NMIXX 是 JYP Entertainment 于 2022 年 2 月 22 日推出的韩国女子团体。出道时有七名成员，现由队长 HAEWON 与 LILY、SULLYOON、BAE、JIWOO、KYUJIN 组成。音乐风格为融合多种曲风的 MIXX POP。"
+ ],
+ "6 月 13 日出道，主打《No More Dream》走强硬嘻哈路线": [
+  "BTS debuted on June 13 with the hard-hitting hip-hop lead track “No More Dream.”",
+  "6월 13일 데뷔했다. 타이틀곡 ‘No More Dream’은 강렬한 힙합 스타일을 선보였다.",
+  "6 月 13 日出道，主打歌〈No More Dream〉走強烈的嘻哈路線。",
+  "6 月 13 日出道，主打歌《No More Dream》展現強勁的嘻哈風格。",
+  "6 月 13 日出道，主打歌《No More Dream》採用強烈的嘻哈風格。"
+ ],
+ "2 月以《O.O》出道，主打「MIXX POP」拼接式曲风": [
+  "NMIXX debuted in February with “O.O,” a lead track that blends genres in its “MIXX POP” style.",
+  "2월 ‘O.O’로 데뷔했다. 타이틀곡은 장르를 결합한 ‘MIXX POP’ 스타일을 내세웠다.",
+  "2 月以〈O.O〉出道，主打歌展現融合多種曲風的「MIXX POP」。",
+  "2 月以《O.O》出道，主打歌以「MIXX POP」結合多種曲風。",
+  "2 月以《O.O》出道，主打歌呈現融合多種曲風的「MIXX POP」。"
+ ],
+ "9 月以乐队体制出道，全员参与演奏与创作": [
+  "DAY6 debuted as a band in September, with all members involved in performing and creating music.",
+  "9월 밴드로 데뷔했다. 모든 멤버가 연주와 음악 창작에 참여했다.",
+  "9 月以樂團形式出道，全體成員都參與演奏與創作。",
+  "9 月以樂隊形式出道，全體成員均參與演奏及創作。",
+  "9 月以樂隊形式出道，全體成員均參與演奏與創作。"
+ ],
+ "《You Were Beautiful》靠口碑长期回流": [
+  "“You Were Beautiful” kept finding new listeners through word of mouth.",
+  "‘You Were Beautiful’은 입소문을 타고 꾸준히 다시 주목받았다.",
+  "〈You Were Beautiful〉憑口碑持續回流。",
+  "《You Were Beautiful》憑口碑持續受到關注。",
+  "《You Were Beautiful》憑口碑持續受到關注。"
+ ]
+};
 const order={en:0,ko:1,'zh-TW':2,'zh-HK':3,'zh-MO':4};
 function tx(s,code){
- if(code==='zh-CN')return s;
+ if(code==='zh-CN')return sourceTranslations[s]?.[5]||s;
  const i=order[code];
  const tr=a=>a[i]??a[2];
- const exact=known[s];if(exact)return tr(exact);
+ const exact=sourceTranslations[s]||known[s];if(exact)return tr(exact);
  const rows=[
+  [/^截至 (\d{4}-\d{2}-\d{2}) 当日快照，(?:以该企划署名|该团体)?共 (\d+) 首曲目进入七榜、覆盖 (\d+) 个平台(?:，最好位列第 (\d+) 位)?(?:；MV 累计播放 ([\d,.]+) 次)?。$/, (d,n,p,r,v)=>[
+   `In the ${d} snapshot, ${n} tracks charted across ${p} platforms${r?', peaking at No. '+r:''}${v?'; cumulative music video views: '+v:''}.`,
+   `${d} 스냅샷에서 ${n}곡이 ${p}개 플랫폼 차트에 올랐습니다${r?', 최고 '+r+'위':''}${v?'; 뮤직비디오 누적 조회수 '+v+'회':''}.`,
+   `${d} 的快照中，${n} 首曲目登上 ${p} 個平台${r?'，最高第 '+r+' 名':''}${v?'；MV 累計播放 '+v+' 次':''}。`,
+   `${d} 當日快照錄得 ${n} 首歌曲登上 ${p} 個平台${r?'，最高排第 '+r+' 位':''}${v?'；MV 累計播放 '+v+' 次':''}。`,
+   `${d} 當日快照有 ${n} 首歌曲登上 ${p} 個平台${r?'，最高排名第 '+r+' 位':''}${v?'；MV 累計播放 '+v+' 次':''}。`]],
   [/^时序口径：按曲目档案库中该艺人在同一平台的在榜曲目按日取最好名次；未在榜的日期留空不插值。共 (\d+) 个快照日。$/, n=>[`For each day and platform, the trend uses the artist’s best chart position. Missing days stay blank. This series uses ${n} snapshot dates.`,`날짜·플랫폼별로 이 아티스트의 최고 순위를 표시합니다. 차트 기록이 없는 날은 비워 둡니다. 스냅샷은 ${n}일입니다.`,`每個平台按日取該藝人的最佳名次；未上榜日期留白，不做插值。共 ${n} 個快照日。`,`各平台按日採用該藝人的最高排名；未上榜日留空，不作插值。共 ${n} 個快照日。`,`各平台按日採用該藝人的最佳名次；未上榜日留空，不作插值。共 ${n} 個快照日。`]],
   [/^另有 (\d+) 条相关新闻，可在新闻区检索。$/,n=>[`${n} more related news items are available in the News section.`,`관련 뉴스 ${n}건을 뉴스에서 더 찾아볼 수 있습니다.`,`另有 ${n} 則相關新聞，可在新聞區搜尋。`,`另有 ${n} 則相關新聞，可於新聞欄搜尋。`,`另有 ${n} 則相關消息，可在新聞欄搜尋。`]],
   [/^仅列出前 16 首，其余 (\d+) 首可在分榜明细中检索。$/,n=>[`The first 16 tracks are listed here. Find the other ${n} in the chart breakdown.`,`처음 16곡만 표시합니다. 나머지 ${n}곡은 차트별 목록에서 검색할 수 있습니다.`,`此處只列前 16 首，其餘 ${n} 首可在分榜明細搜尋。`]],
@@ -84,13 +129,13 @@ const sourceZone='.wlead,.wbio,.ambw,.wnote,.fmnote,#w-career .tl li>span,.fmwra
 const uiZone='.wtoc,.wsec h3,.winfobox .ih,.ir>b,.wrel button,.wrel a,.wmeta,.fmh,.dty,.wpill,.wbio p>b';
 const ignore='[data-kp-copy-owned],.wtitle,.genbadge,[data-kp-insight-copy],.kp-chronology,script,style';
 const han=/\p{Script=Han}/u;
-function originalLanguage(str){return /[\uac00-\ud7af]/u.test(str)&&!han.test(str)?'ko':'zh';}
+function originalLanguage(str){return /[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(str)?'ja':/[\uac00-\ud7af]/u.test(str)&&!han.test(str)?'ko':'zh';}
 const rawSel='[data-kp-drawer-copy]';
 const sourceOf=n=>window.KPTW?.originalText?.(n)??n.data;
 const factualFields=new Set(['类型','状态','队内担当','国籍','关于出道','年龄','在团状态']);
 const reverse=new Map(Object.entries(known).flatMap(([k,vals])=>vals.map(v=>[v,k])));
 const style=document.createElement('style');
-style.textContent='#dpBody [data-kp-drawer-original]>small{display:block;color:var(--tx2);font-size:.72em;margin-bottom:.25rem}#dpBody [data-kp-drawer-original]{display:inline-block;border-inline-start:2px solid var(--ln, #7b7191);padding-inline-start:.5rem;margin:.2rem 0}#dpBody [data-kp-drawer-original][data-inline]>small{display:inline;margin-inline-end:.3rem}#dpBody [data-kp-drawer-original][data-inline]{display:inline;border:0;padding:0}#dpBody [data-kp-drawer-original]:not([data-marked])>small{display:none}#dpBody [data-kp-drawer-original]:not([data-marked]){border:0;padding:0;margin:0;display:inline}';
+style.textContent='#dpBody [data-kp-drawer-copy] [hidden]{display:none!important}#dpBody .kp-original-toggle{font:inherit;font-size:.8em;color:var(--accent,#aacfff);background:none;border:1px solid currentColor;border-radius:.4rem;padding:.2rem .45rem;cursor:pointer}'+'#dpBody [data-kp-drawer-original]>small{display:block;color:var(--tx2);font-size:.72em;margin-bottom:.25rem}#dpBody [data-kp-drawer-original]{display:inline-block;border-inline-start:2px solid var(--ln, #7b7191);padding-inline-start:.5rem;margin:.2rem 0}#dpBody [data-kp-drawer-original][data-inline]>small{display:inline;margin-inline-end:.3rem}#dpBody [data-kp-drawer-original][data-inline]{display:inline;border:0;padding:0}#dpBody [data-kp-drawer-original]:not([data-marked])>small{display:none}#dpBody [data-kp-drawer-original]:not([data-marked]){border:0;padding:0;margin:0;display:inline}';
 document.head.append(style);
 // State belongs to the generated DOM, so a new artist render cannot inherit previous text.
 const originals=new WeakMap();
@@ -98,13 +143,15 @@ function wrap(n,mode){
  const el=document.createElement('span');el.dataset.kpCopyOwned='yes';el.dataset.kpDrawerCopy=mode;
  const tag=document.createElement('small');tag.hidden=true;
  const val=document.createElement('span');
- const input=sourceOf(n);originals.set(el,input.replace(input.trim(),v=>reverse.get(v)||v));el.append(tag,val);n.replaceWith(el);return el;
+ const toggle=document.createElement('button');toggle.type='button';toggle.className='kp-original-toggle';toggle.hidden=true;toggle.setAttribute('aria-expanded','false');
+ toggle.addEventListener('click',()=>{val.hidden=!val.hidden;toggle.setAttribute('aria-expanded',String(!val.hidden));});
+ const input=sourceOf(n);originals.set(el,input.replace(input.trim(),v=>reverse.get(v)||v));el.append(tag,val,toggle);n.replaceWith(el);return el;
 }
 function update(el,code){
  const orig=originals.get(el), stripped=orig.trim(), translated=tx(stripped,code);
  const source=el.dataset.kpDrawerCopy==='source', lang=originalLanguage(stripped);
  // Some phrases legitimately match other Chinese display locales. Otherwise label the retained copy honestly.
- const needsMark=code!=='zh-CN'&&translated===stripped&&!known[stripped]&&han.test(stripped);
+ const needsMark=translated===stripped&&!known[stripped]&&!sourceTranslations[stripped]&&(lang==='zh'?code!=='zh-CN'&&han.test(stripped):lang!==code);
  if(needsMark&&source){
   el.setAttribute('data-kp-drawer-original','');el.removeAttribute('data-inline');el.setAttribute('data-marked','');
  }else if(needsMark){
@@ -112,8 +159,13 @@ function update(el,code){
  }else{
   el.removeAttribute('data-kp-drawer-original');el.removeAttribute('data-inline');el.removeAttribute('data-marked');
  }
- const [tag,val]=el.children;
- tag.hidden=!needsMark;
+ const [tag,val,toggle]=el.children, folded=source&&needsMark;
+ if(el.dataset.kpRenderedLocale!==code||toggle.hidden===folded){
+   val.hidden=folded;toggle.setAttribute('aria-expanded','false');
+ }
+ el.dataset.kpRenderedLocale=code;toggle.hidden=!folded;
+ const button=folded?(caption[code]||caption.en)[0]:'';if(toggle.textContent!==button)toggle.textContent=button;
+ tag.hidden=!needsMark||folded;
  if(needsMark){const c=(caption[code]||caption.en)[1];if(tag.textContent!==c)tag.textContent=c;val.setAttribute('lang',lang);}
  else val.removeAttribute('lang');
  const content=orig.replace(stripped,()=>translated);
@@ -147,7 +199,7 @@ function run(body){
  const items=[];
  for(let n=walker.nextNode();n;n=walker.nextNode()){
   const e=n.parentElement,s=sourceOf(n).trim();
-  if(!e||e.closest(ignore)||(!han.test(s)&&!reverse.has(s)))continue;
+  if(!e||e.closest(ignore)||(!han.test(s)&&!/[\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(s)&&!reverse.has(s)))continue;
   // No blanket translation: links/names, structured facts, source publishers and data values stay intact.
   const zone=e.closest(uiZone), inSource=e.closest(sourceZone);
   const value=e.closest('.ir>span');

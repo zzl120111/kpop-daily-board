@@ -42,6 +42,14 @@ with sync_playwright() as pw:
             assert page.locator('a[data-artist]').get_attribute('data-artist') == '独立艺人名'
             if lang!='zh-CN':
                 assert page.locator('.wlead [data-marked]>span').get_attribute('lang')=='zh'
+                toggle=page.locator('.wlead .kp-original-toggle')
+                value=page.locator('.wlead [data-marked]>span')
+                assert toggle.is_visible() and value.is_hidden()
+                toggle.click()
+                assert value.is_visible() and toggle.get_attribute('aria-expanded')=='true'
+                toggle.click()
+                assert value.is_hidden()
+
     page.eval_on_selector("#dpBody", """e=>e.innerHTML='<h1 class="wtitle">LE SSERAFIM</h1><p id="award" class="wnote">按公开资料归集，仅列可核实的颁奖机构与奖项名；条目按原始资料顺序排列，不等同于完整获奖史。</p><p id="count" class="wnote">另有 7 条相关新闻，可在新闻区检索。</p>'""")
     chunks = {
        "en": ("complete awards history", "7 more related news items"),
@@ -60,6 +68,12 @@ with sync_playwright() as pw:
        assert page.locator("#award [data-marked],#count [data-marked]").count()==0
     page.eval_on_selector("#dpBody", """e=>e.innerHTML='<h1 class="wtitle" data-member-id="other">LE SSERAFIM</h1>'""")
     assert page.locator("[data-kp-drawer-official-bio]").count()==0
+    page.eval_on_selector("#dpBody", "e=>e.innerHTML='<h1 class=wtitle>DAY6</h1><section id=w-career><ul class=tl><li><span>《You Were Beautiful》靠口碑长期回流</span></li></ul></section><div class=wlead>截至 2026-12-18 当日快照，共 3 首曲目进入七榜、覆盖 2 个平台，最好位列第 1 位。</div>'")
+    for lang, a, b in [('en','word of mouth','3 tracks'),('ko','입소문','3곡'),('zh-HK','憑口碑','3 首歌曲')]:
+        page.evaluate("(lang)=>{document.documentElement.lang=lang}",lang)
+        page.wait_for_function("([a,b])=>document.querySelector('#w-career').textContent.includes(a)&&document.querySelector('.wlead').textContent.includes(b)",arg=[a,b],timeout=2500)
+        assert page.locator('#w-career [data-marked],.wlead [data-marked]').count()==0
+        assert 'You Were Beautiful' in page.locator('#w-career').text_content()
     assert not errors, errors
     browser.close()
 print("PASS drawer group/solo/member: six locales; preserved names, source prose, localized role and preserved artist link")
