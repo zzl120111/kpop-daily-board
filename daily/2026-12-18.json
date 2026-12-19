@@ -4998,7 +4998,7 @@
   "notes": [
     "12 月 18 日正常日刊，按平台保留源榜期。",
     "VIBE 为 12 月 17 日日榜，Circle 为 12 月 6–12 日周榜。",
-    "没有可核对的同日 Spotify、YouTube、18 日结算榜的数据留空。",
+    "Spotify、YouTube 同日数据未核实。Melon 12 月 18 日正式日榜前十见补充榜单，原始快照不覆盖。",
     "补录 4 条韩国时间 12/18 发行或演出动态；榜单原始记录和统计期不变。",
     "增加具有明确 18 日日期的发行、演出及媒体资讯，第三方报道标记 C 类，未把资讯发布日当作未来事件的实际发生日。",
     "增加具有明确 18 日日期的发行、演出及媒体资讯，第三方报道标记 C 类，未把资讯发布日当作未来事件的实际发生日。"
@@ -5440,5 +5440,16 @@
       ],
       "foot": "K-PULSE · 12월 18일 일보 · 차트의 원본 표기와 순위를 유지합니다."
     }
-  }
+  },
+  "dated_supplements": [
+    {
+      "date": "2026-12-18",
+      "kind": "official_final_daily",
+      "platform": "melon",
+      "rows": 10,
+      "coverage_json": "2026-12-18-additional-observations.json",
+      "section": "melon-dec18-final",
+      "source": "https://www.melon.com/chart/day/index.htm?classCd=GN0000"
+    }
+  ]
 }

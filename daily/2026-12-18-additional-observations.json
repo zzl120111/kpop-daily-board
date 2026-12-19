@@ -376,6 +376,80 @@
       "window_end": "2026-12-18T06:00:00+09:00",
       "listed_entries": 50,
       "note": "Editorially selected music videos. Independent, not the official YouTube chart. Linked reference only."
+    },
+    "melon_official_daily": {
+      "publisher": "Melon",
+      "kind": "official_final_daily",
+      "ranked_date": "2026-12-18",
+      "timezone": "Asia/Seoul",
+      "category": "all_genres",
+      "shown_count": 10,
+      "full_source_count": 100,
+      "retrieved_at_utc": "2026-12-19T13:48:05+00:00",
+      "tree_scope": "supplement_not_merged_with_realtime_snapshot",
+      "source_url": "https://www.melon.com/chart/day/index.htm?classCd=GN0000",
+      "rows": [
+        {
+          "rank": 1,
+          "track": "꿈꾸던 어른이 되었나요?",
+          "artist_credit": "머무르",
+          "rank_change": 0
+        },
+        {
+          "rank": 2,
+          "track": "연애의 조건 (Love Options)",
+          "artist_credit": "베스티",
+          "rank_change": 0
+        },
+        {
+          "rank": 3,
+          "track": "체포하겠어",
+          "artist_credit": "아일릿(ILLIT)",
+          "rank_change": 0
+        },
+        {
+          "rank": 4,
+          "track": "NEON",
+          "artist_credit": "A2O, A2O LITE",
+          "rank_change": 0
+        },
+        {
+          "rank": 5,
+          "track": "With",
+          "artist_credit": "RESCENE (리센느)",
+          "rank_change": 0
+        },
+        {
+          "rank": 6,
+          "track": "생각을 멈추다 보면",
+          "artist_credit": "최유리",
+          "rank_change": 0
+        },
+        {
+          "rank": 7,
+          "track": "LOVE ATTACK",
+          "artist_credit": "RESCENE (리센느)",
+          "rank_change": 0
+        },
+        {
+          "rank": 8,
+          "track": "퇴사할게여 (Narr. 기안84)",
+          "artist_credit": "소연 (SOYEON)",
+          "rank_change": 0
+        },
+        {
+          "rank": 9,
+          "track": "갑자기",
+          "artist_credit": "아이오아이 (I.O.I)",
+          "rank_change": 1
+        },
+        {
+          "rank": 10,
+          "track": "백화요란 (Inside Out)",
+          "artist_credit": "RESCENE (리센느)",
+          "rank_change": -1
+        }
+      ]
     }
   }
 }

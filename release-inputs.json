@@ -1,42 +1,42 @@
 {
-  "title": "整理艺人弹窗排版",
+  "title": "补录 Melon 18 日正式日榜",
   "published_scope": "formal-pages",
   "daily_snapshot": {
     "date": "2026-12-18",
     "version": "26.12.18(1)"
   },
   "notes": [
-    "优化艺人弹窗内的标题、资料卡、章节导航和按钮，深浅色分别适配。保留原弹窗尺寸、打开方式和资料内容。"
+    "新增 Melon 12 月 18 日结算榜前十及平台升降，保留原实时快照，不重复计入当期汇总。"
   ],
   "localized_notes": {
-    "en": {
-      "title": "Artist drawer layout refined",
-      "items": [
-        "Refined headings, profile cards, section navigation and buttons inside the artist drawer in both themes. Its size, behavior and content are unchanged."
-      ]
-    },
-    "ko": {
-      "title": "아티스트 팝업 디자인 개선",
-      "items": [
-        "두 가지 테마에서 아티스트 팝업의 제목, 정보 카드, 섹션 탐색 및 버튼을 정리했습니다. 팝업 크기, 열리는 방식과 자료는 그대로입니다."
-      ]
-    },
     "zh-TW": {
-      "title": "整理藝人彈窗版面",
+      "title": "補列 Melon 18 日正式日榜",
       "items": [
-        "改善藝人彈窗內的標題、資料卡、章節導覽和按鈕，支援深淺色。保留原有彈窗大小、開啟方式與資料內容。"
+        "新增 12 月 18 日 Melon 結算榜前十名及平台名次變動，不影響原即時快照及本期統計。"
       ]
     },
     "zh-HK": {
-      "title": "整理藝人彈窗排版",
+      "title": "補錄 Melon 18 日正式日榜",
       "items": [
-        "改善藝人彈窗內的標題、資料卡、章節導航及按鈕，分別配合深淺色介面。原有大小、開啟方式及資料不變。"
+        "加入 Melon 12 月 18 日結算榜首十位及官方升跌，保留即時紀錄，不重複計入本期。"
       ]
     },
     "zh-MO": {
-      "title": "整理藝人彈窗排版",
+      "title": "補錄 Melon 18 日正式日榜",
       "items": [
-        "調整藝人彈窗內的標題、資料卡、章節導航及按鈕，分別適配深色與淺色。保留原有彈窗大小、開啟方式和資料內容。"
+        "增列 12 月 18 日 Melon 結算榜首十名及平台升跌，不重複計入原有統計。"
+      ]
+    },
+    "en": {
+      "title": "December 18 Melon daily chart added",
+      "items": [
+        "Added Melon’s finalized top 10 and publisher-reported movement without replacing the realtime snapshot or double-counting the edition totals."
+      ]
+    },
+    "ko": {
+      "title": "12월 18일 멜론 일간 차트 추가",
+      "items": [
+        "멜론 12월 18일 일간 확정 차트 상위 10곡과 순위 등락을 추가했습니다. 실시간 스냅샷과 이번 호의 합계에는 중복 반영하지 않았습니다."
       ]
     }
   }
