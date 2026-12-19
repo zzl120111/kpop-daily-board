@@ -1,0 +1,177 @@
+{
+  "schema": "kpulse-daily-rolling-update.v1",
+  "date": "2026-12-19",
+  "timezone": "Asia/Seoul",
+  "status": "unfinalized",
+  "published_kst": "2026-12-19T23:09:37+09:00",
+  "locales": [
+    "zh-CN",
+    "zh-TW",
+    "zh-HK",
+    "zh-MO",
+    "en",
+    "ko"
+  ],
+  "charts": [
+    {
+      "platform": "Melon",
+      "period": "intraday_snapshot",
+      "as_of": "2026-12-19T23:00:00+09:00",
+      "url": "https://smu.melon.com/chart/index.htm",
+      "visible_chart_depth": 10,
+      "rank_change_scope": "previous_hour",
+      "rows": [
+        {
+          "rank": 1,
+          "track": "꿈꾸던 어른이 되었나요?",
+          "credit": "머무르",
+          "delta_hour": 0
+        },
+        {
+          "rank": 2,
+          "track": "연애의 조건 (Love Options)",
+          "credit": "베스티",
+          "delta_hour": 0
+        },
+        {
+          "rank": 3,
+          "track": "체포하겠어",
+          "credit": "아일릿(ILLIT)",
+          "delta_hour": 0
+        },
+        {
+          "rank": 4,
+          "track": "With",
+          "credit": "RESCENE (리센느)",
+          "delta_hour": 1
+        },
+        {
+          "rank": 5,
+          "track": "NEON",
+          "credit": "A2O, A2O LITE",
+          "delta_hour": -1
+        },
+        {
+          "rank": 6,
+          "track": "LOVE ATTACK",
+          "credit": "RESCENE (리센느)",
+          "delta_hour": 0
+        },
+        {
+          "rank": 7,
+          "track": "생각을 멈추다 보면",
+          "credit": "최유리",
+          "delta_hour": 1
+        },
+        {
+          "rank": 8,
+          "track": "백화요란 (Inside Out)",
+          "credit": "RESCENE (리센느)",
+          "delta_hour": 1
+        },
+        {
+          "rank": 9,
+          "track": "퇴사할게여 (Narr. 기안84)",
+          "credit": "소연 (SOYEON)",
+          "delta_hour": -2
+        },
+        {
+          "rank": 10,
+          "track": "Love is Blind (Feat. Jung Kook of BTS)",
+          "credit": "코드 쿤스트 (CODE KUNST), 정국",
+          "delta_hour": 0
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "id": "rescene",
+      "time": "12/19 KST",
+      "source": "https://www.xportsnews.com/article/2230385",
+      "verify": "https://www.news1.kr/entertain/music/6392393",
+      "credit": "Xports News · News1",
+      "title": [
+        "RESCENE · WONI"
+      ],
+      "lines": [
+        "两家韩媒援引经纪公司说明：WONI 不参加 19 日签售。公告只针对这场活动，不等于宣布暂停所有活动。",
+        "兩家韓媒援引經紀公司說明：WONI 不參加 19 日簽售。公告只針對這場活動，不代表暫停所有行程。",
+        "兩家韓國傳媒引述經紀公司指，WONI 不出席 19 日簽售會。這只涉及該場活動，並非全面暫停工作。",
+        "兩家韓國傳媒引述經紀公司表示，WONI 不參加 19 日簽售會；通知只適用於該場活動，並非全面暫停行程。",
+        "Two Korean outlets quoted the agency as saying WONI would miss the December 19 signing. The announcement concerned that event only, not a wider hiatus.",
+        "두 한국 매체가 소속사 입장을 인용해 원이가 19일 팬사인회에 불참한다고 보도했습니다. 이 공지는 해당 행사에 한하며 전체 활동 중단 발표는 아닙니다."
+      ]
+    },
+    {
+      "id": "ive",
+      "time": "12/19 KST",
+      "source": "https://sports.khan.co.kr/article/202612191138003",
+      "verify": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02069686645680160",
+      "credit": "Sports Kyunghyang · Edaily",
+      "title": [
+        "IVE · SHOW WHAT I AM"
+      ],
+      "lines": [
+        "韩媒 19 日援引 STARSHIP 确认，2027 年 1 月 29 至 31 日首尔加演三场门票售罄。19 日是报道日，不是演出日。",
+        "韓媒 19 日引述 STARSHIP 證實，2027 年 1 月 29 至 31 日首爾加演三場門票售罄。19 日是報導日期，不是演出日期。",
+        "韓國傳媒 19 日引述 STARSHIP 證實，2027 年 1 月 29 至 31 日首爾三場安哥演唱會門票售罄。19 日為報道日期。",
+        "韓國傳媒 19 日引述 STARSHIP 表示，2027 年 1 月 29 至 31 日首爾三場加演門票售罄。19 日是報道日期。",
+        "Korean outlets quoted STARSHIP on Dec. 19 confirming that all three Seoul encore dates, Jan. 29–31, 2027, were sold out. Dec. 19 is the report date, not the performance date.",
+        "19일 한국 매체는 스타쉽을 인용해 2027년 1월 29~31일 서울 앙코르 공연 3회가 매진됐다고 전했습니다. 19일은 보도일이며 공연일이 아닙니다."
+      ]
+    },
+    {
+      "id": "eclipse",
+      "time": "13:00 / 18:30 KST",
+      "source": "https://m.ticket.yes24.com/Notice/18757",
+      "credit": "YES24 Ticket",
+      "title": [
+        "WAVE of ECLIPSE"
+      ],
+      "lines": [
+        "YES24 公告列出 19 日在 KINTEX 第 7 展厅的两场演出。这是官方排期，不代表已核实现场情况。",
+        "YES24 公告列出 19 日於 KINTEX 第 7 展廳舉辦兩場演出。此為官方場次資訊，未核實現場情況。",
+        "YES24 公布 19 日在 KINTEX 第 7 展館安排兩場演出。此處只列官方場次，未核實現場情況。",
+        "YES24 公佈 19 日在 KINTEX 第 7 展館安排兩場演出；本文只列場次，未核實現場情況。",
+        "YES24 listed two December 19 shows at KINTEX Hall 7. This is ticketing schedule information, not a report from the venue.",
+        "YES24는 19일 킨텍스 제7홀에서 두 차례 공연을 안내했습니다. 예매 일정이며 현장 진행 여부를 확인한 것은 아닙니다."
+      ]
+    },
+    {
+      "id": "andteam",
+      "time": "18:00 JST / KST",
+      "source": "https://www.hybejapan-concert.com/statics/andteam_mark_on_you",
+      "credit": "HYBE JAPAN",
+      "title": [
+        "&TEAM · MARK ON YOU"
+      ],
+      "lines": [
+        "主办方列出 19 日爱媛松山站，并安排影院同步放映。日本与韩国同为 UTC+9。",
+        "主辦方公布 19 日愛媛松山場，並安排戲院同步轉播。日本與韓國同為 UTC+9。",
+        "主辦方公布 19 日愛媛松山站，並安排戲院同步放映。日本與韓國同為 UTC+9。",
+        "主辦方公佈 19 日愛媛松山站，另有影院同步放映。日本和韓國同為 UTC+9。",
+        "The promoter listed the December 19 Matsuyama, Ehime stop with a live cinema screening. JST and KST both use UTC+9.",
+        "주최 측은 19일 에히메 마쓰야마 공연과 영화관 생중계 일정을 안내했습니다. 일본과 한국은 모두 UTC+9입니다."
+      ]
+    },
+    {
+      "id": "fifty",
+      "time": "13:00 / 18:00 KST",
+      "source": "https://weverse.io/fiftyfifty/notice/41572",
+      "verify": "https://weverse.io/fiftyfifty/notice/41673",
+      "credit": "FIFTY FIFTY · Weverse",
+      "title": [
+        "FIFTY FIFTY · Imperfect-I'mperfect"
+      ],
+      "lines": [
+        "两则官方公告分别列出 19 日下午 1 点和 6 点的签售活动。合为一条活动动态，不算两次发行。",
+        "兩則官方公告分別列出 19 日下午 1 點、6 點的簽售場次。合併為一則活動消息，不列作兩次發行。",
+        "兩則官方公告分別列出 19 日下午 1 時和 6 時的簽售會。合併為一則活動消息，不當成兩次發行。",
+        "兩則官方公告分別列出 19 日下午 1 時和 6 時簽售場次。合併為一則活動消息，不計作兩次發行。",
+        "Official notices listed December 19 signing events at 1 p.m. and 6 p.m. KST. They are one news item here, not two releases.",
+        "공식 공지 두 건은 각각 19일 오후 1시와 6시 팬사인회 일정을 안내했습니다. 발매 두 건이 아닌 행사 소식 한 건으로 집계했습니다."
+      ]
+    }
+  ]
+}
