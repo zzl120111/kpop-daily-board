@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "siteassets/kp/artist-drawer-locale-v2.js"
+SCRIPT = ROOT / "siteassets/kp/artist-drawer-locale-v3.js"
 args=argparse.ArgumentParser()
 args.add_argument('--chromium')
 options=args.parse_args()
@@ -109,6 +109,14 @@ with sync_playwright() as pw:
                 assert not re.search(r'[\u3400-\u9fff]',val)
         page.evaluate("""()=>{const h=document.createElement('h1');h.className='wtitle';h.textContent='LOOP';document.getElementById('dpBody').replaceChildren(h)}""")
         assert row.count()==0
+    page.evaluate("""()=>{const e=document.querySelector('#dpBody');e.innerHTML='<h1 class=wtitle>Existing artist</h1><p class=wmeta>个人歌手 · PAIX PER MIL · 早期发行 2024-05-29（发行）</p><div class=ir><b>类型</b><span>单曲</span></div><div class=evbar data-kp-evidence-state=source-only><span data-kp-evidence-label>pending</span><a data-kp-evidence-link href=https://example.org>查看来源</a><span data-kp-completeness-label></span></div>';document.documentElement.lang='en'}""")
+    page.wait_for_function("()=>document.querySelector('[data-kp-evidence-label]').textContent==='Source listed · not yet rated'")
+    assert "Early release 2024-05-29" in page.locator(".wmeta").inner_text()
+    assert "Single" in page.locator(".ir").inner_text()
+    assert page.locator("[data-kp-evidence-link]").get_attribute("href")=="https://example.org"
+    assert page.locator("[data-kp-confidence-label]").count()==0
+    page.evaluate("""()=>{const e=document.querySelector('.evbar');e.dataset.kpEvidenceState='source-and-rating';e.dataset.kpConfidence='高';const b=document.createElement('b');b.dataset.kpConfidenceLabel='';e.append(b);document.documentElement.lang='ko'}""")
+    page.wait_for_function("()=>document.querySelector('[data-kp-confidence-label]').textContent==='신뢰도: 높음'")
     assert not errors, errors
     browser.close()
 print("PASS drawer group/solo/member: six locales; preserved names, source prose, localized role and preserved artist link")

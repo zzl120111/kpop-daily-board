@@ -1,0 +1,3433 @@
+{
+  "schema": "kpulse-artist-evidence-status.v1",
+  "library_version": "7.2.17",
+  "data_commit": "942630f7214fa61807903e066af926155b41ee50",
+  "as_of": "2026-12-19",
+  "artist_profiles": 569,
+  "sourced_member_records": 131,
+  "curated_evidence_overlays": 73,
+  "counts": {
+    "source-and-rating": 0,
+    "source-only": 73,
+    "rating-only": 436,
+    "pending": 60
+  },
+  "confidence_scope": "Legacy sourcing classification is an indicative grade, not probability, formal fact verification, or coverage of every field.",
+  "source_scope": "Only registered reachable-format HTTPS evidence links on the current profile overlay are counted; generic homepages are not enough.",
+  "rows": [
+    {
+      "id": "a2o",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "a2o soul",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "a2o lite",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "bts",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "blackpink",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "aespa",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "ive",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "illit",
+      "source_count": 4,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "newjeans",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "nmixx",
+      "source_count": 5,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "hearts2hearts",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "kiiikiii",
+      "source_count": 6,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "rescene",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "allday project",
+      "source_count": 1,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "plave",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "cortis",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "tws",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "boynextdoor",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "izna",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "exo",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "bigbang",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "mamamoo",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "girls' generation",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "iz*one",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "i.o.i",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "got7",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "i-dle",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "day6",
+      "source_count": 4,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "ateez",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "tomorrow x together",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "enhypen",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "akmu",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "iu",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "taeyeon",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "hwasa",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "jennie",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "rosé",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "jung kook",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "jimin",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "g-dragon",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "도경수",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "yena",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "soyeon",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "임영웅",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "성시경",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "이무진",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "최유리",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "카더가든",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "10cm",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "crush",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "로이킴",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "박재정",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "김나영",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "다비치",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "멜로망스",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "김호중",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "woodz",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "머무르",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "황가람",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "이창섭",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "강다니엘",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "mariah carey",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "ariana grande",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "bruno mars",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "the weeknd",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "justin bieber",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "sia",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "ed sheeran",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "olivia rodrigo",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "billie eilish",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "dua lipa",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "charlie puth",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "wham!",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "kelly clarkson",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "don toliver",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "back number",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "kenshi yonezu",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "진영",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "이찬혁",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "이수현",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "폴킴",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "잔나비",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "검정치마",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "nerd connection",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "헤이즈",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "zion.t",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "dynamicduo",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "epik high",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "code kunst",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "big naughty",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "leellamarz",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "양홍원",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "백예린",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "정승환",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "볼빨간사춘기",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "베스티",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "lady gaga",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "alessia cara",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "post malone",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "michael bublé",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "official hige dandism",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "huntr/x",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "UNIQ",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "woody",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "15&",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "qwer",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "babymonster",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "le sserafim",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "stayc",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "sik-k",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "bibi",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "dean",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "itzy",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "kep1er",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "riize",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "treasure",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "ph-1",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "twice",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "seventeen",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "zerobaseone",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "nct dream",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "kiss of life",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "stray kids",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "nct 127",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "nct wish",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "meovv",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "katseye",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "shinee",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "2ne1",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "kara",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "apink",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "gfriend",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "f(x)",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "sistar",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "beast",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "infinite",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "btob",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "vixx",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "highlight",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "oh my girl",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "winner",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "2pm",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "monsta x",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "ftisland",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "b1a4",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "cnblue",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "super junior",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "tvxq",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "red velvet",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "t-ara",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "aoa",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "the boyz",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "fromis 9",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "viviz",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "astro",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "cravity",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "한로로",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "한요한",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "최정철",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "김형중",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "임현정",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "식케이 & 릴 모쉬핏",
+      "source_count": 0,
+      "confidence_rating": "medium",
+      "state": "rating-only"
+    },
+    {
+      "id": "조째즈",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "조선힙합",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "소녀시대-효리수 (girls' generation-hrs)",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "이클립스 (eclipse)",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "팀",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "릴러말즈",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "이소라",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "범진",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "임재현",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "엠씨더맥스 (m.c the max)",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "경서예지",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "순순희(기태)",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "lady gaga, bruno mars",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "코드 쿤스트 & 정국",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "a2o, a2o lite",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "brenda lee",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "ashe",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "bobby helms",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "karol g",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "the kid laroi, justin bieber",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "jamie miller",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "tuki.",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "코드 쿤스트 & dpr ian",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "justice",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "tate mcrae",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "adela",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "andy williams",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "redoor",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "dean martin",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "post malone, swae lee",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "sombr",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "josé feliciano",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "yuuri",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "the ronettes",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "hanroro",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "ava max",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "ravyn lenae",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "튜이드",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "katy perry",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "adéla",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "taylor swift",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "malcolm todd",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "kim na young",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "리도어",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "sam smith",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "nat king cole",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "코드 쿤스트 & dimo rex",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "dhruv",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "p!nk",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "straight no chaser",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "darlene love",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "maroon 5",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "gigi perez",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "shawn mendes",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "fuerza regida",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "jonas brothers",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "데이먼스 이어 damons year",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "the neighbourhood",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "woo",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "the goo goo dolls",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "코드 쿤스트 & crush",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "anne-marie",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "neton vega",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "vaundy",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "djo",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "olivia dean",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "kenshi yonezu, utada hikaru",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "yung kai",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "john lennon",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "marc atlas",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "dg e batidão stronda",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "브라운 아이즈",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "temper city",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "the chainsmokers",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "sienna spiro",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "ella langley",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "benson boone",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "dominic fike",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "lauv",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "paul mccartney",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "kendrick lamar",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "harry styles",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "the killers",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "the police",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "ariana grande, justin bieber",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "tori kelly",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "radiohead",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "imagine dragons",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "ayumu imazu",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "arctic monkeys",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "데이먼스 이어",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "michael buble",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "ruel",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "alex warren",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "shakin' stevens",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "빈첸",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "plave, riize",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "anuel aa",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "keyshia cole",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "el bogueto",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "stephen sanchez",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "tame impala",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "she & him",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "bad bunny",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "백 넘버",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "drake",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "mrs. green apple",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "rey quinto",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "오반(ovan)",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "dave",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "the nuts",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "mitski",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "d4vd",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "경서예지, 전건호",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "faouzia",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "wave to earth",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "kelly clarkson, ariana grande",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "oasis",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "choqmay",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "season 25",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "novelbright",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "panic! at the disco",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "michael jackson",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "나우아임영 & royal 44",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "lord huron",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "sza",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "finneas",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "huntr/x, ejae, audrey nuna, rei ami, kpop demon hunters cast",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "mac miller",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "na yoon kwon",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "bleachers",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "tim",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "green day",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "french montana",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "leechangsub",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "adam levine",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "로제 (rose), bruno mars",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "travis scott",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "felipe e rodrigo",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "onerepublic",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "evanescence",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "zac efron, zendaya",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "chris rea",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "christopher, 청하",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "hamza malik",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "d-hack",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "rokudenashi",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "mykola dmytrovych leontovych",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "brown eyes",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "miguel",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "andy grammer",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "온앤오프(onf)",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "natori",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "perry como",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "코드 쿤스트 & woodz",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "christopher",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "sam fender",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "george",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "imase",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "the 1975",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "chuck berry",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "xg",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "vance joy",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "dan + shay, justin bieber",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "christina perri",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "sabrina carpenter",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "tuide (튜이드)",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "charlie puth, wiz khalifa",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "spyair",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "shean",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "yoon do hyun",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "frank ocean",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "bruno mars, anderson .paak, silk sonic",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "우원재",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "nirvana",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "giveon",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "eagles",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "band aid",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "jennifer lopez",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "hotel ugly",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "keane",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "maneskin",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "cigarettes after sex",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "peder elias",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "gracie abrams",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "john legend",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "steve lacy",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "yorushika",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "nell",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "king gnu",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "loco",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "tatsuya kitani",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "parc jae jung",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "etham",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "buzz",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "park hyo shin",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "tyler, the creator",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "noah kahan",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "oscar maydon",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "vinxen",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "yoasobi",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "pentatonix",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "sondia",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "linkin park",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "더 넛츠 (the nuts)",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "jaÿ-z",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "avicii",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "gorillaz",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "김진표",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "gdee",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "coldplay",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "zico",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "hallie coggins, rosa walton",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "yanghongwon",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "sasha alex sloan",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "lee chanhyuk",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "izi",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "gwen stefani",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "tones and i",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "fleetwood mac",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "primary",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "justice, tame impala, sza",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "tlc",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "fujii kaze",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "lana del rey",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "boohwal",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "one direction",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "frank sinatra",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "laufey",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "나윤권",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "kana-boon",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "bol4",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "stacey ryan",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "다이나믹 듀오 (dynamic duo)",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "the script",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "jin",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "shakira",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "s.papa",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "elvis presley",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "davichi",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "bing crosby",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "lim jae hyun",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "bumjin",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "mark ronson",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "에일리 (ailee)",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "haon",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "rihanna",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "m.c the max",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "the chainsmokers, coldplay",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "elton john",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "the kid laroi",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "raye",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "hitsujibungaku",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "dj snake",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "순순희(기태), 백예슬",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "sandeul",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "yuika",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "kanye west",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "delispice",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "daniel caesar",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "ai tomioka",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "zara larsson",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "hugel",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "johnny stimson",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "a-ha",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "sg 워너비, 브라운 아이드 걸스",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "danny ocean",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "vibe",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "윤종신",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "guns n' roses",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "lukas graham",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "프라이머리 (primary)",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "psy",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "kim hyung joong",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "the cranberries",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "choi jung chul",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "bôa",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "tom odell",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "the pogues",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "ac/dc",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "yoon jong shin",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "hoobastank",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "the beach boys",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "sg 워너비",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "the marías",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "the walters",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "rito riba",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "naul",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "버즈 (buzz)",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "britney spears",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "bebe rexha",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "nowimyoung (나우아임영), royal 44",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "pink sweat$, donny hathaway",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "stevie wonder, andra day",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "ed sheeran, elton john",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "하데스(hades)",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "이세계아이돌 (isegye idol)",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "키마",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "코드 쿤스트, bryan chase & cero ismael",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "코드 쿤스트 & 김민하",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "서도아[do-a]",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "yesuki",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "bank",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "zo zazz",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "standing egg",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "emmanuel cortes",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "busker busker",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "freestyle",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "dpr live",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "gyeongseoyeji",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "lim hyun jung",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "system seoul",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "hamo",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "eartha kitt",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "일기예보",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "joão gustavo e murilo",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "baek a",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "nowimyoung",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "kim dong ryul",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "macklemore & ryan lewis",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "beenzino",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "chaeryeong",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "ohhyuk",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "sg wannabe",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "stella lefty",
+      "source_count": 0,
+      "confidence_rating": "fairly_high",
+      "state": "rating-only"
+    },
+    {
+      "id": "mazzy star",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "hyukoh",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "cool",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "paul kim",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "jannabi",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "bestie",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "the black skirts",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "sung si kyung",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "lim young woong",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "jung seung hwan",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "lee mu jin",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "yerin baek",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "heize",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "Wanna One",
+      "source_count": 0,
+      "confidence_rating": "high",
+      "state": "rating-only"
+    },
+    {
+      "id": "CLOSE YOUR EYES",
+      "source_count": 0,
+      "confidence_rating": null,
+      "state": "pending"
+    },
+    {
+      "id": "허각",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "아샤트리",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "먼데이 키즈",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "씨야",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "이예은",
+      "source_count": 0,
+      "confidence_rating": "low",
+      "state": "rating-only"
+    },
+    {
+      "id": "hot",
+      "source_count": 1,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "ses",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "sechskies",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "finkl",
+      "source_count": 1,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "shinhwa",
+      "source_count": 1,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "god",
+      "source_count": 1,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "babyvox",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "boa",
+      "source_count": 1,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "wonder girls",
+      "source_count": 1,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "kickflip",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "nexz",
+      "source_count": 1,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "jinusean",
+      "source_count": 3,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "1tym",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "fly to the sky",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "koyote",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "ss501",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "brown eyed girls",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "2am",
+      "source_count": 1,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "4minute",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "lovelyz",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "clc",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "wjsn",
+      "source_count": 3,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "dreamcatcher",
+      "source_count": 1,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "oneus",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "purple kiss",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "billlie",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "h1key",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "xikers",
+      "source_count": 3,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "evnne",
+      "source_count": 1,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "82major",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "young posse",
+      "source_count": 1,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "say my name",
+      "source_count": 1,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "ifeye",
+      "source_count": 1,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "baby dont cry",
+      "source_count": 4,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "ahof",
+      "source_count": 3,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "secret",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "rainbow",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "9muses",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "dalshabet",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "girl's day",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "miss a",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "after school",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "bbgirls",
+      "source_count": 5,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "fiestar",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "and2ble",
+      "source_count": 3,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "hype-princess",
+      "source_count": 4,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "begritz",
+      "source_count": 3,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "wayf-boys",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "s2it",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "splayit",
+      "source_count": 1,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "ourbirthday",
+      "source_count": 1,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "winkx",
+      "source_count": 1,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "we-go-6",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "youra",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "o3ohn",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "meaningful stone",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "sole",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "chuu",
+      "source_count": 1,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "hyolyn",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "kim jae hwan",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "kwon eunbi",
+      "source_count": 2,
+      "confidence_rating": null,
+      "state": "source-only"
+    },
+    {
+      "id": "yves",
+      "source_count": 6,
+      "confidence_rating": null,
+      "state": "source-only"
+    }
+  ]
+}

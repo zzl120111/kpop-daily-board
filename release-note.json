@@ -1,39 +1,39 @@
 {
   "schema": "kpulse-release-note.v1",
-  "id": "23.0.41-490",
-  "title": "三位艺人的发行说明已完成六语校对",
+  "id": "23.0.42-491",
+  "title": "更新艺人资料来源状态及旧界面用词",
   "items": [
-    "给 CHUU、Yves 和 HYOLYN 的艺人页加入经过核对的专辑说明。六种语言独立写作，艺名、作品名和出处不变。"
+    "艺人页分别标注来源、评级和字段完整度；复核清单和当前资料库版本一致。补译旧艺人页常见的单曲、专辑类型、早期发行和已核实数量等用语。"
   ],
   "localizations": {
     "en": {
-      "title": "Reviewed release notes for three artists",
+      "title": "Artist source status and older labels updated",
       "items": [
-        "The artist pages for CHUU, Yves and HYOLYN now include reviewed album notes. All six versions were written independently; artist names, release titles and sources are unchanged."
+        "Artist pages now show source, confidence rating and field completeness separately. The review summary matches the active library. Older labels for singles, album types, early releases and verified counts were localized."
       ]
     },
     "ko": {
-      "title": "아티스트 세 명의 발매 설명 다국어 검토",
+      "title": "아티스트 자료 출처 상태와 기존 용어 개선",
       "items": [
-        "츄, 이브, 효린의 아티스트 페이지에 검토한 음반 설명을 추가했습니다. 여섯 언어 버전을 각각 작성했으며 아티스트명, 작품명, 출처는 그대로입니다."
+        "아티스트 페이지에서 출처, 신뢰도 등급, 항목 완성도를 구분합니다. 검토 목록을 현재 자료실 버전에 맞추고, 싱글·음반 유형·초기 발매·확인 건수 등 기존 용어를 번역했습니다."
       ]
     },
     "zh-TW": {
-      "title": "三位藝人的發行說明完成六語校對",
+      "title": "更新藝人資料來源狀態與舊介面用語",
       "items": [
-        "CHUU、Yves 與 HYOLYN 的藝人頁新增校對過的專輯說明。六個語言版本各自撰寫，藝名、作品名稱與出處保持不變。"
+        "藝人頁分開標示來源、可信度評級和欄位完整度，複核清單與目前資料庫版本一致。補上舊藝人頁常見的單曲、專輯類型、早期發行和已核實筆數等用語。"
       ]
     },
     "zh-HK": {
-      "title": "三位藝人的發行說明完成六語校對",
+      "title": "更新藝人資料來源狀態及舊介面用詞",
       "items": [
-        "CHUU、Yves 及 HYOLYN 的藝人頁加入已核對的專輯簡介。六個語言版本分開撰寫，藝名、作品名稱及來源維持不變。"
+        "藝人頁分開列出來源、可信程度評級和欄位齊備程度，覆核清單與現用資料庫同版。補譯舊藝人頁常見的單曲、大碟類型、早期發行及已核實項數等用詞。"
       ]
     },
     "zh-MO": {
-      "title": "三位藝人的發行說明完成六語校對",
+      "title": "更新藝人資料來源狀態及舊介面用語",
       "items": [
-        "CHUU、Yves 和 HYOLYN 的藝人頁新增已核對的專輯說明。六個語言版本各自編寫，藝名、作品名稱和資料來源保持不變。"
+        "藝人頁分開標出來源、可信程度評級及欄位完整度，覆核清單與現行資料庫版本一致。補譯舊藝人頁常見的單曲、專輯類型、早期發行及已核實條數等用語。"
       ]
     }
   }
