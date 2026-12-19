@@ -194,5 +194,32 @@
         "melon": "2026-12-19 · 23:00 KST"
       }
     }
-  }
+  },
+  "dated_supplements": [
+    {
+      "date": "2026-12-19",
+      "kind": "third_party_mirror_selected_ranks",
+      "platform": "line_music_jp",
+      "period": "daily",
+      "timezone": "Asia/Tokyo",
+      "market": "JP",
+      "source": "https://kcharts.illvn.com/",
+      "source_publisher": "ILLVN",
+      "source_label": "Line Music Daily Chart · 2026.12.19",
+      "source_is_rolling": true,
+      "not_counted_in_main_charts": true,
+      "observed_rows": [
+        {
+          "rank": 7,
+          "title": "It's Me",
+          "artist": "ILLIT"
+        },
+        {
+          "rank": 10,
+          "title": "You're Under Arrest",
+          "artist": "ILLIT"
+        }
+      ]
+    }
+  ]
 }
