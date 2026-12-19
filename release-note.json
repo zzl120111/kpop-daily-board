@@ -1,39 +1,39 @@
 {
   "schema": "kpulse-release-note.v1",
-  "id": "23.0.40-489",
-  "title": "柔化日刊面板配色",
+  "id": "23.0.41-490",
+  "title": "三位艺人的发行说明已完成六语校对",
   "items": [
-    "深色面板采用低饱和的蓝紫，浅色面板采用淡雾紫；降低分块边框和高光强度。文字、图表颜色及日刊版式保持不变。"
+    "给 CHUU、Yves 和 HYOLYN 的艺人页加入经过核对的专辑说明。六种语言独立写作，艺名、作品名和出处不变。"
   ],
   "localizations": {
     "en": {
-      "title": "Softer daily report panels",
+      "title": "Reviewed release notes for three artists",
       "items": [
-        "Muted blue-violet panels in dark mode and pale lavender in light mode now blend with the background. Borders and highlights are subtler; text, chart colors and layout are unchanged."
+        "The artist pages for CHUU, Yves and HYOLYN now include reviewed album notes. All six versions were written independently; artist names, release titles and sources are unchanged."
       ]
     },
     "ko": {
-      "title": "일보 패널 색감 개선",
+      "title": "아티스트 세 명의 발매 설명 다국어 검토",
       "items": [
-        "어두운 화면에는 채도를 낮춘 청보라색, 밝은 화면에는 옅은 라벤더색을 적용했습니다. 테두리와 빛 반사를 부드럽게 조정했으며 글자, 차트 색상, 레이아웃은 그대로입니다."
+        "츄, 이브, 효린의 아티스트 페이지에 검토한 음반 설명을 추가했습니다. 여섯 언어 버전을 각각 작성했으며 아티스트명, 작품명, 출처는 그대로입니다."
       ]
     },
     "zh-TW": {
-      "title": "柔化日報面板配色",
+      "title": "三位藝人的發行說明完成六語校對",
       "items": [
-        "深色模式改用低彩度藍紫，淺色模式採淡薰衣草色，讓區塊更貼合背景。邊框與亮光更柔和，文字、圖表配色及版面不變。"
+        "CHUU、Yves 與 HYOLYN 的藝人頁新增校對過的專輯說明。六個語言版本各自撰寫，藝名、作品名稱與出處保持不變。"
       ]
     },
     "zh-HK": {
-      "title": "調柔日報面板配色",
+      "title": "三位藝人的發行說明完成六語校對",
       "items": [
-        "深色介面採用低飽和度的藍紫色，淺色介面改用淡紫色，令分區更融入背景。邊框及高光更柔和，文字、圖表配色及版面維持不變。"
+        "CHUU、Yves 及 HYOLYN 的藝人頁加入已核對的專輯簡介。六個語言版本分開撰寫，藝名、作品名稱及來源維持不變。"
       ]
     },
     "zh-MO": {
-      "title": "柔化日報面板配色",
+      "title": "三位藝人的發行說明完成六語校對",
       "items": [
-        "深色介面採用低飽和度的藍紫色，淺色介面用上淡紫色。區塊邊框及高光更柔和，文字、圖表配色和版面維持原樣。"
+        "CHUU、Yves 和 HYOLYN 的藝人頁新增已核對的專輯說明。六個語言版本各自編寫，藝名、作品名稱和資料來源保持不變。"
       ]
     }
   }

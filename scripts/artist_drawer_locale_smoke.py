@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "siteassets/kp/artist-drawer-locale-v1.js"
+SCRIPT = ROOT / "siteassets/kp/artist-drawer-locale-v2.js"
 args=argparse.ArgumentParser()
 args.add_argument('--chromium')
 options=args.parse_args()
@@ -88,6 +88,27 @@ with sync_playwright() as pw:
     page.evaluate("()=>document.documentElement.lang='ko'")
     page.wait_for_function("()=>document.querySelector('[data-kp-age-name]').textContent==='장원영'")
     assert not page.locator('td[data-kp-chinese-name]').is_visible()
+    for artist, title, id in [
+        ('chuu', 'CHUU', '1865375801'),
+        ('yves', 'Yves', '1748507366'),
+        ('hyolyn', 'HYOLYN', '766141955'),
+    ]:
+        page.evaluate("""([artist,title])=>{const h=document.createElement('h1');h.className='wtitle';h.dataset.kpArtistKey=artist;h.textContent=title;document.getElementById('dpBody').replaceChildren(h)}""", [artist,title])
+        row=page.locator('[data-kp-reviewed-release]')
+        seen=set()
+        for lang in ['zh-CN','zh-TW','zh-HK','zh-MO','en','ko']:
+            page.evaluate("(lang)=>document.documentElement.lang=lang",lang)
+            page.wait_for_function("lang=>document.querySelector('[data-kp-reviewed-release]')?.lang===lang",arg=lang)
+            assert row.get_attribute('data-kp-release-id')=='apple_music:'+id
+            assert row.locator('a').get_attribute('href').startswith('https://')
+            val=row.locator('p').text_content()
+            assert len(val)>30 and val not in seen
+            seen.add(val)
+            if lang=='en':
+                import re
+                assert not re.search(r'[\u3400-\u9fff]',val)
+        page.evaluate("""()=>{const h=document.createElement('h1');h.className='wtitle';h.textContent='LOOP';document.getElementById('dpBody').replaceChildren(h)}""")
+        assert row.count()==0
     assert not errors, errors
     browser.close()
 print("PASS drawer group/solo/member: six locales; preserved names, source prose, localized role and preserved artist link")
