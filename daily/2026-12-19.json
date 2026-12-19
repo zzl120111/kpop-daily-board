@@ -1350,6 +1350,70 @@
           "artist": "ILLIT"
         }
       ]
+    },
+    {
+      "kind": "published_weekly_chart_context",
+      "platform": "qq_music_korea",
+      "chart_name": "QQ音乐 韩国榜",
+      "market": "CN",
+      "week_label_mirror": "第 51 周",
+      "period_start": "2026-12-11",
+      "period_end": "2026-12-17",
+      "source": "https://y.qq.com/n/ryqq_v2/toplist/16",
+      "corroboration": "https://www.kpopranker.com/zh/charts/overseas/qq-music-korea/",
+      "scope": "official_weekly_top_10_not_a_dec19_daily_chart",
+      "rows": [
+        {
+          "rank": 1,
+          "title": "Bananas",
+          "artist": "LNGSHOT"
+        },
+        {
+          "rank": 2,
+          "title": "NEON",
+          "artist": "A2O LITE, A2O"
+        },
+        {
+          "rank": 3,
+          "title": "You're Under Arrest",
+          "artist": "ILLIT (아일릿)"
+        },
+        {
+          "rank": 4,
+          "title": "Beep Beep",
+          "artist": "LNGSHOT"
+        },
+        {
+          "rank": 5,
+          "title": "Helelleh",
+          "artist": "珉奎 (민규)"
+        },
+        {
+          "rank": 6,
+          "title": "GiiiRIP",
+          "artist": "BIGBANG (빅뱅)"
+        },
+        {
+          "rank": 7,
+          "title": "팅팅 (TiNG TiNG)",
+          "artist": "UNCHILD"
+        },
+        {
+          "rank": 8,
+          "title": "Dancing in the Dark",
+          "artist": "A2O SOUL, A2O"
+        },
+        {
+          "rank": 9,
+          "title": "SUPERSTAR",
+          "artist": "A2O SOUL, A2O"
+        },
+        {
+          "rank": 10,
+          "title": "Like You",
+          "artist": "Yim Siwan"
+        }
+      ]
     }
   ]
 }
