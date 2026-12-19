@@ -1,17 +1,25 @@
 {
   "schema": "k-pulse-public-artist-library-release.v1",
-  "version": "7.2.2",
+  "version": "7.2.17",
   "released_on": "2026-12-19",
   "source_version": 7,
-  "data_commit": "7b6cda30f3be3506e41a2d83715efbe1db625818",
+  "data_commit": "942630f7214fa61807903e066af926155b41ee50",
   "members": {
     "path": "public/artist-library/member-profiles.json",
-    "count": 88,
-    "groups": 14,
-    "sha256": "b42ec7092038bdc6dbe57c6d55ffdc4f347cd90e464de102507ad5566fb5f0bd"
+    "count": 131,
+    "groups": 22,
+    "sha256": "a463f7aa3f33adcf2209c466aa9027ea7871c60b7d6f69a6826442a7c535e6b7"
   },
   "tracks": 843,
   "note": "本版本为公开艺人资料库及已核实成员档案，不等同于日报快照版本。",
-  "verified_profiles": 55,
-  "verified_works": 53
+  "verified_profiles": 73,
+  "verified_works": 74,
+  "discography": {
+    "path": "public/artist-library/discography-v1.json",
+    "releases": 176,
+    "tracks": 484,
+    "scope": "verified_release_tracklists_not_artist_catalog_complete",
+    "artists_with_provider_catalog_coverage": 8,
+    "source": "https://raw.githubusercontent.com/zzl120111/kpop-daily-data/942630f7214fa61807903e066af926155b41ee50/public/artist-library/discography-v1.json"
+  }
 }

@@ -2,6 +2,7 @@
 """Check local search intent and stable cross-language identities in the formal site."""
 import argparse
 import re
+import json
 from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
@@ -25,7 +26,8 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=root)) as serve
         errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
         p.goto(url+'?view=dashboard&lang=en',wait_until='domcontentloaded')
         p.locator('#clog .cok').evaluate("e=>e.click()")
-        p.wait_for_function("KPMemberFacts?.all?.().length===88 && KPDisplayNames?.aliases('ive-jangwonyoung')?.['zh-TW']")
+        expected_members=json.loads((root/"artists/release.json").read_text())["members"]["count"]
+        p.wait_for_function("(n)=>KPMemberFacts?.all?.().length===n && KPDisplayNames?.aliases('ive-jangwonyoung')?.['zh-TW']",arg=expected_members)
         assert p.evaluate("""() => KPSearch.score('防彈少年團',['防弹少年团'])===100 &&
           KPSearch.score('ㅂㅌㅅ',['방탄소년단'])>=40 && KPSearch.score('ㅂㅌ',['방탄소년단'])===0 &&
           KPSearch.score('bloody enhypne',['Bloody Paradise'],['ENHYPEN'])>0 &&
