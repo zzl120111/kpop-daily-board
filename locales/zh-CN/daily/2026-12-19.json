@@ -1,0 +1,73 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-19",
+  "locale": "zh-CN",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "官方榜单核验",
+    "summary": "已确认 Melon 19 日 23:00 韩国时间的实时榜前十和 5 条动态。日榜结算及其他未核实平台待补，不沿用前一日数据。"
+  },
+  "news": {
+    "0": {
+      "tag": "签售安排",
+      "summary": "两家韩媒援引经纪公司说明：WONI 不参加 19 日签售。公告只针对这场活动，不等于宣布暂停所有活动。",
+      "source_label": "Xports News · News1",
+      "source_tier": "A · 交叉来源",
+      "time": "12/19 KST",
+      "headline": "RESCENE：WONI 缺席签售"
+    },
+    "1": {
+      "tag": "媒体报道",
+      "summary": "韩媒 19 日援引 STARSHIP 确认，2027 年 1 月 29 至 31 日首尔加演三场门票售罄。19 日是报道日，不是演出日。",
+      "source_label": "Sports Kyunghyang · Edaily",
+      "source_tier": "A · 交叉来源",
+      "time": "12/19 KST",
+      "headline": "IVE《SHOW WHAT I AM》动态"
+    },
+    "2": {
+      "tag": "演出",
+      "summary": "YES24 公告列出 19 日在 KINTEX 第 7 展厅的两场演出。这是官方排期，不代表已核实现场情况。",
+      "source_label": "YES24 Ticket",
+      "source_tier": "B · 官方排期",
+      "time": "13:00 / 18:30 KST",
+      "headline": "《WAVE of ECLIPSE》演出"
+    },
+    "3": {
+      "tag": "巡演",
+      "summary": "主办方列出 19 日爱媛松山站，并安排影院同步放映。日本与韩国同为 UTC+9。",
+      "source_label": "HYBE JAPAN",
+      "source_tier": "B · 官方排期",
+      "time": "18:00 JST / KST",
+      "headline": "&TEAM《MARK ON YOU》巡演"
+    },
+    "4": {
+      "tag": "粉丝活动",
+      "summary": "两则官方公告分别列出 19 日下午 1 点和 6 点的签售活动。合为一条活动动态，不算两次发行。",
+      "source_label": "FIFTY FIFTY · Weverse",
+      "source_tier": "A · 交叉来源",
+      "time": "13:00 / 18:00 KST",
+      "headline": "FIFTY FIFTY《Imperfect-I》活动"
+    }
+  },
+  "news_insights": {
+    "title": "新闻增强",
+    "basis": "从当期核实的新闻自动统计。数字表示收录条数，不是热搜排名或舆论倾向。",
+    "topics": "新闻类别",
+    "release": "音源发行",
+    "events": "演出与阵容",
+    "content": "预告与粉丝内容",
+    "legal": "法务与争议",
+    "other": "其他动态",
+    "sources": "来源构成",
+    "official": "官方、授权票务或发行平台",
+    "reported": "具名媒体原文",
+    "mixed": "多源交叉确认",
+    "unspecified": "来源类别待确认",
+    "all": "本期总数",
+    "detail": "查看这些条目",
+    "legal_updates": "法务与争议进展",
+    "no_legal": "本期没有经核实的法务与争议进展。",
+    "comment": "评论情绪",
+    "no_comment": "本期没有可核验的评论样本，不显示情绪分数或走势。"
+  }
+}

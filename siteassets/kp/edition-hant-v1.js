@@ -1865,7 +1865,7 @@
  ];
  const ui=(s,code=lang)=>{
   const regionalCode=code;
-  if(code==="zh-HK"||code==="zh-MO")code="zh-TW";
+  if(day!=="2026-12-19"&&(code==="zh-HK"||code==="zh-MO"))code="zh-TW";
   const t=String(s??""), m=t.match(/^(\s*)([\s\S]*?)(\s*)$/), src=cn(m[2]);
   if(code==="zh-CN")return m[1]+(src==="兩份授權發行目錄支持 1997 年，但月份日期不一致。"?"两份授权发行目录均记载为 1997 年，但月日不一致。":src)+m[3];
   const ai=auditRegionIndex[regionalCode], extra=(k)=>auditUI[k]?.[ai]??(ai>2?auditUI[k]?.[2]:undefined)??k;
@@ -2028,10 +2028,10 @@
      "zh-TW":["正在載入繁體中文版…","暫時無法載入繁體中文版；可開啟下方的官方原文。"],
      en:["Loading the English edition…","English copy is unavailable; the official sources are linked below."],
      ko:["한국어 원고를 불러오는 중…","한국어 원고를 불러올 수 없습니다. 아래의 공식 출처를 확인하세요."]
-   }[code];
+   }[code]||["正在載入繁體中文版…","暫時無法載入繁體中文版；請查看原文。"];
    if(state){state.textContent=stateText[0];state.hidden=false;}
-   const missing={"zh-CN":"暂无译稿","zh-TW":"暫無譯稿",en:"Copy unavailable",ko:"번역 원고 없음"}[code];
-   const source={"zh-CN":"打开官方出处","zh-TW":"開啟官方原文",en:"Open original source",ko:"공식 원문 보기"}[code];
+   const missing={"zh-CN":"暂无译稿","zh-TW":"暫無譯稿",en:"Copy unavailable",ko:"번역 원고 없음"}[code]||"暫無譯稿";
+   const source={"zh-CN":"打开官方出处","zh-TW":"開啟官方原文",en:"Open original source",ko:"공식 원문 보기"}[code]||"開啟原文";
    if(!copyCache.has(key))copyCache.set(key,fetch(new URL("locales/"+code+"/daily/"+day+".json?v=23.0.16",document.baseURI))
       .then(res=>{if(!res.ok)throw Error(String(res.status));return res.json();})
       .then(d=>{

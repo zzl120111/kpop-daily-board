@@ -1,0 +1,73 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-19",
+  "locale": "ko",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "차트 출처 확인",
+    "summary": "12월 19일 한국 시간 23시 멜론 실시간 차트 상위 10곡과 소식 5건을 확인했습니다. 일간 확정 차트와 다른 미검증 자료는 확인 후 추가하며, 전날 수치로 대체하지 않습니다."
+  },
+  "news": {
+    "0": {
+      "tag": "팬사인회 일정",
+      "summary": "두 한국 매체가 소속사 입장을 인용해 원이가 19일 팬사인회에 불참한다고 보도했습니다. 이 공지는 해당 행사에 한하며 전체 활동 중단 발표는 아닙니다.",
+      "source_label": "Xports News · News1",
+      "source_tier": "A · 교차 확인",
+      "time": "12/19 KST",
+      "headline": "RESCENE 원이, 팬사인회 불참"
+    },
+    "1": {
+      "tag": "언론 보도",
+      "summary": "19일 한국 매체는 스타쉽을 인용해 2027년 1월 29~31일 서울 앙코르 공연 3회가 매진됐다고 전했습니다. 19일은 보도일이며 공연일이 아닙니다.",
+      "source_label": "Sports Kyunghyang · Edaily",
+      "source_tier": "A · 교차 확인",
+      "time": "12/19 KST",
+      "headline": "IVE ‘SHOW WHAT I AM’ 소식"
+    },
+    "2": {
+      "tag": "공연",
+      "summary": "YES24는 19일 킨텍스 제7홀에서 두 차례 공연을 안내했습니다. 예매 일정이며 현장 진행 여부를 확인한 것은 아닙니다.",
+      "source_label": "YES24 Ticket",
+      "source_tier": "B · 공식 일정",
+      "time": "13:00 / 18:30 KST",
+      "headline": "‘WAVE of ECLIPSE’ 공연"
+    },
+    "3": {
+      "tag": "투어",
+      "summary": "주최 측은 19일 에히메 마쓰야마 공연과 영화관 생중계 일정을 안내했습니다. 일본과 한국은 모두 UTC+9입니다.",
+      "source_label": "HYBE JAPAN",
+      "source_tier": "B · 공식 일정",
+      "time": "18:00 JST / KST",
+      "headline": "&TEAM ‘MARK ON YOU’ 투어"
+    },
+    "4": {
+      "tag": "팬 행사",
+      "summary": "공식 공지 두 건은 각각 19일 오후 1시와 6시 팬사인회 일정을 안내했습니다. 발매 두 건이 아닌 행사 소식 한 건으로 집계했습니다.",
+      "source_label": "FIFTY FIFTY · Weverse",
+      "source_tier": "A · 교차 확인",
+      "time": "13:00 / 18:00 KST",
+      "headline": "FIFTY FIFTY ‘Imperfect-I’ 팬 행사"
+    }
+  },
+  "news_insights": {
+    "title": "뉴스 분석",
+    "basis": "이번 일보에서 확인한 뉴스만 집계했습니다. 수치는 기사 건수이며 인기 순위나 여론을 뜻하지 않습니다.",
+    "topics": "뉴스 주제",
+    "release": "음원 발매",
+    "events": "공연 및 출연진",
+    "content": "티저 및 팬 콘텐츠",
+    "legal": "법무·분쟁",
+    "other": "기타 소식",
+    "sources": "출처별 집계",
+    "official": "공식·공인 예매·발매 플랫폼",
+    "reported": "언론사 원문 보도",
+    "mixed": "독립 출처 교차 확인",
+    "unspecified": "출처 유형 미확인",
+    "all": "전체 건수",
+    "detail": "관련 소식 보기",
+    "legal_updates": "법무·분쟁 진행 상황",
+    "no_legal": "이번 일보에는 확인된 법무·분쟁 소식이 없습니다.",
+    "comment": "댓글 감성",
+    "no_comment": "검증된 댓글 표본이 없어 감성 점수와 추이를 표시하지 않습니다."
+  }
+}

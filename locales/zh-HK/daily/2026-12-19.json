@@ -1,0 +1,69 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-19",
+  "locale": "zh-HK",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "排行榜來源核實",
+    "summary": "已核實 Melon 19 日韓國時間晚上 11 點的即時榜首十位，以及 5 則消息。全日結算及其他平台資料待補，不沿用前一日數據。"
+  },
+  "news": {
+    "0": {
+      "tag": "簽售安排",
+      "summary": "兩家韓國傳媒引述經紀公司指，WONI 不出席 19 日簽售會。這只涉及該場活動，並非全面暫停工作。",
+      "source_label": "Xports News · News1",
+      "source_tier": "A・多方核實",
+      "time": "12/19 KST",
+      "headline": "RESCENE：WONI 不出席簽售會"
+    },
+    "1": {
+      "tag": "傳媒報道",
+      "summary": "韓國傳媒 19 日引述 STARSHIP 證實，2027 年 1 月 29 至 31 日首爾三場安哥演唱會門票售罄。19 日為報道日期。",
+      "source_label": "Sports Kyunghyang · Edaily",
+      "source_tier": "A・多方核實",
+      "time": "12/19 KST",
+      "headline": "IVE《SHOW WHAT I AM》消息"
+    },
+    "2": {
+      "tag": "演出",
+      "summary": "YES24 公布 19 日在 KINTEX 第 7 展館安排兩場演出。此處只列官方場次，未核實現場情況。",
+      "source_label": "YES24 Ticket",
+      "source_tier": "B・官方日程",
+      "time": "13:00 / 18:30 KST",
+      "headline": "《WAVE of ECLIPSE》演出"
+    },
+    "3": {
+      "tag": "巡演",
+      "summary": "主辦方公布 19 日愛媛松山站，並安排戲院同步放映。日本與韓國同為 UTC+9。",
+      "source_label": "HYBE JAPAN",
+      "source_tier": "B・官方日程",
+      "time": "18:00 JST / KST",
+      "headline": "&TEAM《MARK ON YOU》巡演"
+    },
+    "4": {
+      "tag": "粉絲活動",
+      "summary": "兩則官方公告分別列出 19 日下午 1 時和 6 時的簽售會。合併為一則活動消息，不當成兩次發行。",
+      "source_label": "FIFTY FIFTY · Weverse",
+      "source_tier": "A・多方核實",
+      "time": "13:00 / 18:00 KST",
+      "headline": "FIFTY FIFTY《Imperfect-I》活動"
+    }
+  },
+  "news_insights": {
+    "title": "新聞分析",
+    "basis": "依本期已核實的消息統計，並非社群情緒或熱度。",
+    "topics": "新聞類別",
+    "release": "音源發行",
+    "events": "演出與活動",
+    "content": "預告與粉絲內容",
+    "legal": "法務與爭議",
+    "sources": "來源構成",
+    "official": "官方或授權售票／發行平台",
+    "reported": "具名傳媒原文",
+    "all": "本期總數",
+    "detail": "查看相關消息",
+    "legal_updates": "法務與爭議進展",
+    "comment": "留言情緒",
+    "no_comment": "本期沒有可核實的留言樣本。"
+  }
+}

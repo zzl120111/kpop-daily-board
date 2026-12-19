@@ -1,0 +1,73 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-19",
+  "locale": "en",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "Verified chart evidence",
+    "summary": "This edition has five verified updates and the top 10 from Melon’s Dec 19 23:00 KST snapshot. Finalized daily charts and other unverified sources are pending. No prior-day data were substituted."
+  },
+  "news": {
+    "0": {
+      "tag": "Signing update",
+      "summary": "Two Korean outlets quoted the agency as saying WONI would miss the December 19 signing. The announcement concerned that event only, not a wider hiatus.",
+      "source_label": "Xports News · News1",
+      "source_tier": "A · Corroborated",
+      "time": "12/19 KST",
+      "headline": "RESCENE’s WONI to miss signing"
+    },
+    "1": {
+      "tag": "Media report",
+      "summary": "Korean outlets quoted STARSHIP on Dec. 19 confirming that all three Seoul encore dates, Jan. 29–31, 2027, were sold out. Dec. 19 is the report date, not the performance date.",
+      "source_label": "Sports Kyunghyang · Edaily",
+      "source_tier": "A · Corroborated",
+      "time": "12/19 KST",
+      "headline": "IVE: SHOW WHAT I AM update"
+    },
+    "2": {
+      "tag": "Performance",
+      "summary": "YES24 listed two December 19 shows at KINTEX Hall 7. This is ticketing schedule information, not a report from the venue.",
+      "source_label": "YES24 Ticket",
+      "source_tier": "B · Official schedule",
+      "time": "13:00 / 18:30 KST",
+      "headline": "WAVE of ECLIPSE performance"
+    },
+    "3": {
+      "tag": "Tour",
+      "summary": "The promoter listed the December 19 Matsuyama, Ehime stop with a live cinema screening. JST and KST both use UTC+9.",
+      "source_label": "HYBE JAPAN",
+      "source_tier": "B · Official schedule",
+      "time": "18:00 JST / KST",
+      "headline": "&TEAM: MARK ON YOU tour"
+    },
+    "4": {
+      "tag": "Fan event",
+      "summary": "Official notices listed December 19 signing events at 1 p.m. and 6 p.m. KST. They are one news item here, not two releases.",
+      "source_label": "FIFTY FIFTY · Weverse",
+      "source_tier": "A · Corroborated",
+      "time": "13:00 / 18:00 KST",
+      "headline": "FIFTY FIFTY: Imperfect-I fan event"
+    }
+  },
+  "news_insights": {
+    "title": "News insights",
+    "basis": "Counts are based on the verified items in this edition. They measure coverage, not popularity or public sentiment.",
+    "topics": "Story topics",
+    "release": "Music releases",
+    "events": "Shows and lineups",
+    "content": "Teasers and fan content",
+    "legal": "Legal and disputes",
+    "other": "Other updates",
+    "sources": "Source breakdown",
+    "official": "Official, authorized ticketing, or release platforms",
+    "reported": "Original reporting by named media",
+    "mixed": "Independently corroborated",
+    "unspecified": "Source type unconfirmed",
+    "all": "Total items",
+    "detail": "See related stories",
+    "legal_updates": "Legal and dispute updates",
+    "no_legal": "No verified legal or dispute updates in this edition.",
+    "comment": "Comment sentiment",
+    "no_comment": "There is no verified comment sample for this edition, so sentiment and trends are not shown."
+  }
+}
