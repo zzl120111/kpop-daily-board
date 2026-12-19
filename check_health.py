@@ -179,6 +179,7 @@ def main():
         ("艺人详情原文边界与六种语言",["scripts/artist_drawer_locale_smoke.py",*flags]),
         ("日期目录六种语言与新窗口",["scripts/archive_locales_smoke.py",*flags]),
         ("触屏设置收起与首页短标签",["scripts/home_details_smoke.py",*flags]),
+        ("面板与背景动效、省电模式和减少动态效果",["scripts/react_bits_motion_smoke.py",*flags]),
         ("更新日志及版本提醒",["scripts/home_changelog_smoke.py",*flags]),
     ]
     checks=[{"name":"版本号、快照与资料库哈希","status":"PASS"}]

@@ -1,42 +1,42 @@
 {
-  "title": "统一正式站字体和常用按钮",
+  "title": "新版面板柔光与背景动效",
   "published_scope": "formal-pages",
   "daily_snapshot": {
     "date": "2026-12-18",
     "version": "26.12.18(1)"
   },
   "notes": [
-    "修复更新日志按钮的黑框和失效字体来源；统一手机常用按钮、归档日期和返回入口的尺寸与焦点样式。"
+    "参考 React Bits 的 Spotlight Card 和 Aurora，面板随鼠标渐亮，背景缓慢流动。版式不变；省电模式和系统减少动态效果时停用新动画。"
   ],
   "localized_notes": {
     "en": {
-      "title": "Consistent text and controls across the site",
+      "title": "Softer panel highlights and background motion",
       "items": [
-        "Removed a broken font request and replaced native-looking changelog buttons. Common mobile, archive and back controls now have consistent sizing and visible focus."
+        "Inspired by React Bits Spotlight Card and Aurora, panels glow softly under the pointer and the background drifts gently. Layout is unchanged. The new animations turn off in Battery saver or with reduced motion."
       ]
     },
     "ko": {
-      "title": "사이트 글꼴과 자주 쓰는 버튼 정리",
+      "title": "부드러운 패널 조명과 배경 효과",
       "items": [
-        "누락된 글꼴 요청과 업데이트 기록 버튼의 기본 테두리를 수정했습니다. 모바일 버튼, 날짜 선택과 돌아가기 버튼의 크기와 포커스 표시를 통일했습니다."
+        "React Bits의 Spotlight Card와 Aurora를 참고해 포인터를 따라 패널이 은은하게 밝아지고 배경이 천천히 움직입니다. 레이아웃은 그대로이며, 절전 모드나 동작 줄이기 설정에서는 새 애니메이션을 끕니다."
       ]
     },
     "zh-TW": {
-      "title": "統一正式站字體與常用按鈕",
+      "title": "新版面板柔光與背景動畫",
       "items": [
-        "修正更新日誌按鈕的黑框及失效字體；手機常用按鈕、歸檔日期和返回入口的大小與焦點樣式已統一。"
+        "參考 React Bits 的 Spotlight Card 和 Aurora，面板依游標位置柔和發亮，背景緩慢流動。版面維持原樣；開啟省電模式或減少動態效果時，會停用新動畫。"
       ]
     },
     "zh-HK": {
-      "title": "統一正式網站字體及常用按鈕",
+      "title": "新版面板柔光及背景動效",
       "items": [
-        "修正更新日誌按鈕的黑框及失效字體來源，統一流動版常用按鈕、日期選擇及返回入口的大小和焦點樣式。"
+        "參考 React Bits 的 Spotlight Card 及 Aurora，滑鼠移過面板時會泛起柔光，背景亦會緩緩流動。版面不變；開啟慳電模式或減少動態效果時會停用新動畫。"
       ]
     },
     "zh-MO": {
-      "title": "統一正式站字體與常用按鈕",
+      "title": "新版面板柔光與背景動效",
       "items": [
-        "修正更新日誌按鈕的黑框與失效字體來源，並統一手機常用按鈕、歸檔日期和返回入口的大小與焦點樣式。"
+        "參考 React Bits 的 Spotlight Card 和 Aurora，面板柔光隨滑鼠移動，背景慢慢流動。保留原有版面；使用省電模式或減少動態效果時會停用新動畫。"
       ]
     }
   }

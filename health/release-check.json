@@ -1,8 +1,8 @@
 {
-  "version": "23.0.37",
-  "counter": 486,
+  "version": "23.0.38",
+  "counter": 487,
   "status": "PASS",
-  "checked_at": "2026-12-19 11:29:57",
+  "checked_at": "2026-12-19 19:44:20",
   "scope": "formal-pages / public artist data, not daily ingestion",
   "checks": [
     {
@@ -55,6 +55,10 @@
     },
     {
       "name": "触屏设置收起与首页短标签",
+      "status": "PASS"
+    },
+    {
+      "name": "面板与背景动效、省电模式和减少动态效果",
       "status": "PASS"
     },
     {

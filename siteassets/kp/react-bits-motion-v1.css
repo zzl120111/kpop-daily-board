@@ -1,0 +1,50 @@
+/* Static-site adaptations of React Bits Aurora and Spotlight Card.
+   https://www.reactbits.dev/backgrounds/aurora
+   https://www.reactbits.dev/components/spotlight-card
+   No React runtime, canvas, WebGL, or third-party requests. */
+html:not([data-bg]) #bg,
+html[data-bg="aurora"] #bg {
+  --kp-aurora-pink: rgb(235 66 137 / .24);
+  --kp-aurora-violet: rgb(124 94 255 / .36);
+  --kp-aurora-blue: rgb(68 140 255 / .27);
+  --kp-aurora-mint: rgb(57 220 189 / .22);
+}
+html[data-theme="light"] #bg {
+  --kp-aurora-pink: rgb(240 129 187 / .19);
+  --kp-aurora-violet: rgb(154 132 250 / .25);
+  --kp-aurora-blue: rgb(118 188 243 / .23);
+  --kp-aurora-mint: rgb(72 199 173 / .19);
+}
+html:is(:not([data-bg]),[data-bg="aurora"]) #bg > i { display:none; }
+html:is(:not([data-bg]),[data-bg="aurora"]) #bg::before {
+  inset:-5%;
+  background:
+    radial-gradient(ellipse 67% 52% at 12% 1%,var(--kp-aurora-pink),transparent 78%),
+    radial-gradient(ellipse 74% 38% at 52% 10%,var(--kp-aurora-violet),transparent 79%),
+    radial-gradient(ellipse 60% 44% at 92% 28%,var(--kp-aurora-blue),transparent 83%),
+    radial-gradient(ellipse 70% 44% at 63% 3%,var(--kp-aurora-mint),transparent 82%);
+  filter:none;
+  animation:kp-aurora-flow 24s cubic-bezier(.44,0,.56,1) infinite alternate;
+}
+@keyframes kp-aurora-flow {
+  from {transform:translate3d(-2%, -2%, 0) scale(1);opacity:.78}
+  to   {transform:translate3d(3%, 3%, 0) scale(1.06);opacity:1}
+}
+html.kp-motion-paused #bg::before {animation-play-state:paused}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  html:not(.kp-mobile-saver) main :is(.hero,.glass.panel)::after {
+    background:radial-gradient(ellipse 240px 165px at var(--mx,50%) var(--my,0%),
+      rgb(142 134 255 / .25),rgb(104 174 249 / .10) 48%,transparent 100%);
+    opacity:0;
+    transition:opacity .32s cubic-bezier(.23,.72,.32,1);
+  }
+  html:not(.kp-mobile-saver) main :is(.hero,.glass.panel)[data-kp-spotlit]::after {opacity:1}
+  html[data-theme="light"]:not(.kp-mobile-saver) main :is(.hero,.glass.panel)::after {
+    background:radial-gradient(ellipse 240px 165px at var(--mx,50%) var(--my,0%),rgb(114 90 220 / .15),transparent 100%);
+  }
+}
+html.kp-mobile-saver #bg::before {animation:none!important;transform:none!important}
+@media (prefers-reduced-motion:reduce) {
+  #bg::before,#bg i {animation:none!important;transform:none!important}
+  main :is(.hero,.glass.panel)::after {display:none!important}
+}
