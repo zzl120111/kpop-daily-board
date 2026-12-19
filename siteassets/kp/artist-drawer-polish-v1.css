@@ -1,0 +1,50 @@
+/* Artist drawer interior only. Preserve its frame, positioning, responsive width and motion. */
+#dpane {
+ --ad-surface:#1c263a;--ad-surface2:#242f47;--ad-edge:#3a4962;
+ --ad-accent:#c7bbff;--ad-muted:#afbbcc;--ad-focus:#decfff;
+}
+html[data-theme="light"] #dpane {
+ --ad-surface:#f5f3fb;--ad-surface2:#eeebf7;--ad-edge:#d5cde6;
+ --ad-accent:#573b8e;--ad-muted:#4b5167;--ad-focus:#5f43ab;
+}
+#dpane .dhead {border-bottom-color:var(--ad-edge);background:var(--ad-surface);box-shadow:none}
+#dpane .dhead button:is(#dpBack,#dpFav,#dpBlack,#dpClose) {
+ border-color:var(--ad-edge);background:var(--ad-surface2);color:var(--tx);border-radius:10px;
+}
+#dpane .dhead button:is(#dpBack,#dpFav,#dpBlack,#dpClose):hover,
+#dpane .wtoc a:hover {background:var(--ad-surface2);border-color:var(--ad-accent);transform:none}
+#dpane .dhead button:is(#dpBack,#dpFav,#dpBlack,#dpClose):focus-visible,
+#dpane #dpBody :is(button,a,summary):focus-visible {outline:2px solid var(--ad-focus);outline-offset:2px}
+#dpane #dpBody .wtitle {margin:.18rem 0 .45rem;line-height:1.12;font-size:clamp(24px,4vw,37px);letter-spacing:-.035em;font-weight:820;overflow-wrap:anywhere}
+#dpane #dpBody .wtitle em {color:var(--ad-muted);font-weight:550;letter-spacing:0;font-size:.48em}
+#dpane #dpBody .wmeta {color:var(--ad-muted);line-height:1.55;overflow-wrap:anywhere}
+#dpane #dpBody :is(.wlead,.wbio,.wnote) {line-height:1.68;color:var(--tx2);overflow-wrap:anywhere}
+#dpane #dpBody .wlead {margin:.65rem 0 .5rem}
+#dpane #dpBody .wtoc {
+ background:var(--ad-surface);border-color:var(--ad-edge);box-shadow:none;
+ -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+#dpane #dpBody .wtoc a {border:1px solid transparent;background:none;color:var(--ad-muted);font-weight:600}
+#dpane #dpBody .wtoc a:is(.on,[aria-current]) {color:var(--ad-accent);background:var(--ad-surface2);border-color:var(--ad-edge)}
+#dpane #dpBody .wsec>h3 {color:var(--tx);font-weight:760;letter-spacing:.005em}
+#dpane #dpBody .wsec>h3 i,#dpane #dpBody .wsec:hover>h3 i {
+ background:var(--ad-surface2);color:var(--ad-accent);transform:none;box-shadow:none;
+}
+#dpane #dpBody .winfobox {
+ border:1px solid var(--ad-edge);border-radius:12px;background:var(--ad-surface);box-shadow:none;
+}
+#dpane #dpBody .winfobox .ih {color:var(--ad-accent);font-weight:650;letter-spacing:.04em;border-bottom-color:var(--ad-edge)}
+#dpane #dpBody .winfobox .ir {border-color:var(--ad-edge);line-height:1.53}
+#dpane #dpBody .winfobox .ir>b {color:var(--ad-muted)}
+#dpane #dpBody .kp-reviewed-release {
+ margin:.72rem 0 1rem;padding:11px 13px;border:1px solid var(--ad-edge);border-inline-start:3px solid var(--ad-accent);
+ background:var(--ad-surface);border-radius:10px;
+}
+#dpane #dpBody .kp-reviewed-release strong {color:var(--ad-accent);font-size:.88rem}
+#dpane #dpBody .kp-reviewed-release p {margin:.38rem 0;color:var(--tx2)}
+#dpane #dpBody .kp-reviewed-release a,#dpane #dpBody [data-kp-evidence-link] {color:var(--ad-accent);text-decoration:underline;text-underline-offset:.16em}
+#dpane #dpBody :is(.wrel a,.wrel button) {background:var(--ad-surface2);border-color:var(--ad-edge);color:var(--tx);box-shadow:none}
+@media(max-width:560px){
+ #dpane #dpBody .wtitle {font-size:clamp(24px,7vw,31px)}
+ #dpane #dpBody .winfobox .ir {padding-inline:9px}
+}

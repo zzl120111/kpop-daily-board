@@ -1,42 +1,42 @@
 {
-  "title": "更新艺人资料来源状态及旧界面用词",
+  "title": "整理艺人弹窗排版",
   "published_scope": "formal-pages",
   "daily_snapshot": {
     "date": "2026-12-18",
     "version": "26.12.18(1)"
   },
   "notes": [
-    "艺人页分别标注来源、评级和字段完整度；复核清单和当前资料库版本一致。补译旧艺人页常见的单曲、专辑类型、早期发行和已核实数量等用语。"
+    "优化艺人弹窗内的标题、资料卡、章节导航和按钮，深浅色分别适配。保留原弹窗尺寸、打开方式和资料内容。"
   ],
   "localized_notes": {
     "en": {
-      "title": "Artist source status and older labels updated",
+      "title": "Artist drawer layout refined",
       "items": [
-        "Artist pages now show source, confidence rating and field completeness separately. The review summary matches the active library. Older labels for singles, album types, early releases and verified counts were localized."
+        "Refined headings, profile cards, section navigation and buttons inside the artist drawer in both themes. Its size, behavior and content are unchanged."
       ]
     },
     "ko": {
-      "title": "아티스트 자료 출처 상태와 기존 용어 개선",
+      "title": "아티스트 팝업 디자인 개선",
       "items": [
-        "아티스트 페이지에서 출처, 신뢰도 등급, 항목 완성도를 구분합니다. 검토 목록을 현재 자료실 버전에 맞추고, 싱글·음반 유형·초기 발매·확인 건수 등 기존 용어를 번역했습니다."
+        "두 가지 테마에서 아티스트 팝업의 제목, 정보 카드, 섹션 탐색 및 버튼을 정리했습니다. 팝업 크기, 열리는 방식과 자료는 그대로입니다."
       ]
     },
     "zh-TW": {
-      "title": "更新藝人資料來源狀態與舊介面用語",
+      "title": "整理藝人彈窗版面",
       "items": [
-        "藝人頁分開標示來源、可信度評級和欄位完整度，複核清單與目前資料庫版本一致。補上舊藝人頁常見的單曲、專輯類型、早期發行和已核實筆數等用語。"
+        "改善藝人彈窗內的標題、資料卡、章節導覽和按鈕，支援深淺色。保留原有彈窗大小、開啟方式與資料內容。"
       ]
     },
     "zh-HK": {
-      "title": "更新藝人資料來源狀態及舊介面用詞",
+      "title": "整理藝人彈窗排版",
       "items": [
-        "藝人頁分開列出來源、可信程度評級和欄位齊備程度，覆核清單與現用資料庫同版。補譯舊藝人頁常見的單曲、大碟類型、早期發行及已核實項數等用詞。"
+        "改善藝人彈窗內的標題、資料卡、章節導航及按鈕，分別配合深淺色介面。原有大小、開啟方式及資料不變。"
       ]
     },
     "zh-MO": {
-      "title": "更新藝人資料來源狀態及舊介面用語",
+      "title": "整理藝人彈窗排版",
       "items": [
-        "藝人頁分開標出來源、可信程度評級及欄位完整度，覆核清單與現行資料庫版本一致。補譯舊藝人頁常見的單曲、專輯類型、早期發行及已核實條數等用語。"
+        "調整藝人彈窗內的標題、資料卡、章節導航及按鈕，分別適配深色與淺色。保留原有彈窗大小、開啟方式和資料內容。"
       ]
     }
   }
