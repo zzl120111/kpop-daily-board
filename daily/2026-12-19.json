@@ -1,0 +1,198 @@
+{
+  "schema": "kpulse-daily-edition.v1",
+  "report_date": "2026-12-19",
+  "assembled_at": "2026-12-19T16:43:48.124Z",
+  "timezone": "Asia/Seoul",
+  "release_status": "published_daily",
+  "source_count": 1,
+  "row_count": 10,
+  "news": [
+    {
+      "id": "rescene",
+      "tag": "动态",
+      "time": "12/19 KST",
+      "title": "RESCENE · WONI",
+      "summary": "两家韩媒援引经纪公司说明：WONI 不参加 19 日签售。公告只针对这场活动，不等于宣布暂停所有活动。",
+      "source": "https://www.xportsnews.com/article/2230385",
+      "source_text": "Xports News · News1",
+      "corroboration": "https://www.news1.kr/entertain/music/6392393"
+    },
+    {
+      "id": "ive",
+      "tag": "动态",
+      "time": "12/19 KST",
+      "title": "IVE · SHOW WHAT I AM",
+      "summary": "韩媒 19 日援引 STARSHIP 确认，2027 年 1 月 29 至 31 日首尔加演三场门票售罄。19 日是报道日，不是演出日。",
+      "source": "https://sports.khan.co.kr/article/202612191138003",
+      "source_text": "Sports Kyunghyang · Edaily",
+      "corroboration": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02069686645680160"
+    },
+    {
+      "id": "eclipse",
+      "tag": "官方排期",
+      "time": "13:00 / 18:30 KST",
+      "title": "WAVE of ECLIPSE",
+      "summary": "YES24 公告列出 19 日在 KINTEX 第 7 展厅的两场演出。这是官方排期，不代表已核实现场情况。",
+      "source": "https://m.ticket.yes24.com/Notice/18757",
+      "source_text": "YES24 Ticket"
+    },
+    {
+      "id": "andteam",
+      "tag": "官方排期",
+      "time": "18:00 JST / KST",
+      "title": "&TEAM · MARK ON YOU",
+      "summary": "主办方列出 19 日爱媛松山站，并安排影院同步放映。日本与韩国同为 UTC+9。",
+      "source": "https://www.hybejapan-concert.com/statics/andteam_mark_on_you",
+      "source_text": "HYBE JAPAN"
+    },
+    {
+      "id": "fifty",
+      "tag": "动态",
+      "time": "13:00 / 18:00 KST",
+      "title": "FIFTY FIFTY · Imperfect-I'mperfect",
+      "summary": "两则官方公告分别列出 19 日下午 1 点和 6 点的签售活动。合为一条活动动态，不算两次发行。",
+      "source": "https://weverse.io/fiftyfifty/notice/41572",
+      "source_text": "FIFTY FIFTY · Weverse",
+      "corroboration": "https://weverse.io/fiftyfifty/notice/41673"
+    }
+  ],
+  "platforms": [
+    {
+      "key": "melon",
+      "name": "Melon",
+      "kind": "intraday_snapshot",
+      "period": "19 日 23:00 KST 实时快照 · 前十 · 非结算榜",
+      "url": "https://smu.melon.com/chart/index.htm",
+      "evidence": "https://zzl120111.github.io/kpop-daily-board/daily/2026-12-19-live.json",
+      "as_of": "2026-12-19T23:00:00+09:00",
+      "rows": [
+        {
+          "rank": 1,
+          "title": "꿈꾸던 어른이 되었나요?",
+          "artist": "머무르",
+          "delta_hour": 0
+        },
+        {
+          "rank": 2,
+          "title": "연애의 조건 (Love Options)",
+          "artist": "베스티",
+          "delta_hour": 0
+        },
+        {
+          "rank": 3,
+          "title": "체포하겠어",
+          "artist": "아일릿(ILLIT)",
+          "delta_hour": 0
+        },
+        {
+          "rank": 4,
+          "title": "With",
+          "artist": "RESCENE (리센느)",
+          "delta_hour": 1
+        },
+        {
+          "rank": 5,
+          "title": "NEON",
+          "artist": "A2O, A2O LITE",
+          "delta_hour": -1
+        },
+        {
+          "rank": 6,
+          "title": "LOVE ATTACK",
+          "artist": "RESCENE (리센느)",
+          "delta_hour": 0
+        },
+        {
+          "rank": 7,
+          "title": "생각을 멈추다 보면",
+          "artist": "최유리",
+          "delta_hour": 1
+        },
+        {
+          "rank": 8,
+          "title": "백화요란 (Inside Out)",
+          "artist": "RESCENE (리센느)",
+          "delta_hour": 1
+        },
+        {
+          "rank": 9,
+          "title": "퇴사할게여 (Narr. 기안84)",
+          "artist": "소연 (SOYEON)",
+          "delta_hour": -2
+        },
+        {
+          "rank": 10,
+          "title": "Love is Blind (Feat. Jung Kook of BTS)",
+          "artist": "코드 쿤스트 (CODE KUNST), 정국",
+          "delta_hour": 0
+        }
+      ]
+    }
+  ],
+  "coverage_status": "available_sources_only",
+  "excluded": [
+    "未核实的正式结算与其他平台待补。"
+  ],
+  "localizations": {
+    "zh-CN": {
+      "title": "12 月 19 日日报",
+      "summary": "已核实 5 条动态和 Melon 23:00 KST 快照前十。正式日榜和跨平台数据不拿昨日补位。",
+      "note": [
+        "本期已上架。结算榜和其他缺项核实后补录。"
+      ],
+      "period_by_platform": {
+        "melon": "2026-12-19 · 23:00 KST"
+      }
+    },
+    "zh-TW": {
+      "title": "12 月 19 日日報",
+      "summary": "已查證 5 則動態和 Melon 23:00 KST 快照前十名。正式日榜與跨平台資料不以昨日數據補位。",
+      "note": [
+        "本期已刊登，結算榜及其餘缺項查核後補列。"
+      ],
+      "period_by_platform": {
+        "melon": "2026-12-19 · 23:00 KST"
+      }
+    },
+    "zh-HK": {
+      "title": "12 月 19 日日報",
+      "summary": "已核實 5 則消息及 Melon 23:00 KST 快照首十位。正式日榜及其他平台數據不採用昨日數字補上。",
+      "note": [
+        "本期已刊登；結算榜及尚欠的數據核實後再補。"
+      ],
+      "period_by_platform": {
+        "melon": "2026-12-19 · 23:00 KST"
+      }
+    },
+    "zh-MO": {
+      "title": "12 月 19 日日報",
+      "summary": "已核實 5 則消息及 Melon 23:00 KST 快照首十名，不以昨日數據填補尚未核實的資料。",
+      "note": [
+        "本期已刊登；結算榜及其餘資料核實後補錄。"
+      ],
+      "period_by_platform": {
+        "melon": "2026-12-19 · 23:00 KST"
+      }
+    },
+    "en": {
+      "title": "December 19 Daily",
+      "summary": "Five verified stories and the top 10 from Melon’s 23:00 KST snapshot. No prior-day data is substituted for missing daily results.",
+      "note": [
+        "This edition is live. Missing finalized charts and other data will be added once verified."
+      ],
+      "period_by_platform": {
+        "melon": "2026-12-19 · 23:00 KST"
+      }
+    },
+    "ko": {
+      "title": "12월 19일 데일리",
+      "summary": "확인한 소식 5건과 멜론 23:00 KST 실시간 차트 상위 10곡을 먼저 공개합니다. 미확인 결과를 전날 수치로 대체하지 않습니다.",
+      "note": [
+        "정식으로 발행했습니다. 일간 확정 차트와 누락 자료는 검증 후 추가합니다."
+      ],
+      "period_by_platform": {
+        "melon": "2026-12-19 · 23:00 KST"
+      }
+    }
+  }
+}
