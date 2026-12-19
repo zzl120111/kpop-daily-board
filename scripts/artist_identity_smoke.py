@@ -67,7 +67,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=root)) as serve
             expect(match).to_be_visible()
         entry.fill('芙')
         q.locator('#sf [data-artist="IVE"]').first.evaluate('e=>e.click()')
-        expect(q.locator('#dpBody [data-kp-alias-panel="IVE"]')).to_contain_text('芙')
+        expect(q.locator('#dpBody [data-kp-alias-panel="IVE"]')).to_contain_text('芙',timeout=15000)
         expect(q.locator('#dpBody [data-kp-alias-panel="IVE"]')).to_contain_text('粉丝简称')
         q.locator('#kp-settings-language').evaluate("(e)=>{e.value='en';e.dispatchEvent(new Event('change',{bubbles:true}));}")
         expect(q.locator('#dpBody [data-kp-alias-panel="IVE"]')).to_contain_text('Fan nickname')

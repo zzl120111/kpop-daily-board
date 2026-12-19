@@ -707,7 +707,7 @@ function artistView(name){
       if(m){name=m[1].trim();det=m[2].trim();}
       else{const i=s.indexOf('·');if(i>0){name=s.slice(0,i).trim();det=s.slice(i+1).trim();}}
       return {name:name||s,det};};
-    const ir=(k,v)=>v?'<div class="ir"><b>'+k+'</b><span>'+v+'</span></div>':'';
+    const ir=(k,v)=>v?'<div class="ir"'+(k==="中文名"?" data-kp-chinese-name data-kp-name-optional":"")+'><b>'+k+'</b><span>'+v+'</span></div>':'';
 
     const platBest=S.tabs.map(t=>{
       const rs=arr.map(s=>s.rk[t.id]).filter(Boolean);
@@ -831,14 +831,22 @@ function artistView(name){
     if(b&&b.belong) _gsKeys.push(artistKey(b.belong));
     const _gs=_gsKeys.map(k=>(GSTAT.groups||{})[k]).find(x=>x&&x.n);
     if(_gs&&_gs.with_birth>0){
-      const ageTxt=_gs.age_avg!=null?_gs.age_avg+' 岁':'—';
-      const rangeTxt=(_gs.age_min!=null)?(_gs.age_min+'–'+_gs.age_max+' 岁'):'—';
-      const byAge=(_gs.members||[]).filter(x=>x.age!=null)
-        .sort((x,y)=>x.age-y.age);
-      const chips=byAge.map(x=>'<span class="mchip"><b>'+esc(x.name)+'</b><u>'+x.age+' 岁</u></span>').join('');
+      const ageNumber=(value,max)=>value==null?'—':'<span data-kp-age-value="'+esc(value)+'"'+(max!=null?' data-kp-age-max="'+esc(max)+'"':'')+'>'+esc(value)+(max!=null?'–'+esc(max):'')+' 岁</span>';
+      const ageTxt=ageNumber(_gs.age_avg),rangeTxt=ageNumber(_gs.age_min,_gs.age_max);
+      const groupId=artistKey(_gs.g||name);
+      const facts=(window.KPMemberFacts?.all?.()||[]).filter(p=>artistKey(p.group)===groupId&&p.birthday&&p.stage);
+      const known=new Map(facts.map(p=>[p.birthday,p]));
+      const byAge=(_gs.members||[]).filter(x=>x.age!=null).sort((x,y)=>x.age-y.age);
+      // Use independently published roster names only when the full date set matches this group.
+      const verified=facts.length===byAge.length&&known.size===byAge.length&&new Set(byAge.map(x=>x.dob)).size===byAge.length&&byAge.every(x=>known.has(x.dob));
+      const chips=byAge.map(x=>{
+        const p=verified?known.get(x.dob):null;
+        const nameHtml=p?'<b data-kp-age-name="'+esc(p.stage)+'" data-kp-age-hangul="'+esc(p.native||p.stage)+'">'+esc(p.stage)+'</b>':'<b>'+esc(x.name)+'</b>';
+        return '<span class="mchip">'+nameHtml+'<u>'+ageNumber(x.age)+'</u></span>';
+      }).join('');
       add('age','成员年龄结构',
-        '<div class="dstats"><div>成员<b>'+_gs.n+'</b></div><div>有生日<b>'+_gs.with_birth+'</b></div>'
-        +'<div>平均年龄<b>'+ageTxt+'</b></div><div>年龄区间<b>'+rangeTxt+'</b></div></div>'
+        '<div class="dstats"><div><span data-kp-age-label="members">成员</span><b>'+_gs.n+'</b></div><div><span data-kp-age-label="birthdays">有生日</span><b>'+_gs.with_birth+'</b></div>'
+        +'<div><span data-kp-age-label="mean">平均年龄</span><b>'+ageTxt+'</b></div><div><span data-kp-age-label="range">年龄区间</span><b>'+rangeTxt+'</b></div></div>'
         +(chips?'<div class="mlist mflex" style="margin-top:12px">'+chips+'</div>':'')
         +'<p class="wnote">年龄按 '+esc(S.date)+' 当日周岁计算，仅采用有公开出生日期的成员；未公开生日者不计入平均与区间。</p>');
     }
@@ -860,14 +868,15 @@ function artistView(name){
         const zhm=mbkOf(m)?.name_verified?'':(m.zh||m.cn||x.zh||y['中文名']||'');
         const found=window.KPRoleEvidence?.get(shareMemberRecord(m)?.[0])||null;
         const prior=x.pos||y['队内职务']||'';
-        return '<tr><td><span class="wsl" data-member="'+esc(m.id)+'">'+esc(m.en||m.zh)+'</span></td>'
-          +'<td>'+esc(zhm||'—')+'</td><td>'+esc(x.b||y['出生日期']||'—')+'</td><td>'+(found?roleRef(found):prior?esc(prior)+' · 旧档案待复核':'—')+'</td><td>'+esc(x.nat||y['国籍']||'—')+'</td></tr>';
+        const publicId=shareMemberRecord(m)?.[0]||'';
+        return '<tr><td><span class="wsl" data-kp-roster-stage="'+esc(publicId)+'" data-member="'+esc(m.id)+'">'+esc(m.en||m.zh)+'</span></td>'
+          +'<td data-kp-chinese-name data-kp-member-locale=+esc(publicId)+>'+esc(zhm||'—')+'</td><td>'+esc(x.b||y['出生日期']||'—')+'</td><td>'+(found?roleRef(found):prior?esc(prior)+' · 旧档案待复核':'—')+'</td><td>'+esc(x.nat||y['国籍']||'—')+'</td></tr>';
       }).join('');
       const _cands=m=>[m.en,m.zh,m.cn,m.name].map(_cl).filter(x=>x&&x.length>2);
       const extra=aNames.filter(n=>{const k=_cl(n);if(!k)return false;
         if(_fmKeys.includes(k)) return false;
         return !aMems.some(m=>_cands(m).some(c=>k===c));});
-      add('mem','成员（'+(_ended?'曾 '+nmAct+' 人':'现役 '+nmAct+' 人')+( _fm.length?' · 退团 '+_fm.length+' 人':'')+'）','<div class="twrap"><table class="wtab mtab"><thead><tr><th>艺名</th><th>中文名</th><th>生日</th><th>队内担当</th><th>国籍</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+      add('mem','成员（'+(_ended?'曾 '+nmAct+' 人':'现役 '+nmAct+' 人')+( _fm.length?' · 退团 '+_fm.length+' 人':'')+'）','<div class="twrap"><table class="wtab mtab"><thead><tr><th>艺名</th><th data-kp-chinese-name>中文名</th><th>生日</th><th>队内担当</th><th>国籍</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
         +(extra.length?'<p class="wnote">团体条目另列 '+extra.length+' 位成员（暂无独立简介）：'+extra.map(esc).join('、')+'</p>':'')
         +fmHTML
         +'<p class="wnote">点击艺名进入成员页；生日与担当以公开资料为准，未核实项以「—」标注。'+( _fm.length?'上表仅列现役阵容，已退团成员单列于下方并以「退团」标注，不计入现役人数。':'')+'</p>');
@@ -919,7 +928,7 @@ function artistView(name){
       +'<div class="lgs" style="margin-top:10px">'+lgRow(name)+'</div>'
       +(p&&p.site?'<p class="wnote">官方站点：<a href="'+p.site+'" target="_blank" rel="noopener" style="color:#9fb6ff">'+esc(p.site.replace(/^https?:\/\//,''))+'</a></p>':''));
 
-    return '<h1 class="wtitle">'+esc(prettyName(name))+(((b&&b.zh)||(bk&&bk.zh))?'<em>'+esc((b&&b.zh)||bk.zh)+'</em>':'')+'</h1>'
+    return '<h1 class="wtitle">'+esc(prettyName(name))+(((b&&b.zh)||(bk&&bk.zh))?'<em data-kp-chinese-name data-kp-name-optional>'+esc((b&&b.zh)||bk.zh)+'</em>':'')+'</h1>'
       +'<div class="wmeta">'+esc(kind)+(p&&p.co?' · '+esc(p.co):'')+(!isA2OProject&&p&&p.deb?' · '+(p.date_precision==='release'?'早期发行 ':p.date_precision==='year'?'年份 ':'出道 ')+esc(p.deb):'')
       +(genTxt?' · <b class="genbadge" style="display:inline-block;font-weight:600;padding:2px 8px;border-radius:7px;background:rgba(122,168,255,.14);color:#7aa8ff;letter-spacing:.02em">'+genTxt+'</b>':'')+'</div>'
       +evidenceBar(p,b)
@@ -993,7 +1002,7 @@ function artistView(name){
     const gmvs=mvHits(m.group);
     const TOC=[],SEC=[];let idx=0;
     const add=(sid,label,html)=>{idx++;TOC.push('<a data-toc="w-'+sid+'">'+label+'</a>');SEC.push('<section class="wsec" id="w-'+sid+'"><h3><i>'+idx+'</i>'+label+'</h3>'+html+'</section>');};
-    const ir=(k,v)=>v?'<div class="ir"><b>'+k+'</b><span>'+v+'</span></div>':'';
+    const ir=(k,v)=>v?'<div class="ir"'+(k==="中文名"?" data-kp-chinese-name data-kp-name-optional":"")+'><b>'+k+'</b><span>'+v+'</span></div>':'';
     const disp=shared?.stage||dispMemName(m, mbk);
     const verifiedEvents=verifiedEventsOf(shared?.id,disp,m.en);
     if(verifiedEvents)add('verified-timeline','已核实时间线',verifiedEvents);
@@ -1101,7 +1110,7 @@ function artistView(name){
       +'<div class="wgrid"><div class="winfobox"><div class="ih">基本资料</div>'
       +ir('类型',_fmo?'团体前成员':'团体成员')
       +ir('艺名',esc(shared?.stage||(mbk.name_verified?disp:(m.en||''))))
-      +ir('中文名',mbk.name_verified?'':(m.zh?esc(m.zh):(x.zh?esc(x.zh):'')))
+      +ir('中文名',mbk.name_verified?'':(m.zh?esc(m.zh):(x.zh?esc(x.zh):''))).replace('data-kp-name-optional','data-kp-name-optional data-kp-member-locale=+esc(shared?.id||)+')
       +ir('本名',mi['本名']?esc(mi['本名']):esc(mi['本名备注']||((String(mi['职业']||'')+String(mbk.lead||'')+String(m.lead||'')).indexOf('虚拟')>=0?'虚拟偶像 · 无公开本名':'暂无可靠公开来源')))
       +ir('外文名',mi['外文名']?esc(mbk.name_verified||!(/[A-Za-z]/.test(mi['外文名'])&&/[\u3040-\u9fff\uac00-\ud7af]/u.test(mi['外文名']))?mi['外文名']:'旧记录混写，未核对'):'')
       +ir('生日',shared?esc(shared.birthday||'暂未核实'):(mi['出生日期']||x.b)?esc(mi['出生日期']||x.b)+' · 旧档案待复核':'')
@@ -1458,7 +1467,8 @@ function artistView(name){
       const choices=options.map(x=>graph.get(x.id)||{id:x.id,stage:x.profile.en||x.profile.disp||x.profile.name||value,native:'',legacy:true,memberships:x.group?[{group:x.group}]:[]});
       return open(graph.chooser(value,choices),'艺人 · '+value);
     }
-    return open(artistView(value),'艺人 · '+value);
+    const display=/^(?:ILLIT|아일릿(?:\s*[（(]ILLIT[）)])?)$/iu.test(value)?'ILLIT':value;
+    return open(artistView(display),'艺人 · '+display);
   });
   window.__openHomeArtist=openArtistCredit;
   window.openArtist=openArtistCredit;

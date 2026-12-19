@@ -127,7 +127,7 @@ function tx(s,code){
 }
 const sourceZone='.wlead,.wbio,.ambw,.wnote,.fmnote,#w-career .tl li>span,.fmwrap .dr s,#w-gctx .wbio';
 const uiZone='.wtoc,.wsec h3,.winfobox .ih,.ir>b,.wrel button,.wrel a,.wmeta,.fmh,.dty,.wpill,.wbio p>b';
-const ignore='[data-kp-copy-owned],.wtitle,.genbadge,[data-kp-insight-copy],.kp-chronology,script,style';
+const ignore='[data-kp-copy-owned],[data-kp-chinese-name],.wtitle,.genbadge,[data-kp-insight-copy],.kp-chronology,script,style';
 const han=/\p{Script=Han}/u;
 function originalLanguage(str){return /[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(str)?'ja':/[\uac00-\ud7af]/u.test(str)&&!han.test(str)?'ko':'zh';}
 const rawSel='[data-kp-drawer-copy]';
@@ -135,7 +135,7 @@ const sourceOf=n=>window.KPTW?.originalText?.(n)??n.data;
 const factualFields=new Set(['类型','状态','队内担当','国籍','关于出道','年龄','在团状态']);
 const reverse=new Map(Object.entries(known).flatMap(([k,vals])=>vals.map(v=>[v,k])));
 const style=document.createElement('style');
-style.textContent='#dpBody [data-kp-drawer-copy] [hidden]{display:none!important}#dpBody .kp-original-toggle{font:inherit;font-size:.8em;color:var(--accent,#aacfff);background:none;border:1px solid currentColor;border-radius:.4rem;padding:.2rem .45rem;cursor:pointer}'+'#dpBody [data-kp-drawer-original]>small{display:block;color:var(--tx2);font-size:.72em;margin-bottom:.25rem}#dpBody [data-kp-drawer-original]{display:inline-block;border-inline-start:2px solid var(--ln, #7b7191);padding-inline-start:.5rem;margin:.2rem 0}#dpBody [data-kp-drawer-original][data-inline]>small{display:inline;margin-inline-end:.3rem}#dpBody [data-kp-drawer-original][data-inline]{display:inline;border:0;padding:0}#dpBody [data-kp-drawer-original]:not([data-marked])>small{display:none}#dpBody [data-kp-drawer-original]:not([data-marked]){border:0;padding:0;margin:0;display:inline}';
+style.textContent='#dpBody [data-kp-chinese-name][hidden]{display:none!important}'+ '#dpBody [data-kp-drawer-copy] [hidden]{display:none!important}#dpBody .kp-original-toggle{font:inherit;font-size:.8em;color:var(--accent,#aacfff);background:none;border:1px solid currentColor;border-radius:.4rem;padding:.2rem .45rem;cursor:pointer}'+'#dpBody [data-kp-drawer-original]>small{display:block;color:var(--tx2);font-size:.72em;margin-bottom:.25rem}#dpBody [data-kp-drawer-original]{display:inline-block;border-inline-start:2px solid var(--ln, #7b7191);padding-inline-start:.5rem;margin:.2rem 0}#dpBody [data-kp-drawer-original][data-inline]>small{display:inline;margin-inline-end:.3rem}#dpBody [data-kp-drawer-original][data-inline]{display:inline;border:0;padding:0}#dpBody [data-kp-drawer-original]:not([data-marked])>small{display:none}#dpBody [data-kp-drawer-original]:not([data-marked]){border:0;padding:0;margin:0;display:inline}';
 document.head.append(style);
 // State belongs to the generated DOM, so a new artist render cannot inherit previous text.
 const originals=new WeakMap();
@@ -192,9 +192,62 @@ function addOfficialBio(body,code){
  if(txt.textContent!==officialBio[i])txt.textContent=officialBio[i];
  if(link.textContent!==profileSource[i])link.textContent=profileSource[i];
 }
+const ageText={
+  'zh-CN':['成员年龄分布','成员','已有生日资料','平均年龄','年龄区间','岁'],
+  'zh-TW':['成員年齡分布','成員','已有生日資料','平均年齡','年齡區間','歲'],
+  'zh-HK':['成員年齡分布','成員','已公佈出生日期','平均年齡','年齡範圍','歲'],
+  'zh-MO':['成員年齡分布','成員','已有出生日期資料','平均年齡','年齡範圍','歲'],
+  en:['Member ages','Members','Known birth dates','Average age','Age range','years'],
+  ko:['멤버 나이 분포','멤버','생년월일 공개','평균 나이','나이 범위','세']
+};
+function localizeAges(body,code){
+ const age=body.querySelector('#w-age');
+ if(!age)return;
+ const copy=ageText[code]||ageText['zh-CN'],labels={members:1,birthdays:2,mean:3,range:4};
+ const set=(el,value)=>{if(!el||!value)return;el.dataset.kpCopyOwned='yes';if(el.textContent!==value)el.textContent=value;};
+ // Retain the section number inside the heading.
+ const h=age.querySelector('h3');
+ if(h){
+  let title=h.querySelector('[data-kp-age-heading]');
+  if(!title){const old=Array.from(h.childNodes).filter(n=>n.nodeType===3);old.forEach(n=>n.remove());title=document.createElement('span');title.dataset.kpAgeHeading='';h.append(title);}
+  set(title,copy[0]);
+ }
+ set(body.querySelector('.wtoc a[data-toc="w-age"]'),copy[0]);
+ age.querySelectorAll('[data-kp-age-label]').forEach(el=>set(el,copy[labels[el.dataset.kpAgeLabel]]));
+ age.querySelectorAll('[data-kp-age-value]').forEach(el=>{
+  const {kpAgeValue:v,kpAgeMax:max}=el.dataset;
+  set(el,v+(max?'–'+max:'')+' '+copy[5]);
+ });
+ age.querySelectorAll('[data-kp-age-name]').forEach(el=>set(el,code==='ko'?el.dataset.kpAgeHangul:el.dataset.kpAgeName));
+}
+const legacyNameText=new WeakMap();
+function localizeChineseNameColumns(body,code){
+ const foreign=code==='en'||code==='ko',regional=['zh-TW','zh-HK','zh-MO'].includes(code),isHan=/\p{Script=Han}/u;
+ for(const e of body.querySelectorAll('[data-kp-chinese-name]')){
+  const optional=e.hasAttribute('data-kp-name-optional');
+  const v=e.matches('.ir')?e.querySelector('span'):e;
+  const key=e.dataset.kpMemberLocale;
+  const known=key?window.KPDisplayNames?.aliases(key)?.[code]:null;
+  const local=(known?.source&&isHan.test(known.name))?known.name:'';
+  if(!legacyNameText.has(v))legacyNameText.set(v,v.textContent);
+  const raw=legacyNameText.get(v);
+  const val=e.matches('th')?(regional?'中文名':raw):regional?(local||'—'):raw;
+  e.hidden=foreign||(regional&&optional&&!local);
+  if(v.textContent!==val)v.textContent=val;
+ }
+ for(const e of body.querySelectorAll('[data-kp-roster-stage]')){
+  const id=e.dataset.kpRosterStage;if(!id)continue;
+  const p=window.KPMemberFacts?.get(id);if(!p)continue;
+  const ref=window.KPDisplayNames?.get(id,code);
+  const value=foreign?(code==='ko'?p.native||p.stage:p.stage):(ref?.name||p.stage);
+  if(value&&e.textContent!==value)e.textContent=value;
+ }
+}
 function run(body){
  const code=document.documentElement.lang||'zh-CN';
  addOfficialBio(body,code);
+ localizeAges(body,code);
+ localizeChineseNameColumns(body,code);
  const walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT);
  const items=[];
  for(let n=walker.nextNode();n;n=walker.nextNode()){

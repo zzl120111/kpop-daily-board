@@ -1,42 +1,42 @@
 {
-  "title": "Circle 周榜专区默认折叠",
+  "title": "艺人页年龄与姓名跟随语言",
   "published_scope": "formal-pages",
   "daily_snapshot": {
     "date": "2026-12-18",
     "version": "26.12.18(1)"
   },
   "notes": [
-    "点击标题可展开数字榜、全球榜和统计区间；榜位、数据和来源不变。"
+    "修正年龄单位和成员卡的漏译。英文、韩文不显示中文名栏；繁中采用有来源的地区写法，缺资料则保留官方艺名。"
   ],
   "localized_notes": {
-    "zh-TW": {
-      "title": "Circle 週榜區預設收合",
-      "items": [
-        "點選標題可展開數位榜、全球榜及統計期間；名次、資料與來源不變。"
-      ]
-    },
-    "zh-HK": {
-      "title": "Circle 週榜預設收起",
-      "items": [
-        "按標題可展開數碼榜、全球榜及統計時段；排名、數據及來源不變。"
-      ]
-    },
-    "zh-MO": {
-      "title": "Circle 週榜區預設收合",
-      "items": [
-        "點擊標題可展開數字榜、全球榜和統計期間；排名、數據與來源不變。"
-      ]
-    },
     "en": {
-      "title": "Circle weekly charts are collapsed by default",
+      "title": "Artist age and name display follows the selected language",
       "items": [
-        "Select the heading to open the digital and global charts and their reporting period. Rankings, figures and sources are unchanged."
+        "Fixed age units and member cards. English and Korean hide the Chinese-name column; Traditional Chinese uses sourced regional spellings and otherwise preserves official stage names."
       ]
     },
     "ko": {
-      "title": "써클 주간 차트를 기본으로 접어 둡니다",
+      "title": "아티스트 나이와 이름을 선택한 언어에 맞춤",
       "items": [
-        "제목을 누르면 디지털·글로벌 차트와 집계 기간이 펼쳐집니다. 순위, 수치, 출처는 변경하지 않았습니다."
+        "나이 단위와 멤버 카드를 수정했습니다. 영어와 한국어에서는 중국어 이름 열을 숨기고 번체 중국어는 출처가 있는 지역 표기를 사용합니다. 그 외에는 공식 활동명을 유지합니다."
+      ]
+    },
+    "zh-TW": {
+      "title": "藝人頁年齡與姓名依語言顯示",
+      "items": [
+        "補上年齡單位與成員卡的漏譯。英文及韓文不顯示中文名欄；繁中採用有來源的地區寫法，缺少資料時保留官方藝名。"
+      ]
+    },
+    "zh-HK": {
+      "title": "藝人頁年齡與姓名配合所選語言",
+      "items": [
+        "修正年齡單位及成員卡的漏譯。英文及韓文隱藏中文名一欄；繁中採用有來源的地區寫法，未能核實時保留官方藝名。"
+      ]
+    },
+    "zh-MO": {
+      "title": "藝人頁年齡與姓名按語言顯示",
+      "items": [
+        "補譯年齡單位與成員卡。英文及韓文不顯示中文名欄；繁中採用有出處的地區寫法，無法核實時保留官方藝名。"
       ]
     }
   }

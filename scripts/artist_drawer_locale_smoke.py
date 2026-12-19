@@ -74,6 +74,20 @@ with sync_playwright() as pw:
         page.wait_for_function("([a,b])=>document.querySelector('#w-career').textContent.includes(a)&&document.querySelector('.wlead').textContent.includes(b)",arg=[a,b],timeout=2500)
         assert page.locator('#w-career [data-marked],.wlead [data-marked]').count()==0
         assert 'You Were Beautiful' in page.locator('#w-career').text_content()
+    page.evaluate("""()=>{
+      window.KPDisplayNames={aliases:id=>id==='ive-jangwonyoung'?{'zh-TW':{name:'張員瑛',source:'https://tv.apple.com/tw/'}}:{}};
+      document.getElementById('dpBody').innerHTML='<h1 class="wtitle">IVE</h1><table><tr><th data-kp-chinese-name>中文名</th></tr><tr><td data-kp-chinese-name data-kp-member-locale="ive-jangwonyoung">张员瑛</td></tr></table><section id="w-age"><h3><i>8</i>成员年龄结构</h3><span data-kp-age-label="mean">平均年龄</span><b data-kp-age-value="20.6">20.6 岁</b><b data-kp-age-name="WONYOUNG" data-kp-age-hangul="장원영">张员瑛</b></section>';
+      document.documentElement.lang='zh-TW';
+    }""")
+    page.wait_for_function("()=>document.querySelector('[data-kp-age-value]').textContent==='20.6 歲'")
+    assert page.locator('td[data-kp-chinese-name]').text_content()=='張員瑛'
+    page.evaluate("()=>document.documentElement.lang='en'")
+    page.wait_for_function("()=>document.querySelector('td[data-kp-chinese-name]').hidden")
+    assert not page.locator('th[data-kp-chinese-name]').is_visible()
+    assert page.locator('[data-kp-age-name]').text_content()=='WONYOUNG'
+    page.evaluate("()=>document.documentElement.lang='ko'")
+    page.wait_for_function("()=>document.querySelector('[data-kp-age-name]').textContent==='장원영'")
+    assert not page.locator('td[data-kp-chinese-name]').is_visible()
     assert not errors, errors
     browser.close()
 print("PASS drawer group/solo/member: six locales; preserved names, source prose, localized role and preserved artist link")

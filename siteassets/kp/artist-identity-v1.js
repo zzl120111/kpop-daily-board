@@ -40,7 +40,7 @@ const panel=id=>{
  const p=byId.get(id);if(!p)return '';
  const w=W(), status={listed:1,former:2,historical:3};
  const rows=p.memberships.map(m=>'<li data-identity-group="'+safe(m.group)+'" data-identity-status="'+safe(m.status)+'"><a data-artist="'+safe(m.group)+'"><b>'+safe(m.group)+'</b></a> · '+safe(w[status[m.status]])+(m.evidence_date?' · <time title="'+safe(w[5])+'">'+safe(m.evidence_date)+'</time>':'')+'<br><small>'+safe(w[4])+': '+sources(m.evidence)+'</small></li>');
- const variants=Object.entries(window.KPDisplayNames?.aliases(id)||{}).filter(([,a])=>a.name&&/^https:\/\//.test(a.source));
+ const variants=["en","ko"].includes(document.documentElement.lang)?[]:Object.entries(window.KPDisplayNames?.aliases(id)||{}).filter(([,a])=>a.name&&/^https:\/\//.test(a.source));
  const regLabel={'zh-CN':['中国大陆','Mainland China','중국 본토'],'zh-TW':['台灣','Taiwan','대만'],'zh-HK':['香港','Hong Kong','홍콩'],'zh-MO':['澳門','Macao','마카오']};
  const li=(type,a)=>{const k=document.documentElement.lang,l=k==='en'?1:k==='ko'?2:0;const label=regLabel[type]?.[l]||type;return '<li><b>'+safe(a.name)+'</b> · '+safe(w[12])+' · '+safe(label)+' · <a href="'+safe(a.source)+'" target="_blank" rel="noopener noreferrer">'+safe(w[4])+'</a></li>';};
  const releases=d.recordings.filter(t=>t.person_id===id).map(t=>'<li>'+safe(t.album)+' · '+safe(t.published)+' · '+sources(t.evidence)+'</li>');
