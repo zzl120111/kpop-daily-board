@@ -1,42 +1,42 @@
 {
-  "title": "艺人页年龄与姓名跟随语言",
+  "title": "统一正式站字体和常用按钮",
   "published_scope": "formal-pages",
   "daily_snapshot": {
     "date": "2026-12-18",
     "version": "26.12.18(1)"
   },
   "notes": [
-    "修正年龄单位和成员卡的漏译。英文、韩文不显示中文名栏；繁中采用有来源的地区写法，缺资料则保留官方艺名。"
+    "修复更新日志按钮的黑框和失效字体来源；统一手机常用按钮、归档日期和返回入口的尺寸与焦点样式。"
   ],
   "localized_notes": {
     "en": {
-      "title": "Artist age and name display follows the selected language",
+      "title": "Consistent text and controls across the site",
       "items": [
-        "Fixed age units and member cards. English and Korean hide the Chinese-name column; Traditional Chinese uses sourced regional spellings and otherwise preserves official stage names."
+        "Removed a broken font request and replaced native-looking changelog buttons. Common mobile, archive and back controls now have consistent sizing and visible focus."
       ]
     },
     "ko": {
-      "title": "아티스트 나이와 이름을 선택한 언어에 맞춤",
+      "title": "사이트 글꼴과 자주 쓰는 버튼 정리",
       "items": [
-        "나이 단위와 멤버 카드를 수정했습니다. 영어와 한국어에서는 중국어 이름 열을 숨기고 번체 중국어는 출처가 있는 지역 표기를 사용합니다. 그 외에는 공식 활동명을 유지합니다."
+        "누락된 글꼴 요청과 업데이트 기록 버튼의 기본 테두리를 수정했습니다. 모바일 버튼, 날짜 선택과 돌아가기 버튼의 크기와 포커스 표시를 통일했습니다."
       ]
     },
     "zh-TW": {
-      "title": "藝人頁年齡與姓名依語言顯示",
+      "title": "統一正式站字體與常用按鈕",
       "items": [
-        "補上年齡單位與成員卡的漏譯。英文及韓文不顯示中文名欄；繁中採用有來源的地區寫法，缺少資料時保留官方藝名。"
+        "修正更新日誌按鈕的黑框及失效字體；手機常用按鈕、歸檔日期和返回入口的大小與焦點樣式已統一。"
       ]
     },
     "zh-HK": {
-      "title": "藝人頁年齡與姓名配合所選語言",
+      "title": "統一正式網站字體及常用按鈕",
       "items": [
-        "修正年齡單位及成員卡的漏譯。英文及韓文隱藏中文名一欄；繁中採用有來源的地區寫法，未能核實時保留官方藝名。"
+        "修正更新日誌按鈕的黑框及失效字體來源，統一流動版常用按鈕、日期選擇及返回入口的大小和焦點樣式。"
       ]
     },
     "zh-MO": {
-      "title": "藝人頁年齡與姓名按語言顯示",
+      "title": "統一正式站字體與常用按鈕",
       "items": [
-        "補譯年齡單位與成員卡。英文及韓文不顯示中文名欄；繁中採用有出處的地區寫法，無法核實時保留官方藝名。"
+        "修正更新日誌按鈕的黑框與失效字體來源，並統一手機常用按鈕、歸檔日期和返回入口的大小與焦點樣式。"
       ]
     }
   }

@@ -202,10 +202,43 @@
     GDIST.innerHTML=genSeg?`<span class="gtrack">${genSeg}</span>${unSeg}`:unSeg;
   }
 
+  // Localize rendered card summaries as structured UI, not as fragments of legacy biographies.
+  const CARD_COPY={
+    "zh-CN":["份艺人档案","当前","位成员","出道","粉丝名","成员","未定","自检","上报","记录","维护入口","兄妹二人组","个人歌手"],
+    "zh-TW":["份藝人檔案","目前","位成員","出道","粉絲名稱","成員","未定","資料檢查","回報問題","操作紀錄","維護入口","兄妹雙人組","個人歌手"],
+    "zh-HK":["份藝人資料","目前","名成員","出道","歌迷名稱","成員","未定","資料檢查","回報問題","操作紀錄","維護入口","兄妹二人組合","個人歌手"],
+    "zh-MO":["份藝人檔案","目前","名成員","出道","粉絲名稱","成員","未定","資料檢查","回報問題","操作紀錄","維護入口","兄妹雙人組合","個人歌手"],
+    en:["artist profiles","Showing","members","Debut","Fandom","Members","Unassigned","Check data","Report issue","Activity log","Maintenance","Sibling duo","Solo artist"],
+    ko:["개 아티스트 프로필","표시","명 멤버","데뷔","팬덤","멤버","미정","데이터 점검","문제 신고","작업 기록","유지 관리","남매 듀오","솔로 가수"]
+  };
+  const cardLocale=()=>document.documentElement.lang||'zh-CN';
+  const cardCopy=()=>CARD_COPY[cardLocale()]||CARD_COPY['zh-CN'];
+  const cardType=x=>{
+    const t=window.KPArtistLabels.type(x);
+    if(/^(兄妹二人[组組]|兄妹雙人組)$/u.test(t))return cardCopy()[11];
+    if(/^(个人歌手|個人歌手)$/u.test(t))return cardCopy()[12];
+    return (window.KPTW?.ui?.(t,cardLocale())||t);
+  };
+  const cardCompany=x=>{
+    const n=String(x||'').trim();
+    if(/^(YG|YNB|JYP|SM)\s*[娱娛]乐(?:\s*[（(](?:原属|原屬)[）)])?$/iu.test(n)){
+      const old=/原[属屬]/.test(n),official=n.trim().split(/\s|[娱娛]/u)[0]+' Entertainment';
+      return official+(old?({en:' (former)',ko:' (이전 소속)','zh-CN':'（原属）'}[cardLocale()]||'（原屬）'):'');
+    }
+    return window.KPTW?.ui?.(n,cardLocale())||n;
+  };
+  const cardActions=()=>['libCheck','libReport','libAudit','libMaint'].forEach((id,i)=>{
+    const b=lib.querySelector('#'+id),label=cardCopy()[7+i];
+    if(b&&b.textContent!==label)b.textContent=label;
+  });
+  document.addEventListener('kp:locale',()=>{cardActions();if(lib.classList.contains('on'))paint();});
+  cardActions();
+
   let _repaintT=0,_repaintN=0;
   function paint(){
     if(!groups().length&&!window.__LIBERR&&_repaintN<40){ _repaintN++;
       clearTimeout(_repaintT); _repaintT=setTimeout(()=>{ try{ paint(); }catch(e){} },800); }
+    const copy=cardCopy();
     const kw=(q.value||'').trim().toLowerCase();
     const n=dirty(); dirtyEl.textContent=n?`本地改动 ${n} 项`:'';
     if(mode==='group'){
@@ -220,17 +253,18 @@
       else a.sort((x,y)=>(kw?libraryScore(y,kw)-libraryScore(x,kw):0)||String(x.name).localeCompare(String(y.name),'zh'));
       cnt.innerHTML=(!groups().length&&window.__LIBERR)
         ? '资料库未就绪 · <span class="clink" id="libRetry">重试</span>'
-        : (!groups().length? '资料库加载中…' : `${groups().length} 组 · 当前 ${a.length}${gn==='all'?'':' · '+(window.__gen.lab[gn]||'未定世代')}`);
+        : (!groups().length? '资料库加载中…' : `${groups().length} ${copy[0]} · ${copy[1]} ${a.length}${gn==='all'?'':' · '+(window.__gen.lab[gn]||'未定世代')}`);
       drawDist();
       grid.innerHTML=(a.length?a.map(x=>{
-        const mc=memOfGroup(x).length;
+        const linked=memOfGroup(x),mc=linked.length;
+        const roster=linked.slice(0,3).map(m=>window.KPMemberFacts?.get(m.id)?.stage).filter(Boolean).join('、');
         const isLocal=!!OV.g[x.key];
         return `<div class="lcard ${isLocal?'local':''}${x.__stage?' staged':''}" data-g="${esc(x.name)}" data-key="${esc(x.key)}">
           <div class="lops"><span class="lop" data-edit-g="${esc(x.key)}">改</span><span class="lop" data-del-g="${esc(x.key)}">删</span></div>
-          <div class="lt"><b>${esc(x.name)}</b>${x.type?`<em>${esc(window.KPArtistLabels.type(x.type))}</em>`:''}${genLabel(x.name,x.key)?`<small class="lgen" data-gen-code="${esc(genOfN(x.name)||genOfN(x.key))}">${esc(genLabel(x.name,x.key))}</small>`:''}</div>
+          <div class="lt"><b>${esc(x.name)}</b>${x.type?`<em>${esc(cardType(x.type))}</em>`:''}${genLabel(x.name,x.key)?`<small class="lgen" data-gen-code="${esc(genOfN(x.name)||genOfN(x.key))}">${esc(genLabel(x.name,x.key))}</small>`:''}</div>
           <div class="le">${esc(x.en||'')}</div>
-          <div class="lm">${esc(x.co||'')}${x.deb?(' · '+esc(String(x.deb).slice(0,7))+' 出道'):''}${x.mem?(' · '+esc(String(x.mem).slice(0,38))):''}</div>
-          <div class="lf">${x.fan?`<span>粉丝名 ${esc(x.fan)}</span>`:''}${mc?`<span class="lmem" data-lmk="${esc(gKeys(x).join('|'))}" data-lmn="${esc(x.name)}">成员 ${mc} →</span>`:''}</div>
+          <div class="lm">${[cardCompany(x.co),x.deb?(String(x.deb).slice(0,7)+' '+copy[3]):'',roster||(cardLocale()==='zh-CN'?String(x.mem||'').slice(0,38):'')].filter(Boolean).map(esc).join(' · ')}</div>
+          <div class="lf">${x.fan?`<span>${esc(copy[4])} ${esc(x.fan)}</span>`:''}${mc?`<span class="lmem" data-lmk="${esc(gKeys(x).join('|'))}" data-lmn="${esc(x.name)}">${esc(copy[5])} ${mc} →</span>`:''}</div>
         </div>`;}).join(''):(groups().length?'<div class="lnone">没有匹配的团体</div>'
           :'<div class="lnone">'+(window.__LIBERR?'资料库未就绪，点上方「重试」':'资料库加载中，稍等…')+'</div>'));
     } else {
@@ -240,10 +274,10 @@
       if(kw) a=a.filter(x=>_hit(x,kw));
       a.sort((x,y)=>(kw?libraryScore(y,kw)-libraryScore(x,kw):0)||String(x.g).localeCompare(String(y.g),'zh')||String(x.name).localeCompare(String(y.name),'zh'));
       drawDist();
-      cnt.textContent=`${members().length} 位 · 当前 ${a.length}${gFilter?(' · 只看 '+gName):''}${gn==='all'?'':' · '+(window.__gen.lab[gn]||'未定世代')}`;
+      cnt.textContent=`${members().length} ${copy[2]} · ${copy[1]} ${a.length}${gFilter?(' · 只看 '+gName):''}${gn==='all'?'':' · '+(window.__gen.lab[gn]||'未定世代')}`;
       grid.innerHTML=a.length?a.map(x=>`<div class="lcard ${OV.m[x.id]?'local':''}${x.__stage?' staged':''}" data-m="${esc(x.id)}">
         <div class="lops"><span class="lop" data-edit-m="${esc(x.id)}">改</span><span class="lop" data-del-m="${esc(x.id)}">删</span></div>
-        <div class="lt"><b>${esc(x.name||x.en)}</b><em>成员</em></div>
+        <div class="lt"><b>${esc(x.name||x.en)}</b><em>${esc(copy[5])}</em></div>
         <div class="le">${esc([x.en,x.zh].filter(v=>v&&v!==x.name).join(' · '))}</div>
         <div class="lm">${x.g?`<span class="lmem" data-lg="${esc(gDisp(x.g))}">${esc(gDisp(x.g))} ↗</span>`:''}</div>
       </div>`).join(''):'<div class="lnone">没有匹配的成员</div>';
