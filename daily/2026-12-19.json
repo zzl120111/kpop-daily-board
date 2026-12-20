@@ -4994,5 +4994,833 @@
         }
       }
     }
+  },
+  "period_context": {
+    "circle_digital": {
+      "source": "https://circlechart.kr/page_chart/onoff.circle?hitYear=2026&nationGbn=T&serviceGbn=ALL&targetTime=50&termGbn=week&yearTime=3",
+      "week": 50,
+      "from": "2026-12-06",
+      "to": "2026-12-12",
+      "rows": [
+        {
+          "rank": 1,
+          "title": "꿈꾸던 어른이 되었나요?",
+          "artist": "머무르",
+          "streams": null,
+          "index": 18789681,
+          "d": null
+        },
+        {
+          "rank": 2,
+          "title": "체포하겠어",
+          "artist": "아일릿(ILLIT)",
+          "streams": null,
+          "index": 14179093,
+          "d": null
+        },
+        {
+          "rank": 3,
+          "title": "NEON",
+          "artist": "A2O, A2O LITE",
+          "streams": null,
+          "index": 13488171,
+          "d": null
+        },
+        {
+          "rank": 4,
+          "title": "연애의 조건 (Love Options)",
+          "artist": "베스티 (BESTie)",
+          "streams": null,
+          "index": 11948292,
+          "d": null
+        },
+        {
+          "rank": 5,
+          "title": "With",
+          "artist": "RESCENE (리센느)",
+          "streams": null,
+          "index": 10544278,
+          "d": null
+        },
+        {
+          "rank": 6,
+          "title": "LOVE ATTACK",
+          "artist": "RESCENE (리센느)",
+          "streams": null,
+          "index": 9379930,
+          "d": null
+        },
+        {
+          "rank": 7,
+          "title": "생각을 멈추다 보면",
+          "artist": "최유리",
+          "streams": null,
+          "index": 9290469,
+          "d": null
+        },
+        {
+          "rank": 8,
+          "title": "REDRED",
+          "artist": "CORTIS (코르티스)",
+          "streams": null,
+          "index": 8244661,
+          "d": null
+        },
+        {
+          "rank": 9,
+          "title": "퇴사할게여 (Narr. 기안84)",
+          "artist": "소연 (SOYEON)",
+          "streams": null,
+          "index": 8211488,
+          "d": null
+        },
+        {
+          "rank": 10,
+          "title": "백화요란 (Inside Out)",
+          "artist": "RESCENE (리센느)",
+          "streams": null,
+          "index": 7718698,
+          "d": null
+        },
+        {
+          "rank": 11,
+          "title": "Love is Blind (Feat. Jung Kook of BTS)",
+          "artist": "코드 쿤스트 (CODE KUNST)",
+          "streams": null,
+          "index": 7169691,
+          "d": null
+        },
+        {
+          "rank": 12,
+          "title": "BAD",
+          "artist": "ATEEZ (에이티즈)",
+          "streams": null,
+          "index": 7111923,
+          "d": null
+        },
+        {
+          "rank": 13,
+          "title": "갑자기",
+          "artist": "아이오아이 (I.O.I)",
+          "streams": null,
+          "index": 6908877,
+          "d": null
+        },
+        {
+          "rank": 14,
+          "title": "It`s Me",
+          "artist": "아일릿(ILLIT)",
+          "streams": null,
+          "index": 6845251,
+          "d": null
+        },
+        {
+          "rank": 15,
+          "title": "Drowning",
+          "artist": "WOODZ (조승연)",
+          "streams": null,
+          "index": 6771651,
+          "d": null
+        }
+      ],
+      "unit": "circle_digital_index"
+    },
+    "circle_global_kpop": {
+      "source": "https://circlechart.kr/page_chart/global.circle?termGbn=week&yyyymmdd=20261206",
+      "week": 50,
+      "from": "2026-12-06",
+      "to": "2026-12-12",
+      "rows": [
+        {
+          "rank": 1,
+          "title": "연애의 조건 (Love Options)",
+          "artist": "베스티 (BESTie)",
+          "streams": null,
+          "index": null,
+          "d": null
+        },
+        {
+          "rank": 2,
+          "title": "꿈꾸던 어른이 되었나요?",
+          "artist": "머무르",
+          "streams": null,
+          "index": null,
+          "d": null
+        },
+        {
+          "rank": 3,
+          "title": "Love is Blind (Feat. Jung Kook of BTS)",
+          "artist": "코드 쿤스트 (CODE KUNST)",
+          "streams": null,
+          "index": null,
+          "d": null
+        },
+        {
+          "rank": 4,
+          "title": "체포하겠어",
+          "artist": "아일릿(ILLIT)",
+          "streams": null,
+          "index": null,
+          "d": null
+        },
+        {
+          "rank": 5,
+          "title": "Golden",
+          "artist": "HUNTR/X, EJAE, AUDREY NUNA, REI AMI, KPop Demon Hunters Cast",
+          "streams": null,
+          "index": null,
+          "d": null
+        },
+        {
+          "rank": 6,
+          "title": "SWIM",
+          "artist": "방탄소년단",
+          "streams": null,
+          "index": null,
+          "d": null
+        },
+        {
+          "rank": 7,
+          "title": "NEON",
+          "artist": "A2O, A2O LITE",
+          "streams": null,
+          "index": null,
+          "d": null
+        },
+        {
+          "rank": 8,
+          "title": "It`s Me",
+          "artist": "아일릿(ILLIT)",
+          "streams": null,
+          "index": null,
+          "d": null
+        },
+        {
+          "rank": 9,
+          "title": "APT.",
+          "artist": "로제 (ROSE), Bruno Mars",
+          "streams": null,
+          "index": null,
+          "d": null
+        },
+        {
+          "rank": 10,
+          "title": "REDRED",
+          "artist": "CORTIS (코르티스)",
+          "streams": null,
+          "index": null,
+          "d": null
+        }
+      ],
+      "unit": "rank"
+    },
+    "historical_mv": {
+      "from": "2026-12-04",
+      "to": "2026-12-13",
+      "provider": "Kworb",
+      "source_archive": "./2026-12-17.html#yt",
+      "source_date_timezone_unverified": true,
+      "latest_kst_natural_day_available": false,
+      "sample_video_count": 15,
+      "totals": [
+        {
+          "date": "2026-12-04",
+          "views": 10413149
+        },
+        {
+          "date": "2026-12-05",
+          "views": 10492832
+        },
+        {
+          "date": "2026-12-06",
+          "views": 9115732
+        },
+        {
+          "date": "2026-12-07",
+          "views": 8826799
+        },
+        {
+          "date": "2026-12-08",
+          "views": 8799040
+        },
+        {
+          "date": "2026-12-09",
+          "views": 8812531
+        },
+        {
+          "date": "2026-12-10",
+          "views": 8589775
+        },
+        {
+          "date": "2026-12-11",
+          "views": 9815168
+        },
+        {
+          "date": "2026-12-12",
+          "views": 10226768
+        },
+        {
+          "date": "2026-12-13",
+          "views": 9734641
+        }
+      ],
+      "video_rows": [
+        {
+          "slug": "kpop_top",
+          "group": "LISA",
+          "title": "LISA - SaWaDiKa (Official Music Video)",
+          "vid": "FyS5dAywkEo",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            1282780,
+            1444801,
+            1383388,
+            1182646,
+            1143560,
+            1172682,
+            1024795,
+            1153004,
+            1163809,
+            990889
+          ],
+          "lastDate": "2026-12-13",
+          "last": 990889,
+          "prev": 1163809,
+          "d": -172920,
+          "pct": -14.9,
+          "d7": null,
+          "total": 11942354
+        },
+        {
+          "slug": "illit",
+          "group": "ILLIT",
+          "title": "ILLIT '체포하겠어' Official MV",
+          "vid": "V2V9-9VhYJo",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            1459488,
+            1448650,
+            1199352,
+            1199352,
+            1168962,
+            1118280,
+            1118280,
+            1254925,
+            1311144,
+            1303105
+          ],
+          "lastDate": "2026-12-13",
+          "last": 1303105,
+          "prev": 1311144,
+          "d": -8039,
+          "pct": -0.6,
+          "d7": null,
+          "total": 12581538
+        },
+        {
+          "slug": "kpop_top",
+          "group": "ILLIT",
+          "title": "ILLIT (아일릿) ‘It’s Me’ Official MV",
+          "vid": "bMhDJ0S0OBA",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            1106472,
+            1100918,
+            971688,
+            971688,
+            982503,
+            1000488,
+            1000488,
+            1146511,
+            1206552,
+            1196352
+          ],
+          "lastDate": "2026-12-13",
+          "last": 1196352,
+          "prev": 1206552,
+          "d": -10200,
+          "pct": -0.8,
+          "d7": null,
+          "total": 10683660
+        },
+        {
+          "slug": "kpop_top",
+          "group": "KATSEYE",
+          "title": "KATSEYE (캣츠아이) \"Animal\" Official MV",
+          "vid": "m7k9UMcHbr0",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            1018608,
+            1009954,
+            810408,
+            810408,
+            803188,
+            790992,
+            790992,
+            949722,
+            1015056,
+            1006213
+          ],
+          "lastDate": "2026-12-13",
+          "last": 1006213,
+          "prev": 1015056,
+          "d": -8843,
+          "pct": -0.9,
+          "d7": null,
+          "total": 9005541
+        },
+        {
+          "slug": "kpop_top",
+          "group": "BTS",
+          "title": "BTS (방탄소년단) '2.0' Official MV",
+          "vid": "_gyultVTesk",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            778416,
+            775439,
+            706368,
+            706368,
+            701447,
+            693168,
+            693168,
+            750738,
+            774432,
+            771121
+          ],
+          "lastDate": "2026-12-13",
+          "last": 771121,
+          "prev": 774432,
+          "d": -3311,
+          "pct": -0.4,
+          "d7": null,
+          "total": 7350665
+        },
+        {
+          "slug": "kpop_top",
+          "group": "LE SSERAFIM",
+          "title": "LE SSERAFIM (르세라핌) x ILLIT (아일릿) x KATSEYE (캣츠아이) 'ICONIC BY MISTAKE' Official MV",
+          "vid": "27C4pfRsf9g",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            756264,
+            751267,
+            635232,
+            635232,
+            653005,
+            682512,
+            682512,
+            786547,
+            829368,
+            821453
+          ],
+          "lastDate": "2026-12-13",
+          "last": 821453,
+          "prev": 829368,
+          "d": -7915,
+          "pct": -1,
+          "d7": null,
+          "total": 7233392
+        },
+        {
+          "slug": "kpop_top",
+          "group": "KATSEYE",
+          "title": "KATSEYE (캣츠아이) 'Hootie Frutti' Official MV",
+          "vid": "is8UDe2PhKQ",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            832368,
+            824458,
+            641976,
+            641976,
+            635920,
+            625680,
+            625680,
+            745299,
+            794472,
+            787161
+          ],
+          "lastDate": "2026-12-13",
+          "last": 787161,
+          "prev": 794472,
+          "d": -7311,
+          "pct": -0.9,
+          "d7": null,
+          "total": 7154990
+        },
+        {
+          "slug": "a2o",
+          "group": "A2O",
+          "title": "A2O LITE 'NEON' Official Video",
+          "vid": "D968qfUZMUE",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            884958,
+            895452,
+            806413,
+            734091,
+            708685,
+            740633,
+            731045,
+            840726,
+            871980,
+            743833
+          ],
+          "lastDate": "2026-12-13",
+          "last": 743833,
+          "prev": 871980,
+          "d": -128147,
+          "pct": -14.7,
+          "d7": null,
+          "total": 7957816
+        },
+        {
+          "slug": "kpop_top",
+          "group": "KATSEYE",
+          "title": "KATSEYE (캣츠아이) \"Gameboy” Official MV",
+          "vid": "-bC4iak3kxg",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            655896,
+            649888,
+            511584,
+            511584,
+            501290,
+            483984,
+            483984,
+            570782,
+            606504,
+            603308
+          ],
+          "lastDate": "2026-12-13",
+          "last": 603308,
+          "prev": 606504,
+          "d": -3196,
+          "pct": -0.5,
+          "d7": null,
+          "total": 5578804
+        },
+        {
+          "slug": "kpop_top",
+          "group": "ATEEZ",
+          "title": "ATEEZ(에이티즈) - 'BAD' Official MV",
+          "vid": "-q_S27LbNKU",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            470704,
+            467045,
+            426457,
+            407000,
+            406548,
+            439274,
+            438398,
+            503445,
+            525639,
+            461736
+          ],
+          "lastDate": "2026-12-13",
+          "last": 461736,
+          "prev": 525639,
+          "d": -63903,
+          "pct": -12.2,
+          "d7": null,
+          "total": 4546246
+        },
+        {
+          "slug": "kpop_top",
+          "group": "LISA",
+          "title": "LISA - Tarantino (Official Music Video)",
+          "vid": "-5ZXrO_lYSA",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            542331,
+            516992,
+            442348,
+            450338,
+            484666,
+            432550,
+            350888,
+            395797,
+            425461,
+            360002
+          ],
+          "lastDate": "2026-12-13",
+          "last": 360002,
+          "prev": 425461,
+          "d": -65459,
+          "pct": -15.4,
+          "d7": null,
+          "total": 4401373
+        },
+        {
+          "slug": "newjeans",
+          "group": "NewJeans",
+          "title": "NewJeans (뉴진스) 'OMG' Official MV (Performance ver.1)",
+          "vid": "sVTy_wmn5SU",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            256992,
+            245431,
+            226032,
+            226032,
+            251416,
+            261864,
+            251003,
+            283464,
+            283464,
+            276513
+          ],
+          "lastDate": "2026-12-13",
+          "last": 276513,
+          "prev": 283464,
+          "d": -6951,
+          "pct": -2.5,
+          "d7": null,
+          "total": 2562211
+        },
+        {
+          "slug": "ive",
+          "group": "IVE",
+          "title": "IVE 아이브 'I AM' MV",
+          "vid": "6ZUIwj3FgUY",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            131496,
+            134304,
+            134334,
+            131784,
+            131784,
+            140288,
+            157200,
+            157200,
+            142555,
+            144240
+          ],
+          "lastDate": "2026-12-13",
+          "last": 144240,
+          "prev": 142555,
+          "d": 1685,
+          "pct": 1.2,
+          "d7": null,
+          "total": 1405185
+        },
+        {
+          "slug": "newjeans",
+          "group": "NewJeans",
+          "title": "NewJeans (뉴진스) 'Super Shy' Official MV",
+          "vid": "ArmDp-zijuc",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            121752,
+            116945,
+            108864,
+            108864,
+            118906,
+            122976,
+            117908,
+            149304,
+            149304,
+            146843
+          ],
+          "lastDate": "2026-12-13",
+          "last": 146843,
+          "prev": 149304,
+          "d": -2461,
+          "pct": -1.6,
+          "d7": null,
+          "total": 1261666
+        },
+        {
+          "slug": "enhypen",
+          "group": "ENHYPEN",
+          "title": "ENHYPEN (엔하이픈) 'Bite Me' Official MV",
+          "vid": "wXFLzODIdUI",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            114624,
+            111288,
+            111288,
+            109436,
+            107160,
+            107160,
+            123434,
+            127704,
+            127028,
+            121872
+          ],
+          "lastDate": "2026-12-13",
+          "last": 121872,
+          "prev": 127028,
+          "d": -5156,
+          "pct": -4.1,
+          "d7": null,
+          "total": 1160994
+        }
+      ]
+    }
   }
 }
