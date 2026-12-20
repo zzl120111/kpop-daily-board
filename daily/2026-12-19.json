@@ -840,7 +840,13 @@
       "name": "Melon",
       "period": "2026-12-19 · official all-genre daily Top 100 (KST)",
       "url": "https://www.melon.com/chart/day/index.htm?classCd=GN0000",
-      "evidence": "https://www.melon.com/chart/day/index.htm?classCd=GN0000"
+      "evidence": "https://www.melon.com/chart/day/index.htm?classCd=GN0000",
+      "movement_basis": {
+        "kind": "official_platform_daily",
+        "from": "2026-12-18",
+        "to": "2026-12-19",
+        "source": "https://www.melon.com/chart/day/index.htm?classCd=GN0000"
+      }
     },
     {
       "key": "spotify_kr",
@@ -2022,505 +2028,613 @@
         {
           "rank": 1,
           "title": "Love Options",
-          "artist": "베스티"
+          "artist": "베스티",
+          "delta": 0
         },
         {
           "rank": 2,
           "title": "체포하겠어",
-          "artist": "아일릿"
+          "artist": "아일릿",
+          "delta": 1
         },
         {
           "rank": 3,
           "title": "Love is Blind (feat. Jung Kook)",
-          "artist": "CODE KUNST"
+          "artist": "CODE KUNST",
+          "delta": -1
         },
         {
           "rank": 4,
           "title": "NEON",
-          "artist": "A2O & A2O LITE"
+          "artist": "A2O & A2O LITE",
+          "delta": 0
         },
         {
           "rank": 5,
           "title": "KISS N TELL",
-          "artist": "aespa"
+          "artist": "aespa",
+          "delta": 0
         },
         {
           "rank": 6,
           "title": "꿈꾸던 어른이 되었나요?",
-          "artist": "머무르"
+          "artist": "머무르",
+          "delta": 0
         },
         {
           "rank": 7,
           "title": "With",
-          "artist": "리센느"
+          "artist": "리센느",
+          "delta": 0
         },
         {
           "rank": 8,
           "title": "REDRED",
-          "artist": "코르티스"
+          "artist": "코르티스",
+          "delta": 1
         },
         {
           "rank": 9,
           "title": "Heavy Serenade",
-          "artist": "NMIXX"
+          "artist": "NMIXX",
+          "delta": 1
         },
         {
           "rank": 10,
           "title": "Ling Ling",
-          "artist": "검정치마"
+          "artist": "검정치마",
+          "delta": 2
         },
         {
           "rank": 11,
           "title": "NO FUCKERY (feat. Young B & ARAHEUN) E Explicit",
-          "artist": "식케이 & 릴 모쉬핏"
+          "artist": "식케이 & 릴 모쉬핏",
+          "delta": -3
         },
         {
           "rank": 12,
           "title": "사랑한 만큼",
-          "artist": "팀"
+          "artist": "팀",
+          "delta": 1
         },
         {
           "rank": 13,
           "title": "RUDE!",
-          "artist": "Hearts2Hearts"
+          "artist": "Hearts2Hearts",
+          "delta": -2
         },
         {
           "rank": 14,
           "title": "Inside Out",
-          "artist": "리센느"
+          "artist": "리센느",
+          "delta": 0
         },
         {
           "rank": 15,
           "title": "All I Want for Christmas Is You",
-          "artist": "Mariah Carey"
+          "artist": "Mariah Carey",
+          "delta": 6
         },
         {
           "rank": 16,
           "title": "LOVE ATTACK",
-          "artist": "리센느"
+          "artist": "리센느",
+          "delta": -1
         },
         {
           "rank": 17,
           "title": "It's Me",
-          "artist": "아일릿"
+          "artist": "아일릿",
+          "delta": -1
         },
         {
           "rank": 18,
           "title": "Prankstar (feat. DPR IAN)",
-          "artist": "코드 쿤스트"
+          "artist": "코드 쿤스트",
+          "delta": -1
         },
         {
           "rank": 19,
           "title": "하지하지마",
-          "artist": "GOT7"
+          "artist": "GOT7",
+          "delta": -1
         },
         {
           "rank": 20,
           "title": "사랑은 왜 해",
-          "artist": "최정철"
+          "artist": "최정철",
+          "delta": -1
         },
         {
           "rank": 21,
           "title": "삐그덕 (feat. 아이유)",
-          "artist": "Crush"
+          "artist": "Crush",
+          "delta": 1
         },
         {
           "rank": 22,
           "title": "한시 오분 (1:05)",
-          "artist": "검정치마"
+          "artist": "검정치마",
+          "delta": 6
         },
         {
           "rank": 23,
           "title": "BAD",
-          "artist": "에이티즈"
+          "artist": "에이티즈",
+          "delta": 4
         },
         {
           "rank": 24,
           "title": "Angel Bite",
-          "artist": "투모로우바이투게더"
+          "artist": "투모로우바이투게더",
+          "delta": -4
         },
         {
           "rank": 25,
           "title": "Last Christmas (Single Version)",
-          "artist": "Wham!"
+          "artist": "Wham!",
+          "delta": 10
         },
         {
           "rank": 26,
           "title": "외사랑 (feat. 최유리)",
-          "artist": "진영"
+          "artist": "진영",
+          "delta": -3
         },
         {
           "rank": 27,
           "title": "Lemon Tang",
-          "artist": "Hearts2Hearts"
+          "artist": "Hearts2Hearts",
+          "delta": -2
         },
         {
           "rank": 28,
           "title": "생각을 멈추다 보면",
-          "artist": "최유리"
+          "artist": "최유리",
+          "delta": -2
         },
         {
           "rank": 29,
           "title": "SUN KISS",
-          "artist": "튜이드"
+          "artist": "튜이드",
+          "delta": 1
         },
         {
           "rank": 30,
           "title": "LEMONADE",
-          "artist": "aespa"
+          "artist": "aespa",
+          "delta": -1
         },
         {
           "rank": 31,
           "title": "404 (New Era)",
-          "artist": "키키"
+          "artist": "키키",
+          "delta": 2
         },
         {
           "rank": 32,
           "title": "Magnetic",
-          "artist": "아일릿"
+          "artist": "아일릿",
+          "delta": -1
         },
         {
           "rank": 33,
           "title": "OK OK OK (feat. ZICO) E Explicit",
-          "artist": "식케이 & 릴 모쉬핏"
+          "artist": "식케이 & 릴 모쉬핏",
+          "delta": -9
         },
         {
           "rank": 34,
           "title": "Rose (feat. Skinny Brown & Homeboy)",
-          "artist": "양홍원"
+          "artist": "양홍원",
+          "delta": -2
         },
         {
           "rank": 35,
           "title": "Antifreeze",
-          "artist": "검정치마"
+          "artist": "검정치마",
+          "delta": 3
         },
         {
           "rank": 36,
           "title": "영원은 그렇듯",
-          "artist": "리도어"
+          "artist": "리도어",
+          "delta": -2
         },
         {
           "rank": 37,
           "title": "거리에서",
-          "artist": "성시경"
+          "artist": "성시경",
+          "delta": -1
         },
         {
           "rank": 38,
           "title": "사랑하게 될 거야",
-          "artist": "한로로"
+          "artist": "한로로",
+          "delta": 1
         },
         {
           "rank": 39,
           "title": "How Sweet",
-          "artist": "뉴진스"
+          "artist": "뉴진스",
+          "delta": -2
         },
         {
           "rank": 40,
           "title": "Underneath the Tree",
-          "artist": "Kelly Clarkson"
+          "artist": "Kelly Clarkson",
+          "delta": 15
         },
         {
           "rank": 41,
           "title": "거리에서 (feat. ASH ISLAND)",
-          "artist": "릴러말즈"
+          "artist": "릴러말즈",
+          "delta": -1
         },
         {
           "rank": 42,
           "title": "Looks Can Kill",
-          "artist": "아이브"
+          "artist": "아이브",
+          "delta": 1
         },
         {
           "rank": 43,
           "title": "눈이 오잖아(feat. 헤이즈)",
-          "artist": "이무진"
+          "artist": "이무진",
+          "delta": 6
         },
         {
           "rank": 44,
           "title": "EVERYTHING",
-          "artist": "검정치마"
+          "artist": "검정치마",
+          "delta": 3
         },
         {
           "rank": 45,
           "title": "It's Beginning to Look a Lot like Christmas",
-          "artist": "Michael Bublé"
+          "artist": "Michael Bublé",
+          "delta": 19
         },
         {
           "rank": 46,
           "title": "Hype Boy",
-          "artist": "뉴진스"
+          "artist": "뉴진스",
+          "delta": -5
         },
         {
           "rank": 47,
           "title": "사랑으로",
-          "artist": "wave to earth"
+          "artist": "wave to earth",
+          "delta": 7
         },
         {
           "rank": 48,
           "title": "0+0",
-          "artist": "한로로"
+          "artist": "한로로",
+          "delta": -4
         },
         {
           "rank": 49,
           "title": "Whiplash",
-          "artist": "aespa"
+          "artist": "aespa",
+          "delta": -4
         },
         {
           "rank": 50,
           "title": "노스탈지아",
-          "artist": "BIG Naughty"
+          "artist": "BIG Naughty",
+          "delta": 1
         },
         {
           "rank": 51,
           "title": "Attention",
-          "artist": "뉴진스"
+          "artist": "뉴진스",
+          "delta": -9
         },
         {
           "rank": 52,
           "title": "Deja Vu",
-          "artist": "리센느"
+          "artist": "리센느",
+          "delta": -6
         },
         {
           "rank": 53,
           "title": "Santa Tell Me",
-          "artist": "Ariana Grande"
+          "artist": "Ariana Grande",
+          "delta": 13
         },
         {
           "rank": 54,
           "title": "첫 눈",
-          "artist": "EXO"
+          "artist": "EXO",
+          "delta": 4
         },
         {
           "rank": 55,
           "title": "Pop Off Pop Off",
-          "artist": "키키"
+          "artist": "키키",
+          "delta": -5
         },
         {
           "rank": 56,
           "title": "FOCUS",
-          "artist": "Hearts2Hearts"
+          "artist": "Hearts2Hearts",
+          "delta": -8
         },
         {
           "rank": 57,
           "title": "Jingle Bell Rock",
-          "artist": "Bobby Helms"
+          "artist": "Bobby Helms",
+          "delta": 23
         },
         {
           "rank": 58,
           "title": "입춘",
-          "artist": "한로로"
+          "artist": "한로로",
+          "delta": -6
         },
         {
           "rank": 59,
           "title": "ヒロイン",
-          "artist": "back number"
+          "artist": "back number",
+          "delta": 0
         },
         {
           "rank": 60,
           "title": "Kaylee (feat. DIMO REX)",
-          "artist": "코드 쿤스트"
+          "artist": "코드 쿤스트",
+          "delta": -7
         },
         {
           "rank": 61,
           "title": "And July (feat. DEAN & dj friz)",
-          "artist": "헤이즈"
+          "artist": "헤이즈",
+          "delta": -4
         },
         {
           "rank": 62,
           "title": "눈사람",
-          "artist": "정승환"
+          "artist": "정승환",
+          "delta": 7
         },
         {
           "rank": 63,
           "title": "Next Level",
-          "artist": "aespa"
+          "artist": "aespa",
+          "delta": -2
         },
         {
           "rank": 64,
           "title": "빌려온 고양이 (Do the Dance)",
-          "artist": "아일릿"
+          "artist": "아일릿",
+          "delta": -4
         },
         {
           "rank": 65,
           "title": "Lucky Girl Syndrome",
-          "artist": "아일릿"
+          "artist": "아일릿",
+          "delta": -9
         },
         {
           "rank": 66,
           "title": "Flying High With U",
-          "artist": "빈첸"
+          "artist": "빈첸",
+          "delta": -3
         },
         {
           "rank": 67,
           "title": "Vancouver",
-          "artist": "BIG Naughty"
+          "artist": "BIG Naughty",
+          "delta": 0
         },
         {
           "rank": 68,
           "title": "Love Love Love (feat. 융진)",
-          "artist": "에픽하이"
+          "artist": "에픽하이",
+          "delta": 0
         },
         {
           "rank": 69,
           "title": "toxic till the end",
-          "artist": "로제"
+          "artist": "로제",
+          "delta": -4
         },
         {
           "rank": 70,
           "title": "STYLE",
-          "artist": "Hearts2Hearts"
+          "artist": "Hearts2Hearts",
+          "delta": -8
         },
         {
           "rank": 71,
           "title": "CRASH",
-          "artist": "ALLDAY PROJECT"
+          "artist": "ALLDAY PROJECT",
+          "delta": 1
         },
         {
           "rank": 72,
           "title": "yours",
-          "artist": "데이먼스 이어"
+          "artist": "데이먼스 이어",
+          "delta": 2
         },
         {
           "rank": 73,
           "title": "사랑합니다...",
-          "artist": "팀"
+          "artist": "팀",
+          "delta": 5
         },
         {
           "rank": 74,
           "title": "It's You (feat. NO:EL)",
-          "artist": "한요한"
+          "artist": "한요한",
+          "delta": -3
         },
         {
           "rank": 75,
           "title": "Nicole Kidman E Explicit",
-          "artist": "ADÉLA"
+          "artist": "ADÉLA",
+          "delta": -5
         },
         {
           "rank": 76,
           "title": "그녀가 웃잖아",
-          "artist": "김형중"
+          "artist": "김형중",
+          "delta": 6
         },
         {
           "rank": 77,
           "title": "사계",
-          "artist": "양홍원"
+          "artist": "양홍원",
+          "delta": -4
         },
         {
           "rank": 78,
           "title": "ICONIC HEART (Korean Version)",
-          "artist": "Hearts2Hearts"
+          "artist": "Hearts2Hearts",
+          "delta": -1
         },
         {
           "rank": 79,
           "title": "KISS KISS KISS (Prod. by Hukky Shibaseki) [feat. SUNWOO]",
-          "artist": "나우아임영 & Royal 44"
+          "artist": "나우아임영 & Royal 44",
+          "delta": 2
         },
         {
           "rank": 80,
           "title": "Sunflower (Spider-Man: Into the Spider-Verse)",
-          "artist": "Post Malone & Swae Lee"
+          "artist": "Post Malone & Swae Lee",
+          "delta": 11
         },
         {
           "rank": 81,
           "title": "A",
-          "artist": "GOT7"
+          "artist": "GOT7",
+          "delta": -2
         },
         {
           "rank": 82,
           "title": "Antifreeze",
-          "artist": "백예린"
+          "artist": "백예린",
+          "delta": 3
         },
         {
           "rank": 83,
           "title": "Trip (feat. Hannah)",
-          "artist": "릴러말즈"
+          "artist": "릴러말즈",
+          "delta": 0
         },
         {
           "rank": 84,
           "title": "Eyes (feat. Crush)",
-          "artist": "코드 쿤스트"
+          "artist": "코드 쿤스트",
+          "delta": -8
         },
         {
           "rank": 85,
           "title": "The Chase",
-          "artist": "Hearts2Hearts"
+          "artist": "Hearts2Hearts",
+          "delta": -10
         },
         {
           "rank": 86,
           "title": "그대 작은 나의 세상이 되어",
-          "artist": "카더가든"
+          "artist": "카더가든",
+          "delta": 4
         },
         {
           "rank": 87,
           "title": "hate that i made you love me",
-          "artist": "Ariana Grande"
+          "artist": "Ariana Grande",
+          "delta": -3
         },
         {
           "rank": 88,
           "title": "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지",
-          "artist": "악뮤"
+          "artist": "악뮤",
+          "delta": 1
         },
         {
           "rank": 89,
           "title": "Ditto",
-          "artist": "뉴진스"
+          "artist": "뉴진스",
+          "delta": 3
         },
         {
           "rank": 90,
           "title": "그대만 있다면 (영화 '여름날 우리')",
-          "artist": "Nerd Connection"
+          "artist": "Nerd Connection",
+          "delta": 4
         },
         {
           "rank": 91,
           "title": "좋은 밤 좋은 꿈",
-          "artist": "Nerd Connection"
+          "artist": "Nerd Connection",
+          "delta": 7
         },
         {
           "rank": 92,
           "title": "OMG",
-          "artist": "뉴진스"
+          "artist": "뉴진스",
+          "delta": -5
         },
         {
           "rank": 93,
           "title": "VOGUE (feat. Tame Impala & FKA twigs) E Explicit",
-          "artist": "Don Toliver"
+          "artist": "Don Toliver",
+          "delta": -7
         },
         {
           "rank": 94,
           "title": "사랑은 봄비처럼...이별은 겨울비처럼",
-          "artist": "임현정"
+          "artist": "임현정",
+          "delta": 3
         },
         {
           "rank": 95,
           "title": "Moonride",
-          "artist": "Hearts2Hearts"
+          "artist": "Hearts2Hearts",
+          "delta": -2
         },
         {
           "rank": 96,
           "title": "Skrr (feat. 지젤)",
-          "artist": "김하온"
+          "artist": "김하온",
+          "delta": null,
+          "movement": "reentry"
         },
         {
           "rank": 97,
           "title": "Snowman",
-          "artist": "Sia"
+          "artist": "Sia",
+          "delta": null,
+          "movement": "new_entry"
         },
         {
           "rank": 98,
           "title": "Drip",
-          "artist": "에이티즈"
+          "artist": "에이티즈",
+          "delta": -2
         },
         {
           "rank": 99,
           "title": "사쿠란보",
-          "artist": "최예나"
+          "artist": "최예나",
+          "delta": 1
         },
         {
           "rank": 100,
           "title": "Bloody Paradise",
-          "artist": "엔하이픈"
+          "artist": "엔하이픈",
+          "delta": -5
         }
       ],
-      "available_rank_count": 100
+      "available_rank_count": 100,
+      "movement_basis": {
+        "kind": "third_party_dated_archive_comparison",
+        "from": "2026-12-18",
+        "to": "2026-12-19",
+        "source": "https://captunes.com/charts/kr/songs?date=2026-12-19"
+      }
     },
     {
       "kind": "dated_third_party_sales_snapshot",
@@ -2771,7 +2885,13 @@
           "artist": "아이오아이 (I.O.I)",
           "delta": 0
         }
-      ]
+      ],
+      "movement_basis": {
+        "kind": "official_platform_daily_excerpt",
+        "from": "2026-12-18",
+        "to": "2026-12-19",
+        "source": "https://www.genie.co.kr/chart/top200?ditc=D&rtm=N"
+      }
     },
     {
       "platform": "bugs_kr_daily",
