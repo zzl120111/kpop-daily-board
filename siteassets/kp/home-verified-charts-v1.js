@@ -41,6 +41,13 @@
    write(q('kp-sound-historical-title'),L()[5],false);
    write(q('ixN'),chartRows());write(q('ixTop'),movementTable());drawIndex();drawCompare();write(q('sdCov'),chartRows());
    write(q('kp-mv-chart'),'<p>'+E(L()[9])+'</p><label class="brow2"><span class="lb">Stray Kids · Irreplaceable</span><meter aria-label="'+E(L()[13])+'" min="0" max="10000000" value="7541787"></meter><span class="nm">7,541,787</span></label>');
+   const mv=S.mvReference, words={"zh-CN":"19 日为截至韩国时间 18:15 的过去 24 小时；前两项沿用来源日期。不是韩国自然日净增，不与上图相加。","zh-TW":"19 日為截至韓國時間 18:15 的過去 24 小時；前兩筆沿用來源日期。不是韓國曆日淨增，不與上圖相加。","zh-HK":"19 日數字為截至韓國時間 18:15 的過去 24 小時；前兩項沿用來源日期。並非韓國曆日淨增，不與上圖相加。","zh-MO":"19 日數值為截至韓國時間 18:15 的過去 24 小時；前兩項沿用來源日期。不屬韓國曆日淨增，不與上圖合計。","en":"Dec 19 is the trailing 24 hours as of 18:15 KST. Earlier entries retain the source's date labels. This is not a KST calendar-day total and is not added to the chart above.","ko":"19일 수치는 한국 시간 18:15까지 최근 24시간입니다. 앞선 두 값은 출처의 날짜를 따릅니다. 한국 달력일 집계가 아니며 위 그래프와 합산하지 않습니다."};
+   if(mv?.series?.length) {
+     const max=Math.max(...mv.series.map(x=>x.views)), f=n=>n.toLocaleString(lang()||"zh-CN");
+     write(q('kp-mv-secondary'),'<h4>ChartsList · Stray Kids · Irreplaceable</h4><p>'+E(words[lang()]||words["zh-CN"])+'</p>'
+       +mv.series.map(r=>'<label class="brow2"><span class="lb">'+E(r.source_date_label)+'</span><meter aria-label="'+E(r.source_date_label)+'" min="0" max="'+max+'" value="'+r.views+'"></meter><span class="nm">'+f(r.views)+'</span></label>').join('')
+       +'<p><a href="'+E(mv.source)+'" rel="noopener noreferrer" target="_blank">ChartsList ↗</a></p>');
+   }
   }
   q('ixChips')?.addEventListener('click',e=>{const b=e.target.closest('[data-kp-index-rank]');if(!b)return;picked=rows.find(r=>r.rank===+b.dataset.kpIndexRank)||picked;drawIndex();});
   q('cmChips')?.addEventListener('click',e=>{const b=e.target.closest('[data-kp-compare-act]');if(!b)return;const k=b.dataset.kpCompareAct;if(active.has(k))active.delete(k);else if(active.size<3)active.add(k);drawCompare();});

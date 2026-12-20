@@ -1956,6 +1956,34 @@
           "artist": "ATEEZ"
         }
       ]
+    },
+    {
+      "platform": "youtube_mv_chartslist_reference",
+      "kind": "third_party_video_rolling_observation",
+      "artist": "Stray Kids",
+      "title": "Irreplaceable",
+      "video_id": "yiCVIT5q3Uw",
+      "source": "https://chartslist.com/youtube/video/yiCVIT5q3Uw/stray-kids-irreplaceable-m-v/",
+      "observed_at_utc": "2026-12-19T09:15:00Z",
+      "observed_at_kst": "2026-12-19T18:15:00+09:00",
+      "cumulative_views": 18919849,
+      "trailing_24h_views": 7812779,
+      "series": [
+        {
+          "source_date_label": "2026-12-17",
+          "views": 1173306
+        },
+        {
+          "source_date_label": "2026-12-18",
+          "views": 9933764
+        },
+        {
+          "source_date_label": "2026-12-19",
+          "views": 7812779
+        }
+      ],
+      "scope": "Third-party date labels. Dec 19 is the trailing 24h at observation time; earlier windows unspecified. Not Korean calendar-day views and not added to chart totals.",
+      "not_counted_in_main_charts": true
     }
   ],
   "verified_panels": {
