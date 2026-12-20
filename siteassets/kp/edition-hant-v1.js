@@ -1865,7 +1865,7 @@
  ];
  const ui=(s,code=lang)=>{
   const regionalCode=code;
-  if(day!=="2026-12-19"&&(code==="zh-HK"||code==="zh-MO"))code="zh-TW";
+  if((document.documentElement.dataset.reportDate||"")!=="2026-12-19"&&(code==="zh-HK"||code==="zh-MO"))code="zh-TW";
   const t=String(s??""), m=t.match(/^(\s*)([\s\S]*?)(\s*)$/), src=cn(m[2]);
   if(code==="zh-CN")return m[1]+(src==="兩份授權發行目錄支持 1997 年，但月份日期不一致。"?"两份授权发行目录均记载为 1997 年，但月日不一致。":src)+m[3];
   const ai=auditRegionIndex[regionalCode], extra=(k)=>auditUI[k]?.[ai]??(ai>2?auditUI[k]?.[2]:undefined)??k;

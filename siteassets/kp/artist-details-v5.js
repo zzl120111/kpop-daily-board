@@ -619,6 +619,33 @@ function buildFormer(src){const m={};((src&&src.items)||[]).forEach(it=>{
   const shareGroup=(...names)=>{const keys=new Set(names.map(shareKey).filter(Boolean));return SHAREABLE_MEMBERS.find(g=>g.a.some(n=>keys.has(shareKey(n))));};
   const shareHref=id=>SHAREABLE_MEMBER_PAGE.href+'?id='+encodeURIComponent(id);
 
+const discLabels={
+  "zh-CN":["已核实发行与曲目","仅列已核实的发行版本，不代表艺人全曲库。"],
+  "zh-TW":["已查證的發行作品與曲目","僅列已查證的發行版本，不代表藝人的完整曲目。"],
+  "zh-HK":["已核實的發行作品與曲目","只列已核實的發行版本，並非藝人的完整作品列表。"],
+  "zh-MO":["已核實的發行作品與曲目","僅列已核實的發行版本，不代表藝人的完整作品目錄。"],
+  en:["Verified releases and tracks","Only verified editions are shown. This is not a complete discography."],
+  ko:["확인된 발매작과 수록곡","확인된 발매판만 표시하며 아티스트의 전체 디스코그래피는 아닙니다."]
+};
+const discWords=()=>discLabels[document.documentElement.lang]||discLabels["zh-CN"];
+const discLabel=i=>'<span data-kp-copy-owned data-kp-disc-label="'+i+'">'+discWords()[i]+'</span>';
+document.addEventListener('kp:locale',()=>document.querySelectorAll('[data-kp-disc-label]').forEach(e=>{e.textContent=discWords()[Number(e.dataset.kpDiscLabel)]||'';}));
+const discAlias={"에이핑크":"apink","투애니원":"2ne1","에프엑스":"f(x)","김뜻돌":"meaningful-stone","츄":"chuu","효린":"hyolyn","김재환":"kim-jae-hwan","권은비":"kwon-eunbi","엔믹스":"nmixx"};
+function discographyHTML(id,name){
+  const map=window.KPArtistDiscography?.map;
+  const exact=String(name||'').normalize('NFKC').trim().toLowerCase();
+  const rows=map?.[id]||map?.[discAlias[exact]||exact]||map?.[exact.replace(/ /g,'-')];
+  if(!Array.isArray(rows)||!rows.length)return '';
+  const href=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u:'';}catch(_){return '';}};
+  const link=(t,u)=>u?'<a href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+'</a>':esc(t);
+  return '<div data-kp-copy-owned class="kp-verified-discography"><p class="wnote">'+discLabel(1)+'</p>'+rows.slice().sort((a,b)=>
+    String(b.release_date||'').localeCompare(String(a.release_date||''))).map(r=>{
+      const source=href(r.source);
+      return '<details class="disc"><summary><time>'+esc(r.release_date||'')+'</time> · '+esc(r.album_title)+' · '+esc(r.artist_credit||'')+'</summary>'
+        +(source?'<p>'+link(source.hostname,source)+'</p>':'')+'<ol>'+r.tracks.map(t=>
+          '<li>'+link(t.title,href(t.url))+(t.credit&&t.credit!==r.artist_credit?' · '+esc(t.credit):'')+'</li>').join('')+'</ol></details>';
+    }).join('')+'</div>';
+}
 function artistView(name){
     const _cn=CANON.get(_exk(name)); if(_cn) name=_cn;
     const _cr=creditsOf(name);
@@ -661,6 +688,8 @@ function artistView(name){
       +(mvs.length?`；MV 累计播放 ${fN(mvTot)} 次。`:'。');
     const TOC=[],SEC=[];let idx=0;
     const add=(id,label,html)=>{idx++;TOC.push('<a data-toc="w-'+id+'">'+label+'</a>');SEC.push('<section class="wsec" id="w-'+id+'"><h3><i>'+idx+'</i>'+label+'</h3>'+html+'</section>');};
+    const catalogHTML=discographyHTML(null,name)||discographyHTML(null,AK);
+    if(catalogHTML)add('verified-discography',discLabel(0),catalogHTML);
     const addFold=(id,label,html,meta,open)=>{idx++;TOC.push('<a data-toc="w-'+id+'">'+label+'</a>');
       SEC.push('<section class="wsec fold'+(open?' open':'')+'" id="w-'+id+'"><h3 class="fh" data-fold><i>'+idx+'</i>'+label
         +(meta?'<em class="fmeta">'+meta+'</em>':'')+'<span class="fchev">›</span></h3><div class="fbody"><div class="finn">'+html+'</div></div></section>');};
