@@ -4479,6 +4479,419 @@
           "artist": "최예나"
         }
       ]
+    },
+    {
+      "platform": "global_k_overall_artist",
+      "kind": "dated_third_party_artist_chart_snapshot",
+      "period_date": "2026-12-19",
+      "market": "GLOBAL_OVERALL",
+      "source": "https://www.chartradar.app/charts/kchart",
+      "source_publisher": "ChartRadar",
+      "not_counted_in_main_charts": true,
+      "available_rank_count": 100,
+      "scope": "Global-K Overall artist ranking; not a song chart and not the China/TME subchart.",
+      "rows": [
+        {
+          "rank": 1,
+          "artist": "BIGBANG"
+        },
+        {
+          "rank": 2,
+          "artist": "BTS"
+        },
+        {
+          "rank": 3,
+          "artist": "ILLIT"
+        },
+        {
+          "rank": 4,
+          "artist": "aespa"
+        },
+        {
+          "rank": 5,
+          "artist": "BESTie"
+        },
+        {
+          "rank": 6,
+          "artist": "RESCENE"
+        },
+        {
+          "rank": 7,
+          "artist": "IVE"
+        },
+        {
+          "rank": 8,
+          "artist": "CORTIS"
+        },
+        {
+          "rank": 9,
+          "artist": "TOMORROW X TOGETHER"
+        },
+        {
+          "rank": 10,
+          "artist": "NMIXX"
+        },
+        {
+          "rank": 11,
+          "artist": "TWS"
+        },
+        {
+          "rank": 12,
+          "artist": "G-Dragon"
+        },
+        {
+          "rank": 13,
+          "artist": "Stray Kids"
+        },
+        {
+          "rank": 14,
+          "artist": "RIIZE"
+        },
+        {
+          "rank": 15,
+          "artist": "Hearts2Hearts"
+        },
+        {
+          "rank": 16,
+          "artist": "SEVENTEEN"
+        },
+        {
+          "rank": 17,
+          "artist": "TAEYEON"
+        },
+        {
+          "rank": 18,
+          "artist": "ATEEZ"
+        },
+        {
+          "rank": 19,
+          "artist": "EXO"
+        },
+        {
+          "rank": 20,
+          "artist": "NCT DREAM"
+        },
+        {
+          "rank": 21,
+          "artist": "A2O LITE"
+        },
+        {
+          "rank": 22,
+          "artist": "JENNIE"
+        },
+        {
+          "rank": 23,
+          "artist": "NewJeans"
+        },
+        {
+          "rank": 24,
+          "artist": "BLACKPINK"
+        },
+        {
+          "rank": 25,
+          "artist": "NCT WISH"
+        },
+        {
+          "rank": 26,
+          "artist": "IU"
+        },
+        {
+          "rank": 27,
+          "artist": "ENHYPEN"
+        },
+        {
+          "rank": 28,
+          "artist": "BABYMONSTER"
+        },
+        {
+          "rank": 29,
+          "artist": "TWICE"
+        },
+        {
+          "rank": 30,
+          "artist": "LE SSERAFIM"
+        },
+        {
+          "rank": 31,
+          "artist": "I-DLE"
+        },
+        {
+          "rank": 32,
+          "artist": "TAEYANG"
+        },
+        {
+          "rank": 33,
+          "artist": "BOYNEXTDOOR"
+        },
+        {
+          "rank": 34,
+          "artist": "YENA"
+        },
+        {
+          "rank": 35,
+          "artist": "Jung Kook"
+        },
+        {
+          "rank": 36,
+          "artist": "&TEAM"
+        },
+        {
+          "rank": 37,
+          "artist": "PLAVE"
+        },
+        {
+          "rank": 38,
+          "artist": "티아라"
+        },
+        {
+          "rank": 39,
+          "artist": "BOL4"
+        },
+        {
+          "rank": 40,
+          "artist": "GIRLS' GENERATION"
+        },
+        {
+          "rank": 41,
+          "artist": "ROSÉ"
+        },
+        {
+          "rank": 42,
+          "artist": "BoA"
+        },
+        {
+          "rank": 43,
+          "artist": "KiiiKiii"
+        },
+        {
+          "rank": 44,
+          "artist": "AKMU"
+        },
+        {
+          "rank": 45,
+          "artist": "D.O."
+        },
+        {
+          "rank": 46,
+          "artist": "PSY"
+        },
+        {
+          "rank": 47,
+          "artist": "YUQI"
+        },
+        {
+          "rank": 48,
+          "artist": "Red Velvet"
+        },
+        {
+          "rank": 49,
+          "artist": "DAY6"
+        },
+        {
+          "rank": 50,
+          "artist": "TREASURE"
+        },
+        {
+          "rank": 51,
+          "artist": "ITZY"
+        },
+        {
+          "rank": 52,
+          "artist": "NCT 127"
+        },
+        {
+          "rank": 53,
+          "artist": "Crush"
+        },
+        {
+          "rank": 54,
+          "artist": "JISOO"
+        },
+        {
+          "rank": 55,
+          "artist": "KISS OF LIFE"
+        },
+        {
+          "rank": 56,
+          "artist": "fromis_9"
+        },
+        {
+          "rank": 57,
+          "artist": "NAYEON"
+        },
+        {
+          "rank": 58,
+          "artist": "YEONJUN"
+        },
+        {
+          "rank": 59,
+          "artist": "SHINee"
+        },
+        {
+          "rank": 60,
+          "artist": "LNGSHOT"
+        },
+        {
+          "rank": 61,
+          "artist": "SEVENTEEN"
+        },
+        {
+          "rank": 62,
+          "artist": "AND2BLE"
+        },
+        {
+          "rank": 63,
+          "artist": "EVAN"
+        },
+        {
+          "rank": 64,
+          "artist": "CODE KUNST"
+        },
+        {
+          "rank": 65,
+          "artist": "BAEKHYUN"
+        },
+        {
+          "rank": 66,
+          "artist": "10CM"
+        },
+        {
+          "rank": 67,
+          "artist": "ZEROBASEONE"
+        },
+        {
+          "rank": 68,
+          "artist": "Apink"
+        },
+        {
+          "rank": 69,
+          "artist": "A2O SOUL"
+        },
+        {
+          "rank": 70,
+          "artist": "GOT7"
+        },
+        {
+          "rank": 71,
+          "artist": "MEOVV"
+        },
+        {
+          "rank": 72,
+          "artist": "ALLDAY PROJECT"
+        },
+        {
+          "rank": 73,
+          "artist": "iKON"
+        },
+        {
+          "rank": 74,
+          "artist": "Lee Mujin"
+        },
+        {
+          "rank": 75,
+          "artist": "LISA"
+        },
+        {
+          "rank": 76,
+          "artist": "Sung Si Kyung"
+        },
+        {
+          "rank": 77,
+          "artist": "WOODZ"
+        },
+        {
+          "rank": 78,
+          "artist": "WayV"
+        },
+        {
+          "rank": 79,
+          "artist": "Davichi"
+        },
+        {
+          "rank": 80,
+          "artist": "N.Flying"
+        },
+        {
+          "rank": 81,
+          "artist": "izna"
+        },
+        {
+          "rank": 82,
+          "artist": "MAMAMOO"
+        },
+        {
+          "rank": 83,
+          "artist": "KARA"
+        },
+        {
+          "rank": 84,
+          "artist": "JEONGHAN X JOSHUA"
+        },
+        {
+          "rank": 85,
+          "artist": "TUIDE"
+        },
+        {
+          "rank": 86,
+          "artist": "Heize"
+        },
+        {
+          "rank": 87,
+          "artist": "tripleS"
+        },
+        {
+          "rank": 88,
+          "artist": "V"
+        },
+        {
+          "rank": 89,
+          "artist": "AOA"
+        },
+        {
+          "rank": 90,
+          "artist": "Ailee"
+        },
+        {
+          "rank": 91,
+          "artist": "KATSEYE"
+        },
+        {
+          "rank": 92,
+          "artist": "Jewelry"
+        },
+        {
+          "rank": 93,
+          "artist": "비투비"
+        },
+        {
+          "rank": 94,
+          "artist": "THE BOYZ"
+        },
+        {
+          "rank": 95,
+          "artist": "HWASA"
+        },
+        {
+          "rank": 96,
+          "artist": "SUPER JUNIOR"
+        },
+        {
+          "rank": 97,
+          "artist": "Zico"
+        },
+        {
+          "rank": 98,
+          "artist": "SHAUN"
+        },
+        {
+          "rank": 99,
+          "artist": "대성"
+        },
+        {
+          "rank": 100,
+          "artist": "EXO-KASE"
+        }
+      ]
     }
   ],
   "verified_panels": {
