@@ -779,7 +779,7 @@ function mini(vals,color,idx){
   const head=`<table class="mvtbl"><thead><tr>
     <th>#</th><th>MV</th><th style="text-align:right">${ds(rows[0].lastDate)} 播放</th>
     <th style="text-align:right">日变化</th><th style="text-align:right">Δ%</th>
-    <th style="text-align:right">7 日</th><th style="text-align:right">14 日累计</th><th>走势</th>
+    <th style="text-align:right">7 日</th><th style="text-align:right">窗口累计</th><th>走势</th>
   </tr></thead><tbody>`;
   const trs=rows.map((c,i)=>{
     const col=LC[i%LC.length];
