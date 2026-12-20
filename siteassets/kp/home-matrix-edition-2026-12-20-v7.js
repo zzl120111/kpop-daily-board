@@ -662,7 +662,7 @@ function renderBoard(i){
       return `本榜没有匹配「${esc(bq)}」的曲目，换个关键词试试${tip}`;
     })()}</div>`;
   const hit=document.getElementById('bhit');
-  if(hit){ const tag=t.referenceOnly?(t.id==="bugs"?"榜期待核参考 · ":"19 日参考 · "):"";hit.title=t.referenceOnly?t.sub:"";hit.textContent=tag+(bq? `${rows.length} 命中${fuzzyHit?' · 模糊':''}` : `${Math.min(blimit,t.rows.length)} / ${t.rows.length}`); }
+  if(hit){ const tag=t.referenceOnly?(t.id==="bugs"?"榜期待核参考 · ":t.id==="melon"&&t.sub.includes("00:00 KST")?"零点参考 · ":"19 日参考 · "):"";hit.title=t.referenceOnly?t.sub:"";hit.textContent=tag+(bq? `${rows.length} 命中${fuzzyHit?' · 模糊':''}` : `${Math.min(blimit,t.rows.length)} / ${t.rows.length}`); }
 }
 function switchBoard(i){
   i=(i+S.tabs.length)%S.tabs.length;
