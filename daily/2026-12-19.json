@@ -1544,6 +1544,273 @@
           "copies": 24
         }
       ]
+    },
+    {
+      "platform": "melon_kr_daily",
+      "chart_name": "Melon",
+      "kind": "official_daily_song_chart",
+      "market": "KR",
+      "source": "https://www.melon.com/chart/day/index.htm",
+      "period_date": "2026-12-19",
+      "timezone": "Asia/Seoul",
+      "source_is_rolling": true,
+      "delta_scope": "published by platform vs previous daily chart; positive means moved up",
+      "scope": "Top 10; rankings, not stream counts",
+      "rows": [
+        {
+          "rank": 1,
+          "title": "꿈꾸던 어른이 되었나요?",
+          "artist": "머무르",
+          "delta": 0
+        },
+        {
+          "rank": 2,
+          "title": "연애의 조건 (Love Options)",
+          "artist": "베스티",
+          "delta": 0
+        },
+        {
+          "rank": 3,
+          "title": "체포하겠어",
+          "artist": "아일릿(ILLIT)",
+          "delta": 0
+        },
+        {
+          "rank": 4,
+          "title": "NEON",
+          "artist": "A2O, A2O LITE",
+          "delta": 0
+        },
+        {
+          "rank": 5,
+          "title": "With",
+          "artist": "RESCENE (리센느)",
+          "delta": 0
+        },
+        {
+          "rank": 6,
+          "title": "퇴사할게여 (Narr. 기안84)",
+          "artist": "소연 (SOYEON)",
+          "delta": 2
+        },
+        {
+          "rank": 7,
+          "title": "생각을 멈추다 보면",
+          "artist": "최유리",
+          "delta": -1
+        },
+        {
+          "rank": 8,
+          "title": "LOVE ATTACK",
+          "artist": "RESCENE (리센느)",
+          "delta": -1
+        },
+        {
+          "rank": 9,
+          "title": "갑자기",
+          "artist": "아이오아이 (I.O.I)",
+          "delta": 0
+        },
+        {
+          "rank": 10,
+          "title": "백화요란 (Inside Out)",
+          "artist": "RESCENE (리센느)",
+          "delta": 0
+        }
+      ]
+    },
+    {
+      "platform": "genie_kr_daily",
+      "chart_name": "Genie",
+      "kind": "official_daily_song_chart",
+      "market": "KR",
+      "source": "https://www.genie.co.kr/chart/top200?ditc=D&rtm=N",
+      "period_date": "2026-12-19",
+      "timezone": "Asia/Seoul",
+      "source_is_rolling": true,
+      "delta_scope": "published by platform vs previous daily chart; positive means moved up",
+      "scope": "Top 10; rankings, not stream counts",
+      "rows": [
+        {
+          "rank": 1,
+          "title": "꿈꾸던 어른이 되었나요?",
+          "artist": "머무르",
+          "delta": 0
+        },
+        {
+          "rank": 2,
+          "title": "연애의 조건 (Love Options)",
+          "artist": "베스티",
+          "delta": 0
+        },
+        {
+          "rank": 3,
+          "title": "체포하겠어",
+          "artist": "아일릿(ILLIT)",
+          "delta": 0
+        },
+        {
+          "rank": 4,
+          "title": "NEON",
+          "artist": "A2O & A2O LITE",
+          "delta": 0
+        },
+        {
+          "rank": 5,
+          "title": "퇴사할게여 (Narr. 기안84)",
+          "artist": "소연 (SOYEON)",
+          "delta": 1
+        },
+        {
+          "rank": 6,
+          "title": "생각을 멈추다 보면",
+          "artist": "최유리",
+          "delta": -1
+        },
+        {
+          "rank": 7,
+          "title": "마음의 숲",
+          "artist": "조선힙합",
+          "delta": 0
+        },
+        {
+          "rank": 8,
+          "title": "LOVE ATTACK",
+          "artist": "RESCENE (리센느)",
+          "delta": 0
+        },
+        {
+          "rank": 9,
+          "title": "With",
+          "artist": "RESCENE (리센느)",
+          "delta": 0
+        },
+        {
+          "rank": 10,
+          "title": "갑자기",
+          "artist": "아이오아이 (I.O.I)",
+          "delta": 0
+        }
+      ]
+    },
+    {
+      "platform": "bugs_kr_daily",
+      "chart_name": "Bugs",
+      "kind": "third_party_daily_song_chart",
+      "market": "KR",
+      "source": "https://www.chartradar.app/charts/bugs/daily",
+      "period_date": "2026-12-19",
+      "timezone": "Asia/Seoul",
+      "source_is_rolling": true,
+      "source_publisher": "ChartRadar",
+      "scope": "Top 10; rankings, not stream counts",
+      "rows": [
+        {
+          "rank": 1,
+          "title": "꿈꾸던 어른이 되었나요?",
+          "artist": "머무르"
+        },
+        {
+          "rank": 2,
+          "title": "연애의 조건 (Love Options)",
+          "artist": "BESTie"
+        },
+        {
+          "rank": 3,
+          "title": "체포하겠어",
+          "artist": "ILLIT"
+        },
+        {
+          "rank": 4,
+          "title": "NEON",
+          "artist": "A2O LITE"
+        },
+        {
+          "rank": 5,
+          "title": "Love is Blind (Feat. Jung Kook of BTS)",
+          "artist": "코드 쿤스트, 정국"
+        },
+        {
+          "rank": 6,
+          "title": "With",
+          "artist": "RESCENE"
+        },
+        {
+          "rank": 7,
+          "title": "생각을 멈추다 보면",
+          "artist": "최유리"
+        },
+        {
+          "rank": 8,
+          "title": "외사랑 (feat. 최유리)",
+          "artist": "진영"
+        },
+        {
+          "rank": 9,
+          "title": "BAD",
+          "artist": "ATEEZ"
+        },
+        {
+          "rank": 10,
+          "title": "All I Want for Christmas Is You",
+          "artist": "Mariah Carey"
+        }
+      ]
+    },
+    {
+      "platform": "tme_cn_artist_daily",
+      "chart_name": "Global-K / TME",
+      "kind": "third_party_daily_artist_chart",
+      "market": "CN",
+      "source": "https://www.chartradar.app/charts/kchart",
+      "period_date": "2026-12-19",
+      "timezone": "Asia/Seoul",
+      "source_is_rolling": true,
+      "source_publisher": "ChartRadar",
+      "source_tab": "China",
+      "scope": "Top 10; rankings, not stream counts",
+      "rows": [
+        {
+          "rank": 1,
+          "artist": "BIGBANG"
+        },
+        {
+          "rank": 2,
+          "artist": "BESTie"
+        },
+        {
+          "rank": 3,
+          "artist": "YUQI"
+        },
+        {
+          "rank": 4,
+          "artist": "G-Dragon"
+        },
+        {
+          "rank": 5,
+          "artist": "BTS"
+        },
+        {
+          "rank": 6,
+          "artist": "EXO-KASE"
+        },
+        {
+          "rank": 7,
+          "artist": "aespa"
+        },
+        {
+          "rank": 8,
+          "artist": "CORTIS"
+        },
+        {
+          "rank": 9,
+          "artist": "JENNIE"
+        },
+        {
+          "rank": 10,
+          "artist": "RIIZE"
+        }
+      ]
     }
   ]
 }
