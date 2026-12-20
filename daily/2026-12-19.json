@@ -1811,6 +1811,88 @@
           "artist": "RIIZE"
         }
       ]
+    },
+    {
+      "platform": "billboard_korea_global_k_songs",
+      "kind": "official_weekly_chart_excerpt",
+      "chart_name": "Billboard Korea Global K-Songs",
+      "market": "global",
+      "chart_week_label": "2026-12-19",
+      "source": "https://www.billboard.com/charts/billboard-korea-global-k-songs/2026-12-19/",
+      "scope": "top_10_publisher_week_label_not_daily_not_in_main_chart_totals",
+      "delta_scope": "publisher_reported_comparison_to_previous_week",
+      "rows": [
+        {
+          "rank": 1,
+          "title": "Love Is Blind",
+          "artist": "CODE KUNST Featuring Jung Kook",
+          "last_week_rank": 19,
+          "delta": 18
+        },
+        {
+          "rank": 2,
+          "title": "Swim",
+          "artist": "BTS",
+          "last_week_rank": 1,
+          "delta": -1
+        },
+        {
+          "rank": 3,
+          "title": "You're Under Arrest",
+          "artist": "ILLIT",
+          "last_week_rank": 3,
+          "delta": 0
+        },
+        {
+          "rank": 4,
+          "title": "Golden",
+          "artist": "HUNTR/X: EJAE, Audrey Nuna & REI AMI",
+          "last_week_rank": 4,
+          "delta": 0
+        },
+        {
+          "rank": 5,
+          "title": "Love Options",
+          "artist": "BESTie",
+          "last_week_rank": 9,
+          "delta": 4
+        },
+        {
+          "rank": 6,
+          "title": "Star Trace",
+          "artist": "PLAVE",
+          "last_week_rank": 2,
+          "delta": -4
+        },
+        {
+          "rank": 7,
+          "title": "It's Me",
+          "artist": "ILLIT",
+          "last_week_rank": 13,
+          "delta": 6
+        },
+        {
+          "rank": 8,
+          "title": "One Of The Girls",
+          "artist": "The Weeknd, JENNIE & Lily-Rose Depp",
+          "last_week_rank": 6,
+          "delta": -2
+        },
+        {
+          "rank": 9,
+          "title": "APT.",
+          "artist": "ROSE & Bruno Mars",
+          "last_week_rank": 7,
+          "delta": -2
+        },
+        {
+          "rank": 10,
+          "title": "Neon",
+          "artist": "A2O LITE",
+          "last_week_rank": 8,
+          "delta": -2
+        }
+      ]
     }
   ]
 }
