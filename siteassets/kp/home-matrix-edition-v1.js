@@ -209,6 +209,18 @@ document.getElementById('kpiGrid').innerHTML = KPI.map(k=>`
     <div class="kgo">查看榜单 →</div>
   </div>`).join('');
 
+const dailySourceText=t=>t?.verifiedScope?.[document.documentElement.lang]||t?.verifiedScope?.["zh-CN"]||"";
+const adjustDailySources=()=>{
+  S.tabs.forEach(t=>{
+    if(!t.verifiedScope)return;
+    const item=[...document.querySelectorAll('#kpiGrid [data-kb]')].find(el=>el.dataset.kb===t.name);
+    const text=item?.querySelector('.ch span');
+    if(text){const next=dailySourceText(t);text.dataset.kpCopyOwned='yes';if(text.textContent!==next)text.textContent=next;}
+  });
+};
+document.addEventListener('kp:locale',adjustDailySources);
+adjustDailySources();
+
 /* 点卡片直达对应榜单（chart → tab id 硬映射，不再靠名字模糊匹配） */
 (function(){
   const grid=document.getElementById('kpiGrid');

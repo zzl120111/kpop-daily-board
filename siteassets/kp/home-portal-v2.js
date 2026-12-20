@@ -51,7 +51,7 @@
       statuses.innerHTML=(ST.status||[]).map(r=>{
         const type=!r.ok?'missing':r.platform==='vibe'?'prior':r.platform.startsWith('circle_')?'circle':'archive';
         const period=type==='prior'||type==='circle'?String(r.chain||'').match(/\d{2}\/\d{2}(?:[–-]\d{2}\/\d{2})?/)?.[0]:null;
-        return '<div class="strow"><span class="led '+(r.ok?'on':'off')+'"></span><span class="p">'+esc(nameMap[r.platform]||r.platform)+'</span><span class="c">'+esc(l[type])+(period?' · '+esc(period):'')+'</span><span class="r">'+(r.ok?esc(r.rows+' '+l.recordUnit):'—')+'</span></div>';
+        return '<div class="strow"><span class="led '+(r.ok?'on':'off')+'"></span><span class="p">'+esc(nameMap[r.platform]||r.platform)+'</span><span class="c">'+esc(r.verifiedScope?.[document.documentElement.lang]||r.verifiedScope?.["zh-CN"]||l[type])+(period?' · '+esc(period):'')+'</span><span class="r">'+(r.ok?esc(r.rows+' '+l.recordUnit):'—')+'</span></div>';
       }).join('');
     }
     set('#kpSongTitle',l.songTitle);set('#kpPortalNewsTitle',l.newsTitle);
