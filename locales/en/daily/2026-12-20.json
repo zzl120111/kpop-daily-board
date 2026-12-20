@@ -1,0 +1,92 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-20",
+  "locale": "en",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "Verified sources",
+    "summary": "Genie displayed Dec 20 and all 200 ranks were retained; settlement is unconfirmed. FLO’s 100-rank rolling snapshot ends at 23:00 KST and is not a calendar-day ranking."
+  },
+  "news": {
+    "0": {
+      "headline": "RESCENE · WONI’s personal YouTube show to pause",
+      "summary": "WONI said on Dec 20 that scheduling conflicts would pause her own YouTube show. Producers described it as a joint decision, not a group hiatus.",
+      "tag": "Media report",
+      "time": "12/20 · 22:11 KST",
+      "source_label": "OSEN",
+      "source_tier": "C · Media report"
+    },
+    "1": {
+      "headline": "82MAJOR · U.S. tour concludes",
+      "summary": "Two Korean outlets reported that 82MAJOR wrapped up a roughly monthlong U.S. tour, with sold-out stops including New York and Dallas.",
+      "tag": "Media report",
+      "time": "12/20 · 18:31 KST",
+      "source_label": "Sports Donga · BizEnter",
+      "source_tier": "C · Media report"
+    },
+    "2": {
+      "headline": "RESCENE · CU plans a 14-product collaboration",
+      "summary": "ETNews reported that CU plans a phased rollout of 14 foods tied to RESCENE’s 1,000th day since debut.",
+      "tag": "Media report",
+      "time": "12/20 · 09:31 KST",
+      "source_label": "ETNews",
+      "source_tier": "C · Media report"
+    },
+    "3": {
+      "headline": "KIM JAE JOONG · KBS year-end stage revisited",
+      "summary": "Sports Kyunghyang’s Dec 20 report looked back on Kim Jae Joong’s return to the KBS year-end festival after about 20 years. Dec 20 was the report date.",
+      "tag": "Media report",
+      "time": "12/20 · 10:29 KST",
+      "source_label": "Sports Kyunghyang",
+      "source_tier": "C · Media report"
+    },
+    "4": {
+      "headline": "IVE · “Renegade” rehearsal footage released",
+      "summary": "Sports Kyunghyang reported on IVE’s “Renegade” choreography behind-the-scenes video, which revisits preparations for an earlier esports performance.",
+      "tag": "Media report",
+      "time": "12/20 · 17:12 KST",
+      "source_label": "Sports Kyunghyang",
+      "source_tier": "C · Media report"
+    },
+    "5": {
+      "headline": "BOYNEXTDOOR · “123-78” gains traction on TikTok",
+      "summary": "Sports Kyunghyang reported a TikTok Viral 50 No. 1 for “123-78” and renewed traction in Korea and Japan. This is a short-video chart, not a stream count.",
+      "tag": "Media report",
+      "time": "12/20 · 10:41 KST",
+      "source_label": "Sports Kyunghyang",
+      "source_tier": "C · Media report"
+    },
+    "6": {
+      "headline": "LE SSERAFIM · PUREFLOW in Osaka",
+      "summary": "The Japanese official site scheduled the Dec 20 Kyocera Dome Osaka show for 4 p.m. local time. The listing is a schedule, not an attendance report.",
+      "tag": "Official schedule",
+      "time": "12/20 · 16:00 KST",
+      "source_label": "LE SSERAFIM Japan",
+      "source_tier": "B · Official schedule"
+    },
+    "7": {
+      "headline": "DAY6 · The Present concert schedule",
+      "summary": "NOL listed a Dec 20 performance of The Present for 5 p.m. KST.",
+      "tag": "Official schedule",
+      "time": "12/20 · 17:00 KST",
+      "source_label": "NOL Ticket",
+      "source_tier": "B · Official schedule"
+    },
+    "8": {
+      "headline": "wave to earth · Seoul concert schedule",
+      "summary": "NOL listed the Seoul solo concert run for Dec 18–20, with Dec 20 the last scheduled date.",
+      "tag": "Official schedule",
+      "time": "12/20 KST",
+      "source_label": "NOL Ticket",
+      "source_tier": "B · Official schedule"
+    },
+    "9": {
+      "headline": "JUNGWOO · Ding! : D_ing solo show dates",
+      "summary": "NOL listed JUNGWOO’s solo show Ding! : D_ing for Dec 19–20.",
+      "tag": "Official schedule",
+      "time": "12/20 KST",
+      "source_label": "NOL Ticket",
+      "source_tier": "B · Official schedule"
+    }
+  }
+}

@@ -1,42 +1,42 @@
 {
-  "title": "补录 Melon 18 日正式日榜",
+  "title": "20 日正式日报",
   "published_scope": "formal-pages",
   "daily_snapshot": {
-    "date": "2026-12-18",
-    "version": "26.12.18(1)"
+    "date": "2026-12-20",
+    "version": "26.12.20(1)"
   },
   "notes": [
-    "新增 Melon 12 月 18 日结算榜前十及平台升降，保留原实时快照，不重复计入当期汇总。"
+    "Genie 官网标示 20 日，已存 200 名，结算状态待核。FLO 100 名是截至 20 日 23:00 KST 的滚动观察，不是韩国自然日日榜。其他平台仍待核。"
   ],
   "localized_notes": {
     "zh-TW": {
-      "title": "補列 Melon 18 日正式日榜",
+      "title": "來源核對",
       "items": [
-        "新增 12 月 18 日 Melon 結算榜前十名及平台名次變動，不影響原即時快照及本期統計。"
+        "Genie 官網顯示 20 日，已保存 200 名，結算狀態尚待確認。FLO 100 名為截至 20 日 23:00 KST 的滾動紀錄，非自然日結算。"
       ]
     },
     "zh-HK": {
-      "title": "補錄 Melon 18 日正式日榜",
+      "title": "來源核實",
       "items": [
-        "加入 Melon 12 月 18 日結算榜首十位及官方升跌，保留即時紀錄，不重複計入本期。"
+        "Genie 官網標示 20 日，已留存 200 位，結算狀態待核實。FLO 首 100 位截於 20 日 23:00 KST，屬滾動紀錄，並非自然日結算。"
       ]
     },
     "zh-MO": {
-      "title": "補錄 Melon 18 日正式日榜",
+      "title": "來源核驗",
       "items": [
-        "增列 12 月 18 日 Melon 結算榜首十名及平台升跌，不重複計入原有統計。"
+        "Genie 官方網站顯示 20 日，已保存 200 名，結算情況待核。FLO 100 名為截至 20 日 23:00 KST 的滾動觀察，並非韓國自然日榜。"
       ]
     },
     "en": {
-      "title": "December 18 Melon daily chart added",
+      "title": "Verified sources",
       "items": [
-        "Added Melon’s finalized top 10 and publisher-reported movement without replacing the realtime snapshot or double-counting the edition totals."
+        "Genie displayed Dec 20 and all 200 ranks were retained; settlement is unconfirmed. FLO’s 100-rank rolling snapshot ends at 23:00 KST and is not a calendar-day ranking."
       ]
     },
     "ko": {
-      "title": "12월 18일 멜론 일간 차트 추가",
+      "title": "검증한 출처",
       "items": [
-        "멜론 12월 18일 일간 확정 차트 상위 10곡과 순위 등락을 추가했습니다. 실시간 스냅샷과 이번 호의 합계에는 중복 반영하지 않았습니다."
+        "지니는 20일로 표시된 200위 전체를 보존했으나 집계 확정 여부는 미확인이다. FLO 100위는 20일 23시까지의 24시간 순위이며 달력 기준 일간 차트가 아니다."
       ]
     }
   }

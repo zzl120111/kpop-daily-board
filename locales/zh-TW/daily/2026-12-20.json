@@ -1,0 +1,92 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-20",
+  "locale": "zh-TW",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "來源核對",
+    "summary": "Genie 官網顯示 20 日，已保存 200 名，結算狀態尚待確認。FLO 100 名為截至 20 日 23:00 KST 的滾動紀錄，非自然日結算。"
+  },
+  "news": {
+    "0": {
+      "headline": "RESCENE · WONI 個人節目暫停更新",
+      "summary": "WONI 在 20 日的影片說明，因行程繁忙，她的 YouTube 個人節目暫時停更。製作團隊稱這是共同決定，並非團體暫停活動。",
+      "tag": "媒體報導",
+      "time": "12/20 · 22:11 KST",
+      "source_label": "OSEN",
+      "source_tier": "C · 媒體報導"
+    },
+    "1": {
+      "headline": "82MAJOR · 美國巡演告一段落",
+      "summary": "兩家韓媒 20 日報導，82MAJOR 結束為期約一個月的美國巡演，紐約與達拉斯等場次售罄。",
+      "tag": "媒體報導",
+      "time": "12/20 · 18:31 KST",
+      "source_label": "Sports Donga · BizEnter",
+      "source_tier": "C · 媒體報導"
+    },
+    "2": {
+      "headline": "RESCENE · CU 聯名食品分批推出",
+      "summary": "電子新聞報導，韓國超商 CU 以 RESCENE 出道滿 1,000 天為主題，規劃分批推出 14 款食品。",
+      "tag": "媒體報導",
+      "time": "12/20 · 09:31 KST",
+      "source_label": "ETNews",
+      "source_tier": "C · 媒體報導"
+    },
+    "3": {
+      "headline": "KIM JAE JOONG · 韓媒回顧 KBS 年末舞台",
+      "summary": "報導回顧金在中重返 KBS 年末《歌謠大祝祭》，稱距他上次參與約 20 年。20 日為報導日期。",
+      "tag": "媒體報導",
+      "time": "12/20 · 10:29 KST",
+      "source_label": "Sports Kyunghyang",
+      "source_tier": "C · 媒體報導"
+    },
+    "4": {
+      "headline": "IVE · 公開〈Renegade〉排舞幕後",
+      "summary": "《Sports Kyunghyang》報導，IVE 公開〈Renegade〉排舞幕後，回顧先前的電競舞台表演。",
+      "tag": "媒體報導",
+      "time": "12/20 · 17:12 KST",
+      "source_label": "Sports Kyunghyang",
+      "source_tier": "C · 媒體報導"
+    },
+    "5": {
+      "headline": "BOYNEXTDOOR · 〈123-78〉短影音榜表現",
+      "summary": "《Sports Kyunghyang》報導〈123-78〉登上 TikTok Viral 50 首位，也提到日韓的再度傳播。此為短影音榜，非串流播放量。",
+      "tag": "媒體報導",
+      "time": "12/20 · 10:41 KST",
+      "source_label": "Sports Kyunghyang",
+      "source_tier": "C · 媒體報導"
+    },
+    "6": {
+      "headline": "LE SSERAFIM · 《PUREFLOW》大阪加場",
+      "summary": "日本官網所列大阪京瓷巨蛋場次，20 日 16:00 開演；此處依官方節目表收錄。",
+      "tag": "官方時程",
+      "time": "12/20 · 16:00 KST",
+      "source_label": "LE SSERAFIM Japan",
+      "source_tier": "B · 官方時程"
+    },
+    "7": {
+      "headline": "DAY6 · 《The Present》專場資訊",
+      "summary": "NOL 官方售票頁列出《The Present》12 月 20 日 17:00（韓國時間）場次。",
+      "tag": "官方時程",
+      "time": "12/20 · 17:00 KST",
+      "source_label": "NOL Ticket",
+      "source_tier": "B · 官方時程"
+    },
+    "8": {
+      "headline": "wave to earth · 首爾專場時程",
+      "summary": "NOL 售票頁所列首爾專場期間是 12 月 18 至 20 日，20 日為公告的最後一天。",
+      "tag": "官方時程",
+      "time": "12/20 KST",
+      "source_label": "NOL Ticket",
+      "source_tier": "B · 官方時程"
+    },
+    "9": {
+      "headline": "JUNGWOO · 《Ding! : D_ing》個人場次",
+      "summary": "NOL 售票頁列出 JUNGWOO 的個人演出《Ding! : D_ing》，場次日期為 12 月 19 至 20 日。",
+      "tag": "官方時程",
+      "time": "12/20 KST",
+      "source_label": "NOL Ticket",
+      "source_tier": "B · 官方時程"
+    }
+  }
+}

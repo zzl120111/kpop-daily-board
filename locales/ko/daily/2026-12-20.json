@@ -1,0 +1,92 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-20",
+  "locale": "ko",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "검증한 출처",
+    "summary": "지니는 20일로 표시된 200위 전체를 보존했으나 집계 확정 여부는 미확인이다. FLO 100위는 20일 23시까지의 24시간 순위이며 달력 기준 일간 차트가 아니다."
+  },
+  "news": {
+    "0": {
+      "headline": "RESCENE · 원이 개인 유튜브 콘텐츠 휴재",
+      "summary": "원이는 20일 공개한 영상에서 일정으로 개인 유튜브 콘텐츠를 잠시 쉰다고 밝혔다. 제작진은 공동 결정이라고 설명했으며 팀 활동 중단은 아니다.",
+      "tag": "언론 보도",
+      "time": "12/20 · 22:11 KST",
+      "source_label": "OSEN",
+      "source_tier": "C · 언론 보도"
+    },
+    "1": {
+      "headline": "82MAJOR · 미국 투어 마무리",
+      "summary": "국내 매체 두 곳은 20일 82메이저가 약 한 달간의 미국 투어를 마무리했으며 뉴욕과 댈러스 등에서 매진을 기록했다고 보도했다.",
+      "tag": "언론 보도",
+      "time": "12/20 · 18:31 KST",
+      "source_label": "Sports Donga · BizEnter",
+      "source_tier": "C · 언론 보도"
+    },
+    "2": {
+      "headline": "RESCENE · CU·리센느 협업 상품 순차 출시",
+      "summary": "전자신문은 CU가 리센느 데뷔 1,000일을 기념해 협업 먹거리 14종을 순차 출시할 계획이라고 보도했다.",
+      "tag": "언론 보도",
+      "time": "12/20 · 09:31 KST",
+      "source_label": "ETNews",
+      "source_tier": "C · 언론 보도"
+    },
+    "3": {
+      "headline": "KIM JAE JOONG · KBS 연말 무대 복귀 조명",
+      "summary": "스포츠경향은 20일 김재중이 약 20년 만에 KBS 가요대축제 무대에 돌아온 모습을 전했다. 20일은 보도일이다.",
+      "tag": "언론 보도",
+      "time": "12/20 · 10:29 KST",
+      "source_label": "Sports Kyunghyang",
+      "source_tier": "C · 언론 보도"
+    },
+    "4": {
+      "headline": "IVE · ‘Renegade’ 안무 연습 비하인드 공개",
+      "summary": "스포츠경향은 아이브가 앞서 선보인 e스포츠 무대의 ‘Renegade’ 안무 연습 비하인드를 공개했다고 보도했다.",
+      "tag": "언론 보도",
+      "time": "12/20 · 17:12 KST",
+      "source_label": "Sports Kyunghyang",
+      "source_tier": "C · 언론 보도"
+    },
+    "5": {
+      "headline": "BOYNEXTDOOR · ‘123-78’ 숏폼 차트 성과",
+      "summary": "스포츠경향은 보이넥스트도어의 ‘123-78’이 틱톡 바이럴 50 1위에 올랐다며 한국과 일본에서의 재확산을 전했다. 음원 재생 수와는 다르다.",
+      "tag": "언론 보도",
+      "time": "12/20 · 10:41 KST",
+      "source_label": "Sports Kyunghyang",
+      "source_tier": "C · 언론 보도"
+    },
+    "6": {
+      "headline": "LE SSERAFIM · 오사카 PUREFLOW 추가 공연 일정",
+      "summary": "일본 공식 사이트는 교세라 돔 오사카 20일 공연 시작 시간을 오후 4시로 안내했다. 공식 일정 기준이다.",
+      "tag": "공식 일정",
+      "time": "12/20 · 16:00 KST",
+      "source_label": "LE SSERAFIM Japan",
+      "source_tier": "B · 공식 일정"
+    },
+    "7": {
+      "headline": "DAY6 · ‘The Present’ 공연 일정",
+      "summary": "NOL 예매 페이지는 ‘The Present’ 12월 20일 공연을 오후 5시로 안내했다.",
+      "tag": "공식 일정",
+      "time": "12/20 · 17:00 KST",
+      "source_label": "NOL Ticket",
+      "source_tier": "B · 공식 일정"
+    },
+    "8": {
+      "headline": "wave to earth · 서울 단독 공연 일정",
+      "summary": "NOL 예매 페이지에 서울 단독 공연 일정이 12월 18~20일로 올라 있으며, 20일은 공지된 마지막 날짜다.",
+      "tag": "공식 일정",
+      "time": "12/20 KST",
+      "source_label": "NOL Ticket",
+      "source_tier": "B · 공식 일정"
+    },
+    "9": {
+      "headline": "JUNGWOO · ‘Ding! : D_ing’ 단독 공연 일정",
+      "summary": "NOL 예매 페이지는 정우 단독 공연 ‘Ding! : D_ing’ 일정을 12월 19~20일로 안내했다.",
+      "tag": "공식 일정",
+      "time": "12/20 KST",
+      "source_label": "NOL Ticket",
+      "source_tier": "B · 공식 일정"
+    }
+  }
+}
