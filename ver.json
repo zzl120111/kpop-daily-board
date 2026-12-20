@@ -10,10 +10,10 @@
   },
   "artist_library": {
     "schema": "k-pulse-public-artist-library-release.v1",
-    "version": "7.2.34",
+    "version": "7.2.35",
     "released_on": "2026-12-20",
     "source_version": 7,
-    "data_commit": "9eede94b364778291e349b43baedafe619c54fed",
+    "data_commit": "f1534e4bfeb6a68f43585df3a877705be5b67eed",
     "members": {
       "path": "public/artist-library/member-profiles.json",
       "count": 131,
@@ -26,18 +26,18 @@
     "verified_works": 74,
     "discography": {
       "path": "public/artist-library/discography-v1.json",
-      "releases": 263,
-      "tracks": 733,
+      "releases": 264,
+      "tracks": 736,
       "scope": "verified_release_tracklists_not_artist_catalog_complete",
       "artists_with_provider_catalog_coverage": 9,
       "latest_verified_batch": {
         "releases": [
-          "278251"
+          "291011"
         ],
-        "tracklist_entries": 5,
+        "tracklist_entries": 3,
         "full_artist_discography_verified": false
       },
-      "source": "https://raw.githubusercontent.com/zzl120111/kpop-daily-data/9eede94b364778291e349b43baedafe619c54fed/public/artist-library/discography-v1.json"
+      "source": "https://raw.githubusercontent.com/zzl120111/kpop-daily-data/f1534e4bfeb6a68f43585df3a877705be5b67eed/public/artist-library/discography-v1.json"
     },
     "membership_history": {
       "path": "public/artist-library/membership-history-v1.json",
