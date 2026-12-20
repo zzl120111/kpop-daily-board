@@ -664,6 +664,33 @@ function verifiedEventsOf(...names){
  for(const name of names){if(chron?.get(name))return '<ul class="wxline kp-chronology">'+chron.list(name)+'</ul>';}
  return "";
 }
+const discLabels={
+  "zh-CN":["已核实发行与曲目","仅列已核实的发行版本，不代表艺人全曲库。"],
+  "zh-TW":["已查證的發行作品與曲目","僅列已查證的發行版本，不代表藝人的完整曲目。"],
+  "zh-HK":["已核實的發行作品與曲目","只列已核實的發行版本，並非藝人的完整作品列表。"],
+  "zh-MO":["已核實的發行作品與曲目","僅列已核實的發行版本，不代表藝人的完整作品目錄。"],
+  en:["Verified releases and tracks","Only verified editions are shown. This is not a complete discography."],
+  ko:["확인된 발매작과 수록곡","확인된 발매판만 표시하며 아티스트의 전체 디스코그래피는 아닙니다."]
+};
+const discWords=()=>discLabels[document.documentElement.lang]||discLabels["zh-CN"];
+const discLabel=i=>'<span data-kp-copy-owned data-kp-disc-label="'+i+'">'+discWords()[i]+'</span>';
+document.addEventListener('kp:locale',()=>document.querySelectorAll('[data-kp-disc-label]').forEach(e=>{e.textContent=discWords()[Number(e.dataset.kpDiscLabel)]||'';}));
+const discAlias={"에이핑크":"apink","투애니원":"2ne1","에프엑스":"f(x)","김뜻돌":"meaningful-stone","츄":"chuu","효린":"hyolyn","김재환":"kim-jae-hwan","권은비":"kwon-eunbi","엔믹스":"nmixx"};
+function discographyHTML(id,name){
+  const map=window.KPArtistDiscography?.map;
+  const exact=String(name||'').normalize('NFKC').trim().toLowerCase();
+  const rows=map?.[id]||map?.[discAlias[exact]||exact]||map?.[exact.replace(/ /g,'-')];
+  if(!Array.isArray(rows)||!rows.length)return '';
+  const href=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u:'';}catch(_){return '';}};
+  const link=(t,u)=>u?'<a href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+'</a>':esc(t);
+  return '<div data-kp-copy-owned class="kp-verified-discography"><p class="wnote">'+discLabel(1)+'</p>'+rows.slice().sort((a,b)=>
+    String(b.release_date||'').localeCompare(String(a.release_date||''))).map(r=>{
+      const source=href(r.source);
+      return '<details class="disc"><summary><time>'+esc(r.release_date||'')+'</time> · '+esc(r.album_title)+' · '+esc(r.artist_credit||'')+'</summary>'
+        +(source?'<p>'+link(source.hostname,source)+'</p>':'')+'<ol>'+r.tracks.map(t=>
+          '<li>'+link(t.title,href(t.url))+(t.credit&&t.credit!==r.artist_credit?' · '+esc(t.credit):'')+'</li>').join('')+'</ol></details>';
+    }).join('')+'</div>';
+}
 function artistView(name){
     const _cn=/^a2o(?:[. ]|$)/i.test(name)?null:CANON.get(_exk(name)); if(_cn) name=_cn;
     const _cr=creditsOf(name);
@@ -747,6 +774,8 @@ function artistView(name){
         ? '<p>A2O 是音乐企划，不是 A2O LITE。这里只统计榜单原始署名含 A2O 的作品，不汇总各团的 MV 或历史名次。 <a href="https://www.melon.com/artist/detail.htm?artistId=4531271" target="_blank" rel="noopener">Melon：A2O</a></p>'
         : '<p>A2O LITE 是独立女团，2026 年 10 月 13 日以《NEON》出道。该发行在 Melon 同时保留 A2O 和 A2O LITE 两个署名。 <a href="https://www.melon.com/artist/detail.htm?artistId=5217450" target="_blank" rel="noopener">Melon：A2O LITE</a> · <a href="https://www.melon.com/album/detail.htm?albumId=14644795" target="_blank" rel="noopener">发行署名</a></p>');
     }
+    const catalogHTML=discographyHTML(null,name)||discographyHTML(null,AK);
+    if(catalogHTML)add('verified-discography',discLabel(0),catalogHTML);
     const publicMembers=shareGroup(name,AK,bk&&bk.en);
     if(publicMembers){
       const mainGroup=window.KPMemberFacts?.group(window.KPMemberFacts?.get(publicMembers.r[0]?.[0])?.group_id);
@@ -1013,6 +1042,8 @@ function artistView(name){
     const add=(sid,label,html)=>{idx++;TOC.push('<a data-toc="w-'+sid+'">'+label+'</a>');SEC.push('<section class="wsec" id="w-'+sid+'"><h3><i>'+idx+'</i>'+label+'</h3>'+html+'</section>');};
     const ir=(k,v)=>v?'<div class="ir"'+(k==="中文名"?" data-kp-chinese-name data-kp-name-optional":"")+'><b>'+k+'</b><span>'+v+'</span></div>':'';
     const disp=shared?.stage||dispMemName(m, mbk);
+    const catalogHTML=verifiedId?discographyHTML(verifiedId,null):'';
+    if(catalogHTML)add('verified-discography',discLabel(0),catalogHTML);
     const verifiedEvents=verifiedEventsOf(shared?.id,disp,m.en);
     if(verifiedEvents)add('verified-timeline','已核实时间线',verifiedEvents);
     /* 跨团履历：主档案挂载的前团体/限定团经历，与「退团」(FORMER) 区分 */

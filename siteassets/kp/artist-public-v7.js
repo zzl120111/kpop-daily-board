@@ -1,6 +1,6 @@
 (function (scope) {
   "use strict";
-  const REF = "f8fd173cea5d2be7de4064e2d828641d6a915efa";
+  const REF = "9eede94b364778291e349b43baedafe619c54fed";
   const scriptURL=scope?.document?.currentScript?.src;
   const releaseURL=scriptURL?new URL("../../artists/release.json",scriptURL):null;
   async function releaseRef() {
@@ -159,14 +159,26 @@
     }
     throw fail||Error("公开艺人资料无法读取");
   }
+  function indexDiscography(data){
+    if(data?.schema!=="kpulse-sourced-discography.v1"||!Array.isArray(data.records)||data.release_count!==data.records.length||
+       data.track_count!==data.records.reduce((n,r)=>n+(r?.tracks?.length||0),0))throw Error("Invalid discography manifest");
+    const map=Object.create(null), seen=new Set();
+    for(const r of data.records){
+      const k=[r.artist_id,r.provider,r.provider_release_id].join(":");
+      if(!r.artist_id||!r.provider||!r.provider_release_id||!r.album_title||!Array.isArray(r.tracks)||!r.tracks.length||seen.has(k))throw Error("Invalid release record");
+      seen.add(k);(map[r.artist_id]??=[]).push(r);
+    }
+    return {map,releases:data.release_count,tracks:data.track_count};
+  }
   async function pull() {
     const ref=await releaseRef(),bases=basesFor(ref);
     // The revision and paths are fixed, so start both public request groups at once.
     // Nothing reaches the renderer until the manifest and all primary counts agree.
+    const catalogPending=get("public/artist-library/discography-v1.json",bases).then(indexDiscography).catch(()=>null);
     const pairsPending=Promise.all(TABLES.map(async table=>[table,await get("public/artist-library/"+table+".json",bases)]));
-    const [manifest,overlay,nameFix,pairs]=await Promise.all([
+    const [manifest,overlay,nameFix,pairs,discography]=await Promise.all([
       get("public/artist-library.json",bases),get("public/artist-library/verified-artist-upgrades.json",bases),
-      get("baike/member_fix.json",bases),pairsPending
+      get("baike/member_fix.json",bases),pairsPending,catalogPending
     ]);
     if(manifest?.schema_version!==2||manifest.visibility!=="public")throw Error("公开资料清单不符");
     if(TABLES.some(table=>manifest.shards?.[table]!=="public/artist-library/"+table+".json"))
@@ -181,13 +193,14 @@
       if(typeof rec.type==="string")rec.type=typeLabel(rec.type);
 
     const memberResult=memberNames(result.db,nameFix);
-    return {meta:{...manifest,verified_commit:ref,upgraded:result.upgraded,duplicate_profiles_removed:result.dedup,member_names:memberResult.names,member_groups:memberResult.groups},data:result.db,generation:result.generation};
+    return {meta:{...manifest,verified_commit:ref,upgraded:result.upgraded,duplicate_profiles_removed:result.dedup,member_names:memberResult.names,member_groups:memberResult.groups},data:result.db,generation:result.generation,discography};
   }
-  if(typeof module!=="undefined"&&module.exports)module.exports={apply,pull,setGeneration,memberNames,REF,typeLabel};
+  if(typeof module!=="undefined"&&module.exports)module.exports={apply,pull,setGeneration,memberNames,REF,typeLabel,indexDiscography};
   if(!scope?.KPData)return;
   let ready;
   scope.KPData.loadArtDB=function() {
     if(!ready)ready=pull().then(pack=>{
+      scope.KPArtistDiscography=pack.discography;
       setGeneration(scope.GENM,pack.generation);
       const badge=scope.document?.getElementById("artist-public-status");
       if(badge)badge.textContent="已加载公开艺人库｜"+pack.meta.upgraded+" 条资料修订，"+pack.meta.member_names+" 个成员姓名已核对";
