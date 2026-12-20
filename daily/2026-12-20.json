@@ -2162,7 +2162,7 @@
   "excluded": [
     {
       "platform": "melon",
-      "reason": "20 日官方日榜待核；未沿用 19 日"
+      "reason": "Melon 官网日榜仍显示 12 月 19 日；20 日官方日榜待核，不以 02:00 TOP100 或旧榜顶替"
     },
     {
       "platform": "bugs",
