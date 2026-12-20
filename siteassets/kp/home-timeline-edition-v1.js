@@ -181,7 +181,7 @@ const GSTAT=window.GSTAT=(window.KPReport.GSTAT||{});
     const year=n=>locale()==='en'?'Born '+n:locale()==='ko'?n+'년생':n+' 年生';
     const anniversary=n=>locale()==='en'?n+' years since debut':locale()==='ko'?'데뷔 '+n+'주년':locale()==='zh-TW'?'出道 '+n+' 週年':'出道 '+n+' 周年';
     const kind=e=>tr(({发歌:'release',回归:'comeback',预告:'teaser'})[e.kind]||'comeback');
-    const workTitle=e=>locale()==='zh-CN'?e.title:(e.title?.match(/《([^》]+)》/)?.[1]||kind(e));
+    const workTitle=e=>e.localized_title?.[locale()]||(locale()==='zh-CN'?e.title:(e.title?.match(/《([^》]+)》/)?.[1]||kind(e)));
     for(const id of ['specialHome','mySchedule','mcDetail','mcTz','mcTitle','mcal']){
       const el=document.getElementById(id);if(el)el.dataset.kpCopyOwned='yes';
     }
@@ -212,7 +212,7 @@ const GSTAT=window.GSTAT=(window.KPReport.GSTAT||{});
       CB.forEach(function(c){
         if(_blk(c.title)) return;
         if(c.date>=KPT.key(start)&&c.date<=KPT.key(stop))
-          add(c.date,{type:'c',title:c.title,kind:c.kind,sources:c.sources||[]});
+          add(c.date,{type:'c',title:c.title,kind:c.kind,sources:c.sources||[],localized_title:c.localized_title});
       });
       return map;
     }
