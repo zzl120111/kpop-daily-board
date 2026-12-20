@@ -66,7 +66,63 @@
   });
 
   /* ---- 我的关注 ---- */
+  function enableFollowScroll(bar){
+    if(!bar)return ()=>{};
+    const desktop=matchMedia('(any-hover:hover) and (any-pointer:fine)');
+    const css=document.createElement('style');
+    css.textContent='@media (any-hover:hover) and (any-pointer:fine){#mine #mineBar[data-follow-scroll]{scrollbar-width:thin;cursor:grab}#mine #mineBar[data-follow-scroll]::-webkit-scrollbar{display:block;height:8px}#mine #mineBar[data-follow-scroll]::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}#mine #mineBar[data-follow-scroll].is-dragging,#mine #mineBar.is-dragging .mcard{cursor:grabbing;user-select:none}#mine #mineBar[data-follow-scroll]:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}}';
+    document.head.append(css);
+    const sync=()=>{
+      const active=desktop.matches&&bar.scrollWidth>bar.clientWidth+2;
+      bar.toggleAttribute('data-follow-scroll',active);
+      if(active)bar.tabIndex=0;else bar.removeAttribute('tabindex');
+    };
+    const heading=bar.closest('#mine')?.querySelector('h2');
+    if(heading){heading.id||='kp-follow-heading';bar.setAttribute('role','region');bar.setAttribute('aria-labelledby',heading.id);}
+    if(typeof ResizeObserver==='function')new ResizeObserver(sync).observe(bar);
+    desktop.addEventListener?.('change',sync);
+    let drag=null, blockClick=false;
+    bar.addEventListener('pointerdown',e=>{
+      blockClick=false;
+      if(e.pointerType!=='mouse'||e.button!==0||!bar.hasAttribute('data-follow-scroll')||
+        !e.target.closest('.mcard')||e.target.closest('[data-unfollow],button,a,input'))return;
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:bar.scrollLeft,active:false};
+    });
+    window.addEventListener('pointermove',e=>{
+      if(!drag||e.pointerType!=='mouse'||e.pointerId!==drag.id)return;
+      if(!(e.buttons&1)){finish(e);return;}
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      if(!drag.active){
+        if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>6){drag=null;return;}
+        if(Math.abs(dx)<6)return;
+        drag.active=true;bar.classList.add('is-dragging');
+        try{bar.setPointerCapture(e.pointerId);}catch(_){}
+      }
+      e.preventDefault();bar.scrollLeft=drag.left-dx;
+    });
+    function finish(e){
+      if(!drag||(e&&e.pointerId!==drag.id))return;
+      blockClick=drag.active;
+      drag=null;bar.classList.remove('is-dragging');
+    }
+    window.addEventListener('pointerup',finish);window.addEventListener('pointercancel',finish);
+    window.addEventListener('blur',()=>finish());
+    bar.addEventListener('lostpointercapture',finish);
+    bar.addEventListener('click',e=>{
+      if(!blockClick||e.detail===0)return;
+      blockClick=false;e.preventDefault();e.stopImmediatePropagation();
+    },true);
+    bar.addEventListener('keydown',e=>{
+      if(e.target!==bar||!bar.hasAttribute('data-follow-scroll'))return;
+      const target={ArrowLeft:bar.scrollLeft-180,ArrowRight:bar.scrollLeft+180,Home:0,End:bar.scrollWidth};
+      if(!Object.prototype.hasOwnProperty.call(target,e.key))return;
+      e.preventDefault();bar.scrollLeft=target[e.key];
+    });
+    sync();
+    return sync;
+  }
   const bar=document.getElementById('mineBar');
+  const syncFollowScroll=enableFollowScroll(bar);
   /* 显示名归一：成员命中资料库则取统一外文官方名，团体/未命中保留原名 */
   function _dispFor(n){
     const k=artistKey(n), mb=window.__MEMBK||{};
@@ -79,7 +135,7 @@
   function renderMine(){
     const list=readF();
     if(!list.length){ const _t=(matchMedia('(hover:none)').matches||innerWidth<=720)?'点右下角「搜索」找人，点结果右侧 ☆ 关注':'按 ⌘K / Ctrl+K 搜索后点 ☆ 添加';
-      bar.innerHTML='<div class="mempty">还没有关注任何艺人 · '+_t+'</div>'; renderBlack(); return; }
+      bar.innerHTML='<div class="mempty">还没有关注任何艺人 · '+_t+'</div>'; syncFollowScroll(); renderBlack(); return; }
     bar.innerHTML=list.map(n=>{
       const a=ARTS.get(artistKey(n));
       const best=a?a.best:null, ch=a?a.charts.size:0;
@@ -89,6 +145,7 @@
         <div class="mr">${best?('#'+best):'—'}<small>${best?'今日最佳':'—'}</small></div>
       </div>`;
     }).join('');
+    syncFollowScroll();
     renderBlack();
   }
   function renderBlack(){
