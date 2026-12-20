@@ -3,11 +3,12 @@
   'use strict';
   const words={"title":["公司与厂牌","公司與廠牌","公司與廠牌","公司與廠牌","Companies and labels","소속사와 레이블"],"agency":["经纪公司／团体所属","經紀公司／團體所屬","經理人公司／組合所屬","經紀公司／組合所屬","Agency / group affiliation","소속사"],"label":["运营厂牌","營運廠牌","營運廠牌","營運廠牌","Operating label","운영 레이블"],"parent":["上级集团","上層集團","上層集團","上層集團","Parent group","모기업"],"plan":["音乐企划背景","音樂企劃背景","音樂企劃背景","音樂企劃背景","Music project","음악 프로젝트"],"release":["《NEON》发行与版权","《NEON》發行與版權","《NEON》發行與版權","《NEON》發行與版權","NEON · Release and rights","NEON · 발매 및 권리"],"producer":["发行企划方","發行企劃方","發行企劃方","發行企劃方","Release production","발매 기획사"],"distributor":["发行方","發行商","發行商","發行商","Distributor","유통사"],"copyright":["录音版权署名（℗）","錄音著作權標示（℗）","錄音版權署名（℗）","錄音版權署名（℗）","Sound recording credit (℗)","음원 저작권 표기 (℗)"],"unscoped":["公司记录（关系待核）","公司紀錄（關係待查）","公司紀錄（關係待核實）","公司紀錄（關係待核實）","Company record (relationship unverified)","회사 기록 (관계 미확인)"],"source":["来源","來源","來源","來源","Source","출처"]};
   Object.assign(words,{"memberAgency":["成员经纪公告","成員經紀公告","成員經理人公司公告","成員經紀公告","Member management announcements","멤버 소속사 발표"],"formerAgency":["曾属经纪公司","曾屬經紀公司","曾屬經理人公司","曾屬經紀公司","Former agency","이전 소속사"],"apinkRelease":["《RE : LOVE》发行版权","《RE : LOVE》發行著作權","《RE : LOVE》發行版權","《RE : LOVE》發行版權","RE : LOVE · Release rights","RE : LOVE · 발매 권리"],"apinkSingle":["《It Girl》发行资料","《It Girl》發行資料","《It Girl》發行資料","《It Girl》發行資料","It Girl · Release credits","It Girl · 발매 정보"],"formerTransition":["四位成员另签，郑恩地续约；郑恩地后来也离开。","四位成員另簽，鄭恩地續約；鄭恩地其後亦離開。","四位成員另簽，鄭恩地續約；鄭恩地其後亦離開。","四位成員另簽，鄭恩地續約；鄭恩地其後亦離開。","Four members signed elsewhere; Jeong Eun Ji initially renewed and later left too.","멤버 네 명은 이적했고 정은지는 재계약 후 이후에 이적했습니다."]});
+  Object.assign(words,{apinkBubibu:["《BUBIBU》发行版权","《BUBIBU》發行著作權","《BUBIBU》發行版權","《BUBIBU》發行版權","BUBIBU · Release rights","BUBIBU · 발매 권리"],licensee:["获授权方","獲授權方","獲授權方","獲授權方","Licensee","라이선스 계약사"]});
   const langs=['zh-CN','zh-TW','zh-HK','zh-MO','en','ko'];
   const tr=k=>words[k]?.[Math.max(0,langs.indexOf(document.documentElement.lang))]||k;
   const setWord=(el,k)=>{el.dataset.kpOrgWord=k;el.setAttribute('data-kp-copy-owned','');el.textContent=tr(k);return el;};
   document.addEventListener('kp:locale',()=>document.querySelectorAll('[data-kp-org-word]').forEach(el=>{el.textContent=tr(el.dataset.kpOrgWord);}));
-  const labelKeys={'艺人经纪／团体所属':'agency','运营厂牌':'label','上级集团':'parent','音乐企划背景':'plan','发行企划方':'producer','发行方':'distributor','录音版权署名（℗）':'copyright','成员经纪公告':'memberAgency','曾属经纪公司':'formerAgency'};
+  const labelKeys={'艺人经纪／团体所属':'agency','运营厂牌':'label','上级集团':'parent','音乐企划背景':'plan','发行企划方':'producer','发行方':'distributor','录音版权署名（℗）':'copyright','成员经纪公告':'memberAgency','曾属经纪公司':'formerAgency','获授权方':'licensee'};
   const HYBE=['HYBE','HYBE 官方业务页','https://hybecorp.com/en/company/business'];
   const BTS=['BIGHIT MUSIC','BIGHIT MUSIC 官方公告','https://weverse.io/bts/notice/32916'];
   const ILLIT=['BELIFT LAB','BELIFT LAB 官方艺人资料','https://beliftlab.com/artist/profile/ILLIT?lang=ko'];
@@ -32,6 +33,7 @@
       ['曾属经纪公司',['IST Entertainment · 2023-04 / 2025','IST',apinkIst,'formerTransition']]
     ], releases:[
       ['apinkRelease','2026-01-05',[['录音版权署名（℗）',['℗ 2026 With US Entertainment','Apple Music','https://music.apple.com/us/album/re-love-ep/1862911444']]]],
+      ['apinkBubibu','2012-07-06',[['录音版权署名（℗）',['℗ A Cube Ent.','Apple Music','https://music.apple.com/us/album/bubibu-single/1075706382']],['获授权方',['Kakao M Corp.','Apple Music','https://music.apple.com/us/album/bubibu-single/1075706382']]]],
       ['apinkSingle','2011-06-23',[['发行企划方',['Above Music','Bugs',apinkSingle]],['发行方',['Beyond Music','Bugs',apinkSingle]]]]
     ]}],
     ['BTS',{roles:groupRoles(BTS,[BTS[0],HYBE[1],HYBE[2]])}],
