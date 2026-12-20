@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "Verified chart evidence",
-    "summary": "This edition has twenty verified updates and the top 10 from Melon’s Dec 19 23:00 KST snapshot. Finalized daily charts and other unverified sources are pending. No prior-day data were substituted. Spotify’s official South Korea Top 50 showed December 19. All 50 playlist ranks are included; this is not the finalized Top 200 and no stream totals are reported."
+    "summary": "This edition has 21 verified updates and the top 10 from Melon’s Dec 19 23:00 KST snapshot. Finalized daily charts and other unverified sources are pending. No prior-day data were substituted. Spotify’s official South Korea Top 50 showed December 19. All 50 playlist ranks are included; this is not the finalized Top 200 and no stream totals are reported."
   },
   "news": {
     "0": {
@@ -167,6 +167,14 @@
       "source_label": "ChosunBiz",
       "source_tier": "C · ChosunBiz",
       "summary": "ChosunBiz reported on December 19 that BESTie earned its first music-show win with ‘Love Options’ on the KBS chart released December 18."
+    },
+    "20": {
+      "headline": "IU · Unknown Person",
+      "tag": "Teaser",
+      "time": "12/19 KST",
+      "source_label": "Soompi",
+      "source_tier": "C · Soompi",
+      "summary": "IU unveiled a new set of teaser photos for Unknown Person on December 19 KST. The album is scheduled for January 4, 2027 at 6 p.m. KST; it was not released with the photos."
     }
   },
   "news_insights": {

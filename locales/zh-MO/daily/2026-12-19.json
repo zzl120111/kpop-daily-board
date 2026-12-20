@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "排行榜來源查核",
-    "summary": "已查核 Melon 19 日韓國時間 23:00 的即時榜首十名及 20 則動態；日榜結算及其餘平台尚待核實，不採用上一日數據。 Spotify 官方韓國 Top 50：頁面標示 12 月 19 日，收錄原排行首 50 位，不計播放次數，並非 Top 200。"
+    "summary": "已查核 Melon 19 日韓國時間 23:00 的即時榜首十名及 21 則動態；日榜結算及其餘平台尚待核實，不採用上一日數據。 Spotify 官方韓國 Top 50：頁面標示 12 月 19 日，收錄原排行首 50 位，不計播放次數，並非 Top 200。"
   },
   "news": {
     "0": {
@@ -167,6 +167,14 @@
       "source_label": "ChosunBiz",
       "source_tier": "C · ChosunBiz",
       "summary": "ChosunBiz 於 19 日報道 BESTie 憑〈Love Options〉首次取得音樂節目冠軍；KBS 榜單於 18 日公布。"
+    },
+    "20": {
+      "headline": "IU · Unknown Person",
+      "tag": "預告",
+      "time": "12/19 KST",
+      "source_label": "Soompi",
+      "source_tier": "C · Soompi",
+      "summary": "IU 於韓國時間 12 月 19 日公開《Unknown Person》新一批預告相片。專輯預定在 2027 年 1 月 4 日韓國時間 18:00 發行，本次僅發布預告。"
     }
   },
   "news_insights": {

@@ -2032,7 +2032,7 @@
    if(state){state.textContent=stateText[0];state.hidden=false;}
    const missing={"zh-CN":"暂无译稿","zh-TW":"暫無譯稿",en:"Copy unavailable",ko:"번역 원고 없음"}[code]||"暫無譯稿";
    const source={"zh-CN":"打开官方出处","zh-TW":"開啟官方原文",en:"Open original source",ko:"공식 원문 보기"}[code]||"開啟原文";
-   if(!copyCache.has(key))copyCache.set(key,fetch(new URL("locales/"+code+"/daily/"+day+".json?v=23.0.16",document.baseURI))
+   if(!copyCache.has(key))copyCache.set(key,fetch(new URL("locales/"+code+"/daily/"+day+".json?v="+encodeURIComponent(root.dataset.kpCopyRevision||"23.0.16"),document.baseURI))
       .then(res=>{if(!res.ok)throw Error(String(res.status));return res.json();})
       .then(d=>{
         if(d.schema!=="kpulse-edition-copy.v1"||d.edition!==day||d.locale!==code||

@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "차트 출처 확인",
-    "summary": "12월 19일 한국 시간 23시 멜론 실시간 차트 상위 10곡과 소식 20건을 확인했습니다. 일간 확정 차트와 다른 미검증 자료는 확인 후 추가하며, 전날 수치로 대체하지 않습니다. 스포티파이 공식 한국 Top 50에 12월 19일로 표시된 50곡의 순위를 수록했습니다. Top 200 확정 차트나 재생 횟수는 아닙니다."
+    "summary": "12월 19일 한국 시간 23시 멜론 실시간 차트 상위 10곡과 소식 21건을 확인했습니다. 일간 확정 차트와 다른 미검증 자료는 확인 후 추가하며, 전날 수치로 대체하지 않습니다. 스포티파이 공식 한국 Top 50에 12월 19일로 표시된 50곡의 순위를 수록했습니다. Top 200 확정 차트나 재생 횟수는 아닙니다."
   },
   "news": {
     "0": {
@@ -167,6 +167,14 @@
       "source_label": "ChosunBiz",
       "source_tier": "C · ChosunBiz",
       "summary": "조선비즈는 BESTie가 ‘Love Options’로 음악 방송 첫 1위를 차지했다고 19일 보도했다. KBS 순위는 18일 발표됐다."
+    },
+    "20": {
+      "headline": "IU · Unknown Person",
+      "tag": "티저",
+      "time": "12/19 KST",
+      "source_label": "Soompi",
+      "source_tier": "C · Soompi",
+      "summary": "아이유가 한국 시간 12월 19일 새 앨범 ‘Unknown Person’ 티저 사진을 추가로 공개했습니다. 앨범 발매는 2027년 1월 4일 오후 6시(한국 시간) 예정이며, 이날은 티저 공개입니다."
     }
   },
   "news_insights": {
