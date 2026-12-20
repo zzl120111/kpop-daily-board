@@ -625,6 +625,9 @@ function artistView(name){
       +(mvs.length?`；MV 累计播放 ${fN(mvTot)} 次。`:'。');
     const TOC=[],SEC=[];let idx=0;
     const add=(id,label,html)=>{idx++;TOC.push('<a data-toc="w-'+id+'">'+label+'</a>');SEC.push('<section class="wsec" id="w-'+id+'"><h3><i>'+idx+'</i>'+label+'</h3>'+html+'</section>');};
+    const disc=window.KPDiscographyView;
+    const editions=disc?.render(null,name)||disc?.render(null,AK);
+    if(editions)add('verified-discography',disc.label(0),editions);
     const addFold=(id,label,html,meta,open)=>{idx++;TOC.push('<a data-toc="w-'+id+'">'+label+'</a>');
       SEC.push('<section class="wsec fold'+(open?' open':'')+'" id="w-'+id+'"><h3 class="fh" data-fold><i>'+idx+'</i>'+label
         +(meta?'<em class="fmeta">'+meta+'</em>':'')+'<span class="fchev">›</span></h3><div class="fbody"><div class="finn">'+html+'</div></div></section>');};
