@@ -488,7 +488,7 @@ function collabView(name,cr){
     const boards=S.tabs.filter(t=>songs.some(s=>s.rk[t.id])).length;
     const TOC=[],SEC=[];let idx=0;
     const add=(id,label,html)=>{idx++;TOC.push('<a data-toc="w-'+id+'">'+label+'</a>');SEC.push('<section class="wsec" id="w-'+id+'"><h3><i>'+idx+'</i>'+label+'</h3>'+html+'</section>');};
-    add('who','参与艺人','<div class="wrel">'+cr.map(c=>'<a data-artist="'+esc(c)+'">'+esc(c)+' →</a>').join('')+'</div>'
+    add('who','参与艺人','<div class="wrel kp-collab-credits">'+cr.map(c=>'<a data-artist="'+esc(c)+'">'+esc(c)+' →</a>').join('')+'</div>'
       +'<p class="wnote">此处保留平台列出的 '+cr.length+' 个原始署名。点击名称打开对应档案；共同署名不代表同一团体。</p>');
     add('stat','合作曲目今日成绩','<div class="dstats"><div>合作曲目<b>'+songs.length+'</b></div><div>最好名次<b>'+(best?'#'+best:'—')+'</b></div><div>覆盖平台<b>'+boards+'/7</b></div></div>');
     if(songs.length){
@@ -496,7 +496,7 @@ function collabView(name,cr){
         +songs.slice(0,12).map(s=>'<tr><td><span class="wsl" data-t="'+esc(s.title)+'" data-a="'+esc(s.cred.join(', '))+'">'+esc(s.title)+'</span></td>'
         +S.tabs.map(t=>{const rk=s.rk[t.id];return rk?'<td><b style="color:'+t.color+'">'+rk+'</b>'+dchg(s.dl[t.id])+'</td>':'<td class="na">—</td>';}).join('')+'</tr>').join('')
         +'</tbody></table></div>');
-      add('list','合作曲目明细','<div class="songs">'+songs.slice(0,10).map(s=>
+      add('list','合作曲目明细','<div class="songs kp-collab-tracks">'+songs.slice(0,10).map(s=>
         '<div class="song" data-t="'+esc(s.title)+'" data-a="'+esc(s.cred.join(', '))+'"><span class="st">'+esc(s.title)+'</span>'
         +'<span class="sr">'+Object.keys(s.rk).length+' 榜 · 最好 #'+Math.min(...Object.values(s.rk))+'</span><span class="sx">›</span></div>').join('')+'</div>');
     }
@@ -739,7 +739,7 @@ function artistView(name){
       const roster=p.roster_source?'<p><strong>名单：</strong>'+esc(p.mem||'')+' · '+link(p.roster_source,p.roster_label||'官方名单')+'</p>':'';
       add('official-facts','核验资料与作品',
         '<p><strong>'+esc(where)+'：</strong>'+esc(p.deb||'—')+' · <strong>项目代际：</strong>'+esc(period)+'</p>'
-        +'<p><strong>旧公司／版权字段（角色待核）：</strong>'+esc(p.co||'暂未核实')+'</p>'+roster
+        +roster
         +'<p class="wnote">'+esc(p.verified_debut_note||'发行日期、公开演出和正式出道分别处理。')+'</p>'
         +'<h4>已核验作品年表</h4>'+table+'<h4>来源</h4><ul>'
         +p.verified_source_urls.map(u=>link(u)).filter(Boolean).map(l=>'<li>'+l+'</li>').join('')+'</ul>');
@@ -923,14 +923,6 @@ function artistView(name){
       const parts2=_COSPLIT(name).filter(x=>x!==name&&_artExists(x));
       parts2.forEach(pp=>rel.push('<a data-artist="'+esc(pp)+'">'+esc(pp)+' →</a>'));
     }
-    if(p&&p.co){
-      const seen=new Set([AK]);let k=0;
-      S.tabs.forEach(t=>t.rows.forEach(r=>{
-        if(k>=6) return; const ak=artistKey(r.artist); if(seen.has(ak)) return;
-        const q=profOf(r.artist); if(!q||q.co!==p.co) return;
-        seen.add(ak); k++; rel.push('<a data-artist="'+esc(r.artist)+'">'+esc(prettyName(r.artist))+' · 旧公司字段相同（待核） →</a>');
-      }));
-    }
     if(isA2OProject){['A2O SOUL','A2O LITE','A2O MAY'].forEach(u=>rel.push('<a data-artist="'+esc(u)+'">'+esc(u)+' · 旗下团体 →</a>'));}
     if(AK==='a2o soul'||AK==='a2o lite') rel.push('<a data-artist="A2O">A2O 企划总览 →</a>');
     rel.push('<button data-gonews="'+esc(name)+'">今日新闻 →</button>');
@@ -942,7 +934,7 @@ function artistView(name){
       +(p&&p.site?'<p class="wnote">官方站点：<a href="'+p.site+'" target="_blank" rel="noopener" style="color:#9fb6ff">'+esc(p.site.replace(/^https?:\/\//,''))+'</a></p>':''));
 
     return '<h1 class="wtitle" data-kp-artist-key="'+esc(AK)+'">'+esc(prettyName(name))+(((b&&b.zh)||(bk&&bk.zh))?'<em data-kp-chinese-name data-kp-name-optional>'+esc((b&&b.zh)||bk.zh)+'</em>':'')+'</h1>'
-      +'<div class="wmeta">'+esc(kind)+(p&&p.co?' · '+esc(p.co):'')+(!isA2OProject&&p&&p.deb?' · '+(p.date_precision==='release'?'早期发行 ':p.date_precision==='year'?'年份 ':'出道 ')+esc(p.deb):'')
+      +'<div class="wmeta">'+esc(kind)+(!isA2OProject&&p&&p.deb?' · '+(p.date_precision==='release'?'早期发行 ':p.date_precision==='year'?'年份 ':'出道 ')+esc(p.deb):'')
       +(genTxt?' · <b class="genbadge" style="display:inline-block;font-weight:600;padding:2px 8px;border-radius:7px;background:rgba(122,168,255,.14);color:#7aa8ff;letter-spacing:.02em">'+genTxt+'</b>':'')+'</div>'
       +evidenceBar(p,b)
       +((window.__AMBIG||{})[artistKey(name)]?'<p class="ambw">⚠ '+esc((window.__AMBIG||{})[artistKey(name)])+'</p>':'')
@@ -959,7 +951,7 @@ function artistView(name){
       +ir('粉丝名',fanShow?esc(fanShow)+(fan?'':'（团体粉丝名）'):'')
       +ir('国籍',(bk&&bk.nat)?esc(bk.nat):'')
       +ir('组合成员',(bk&&bk.members)?esc(bk.members):'')
-      +ir('旧公司字段（角色待核）',p&&p.co?esc(p.co):'')
+      +(p?.co?'<div class="ir" data-kp-org-unscoped><b data-kp-copy-owned data-kp-org-word="unscoped">公司记录（关系待核）</b><span>'+esc(p.co)+'</span></div>':'')
       +ir(isA2OProject?'关联展示会':p?.date_precision==='release'?'早期发行':p?.date_precision==='year'?'核实年份':'出道',p&&p.deb?esc(p.deb):'')
       +ir(isA2OProject?'展示会名称':p?.date_precision==='release'||p?.date_precision==='year'?'早期作品':'出道作品',p&&p.debT?esc(p.debT):'')
       +ir('世代',p&&p.gen?esc(p.gen):'')

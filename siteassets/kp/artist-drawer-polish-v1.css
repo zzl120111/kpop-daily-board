@@ -48,3 +48,18 @@ html[data-theme="light"] #dpane {
  #dpane #dpBody .wtitle {font-size:clamp(24px,7vw,31px)}
  #dpane #dpBody .winfobox .ir {padding-inline:9px}
 }
+
+/* Keep added catalogue rows and joint credits inside the original artist drawer. */
+#dpane #dpBody .kp-release-row{margin:5px 0;border:1px solid var(--ad-edge);border-radius:10px;background:var(--ad-surface)}
+#dpane #dpBody .kp-release-row>summary{cursor:pointer;padding:8px 12px;color:var(--ad-accent)}
+#dpane #dpBody .kp-release-summary{display:inline-grid;width:calc(100% - 19px);grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;vertical-align:middle}
+#dpane #dpBody .kp-release-summary strong{color:var(--tx);font-weight:630;overflow-wrap:anywhere}
+#dpane #dpBody .kp-release-summary small,#dpane #dpBody .kp-release-row time{display:block;color:var(--ad-muted);font-size:.76rem}
+#dpane #dpBody .kp-release-row ol{padding-inline:38px 12px;margin:5px 0;font-size:.85rem;line-height:1.55}
+#dpane #dpBody .kp-release-row a,#dpane #dpBody .kp-org-source{color:var(--ad-accent);text-decoration:underline;text-underline-offset:2px}
+#dpane #dpBody .kp-release-source{padding:0 12px 7px;margin:0;text-align:end;font-size:.75rem}
+#dpane #dpBody .kp-collab-credits,#dpane #dpBody .kp-collab-tracks{gap:6px}
+#dpane #dpBody .kp-org{margin-block:8px 4px;border-top:1px solid var(--ad-edge)}
+#dpane #dpBody .kp-org .ih{margin:0;padding:8px 9px}
+#dpane #dpBody .kp-org-source{font-size:.74rem;margin-inline-start:.5em;white-space:nowrap}
+#dpane #dpBody .kp-org-date{display:block;margin:0 9px 4px;color:var(--ad-muted);font-size:.74rem}

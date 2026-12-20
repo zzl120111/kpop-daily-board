@@ -220,9 +220,10 @@ function discographyHTML(id,name){
   return '<div data-kp-copy-owned class="kp-verified-discography"><p class="wnote">'+discLabel(1)+'</p>'+rows.slice().sort((a,b)=>
     String(b.release_date||'').localeCompare(String(a.release_date||''))).map(r=>{
       const source=href(r.source);
-      return '<details class="disc"><summary><time>'+esc(r.release_date||'')+'</time> · '+esc(r.album_title)+' · '+esc(r.artist_credit||'')+'</summary>'
-        +(source?'<p>'+link(source.hostname,source)+'</p>':'')+'<ol>'+r.tracks.map(t=>
-          '<li>'+link(t.title,href(t.url))+(t.credit&&t.credit!==r.artist_credit?' · '+esc(t.credit):'')+'</li>').join('')+'</ol></details>';
+      return '<details class="disc kp-release-row"><summary><span class="kp-release-summary"><span><strong>'+esc(r.album_title)+'</strong><small>'+esc(r.artist_credit||'')+'</small></span>'
+        +'<time'+(/^\d{4}-\d{2}-\d{2}$/.test(r.release_date||'')?' datetime="'+esc(r.release_date)+'"':'')+'>'+esc(r.release_date||'—')+'</time></span></summary>'
+        +'<ol>'+r.tracks.map(t=>'<li>'+link(t.title,href(t.url))+(t.credit&&t.credit!==r.artist_credit?'<small> · '+esc(t.credit)+'</small>':'')+'</li>').join('')+'</ol>'
+        +(source?'<p class="kp-release-source">'+link(source.hostname,source)+'</p>':'')+'</details>';
     }).join('')+'</div>';
 }
 
