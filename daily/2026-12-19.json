@@ -204,6 +204,21 @@
       "source": "https://biz.chosun.com/en/en-entertainment/2026/12/19/XDIDD7OOOFAR5NDS2WBODEQW5M/",
       "source_text": "ChosunBiz",
       "source_tier": "C"
+    },
+    {
+      "id": "iu-unknown-person-photo-dec19",
+      "tag": "预告",
+      "title": "IU · Unknown Person",
+      "time": "12/19 KST",
+      "summary": "IU 于韩国时间 12 月 19 日公开新一批《Unknown Person》预告照。专辑预定于 2027 年 1 月 4 日 18:00（韩国时间）发行；本条不是发行当天的报道。",
+      "source": "https://www.soompi.com/article/1896548wpp/watch-iu-previews-new-music-with-live-broadcast-announces-unknown-person-comeback-date",
+      "source_text": "Soompi",
+      "corroboration": "https://kpoppr.com/kpopprstaff/iu-shares-a-new-set-of-unknown-person-teaser-photos-ahead-of-her-january-4-album-release-2bd9",
+      "primary_link": "https://x.com/_IUofficial/status/2133940760718565684",
+      "publisher_tier": "C",
+      "event_type": "teaser",
+      "event_date": "2026-12-19",
+      "scheduled_release_kst": "2027-01-04T18:00:00+09:00"
     }
   ],
   "platforms": [
@@ -648,7 +663,7 @@
   "localizations": {
     "zh-CN": {
       "title": "12 月 19 日日报",
-      "summary": "已核实 20 条动态和 Melon 23:00 KST 快照前十。正式日榜和跨平台数据不拿昨日补位。 Spotify 官方韩国 Top 50：页面标记 12 月 19 日，50 个原始名次，不计播放量、不当成 Top 200。",
+      "summary": "已核实 21 条动态和 Melon 23:00 KST 快照前十。正式日榜和跨平台数据不拿昨日补位。 Spotify 官方韩国 Top 50：页面标记 12 月 19 日，50 个原始名次，不计播放量、不当成 Top 200。",
       "note": [
         "本期已上架。结算榜和其他缺项核实后补录。"
       ],
@@ -756,12 +771,17 @@
           "12/19 · 08:00 KST",
           "ChosunBiz 于 19 日报道 BESTie 凭《Love Options》首次获音乐节目一位；KBS 榜单实际于 18 日公布。",
           "ChosunBiz"
+        ],
+        [
+          "12/19 KST",
+          "IU 于韩国时间 12 月 19 日公开新一批《Unknown Person》预告照。专辑预定于 2027 年 1 月 4 日 18:00（韩国时间）发行；本条不是发行当天的报道。",
+          "Soompi"
         ]
       ]
     },
     "zh-TW": {
       "title": "12 月 19 日日報",
-      "summary": "已查證 20 則動態和 Melon 23:00 KST 快照前十名。正式日榜與跨平台資料不以昨日數據補位。 Spotify 官方韓國 Top 50：頁面標示 12 月 19 日，保留 50 個原始名次，不計播放次數，也不是 Top 200。",
+      "summary": "已查證 21 則動態和 Melon 23:00 KST 快照前十名。正式日榜與跨平台資料不以昨日數據補位。 Spotify 官方韓國 Top 50：頁面標示 12 月 19 日，保留 50 個原始名次，不計播放次數，也不是 Top 200。",
       "note": [
         "本期已刊登，結算榜及其餘缺項查核後補列。"
       ],
@@ -869,12 +889,17 @@
           "12/19 · 08:00 KST",
           "ChosunBiz 於 19 日報導 BESTie 憑〈Love Options〉首次拿下音樂節目冠軍；KBS 實際於 18 日公布榜單。",
           "ChosunBiz"
+        ],
+        [
+          "12/19 KST",
+          "IU 在韓國時間 12 月 19 日釋出新一批《Unknown Person》預告照。專輯預計於 2027 年 1 月 4 日 18:00（韓國時間）發行；這次公開的是預告。",
+          "Soompi"
         ]
       ]
     },
     "zh-HK": {
       "title": "12 月 19 日日報",
-      "summary": "已核實 20 則消息及 Melon 23:00 KST 快照首十位。正式日榜及其他平台數據不採用昨日數字補上。 Spotify 官方南韓 Top 50：頁面標示 12 月 19 日，保留首 50 位，不計播放次數，並非 Top 200。",
+      "summary": "已核實 21 則消息及 Melon 23:00 KST 快照首十位。正式日榜及其他平台數據不採用昨日數字補上。 Spotify 官方南韓 Top 50：頁面標示 12 月 19 日，保留首 50 位，不計播放次數，並非 Top 200。",
       "note": [
         "本期已刊登；結算榜及尚欠的數據核實後再補。"
       ],
@@ -982,12 +1007,17 @@
           "12/19 · 08:00 KST",
           "ChosunBiz 在 19 日報道，BESTie 憑〈Love Options〉首次取得音樂節目首位；KBS 在 18 日公布排名。",
           "ChosunBiz"
+        ],
+        [
+          "12/19 KST",
+          "IU 於韓國時間 12 月 19 日公開《Unknown Person》新一輯預告相。專輯預定於 2027 年 1 月 4 日韓國時間下午 6 時推出，今次並非正式發行。",
+          "Soompi"
         ]
       ]
     },
     "zh-MO": {
       "title": "12 月 19 日日報",
-      "summary": "已核實 20 則消息及 Melon 23:00 KST 快照首十名，不以昨日數據填補尚未核實的資料。 Spotify 官方韓國 Top 50：頁面標示 12 月 19 日，收錄原排行首 50 位，不計播放次數，並非 Top 200。",
+      "summary": "已核實 21 則消息及 Melon 23:00 KST 快照首十名，不以昨日數據填補尚未核實的資料。 Spotify 官方韓國 Top 50：頁面標示 12 月 19 日，收錄原排行首 50 位，不計播放次數，並非 Top 200。",
       "note": [
         "本期已刊登；結算榜及其餘資料核實後補錄。"
       ],
@@ -1095,12 +1125,17 @@
           "12/19 · 08:00 KST",
           "ChosunBiz 於 19 日報道 BESTie 憑〈Love Options〉首次取得音樂節目冠軍；KBS 榜單於 18 日公布。",
           "ChosunBiz"
+        ],
+        [
+          "12/19 KST",
+          "IU 於韓國時間 12 月 19 日公開《Unknown Person》新一批預告相片。專輯預定在 2027 年 1 月 4 日韓國時間 18:00 發行，本次僅發布預告。",
+          "Soompi"
         ]
       ]
     },
     "en": {
       "title": "December 19 Daily",
-      "summary": "Five verified stories and the top 10 from Melon’s 23:00 KST snapshot. No prior-day data is substituted for missing daily results. Spotify’s official South Korea Top 50 showed December 19. All 50 playlist ranks are included; this is not the finalized Top 200 and no stream totals are reported.",
+      "summary": "21 verified stories and the top 10 from Melon’s 23:00 KST snapshot. No prior-day data is substituted for missing daily results. Spotify’s official South Korea Top 50 showed December 19. All 50 playlist ranks are included; this is not the finalized Top 200 and no stream totals are reported.",
       "note": [
         "This edition is live. Missing finalized charts and other data will be added once verified."
       ],
@@ -1208,12 +1243,17 @@
           "12/19 · 08:00 KST",
           "ChosunBiz reported on December 19 that BESTie earned its first music-show win with ‘Love Options’ on the KBS chart released December 18.",
           "ChosunBiz"
+        ],
+        [
+          "12/19 KST",
+          "IU unveiled a new set of teaser photos for Unknown Person on December 19 KST. The album is scheduled for January 4, 2027 at 6 p.m. KST; it was not released with the photos.",
+          "Soompi"
         ]
       ]
     },
     "ko": {
       "title": "12월 19일 데일리",
-      "summary": "확인한 소식 20건과 멜론 23:00 KST 실시간 차트 상위 10곡을 먼저 공개합니다. 미확인 결과를 전날 수치로 대체하지 않습니다. 스포티파이 공식 한국 Top 50에 12월 19일로 표시된 50곡의 순위를 수록했습니다. Top 200 확정 차트나 재생 횟수는 아닙니다.",
+      "summary": "확인한 소식 21건과 멜론 23:00 KST 실시간 차트 상위 10곡을 먼저 공개합니다. 미확인 결과를 전날 수치로 대체하지 않습니다. 스포티파이 공식 한국 Top 50에 12월 19일로 표시된 50곡의 순위를 수록했습니다. Top 200 확정 차트나 재생 횟수는 아닙니다.",
       "note": [
         "정식으로 발행했습니다. 일간 확정 차트와 누락 자료는 검증 후 추가합니다."
       ],
@@ -1321,6 +1361,11 @@
           "12/19 · 08:00 KST",
           "조선비즈는 BESTie가 ‘Love Options’로 음악 방송 첫 1위를 차지했다고 19일 보도했다. KBS 순위는 18일 발표됐다.",
           "ChosunBiz"
+        ],
+        [
+          "12/19 KST",
+          "아이유가 한국 시간 12월 19일 새 앨범 ‘Unknown Person’ 티저 사진을 추가로 공개했습니다. 앨범 발매는 2027년 1월 4일 오후 6시(한국 시간) 예정이며, 이날은 티저 공개입니다.",
+          "Soompi"
         ]
       ]
     }
