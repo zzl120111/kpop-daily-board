@@ -1893,6 +1893,69 @@
           "delta": -2
         }
       ]
+    },
+    {
+      "platform": "vibe_kr_snapshot",
+      "kind": "third_party_daily_chart_snapshot",
+      "market": "KR",
+      "source": "https://chartradar.app/charts/vibe",
+      "source_publisher": "ChartRadar",
+      "source_is_rolling": true,
+      "source_display_date": "2026-12-19",
+      "official_period_date": null,
+      "scope": "First 10 visible positions of a third-party VIBE daily chart marked Dec 19. Platform settlement date and history not verified; not used for period-to-period movement or composite scoring.",
+      "rows": [
+        {
+          "rank": 1,
+          "title": "꿈꾸던 어른이 되었나요?",
+          "artist": "머무르"
+        },
+        {
+          "rank": 2,
+          "title": "연애의 조건 (Love Options)",
+          "artist": "베스티"
+        },
+        {
+          "rank": 3,
+          "title": "체포하겠어",
+          "artist": "ILLIT"
+        },
+        {
+          "rank": 4,
+          "title": "NEON",
+          "artist": "A2O LITE"
+        },
+        {
+          "rank": 5,
+          "title": "퇴사할게여 (Narr. 기안84)",
+          "artist": "SOYEON"
+        },
+        {
+          "rank": 6,
+          "title": "생각을 멈추다 보면",
+          "artist": "최유리"
+        },
+        {
+          "rank": 7,
+          "title": "With",
+          "artist": "RESCENE"
+        },
+        {
+          "rank": 8,
+          "title": "LOVE ATTACK",
+          "artist": "RESCENE"
+        },
+        {
+          "rank": 9,
+          "title": "갑자기",
+          "artist": "I.O.I"
+        },
+        {
+          "rank": 10,
+          "title": "BAD",
+          "artist": "ATEEZ"
+        }
+      ]
     }
   ],
   "verified_panels": {
