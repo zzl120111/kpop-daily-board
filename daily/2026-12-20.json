@@ -1,7 +1,7 @@
 {
   "schema": "kpulse-daily-edition.v1",
   "report_date": "2026-12-20",
-  "assembled_at": "2026-12-20T15:58:35.508Z",
+  "assembled_at": "2026-12-20T16:02:19.978Z",
   "timezone": "Asia/Seoul",
   "release_status": "published_daily",
   "source_count": 2,
@@ -1134,9 +1134,9 @@
       "key": "flo",
       "name": "FLO",
       "kind": "snapshot",
-      "period": "2026-12-19 23:00 → 2026-12-20 23:00 KST，第三方存档，非自然日结算",
+      "period": "2026-12-20 00:00 → 2026-12-21 00:00 KST · 第三方存档，非官方日榜结算",
       "url": "https://www.kpopranker.com/charts/flo/",
-      "evidence": "rolling_24h_observation_not_calendar_day",
+      "evidence": "rolling_24h_window_covers_korean_calendar_day_not_formal_daily_chart",
       "source_is_rolling": true,
       "rows": [
         {
@@ -1147,22 +1147,22 @@
         {
           "rank": 2,
           "title": "연애의 조건",
-          "artist": "베스티 (BESTie)"
+          "artist": "베스티"
         },
         {
           "rank": 3,
-          "title": "체포하겠어",
-          "artist": "아일릿(ILLIT)"
-        },
-        {
-          "rank": 4,
           "title": "이 밤을 빌려 말해요",
           "artist": "PLAVE"
         },
         {
+          "rank": 4,
+          "title": "체포하겠어",
+          "artist": "ILLIT (아일릿)"
+        },
+        {
           "rank": 5,
           "title": "NEON",
-          "artist": "A2O LITE, A2O"
+          "artist": "A2O & A2O LITE"
         },
         {
           "rank": 6,
@@ -1196,8 +1196,8 @@
         },
         {
           "rank": 12,
-          "title": "퇴사할게여 (Narr. 기안84)",
-          "artist": "소연 (SOYEON)"
+          "title": "Star Trace (Future House Remix by jeonghyeon)",
+          "artist": "PLAVE"
         },
         {
           "rank": 13,
@@ -1206,18 +1206,18 @@
         },
         {
           "rank": 14,
-          "title": "Star Trace (Future House Remix by jeonghyeon)",
-          "artist": "PLAVE"
+          "title": "퇴사할게여 (Narr. 기안84)",
+          "artist": "SOYEON (소연)"
         },
         {
           "rank": 15,
-          "title": "LOVE ATTACK",
-          "artist": "RESCENE (리센느)"
+          "title": "Star Trace (Afro Remix by IMLAY)",
+          "artist": "PLAVE"
         },
         {
           "rank": 16,
-          "title": "Star Trace (Afro Remix by IMLAY)",
-          "artist": "PLAVE"
+          "title": "LOVE ATTACK",
+          "artist": "RESCENE (리센느)"
         },
         {
           "rank": 17,
@@ -1226,13 +1226,13 @@
         },
         {
           "rank": 18,
-          "title": "REDRED",
-          "artist": "CORTIS (코르티스)"
+          "title": "사랑은 늘 도망가",
+          "artist": "임영웅"
         },
         {
           "rank": 19,
-          "title": "사랑은 늘 도망가",
-          "artist": "임영웅"
+          "title": "REDRED",
+          "artist": "CORTIS (코르티스)"
         },
         {
           "rank": 20,
@@ -1241,82 +1241,82 @@
         },
         {
           "rank": 21,
-          "title": "Santa Tell Me",
-          "artist": "Ariana Grande"
-        },
-        {
-          "rank": 22,
-          "title": "갑자기",
-          "artist": "아이오아이 (I.O.I)"
-        },
-        {
-          "rank": 23,
           "title": "우리들의 블루스",
           "artist": "임영웅"
         },
         {
-          "rank": 24,
-          "title": "It′s Me",
-          "artist": "아일릿(ILLIT)"
+          "rank": 22,
+          "title": "Santa Tell Me",
+          "artist": "Ariana Grande"
         },
         {
-          "rank": 25,
+          "rank": 23,
+          "title": "갑자기",
+          "artist": "I.O.I (아이오아이)"
+        },
+        {
+          "rank": 24,
           "title": "또또",
           "artist": "임영웅"
         },
         {
-          "rank": 26,
-          "title": "All I Want for Christmas Is You",
-          "artist": "Mariah Carey"
+          "rank": 25,
+          "title": "It′s Me",
+          "artist": "ILLIT (아일릿)"
         },
         {
-          "rank": 27,
+          "rank": 26,
           "title": "순간을 영원처럼",
           "artist": "임영웅"
         },
         {
-          "rank": 28,
+          "rank": 27,
           "title": "부디 행복해질 것",
           "artist": "임영웅"
         },
         {
-          "rank": 29,
+          "rank": 28,
           "title": "Baila",
           "artist": "임영웅"
         },
         {
-          "rank": 30,
+          "rank": 29,
           "title": "그댈 위한 멜로디",
           "artist": "임영웅"
         },
         {
-          "rank": 31,
-          "title": "Heavy Serenade",
-          "artist": "NMIXX"
-        },
-        {
-          "rank": 32,
+          "rank": 30,
           "title": "모래 알갱이 RE",
           "artist": "임영웅"
         },
         {
-          "rank": 33,
+          "rank": 31,
           "title": "모이세",
           "artist": "임영웅"
         },
         {
-          "rank": 34,
+          "rank": 32,
           "title": "사랑은 늘 도망가 RE",
           "artist": "임영웅"
         },
         {
-          "rank": 35,
+          "rank": 33,
+          "title": "All I Want for Christmas Is You",
+          "artist": "Mariah Carey"
+        },
+        {
+          "rank": 34,
           "title": "New York",
           "artist": "임영웅"
         },
         {
-          "rank": 36,
+          "rank": 35,
           "title": "살아온 우리에게",
+          "artist": "임영웅"
+        },
+        {
+          "rank": 36,
+          "title": "미워요 RE",
           "artist": "임영웅"
         },
         {
@@ -1326,18 +1326,18 @@
         },
         {
           "rank": 38,
-          "title": "미워요 RE",
+          "title": "나는야 HERO",
           "artist": "임영웅"
         },
         {
           "rank": 39,
-          "title": "외사랑 (feat. 최유리)",
-          "artist": "진영"
+          "title": "Heavy Serenade",
+          "artist": "NMIXX"
         },
         {
           "rank": 40,
-          "title": "나는야 HERO",
-          "artist": "임영웅"
+          "title": "외사랑 (feat. 최유리)",
+          "artist": "GOT7 (진영)"
         },
         {
           "rank": 41,
@@ -1357,12 +1357,12 @@
         {
           "rank": 44,
           "title": "Love is Blind (Feat. Jung Kook of BTS)",
-          "artist": "코드 쿤스트 (CODE KUNST), 정국"
+          "artist": "CODE KUNST (코드 쿤스트), 정국"
         },
         {
           "rank": 45,
           "title": "만찬가",
-          "artist": "태연 (TAEYEON)"
+          "artist": "TAEYEON (태연)"
         },
         {
           "rank": 46,
@@ -1381,32 +1381,32 @@
         },
         {
           "rank": 49,
-          "title": "백화요란 (Inside Out)",
+          "title": "백화요란",
           "artist": "RESCENE (리센느)"
         },
         {
           "rank": 50,
-          "title": "캐치 캐치",
-          "artist": "YENA (최예나)"
-        },
-        {
-          "rank": 51,
-          "title": "Good Goodbye",
-          "artist": "화사 (HWASA)"
-        },
-        {
-          "rank": 52,
           "title": "내게 사랑이 뭐냐고 물어본다면",
           "artist": "로이킴"
         },
         {
+          "rank": 51,
+          "title": "Good Goodbye",
+          "artist": "HWASA (화사)"
+        },
+        {
+          "rank": 52,
+          "title": "빛이 나는 사람",
+          "artist": "김호중"
+        },
+        {
           "rank": 53,
-          "title": "Popcorn",
-          "artist": "도경수(D.O.)"
+          "title": "함께 가 줄래",
+          "artist": "김호중"
         },
         {
           "rank": 54,
-          "title": "빛이 나는 사람",
+          "title": "쏜살",
           "artist": "김호중"
         },
         {
@@ -1416,28 +1416,28 @@
         },
         {
           "rank": 56,
-          "title": "쏜살",
-          "artist": "김호중"
+          "title": "캐치 캐치",
+          "artist": "YENA (최예나)"
         },
         {
           "rank": 57,
-          "title": "함께 가 줄래",
-          "artist": "김호중"
-        },
-        {
-          "rank": 58,
           "title": "바람이 부는 날엔",
           "artist": "김호중"
         },
         {
-          "rank": 59,
+          "rank": 58,
           "title": "봄날에",
           "artist": "김호중"
         },
         {
-          "rank": 60,
+          "rank": 59,
           "title": "별 헤는 밤",
           "artist": "김호중"
+        },
+        {
+          "rank": 60,
+          "title": "Popcorn",
+          "artist": "D.O. (도경수)"
         },
         {
           "rank": 61,
@@ -1451,38 +1451,38 @@
         },
         {
           "rank": 63,
-          "title": "기쁨, 슬픔, 아름다운 마음",
-          "artist": "AKMU (악뮤)"
-        },
-        {
-          "rank": 64,
           "title": "눈이 오잖아(Feat.헤이즈)",
           "artist": "이무진"
         },
         {
-          "rank": 65,
+          "rank": 64,
           "title": "사랑하게 될 거야",
           "artist": "한로로"
         },
         {
-          "rank": 66,
-          "title": "LEMONADE",
-          "artist": "aespa"
+          "rank": 65,
+          "title": "기쁨, 슬픔, 아름다운 마음",
+          "artist": "AKMU (악뮤)"
         },
         {
-          "rank": 67,
+          "rank": 66,
           "title": "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지",
           "artist": "AKMU (악뮤)"
         },
         {
+          "rank": 67,
+          "title": "그대만 있다면 (여름날 우리 X 너드커넥션 (Nerd Connection))",
+          "artist": "Nerd Connection (너드커넥션)"
+        },
+        {
           "rank": 68,
-          "title": "RUDE!",
-          "artist": "Hearts2Hearts (하츠투하츠)"
+          "title": "LEMONADE",
+          "artist": "aespa"
         },
         {
           "rank": 69,
-          "title": "그대만 있다면 (여름날 우리 X 너드커넥션 (Nerd Connection))",
-          "artist": "너드커넥션 (Nerd Connection)"
+          "title": "RUDE!",
+          "artist": "Hearts2Hearts (하츠투하츠)"
         },
         {
           "rank": 70,
@@ -1506,13 +1506,13 @@
         },
         {
           "rank": 74,
-          "title": "소문의 낙원",
-          "artist": "AKMU (악뮤)"
+          "title": "어제보다 슬픈 오늘",
+          "artist": "Woody (우디)"
         },
         {
           "rank": 75,
-          "title": "어제보다 슬픈 오늘",
-          "artist": "우디 (Woody)"
+          "title": "소문의 낙원",
+          "artist": "AKMU (악뮤)"
         },
         {
           "rank": 76,
@@ -1522,12 +1522,12 @@
         {
           "rank": 77,
           "title": "Flower",
-          "artist": "오반(OVAN)"
+          "artist": "OVAN (오반)"
         },
         {
           "rank": 78,
-          "title": "마음의 숲",
-          "artist": "조선힙합"
+          "title": "사쿠란보",
+          "artist": "YENA (최예나)"
         },
         {
           "rank": 79,
@@ -1536,18 +1536,18 @@
         },
         {
           "rank": 80,
-          "title": "404 (New Era)",
-          "artist": "KiiiKiii (키키)"
+          "title": "마음의 숲",
+          "artist": "조선힙합"
         },
         {
           "rank": 81,
-          "title": "사쿠란보",
-          "artist": "YENA (최예나)"
+          "title": "0+0",
+          "artist": "한로로"
         },
         {
           "rank": 82,
-          "title": "0+0",
-          "artist": "한로로"
+          "title": "404 (New Era)",
+          "artist": "KiiiKiii (키키)"
         },
         {
           "rank": 83,
@@ -1556,22 +1556,22 @@
         },
         {
           "rank": 84,
-          "title": "천상연",
-          "artist": "이창섭"
-        },
-        {
-          "rank": 85,
           "title": "멸종위기사랑",
           "artist": "이찬혁"
         },
         {
+          "rank": 85,
+          "title": "천상연",
+          "artist": "이창섭"
+        },
+        {
           "rank": 86,
           "title": "소나기",
-          "artist": "이클립스 (ECLIPSE)"
+          "artist": "ECLIPSE (이클립스)"
         },
         {
           "rank": 87,
-          "title": "기립 (GiiiRIP)",
+          "title": "기립",
           "artist": "BIGBANG (빅뱅)"
         },
         {
@@ -1582,7 +1582,7 @@
         {
           "rank": 89,
           "title": "미리 메리 크리스마스 (FEAT. 천둥 OF MBLAQ)",
-          "artist": "아이유 (IU)"
+          "artist": "IU (아이유)"
         },
         {
           "rank": 90,
@@ -1602,7 +1602,7 @@
         {
           "rank": 93,
           "title": "toxic till the end",
-          "artist": "로제 (ROSÉ)"
+          "artist": "ROSÉ (로제)"
         },
         {
           "rank": 94,
@@ -1632,14 +1632,18 @@
         {
           "rank": 99,
           "title": "like JENNIE",
-          "artist": "제니 (JENNIE)"
+          "artist": "JENNIE (제니)"
         },
         {
           "rank": 100,
           "title": "Drip",
           "artist": "ATEEZ(에이티즈)"
         }
-      ]
+      ],
+      "period_start_kst": "2026-12-20T00:00:00+09:00",
+      "period_end_kst": "2026-12-21T00:00:00+09:00",
+      "source_header": "24 h to 12:00 AM KST, Dec 21 · updated hourly",
+      "observed_at_utc": "2026-12-20T16:01:25.067Z"
     }
   ],
   "coverage_status": "available_sources_only",

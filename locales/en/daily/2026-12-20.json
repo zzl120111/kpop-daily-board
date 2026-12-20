@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "Verified sources",
-    "summary": "Genie displayed Dec 20 and all 200 ranks were retained; settlement is unconfirmed. FLO’s 100-rank rolling snapshot ends at 23:00 KST and is not a calendar-day ranking."
+    "summary": "Genie’s Dec 20 listing contains 200 ranks; settlement is unconfirmed. FLO’s 100-rank rolling window covers the Korean calendar day, from Dec 20 00:00 to Dec 21 00:00 KST. It is a third-party capture, not an official daily settlement."
   },
   "news": {
     "0": {
