@@ -2015,7 +2015,7 @@
    if(root.dataset.kpLocales!=="packs")return;
    const day=root.dataset.reportDate;
    if(!/^\d{4}-\d\d-\d\d$/.test(day||""))return;
-   if(code==="zh-HK"||code==="zh-MO")code="zh-TW";
+   if(!root.dataset.kpCopyRevision&&(code==="zh-HK"||code==="zh-MO"))code="zh-TW";
    const ticket=++copySequence, key=day+"/"+code;
    const cards=[...document.querySelectorAll("#news article[data-nid]")];
    const els=(card)=>[".ntop .tag",".ntop .time",".ntop .badge",".nttl",".nsum",".ninner p",".srcs a"].map(q=>card.querySelector(q)).filter(Boolean);
