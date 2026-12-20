@@ -1471,6 +1471,79 @@
           "copies": 956
         }
       ]
+    },
+    {
+      "kind": "official_daily_retail_album_chart",
+      "platform": "circle_retail_kr_daily",
+      "market": "KR",
+      "timezone": "Asia/Seoul",
+      "period_date": "2026-12-19",
+      "chart_name": "Circle Chart Retail Album Chart (Daily)",
+      "source": "https://circlechart.co.kr/page_chart/retail.circle?termGbn=day",
+      "source_is_rolling": true,
+      "scope": "Official daily retail physical album sales, top ten; separate from hourly snapshot, Circle digital/global charts and song streams.",
+      "rows": [
+        {
+          "rank": 1,
+          "title": "CONTINUE (Nemo)",
+          "artist": "규현 (KYUHYUN)",
+          "copies": 941
+        },
+        {
+          "rank": 2,
+          "title": "GREENGREEN_playextended",
+          "artist": "CORTIS (코르티스)",
+          "copies": 425
+        },
+        {
+          "rank": 3,
+          "title": "2Nd (LP)",
+          "artist": "김광석",
+          "copies": 54
+        },
+        {
+          "rank": 4,
+          "title": "1 (LP)",
+          "artist": "김광석",
+          "copies": 44
+        },
+        {
+          "rank": 5,
+          "title": "TO US",
+          "artist": "TWS (투어스)",
+          "copies": 32
+        },
+        {
+          "rank": 6,
+          "title": "I SPY - The 4th Mini Album",
+          "artist": "NCT WISH",
+          "copies": 30
+        },
+        {
+          "rank": 7,
+          "title": "GOLDEN HOUR : Part.6",
+          "artist": "ATEEZ (에이티즈)",
+          "copies": 29
+        },
+        {
+          "rank": 8,
+          "title": "THE SIN : PARALLEL WORLD",
+          "artist": "ENHYPEN",
+          "copies": 27
+        },
+        {
+          "rank": 9,
+          "title": "NOISE IN BLUE",
+          "artist": "김지웅 (ZEROBASEONE)",
+          "copies": 26
+        },
+        {
+          "rank": 10,
+          "title": "Lemon Tang - The 2nd Mini Album",
+          "artist": "Hearts2Hearts (하츠투하츠)",
+          "copies": 24
+        }
+      ]
     }
   ]
 }
