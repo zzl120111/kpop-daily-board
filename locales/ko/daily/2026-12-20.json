@@ -95,6 +95,22 @@
       "time": "12/20 · 10:29 KST",
       "source_label": "Hankook Ilbo",
       "source_tier": "C · 언론 보도"
+    },
+    "11": {
+      "headline": "김아연, 데뷔 싱글 ‘말해줘요’ 발매",
+      "summary": "멜론에 12월 20일 발매로 등록된 김아연의 데뷔 발라드다. 전자신문은 오후 6시 발매로 보도했으며, 이영현이 작사·작곡을 맡았다.",
+      "tag": "발매",
+      "time": "12/20 · 18:00 KST",
+      "source_label": "ETNews",
+      "source_tier": "C · 언론 보도"
+    },
+    "12": {
+      "headline": "자우림 ‘MIDNIGHT EXPRESS 2026–2027’ 서울 공연 일정",
+      "summary": "올림픽공원 공식 일정에 따르면 자우림 서울 단독 공연은 12월 18일부터 20일까지 올림픽홀에서 열린다. 20일은 공지된 서울 일정의 마지막 날이다.",
+      "tag": "공연 일정",
+      "time": "12/20 · KST",
+      "source_label": "Olympic Park",
+      "source_tier": "B · 공식 일정"
     }
   }
 }
