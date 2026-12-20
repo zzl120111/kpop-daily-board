@@ -1894,5 +1894,106 @@
         }
       ]
     }
-  ]
+  ],
+  "verified_panels": {
+    "ranking_matrix_scope": "cross_platform_excerpts_not_a_weighted_chart",
+    "daily_comparison": {
+      "kind": "official_daily_top10_comparison",
+      "from": "2026-12-18",
+      "to": "2026-12-19",
+      "scope": "song_daily_top10_only",
+      "baseline": "./daily/2026-12-18-additional-observations.json",
+      "source": "https://www.melon.com/chart/day/index.htm",
+      "melon": {
+        "rows": [
+          {
+            "rank": 1,
+            "title": "꿈꾸던 어른이 되었나요?",
+            "artist": "머무르",
+            "delta": 0,
+            "previous_rank": 1
+          },
+          {
+            "rank": 2,
+            "title": "연애의 조건 (Love Options)",
+            "artist": "베스티",
+            "delta": 0,
+            "previous_rank": 2
+          },
+          {
+            "rank": 3,
+            "title": "체포하겠어",
+            "artist": "아일릿(ILLIT)",
+            "delta": 0,
+            "previous_rank": 3
+          },
+          {
+            "rank": 4,
+            "title": "NEON",
+            "artist": "A2O, A2O LITE",
+            "delta": 0,
+            "previous_rank": 4
+          },
+          {
+            "rank": 5,
+            "title": "With",
+            "artist": "RESCENE (리센느)",
+            "delta": 0,
+            "previous_rank": 5
+          },
+          {
+            "rank": 6,
+            "title": "퇴사할게여 (Narr. 기안84)",
+            "artist": "소연 (SOYEON)",
+            "delta": 2,
+            "previous_rank": 8
+          },
+          {
+            "rank": 7,
+            "title": "생각을 멈추다 보면",
+            "artist": "최유리",
+            "delta": -1,
+            "previous_rank": 6
+          },
+          {
+            "rank": 8,
+            "title": "LOVE ATTACK",
+            "artist": "RESCENE (리센느)",
+            "delta": -1,
+            "previous_rank": 7
+          },
+          {
+            "rank": 9,
+            "title": "갑자기",
+            "artist": "아이오아이 (I.O.I)",
+            "delta": 0,
+            "previous_rank": 9
+          },
+          {
+            "rank": 10,
+            "title": "백화요란 (Inside Out)",
+            "artist": "RESCENE (리센느)",
+            "delta": 0,
+            "previous_rank": 10
+          }
+        ],
+        "counts": {
+          "up": 1,
+          "down": 2,
+          "same": 7
+        },
+        "entries": 0,
+        "exits": 0
+      },
+      "genie": {
+        "source": "https://www.genie.co.kr/chart/top200?ditc=D&rtm=N",
+        "method": "current_platform_reported_delta_only",
+        "counts": {
+          "up": 1,
+          "down": 1,
+          "same": 8
+        }
+      }
+    }
+  }
 }

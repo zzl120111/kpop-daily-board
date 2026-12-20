@@ -300,7 +300,25 @@ function homeRankSameIdentity(a,b){
  const real=HOME_DISPLAY.get(aa);
  return !!real&&real===HOME_DISPLAY.get(bb);
 }
-const homeMatrix=buildHomeMatrix(S.matrix,CH);
+const matrixEvidenceOnly=!!S.verifiedPanels;
+function buildEvidenceMatrix(){
+  const matrix=new Map();
+  for(const t of S.tabs)for(const r of t.rows||[]){
+    if(!r.artist||!Number.isInteger(r.rank)||r.rank<1)continue;
+    const name=HOME_DISPLAY.get(homeText(r.artist))||r.artist;
+    const raw=homeText(name);
+    const key=/^(a2o(?:,| &) a2o lite|a2o lite(?:,| &) a2o)$/u.test(raw)?'a2o + a2o lite':raw;
+    const row=matrix.get(key)||{name,ranks:{},titles:{},names:[],avg:null};
+    if(!row.names.includes(r.artist))row.names.push(r.artist);
+    if(!row.ranks[t.id]||r.rank<row.ranks[t.id]){row.ranks[t.id]=r.rank;row.titles[t.id]=r.title;}
+    matrix.set(key,row);
+  }
+  return [...matrix.values()].map(r=>({...r,n:Object.keys(r.ranks).length})).sort((a,b)=>b.n-a.n||
+    Math.min(...Object.values(a.ranks))-Math.min(...Object.values(b.ranks))||a.name.localeCompare(b.name));
+}
+const homeMatrix=matrixEvidenceOnly?buildEvidenceMatrix():buildHomeMatrix(S.matrix,CH);
+if(matrixEvidenceOnly)window.KPEditionCoverage=homeMatrix;
+const shownScore=a=>Number.isFinite(a.avg)?a.avg.toFixed(1):'—';
 const topArtists = homeMatrix.slice(0,12).map(m=>m.name);
 const map = new Map(homeMatrix.map(m=>[m.name,m]));
 let cur = topArtists[0];
@@ -314,9 +332,11 @@ function drawFocus(name){
   cur = name;
   document.querySelectorAll('#focusBar .chip').forEach(c=>c.classList.toggle('on', c.dataset.nm===name));
   document.getElementById('fName').innerHTML = arLink(a.name);
-  document.getElementById('fAvg').textContent = a.avg.toFixed(1);
+  document.getElementById('fAvg').textContent = shownScore(a);
   const best = Math.min(...Object.values(a.ranks));
-  document.getElementById('fMeta').textContent = `${a.n}/7 榜在榜 · 最高 #${best}`;
+  if(matrixEvidenceOnly)document.getElementById('fAvg').textContent='#'+best;
+  const availableCount=matrixEvidenceOnly?S.tabs.filter(t=>t.rows.length).length:7;
+  document.getElementById('fMeta').textContent = `${a.n}/${availableCount} 榜在榜 · 最高 #${best}`;
   document.getElementById('fLegend').innerHTML =
     `<span><i style="background:linear-gradient(90deg,#ff6ea8,#2ee6c0)"></i>位次折线（上方=高位）</span>
      <span><i style="background:rgba(255,255,255,.35)"></i>横轴为 7 个平台，纵轴为榜内位次</span>`;
@@ -433,28 +453,28 @@ function renderMatrix(){
   document.getElementById('mbody').innerHTML = rows.map((r,i)=>{
     const cells = CH.map(c=>{
       const rk=r.ranks[c.id], tt=r.titles[c.id];
-      if(!rk) return `<td><span class="na">—</span></td>`;
+      if(!rk) return `<td><span class="na">${matrixEvidenceOnly&&S.tabs.find(t=>t.id===c.id)?.rows.length?'···':'—'}</span></td>`;
       return `<td style="background:${heat(c.color,rk)}"><span class="cell">
         <span class="rk" style="color:${rk<=10?c.color:'var(--tx2)'}">${rk}</span>
         <span class="st">${sgLink(tt,tt,r.name)}</span></span></td>`;
     }).join('');
-    const pct = Math.max(4, Math.min(100, 100-(r.avg-1)*3.2));
+    const pct = Number.isFinite(r.avg)?Math.max(4, Math.min(100, 100-(r.avg-1)*3.2)):0;
     return `<tr><td><div class="an"><span class="pos">${i+1}</span>
         <span class="aname" data-artist="${esc(r.name)}" title="查看艺人介绍页"><b>${esc(r.name)}</b><span class="rel">${r.n}榜</span></span></div></td>
       ${cells}
       <td><span style="display:inline-flex;align-items:center;gap:8px">
         <span class="avgbar"><i style="width:${pct}%"></i></span>
-        <span style="font-family:var(--mono);font-size:11px;color:var(--tx2)">${r.avg.toFixed(1)}</span></span></td></tr>`;
+        <span style="font-family:var(--mono);font-size:11px;color:var(--tx2)">${shownScore(r)}</span></span></td></tr>`;
   }).join('');
 
   document.getElementById('mxCards').innerHTML = rows.map((r,i)=>{
     const cells = CH.map(c=>{
       const rk = r.ranks[c.id];
-      return `<b><i>${c.name}</i><span style="color:${rk?(rk<=10?c.color:'var(--tx2)'):'#454b5e'}">${rk?rk:'—'}</span></b>`;
+      return `<b><i>${c.name}</i><span style="color:${rk?(rk<=10?c.color:'var(--tx2)'):'#454b5e'}">${rk?rk:matrixEvidenceOnly&&S.tabs.find(t=>t.id===c.id)?.rows.length?'···':'—'}</span></b>`;
     }).join('');
     return `<div class="mxc glass"><div class="h"><span class="p">${i+1}</span>
       <span class="nm" data-artist="${esc(r.name)}" title="查看艺人介绍页">${esc(r.name)}<span class="rel">${r.n}榜</span></span>
-      <span class="av">${r.avg.toFixed(1)}</span></div><div class="g">${cells}</div></div>`;
+      <span class="av">${shownScore(r)}</span></div><div class="g">${cells}</div></div>`;
   }).join('');
 }
 const hintLoads=new Set();
