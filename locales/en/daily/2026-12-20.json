@@ -143,6 +143,22 @@
       "time": "12/20 · 13:00 / 18:00 KST",
       "source_label": "YES24",
       "source_tier": "B · Official event listing"
+    },
+    "17": {
+      "headline": "SoonSoonHee, Baek Yeseul and Bangsong release a Christmas single",
+      "summary": "Melon lists the remake of Happy Together as a December 20 release, with an instrumental version included.",
+      "tag": "Release",
+      "time": "12/20 · KST",
+      "source_label": "Melon",
+      "source_tier": "B · Platform release listing"
+    },
+    "18": {
+      "headline": "Lee Jinsol’s Seoul fan meeting",
+      "summary": "Melon Ticket lists LEE - Member at H-Stage in Hongdae, Seoul, on December 20 at 17:00 KST.",
+      "tag": "Concert listing",
+      "time": "12/20 · 17:00 KST",
+      "source_label": "Melon Ticket",
+      "source_tier": "B · Official event listing"
     }
   }
 }
