@@ -159,6 +159,22 @@
       "time": "12/20 · 17:00 KST",
       "source_label": "Melon Ticket",
       "source_tier": "B · Official event listing"
+    },
+    "19": {
+      "headline": "Lim Yoon Sung releases a track for the 신의 구슬 soundtrack",
+      "summary": "JTBC announced that Lim Yoon Sung’s 숨이 다할 때까지 was released on December 20 as part 3 of the drama’s soundtrack.",
+      "tag": "Release",
+      "time": "12/20 · KST",
+      "source_label": "JTBC",
+      "source_tier": "B · Broadcaster release announcement"
+    },
+    "20": {
+      "headline": "Gaho releases Love Story. part 2",
+      "summary": "Genie lists this one-track single as a December 20 release. The song features Byeon Haeun.",
+      "tag": "Release",
+      "time": "12/20 · KST",
+      "source_label": "Genie",
+      "source_tier": "B · Platform release listing"
     }
   }
 }
