@@ -127,6 +127,22 @@
       "time": "12/20 · KST",
       "source_label": "Apple Music",
       "source_tier": "B · Platform release listing"
+    },
+    "15": {
+      "headline": "Park Jinyoung’s solo tour: Tokyo date",
+      "summary": "His official Japanese fan club lists the Tokyo stop of CODE# at Zepp DiverCity (TOKYO) on December 20 at 18:00 JST.",
+      "tag": "Concert listing",
+      "time": "12/20 · 18:00 JST",
+      "source_label": "PARK JINYOUNG JAPAN OFFICIAL FANCLUB",
+      "source_tier": "B · Official event listing"
+    },
+    "16": {
+      "headline": "JANG HANEUM’s birthday fan concert",
+      "summary": "YES24 lists two Haneum’s Birthday Dream shows on December 20 at Cube Convention Center, at 13:00 and 18:00 KST.",
+      "tag": "Concert listing",
+      "time": "12/20 · 13:00 / 18:00 KST",
+      "source_label": "YES24",
+      "source_tier": "B · Official event listing"
     }
   }
 }
