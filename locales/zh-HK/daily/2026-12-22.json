@@ -248,5 +248,26 @@
       "source_label": "News1 / Financial News",
       "source_tier": "C · 媒體報道"
     }
+  },
+  "news_insights": {
+    "title": "新聞分析",
+    "basis": "依本期已核實的消息統計，並非社群情緒或熱度。",
+    "topics": "新聞類別",
+    "release": "音源發行",
+    "events": "演出與活動",
+    "content": "預告與粉絲內容",
+    "legal": "法務與爭議",
+    "other": "其他動態",
+    "sources": "來源構成",
+    "official": "官方或授權售票／發行平台",
+    "reported": "具名傳媒原文",
+    "mixed": "多方來源交叉確認",
+    "unspecified": "來源類型待確認",
+    "all": "本期總數",
+    "detail": "查看相關消息",
+    "legal_updates": "法務與爭議進展",
+    "no_legal": "本期未查證到可刊登的法務或爭議進展。",
+    "comment": "留言情緒",
+    "no_comment": "本期沒有可核實的留言樣本。"
   }
 }

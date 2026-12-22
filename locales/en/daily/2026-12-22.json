@@ -248,5 +248,26 @@
       "source_label": "News1 / Financial News",
       "source_tier": "C · Media report"
     }
+  },
+  "news_insights": {
+    "title": "News insights",
+    "basis": "Counts are based on the verified items in this edition. They measure coverage, not popularity or public sentiment.",
+    "topics": "Story topics",
+    "release": "Music releases",
+    "events": "Shows and lineups",
+    "content": "Teasers and fan content",
+    "legal": "Legal and disputes",
+    "other": "Other updates",
+    "sources": "Source breakdown",
+    "official": "Official, authorized ticketing, or release platforms",
+    "reported": "Original reporting by named media",
+    "mixed": "Independently corroborated",
+    "unspecified": "Source type unconfirmed",
+    "all": "Total items",
+    "detail": "See related stories",
+    "legal_updates": "Legal and dispute updates",
+    "no_legal": "No verified legal or dispute updates in this edition.",
+    "comment": "Comment sentiment",
+    "no_comment": "There is no verified comment sample for this edition, so sentiment and trends are not shown."
   }
 }
