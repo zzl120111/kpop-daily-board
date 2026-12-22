@@ -1,1 +1,172 @@
-{"schema":"kpulse-edition-copy.v1","edition":"2026-12-21","locale":"zh-HK","method":"independent-source-editing","chart_evidence":{"title":"來源核實","summary":"FLO 首 100 位涵蓋 21 日整個韓國曆日，並非日榜結算。Melon 午夜榜及 Apple Music 韓國首百位的存檔另作參考，正式日榜仍待補錄。"},"news":{"0":{"headline":"鉉辰推出個人單曲《DANG》","summary":"Melon 列明《DANG》是 12 月 21 日推出的個人單曲。","tag":"發行","time":"12/21","source_label":"Melon","source_tier":"A · 官方來源"},"1":{"headline":"洪真英推出單曲《잘했어요》","summary":"新數碼單曲在 12 月 21 日推出。","tag":"發行","time":"12/21 · 18:00 KST","source_label":"Melon","source_tier":"A · 官方來源"},"2":{"headline":"M.C the MAX 推出《파문(波紋) piece#1》","summary":"唱片廠牌預告了《겨울나기》、《귀가》和《올해의 마지막 밤》三首歌。","tag":"發行","time":"12/21 · 18:00 KST","source_label":"Melon","source_tier":"A · 官方來源"},"3":{"headline":"Naul 參與《두번째 시그널》原聲第四輯","summary":"Melon 列明這輯原聲於 12 月 21 日推出。","tag":"發行","time":"12/21","source_label":"Melon","source_tier":"A · 官方來源"},"4":{"headline":"尹度玹參與《기프트》原聲第六輯","summary":"這輯原聲在 Melon 標註的推出日期是 12 月 21 日。","tag":"發行","time":"12/21","source_label":"Melon","source_tier":"A · 官方來源"},"5":{"headline":"Stellive 推出《Our Little Christmas》","summary":"作品在 12 月 21 日推出；20 日安排的是直播。","tag":"發行","time":"12/21","source_label":"Melon","source_tier":"A · 官方來源"},"6":{"headline":"金圭鐘等四人推出聖誕單曲","summary":"《Merry Christmas To You》在 Melon 的署名是金圭鐘、正雅、현우及송형석。","tag":"發行","time":"12/21","source_label":"Melon","source_tier":"A · 官方來源"},"7":{"headline":"IU《Unknown Person》接受預訂","summary":"EDAM 公布數碼版於 1 月 4 日 18:00 KST 上架，實體版 1 月 5 日推出。","tag":"預訂","time":"12/21 · 12:00 KST","source_label":"EDAM","source_tier":"A · 官方來源"},"8":{"headline":"新加坡環球影城舉辦 BTS 主題夜","summary":"官方活動由新加坡時間 21 日 20:00 至翌日 01:00，不是 BTS 演唱會。","tag":"活動","time":"12/21 · 21:00 KST","source_label":"Weverse","source_tier":"A · 官方來源"},"9":{"headline":"金俊秀管弦樂演唱會精品網上開售","summary":"官方網售截至 12 月 27 日 23:59 KST；這不是演出檔期。","tag":"精品","time":"12/21 · 15:00 KST","source_label":"Weverse","source_tier":"A · 官方來源"},"10":{"headline":"ONEUS《Full Moon》芝加哥站","summary":"場館列明當地 12 月 20 日 19:30 開場，即韓國時間 21 日 10:30。","tag":"演出","time":"12/21 · 10:30 KST","source_label":"Gateway Theater","source_tier":"A · 官方來源"},"11":{"headline":"李英賢平澤場門票開放歌迷優先訂購","summary":"歌迷預售截止於 22 日 15:00 KST；演唱會安排在 2027 年 4 月 24 日。","tag":"預售","time":"12/21 · 19:00 KST","source_label":"Ticketlink","source_tier":"A · 官方來源"},"12":{"headline":"Hanbin Kim《Take Five》門票開售","summary":"Rolling Hall 公布第五次個人演出安排在 2027 年 1 月 22 日。","tag":"開售","time":"12/21 · 20:00 KST","source_label":"Rolling Hall","source_tier":"A · 官方來源"}}}
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-21",
+  "locale": "zh-HK",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "來源核實",
+    "summary": "已核實 Melon 官方日榜首 100 位、Genie 首 200 位及 VIBE 首 300 位。FLO 首百位涵蓋 21 日韓國曆日，屬滾動榜，並非正式日榜結算。Melon 午夜快照另存；Apple Music 存檔及 Bugs 午夜快照只作參考。"
+  },
+  "news": {
+    "0": {
+      "headline": "鉉辰推出個人單曲《DANG》",
+      "summary": "Melon 列明《DANG》是 12 月 21 日推出的個人單曲。",
+      "tag": "發行",
+      "time": "12/21",
+      "source_label": "Melon",
+      "source_tier": "B · 官方來源"
+    },
+    "1": {
+      "headline": "洪真英推出單曲《잘했어요》",
+      "summary": "新數碼單曲在 12 月 21 日推出。",
+      "tag": "發行",
+      "time": "12/21 · 18:00 KST",
+      "source_label": "Melon",
+      "source_tier": "B · 官方來源"
+    },
+    "2": {
+      "headline": "M.C the MAX 推出《파문(波紋) piece#1》",
+      "summary": "唱片廠牌預告了《겨울나기》、《귀가》和《올해의 마지막 밤》三首歌。",
+      "tag": "發行",
+      "time": "12/21 · 18:00 KST",
+      "source_label": "Melon",
+      "source_tier": "B · 官方來源"
+    },
+    "3": {
+      "headline": "Naul 參與《두번째 시그널》原聲第四輯",
+      "summary": "Melon 列明這輯原聲於 12 月 21 日推出。",
+      "tag": "發行",
+      "time": "12/21",
+      "source_label": "Melon",
+      "source_tier": "B · 官方來源"
+    },
+    "4": {
+      "headline": "尹度玹參與《기프트》原聲第六輯",
+      "summary": "這輯原聲在 Melon 標註的推出日期是 12 月 21 日。",
+      "tag": "發行",
+      "time": "12/21",
+      "source_label": "Melon",
+      "source_tier": "B · 官方來源"
+    },
+    "5": {
+      "headline": "Stellive 推出《Our Little Christmas》",
+      "summary": "作品在 12 月 21 日推出；20 日安排的是直播。",
+      "tag": "發行",
+      "time": "12/21",
+      "source_label": "Melon",
+      "source_tier": "B · 官方來源"
+    },
+    "6": {
+      "headline": "金圭鐘等四人推出聖誕單曲",
+      "summary": "《Merry Christmas To You》在 Melon 的署名是金圭鐘、正雅、현우及송형석。",
+      "tag": "發行",
+      "time": "12/21",
+      "source_label": "Melon",
+      "source_tier": "B · 官方來源"
+    },
+    "7": {
+      "headline": "IU《Unknown Person》接受預訂",
+      "summary": "EDAM 公布數碼版於 1 月 4 日 18:00 KST 上架，實體版 1 月 5 日推出。",
+      "tag": "預訂",
+      "time": "12/21 · 12:00 KST",
+      "source_label": "EDAM",
+      "source_tier": "B · 官方來源"
+    },
+    "8": {
+      "headline": "新加坡環球影城舉辦 BTS 主題夜",
+      "summary": "官方活動由新加坡時間 21 日 20:00 至翌日 01:00，不是 BTS 演唱會。",
+      "tag": "活動",
+      "time": "12/21 · 21:00 KST",
+      "source_label": "Weverse",
+      "source_tier": "B · 官方來源"
+    },
+    "9": {
+      "headline": "金俊秀管弦樂演唱會精品網上開售",
+      "summary": "官方網售截至 12 月 27 日 23:59 KST；這不是演出檔期。",
+      "tag": "精品",
+      "time": "12/21 · 15:00 KST",
+      "source_label": "Weverse",
+      "source_tier": "B · 官方來源"
+    },
+    "10": {
+      "headline": "ONEUS《Full Moon》芝加哥站",
+      "summary": "場館列明當地 12 月 20 日 19:30 開場，即韓國時間 21 日 10:30。",
+      "tag": "演出",
+      "time": "12/21 · 10:30 KST",
+      "source_label": "Gateway Theater",
+      "source_tier": "B · 官方來源"
+    },
+    "11": {
+      "headline": "李英賢平澤場門票開放歌迷優先訂購",
+      "summary": "歌迷預售截止於 22 日 15:00 KST；演唱會安排在 2027 年 4 月 24 日。",
+      "tag": "預售",
+      "time": "12/21 · 19:00 KST",
+      "source_label": "Ticketlink",
+      "source_tier": "B · 官方來源"
+    },
+    "12": {
+      "headline": "Hanbin Kim《Take Five》門票開售",
+      "summary": "Rolling Hall 公布第五次個人演出安排在 2027 年 1 月 22 日。",
+      "tag": "開售",
+      "time": "12/21 · 20:00 KST",
+      "source_label": "Rolling Hall",
+      "source_tier": "B · 官方來源"
+    },
+    "13": {
+      "headline": "ZEROBASEONE 公布《FINE CONTROL》預告",
+      "summary": "21 日公開第七張迷你專輯預告及海報，定於 2027 年 1 月 18 日韓國時間下午 6 時推出。",
+      "tag": "回歸預告",
+      "time": "12/21 · 00:00 KST",
+      "source_label": "News1",
+      "source_tier": "C · 媒體報道"
+    },
+    "14": {
+      "headline": "ONF 公開第十張迷你專輯《NOCTURNE》",
+      "summary": "21 日在官方社交平台發布預告片；明年 1 月 9、10 日將於首爾 KBS Arena 舉行專場演出。",
+      "tag": "回歸預告",
+      "time": "12/21 · 00:00 KST",
+      "source_label": "iMBC",
+      "source_tier": "C · 媒體報道"
+    },
+    "15": {
+      "headline": "DAY6 三場年尾演唱會門票售罄",
+      "summary": "21 日報道，《The Present》於 18 至 20 日在首爾 KSPO DOME 舉行，三場均開放環形座位並告滿座。",
+      "tag": "演出回顧",
+      "time": "12/21 · 報道（演出 12/18–20）",
+      "source_label": "TenAsia",
+      "source_tier": "C · 媒體報道"
+    },
+    "16": {
+      "headline": "BESTie《Love Options》持續走紅",
+      "summary": "21 日報道綜合 11 至 21 日六個平台的總榜和分類榜，指歌曲於 44 個國家及地區上榜，並非單一全球日榜。",
+      "tag": "榜單報道",
+      "time": "12/21 · 報道",
+      "source_label": "Newspim",
+      "source_tier": "C · 媒體報道"
+    },
+    "17": {
+      "headline": "Genie 年度榜：WOODZ 連續兩年居首",
+      "summary": "21 日公布的 2026 年串流及下載年度榜中，《Drowning》第一、華莎《Good Goodbye》第二、HANRORO 作品第三，並非當日日榜。",
+      "tag": "榜單報道",
+      "time": "12/21 · 報道",
+      "source_label": "EDAILY",
+      "source_tier": "C · 媒體報道"
+    },
+    "18": {
+      "headline": "옥진욱 預告數碼單曲《Calling You》",
+      "summary": "21 日報道指新曲定於 12 月 24 日韓國時間下午 6 時推出。",
+      "tag": "發行預告",
+      "time": "12/21 · 報道",
+      "source_label": "Dispatch",
+      "source_tier": "C · 媒體報道"
+    },
+    "19": {
+      "headline": "진진경 首次首爾專場兩場門票售罄",
+      "summary": "21 日報道引述主辦方，19 日白岩藝術廳首場售罄後加開 20 日一場，兩場門票均售罄。",
+      "tag": "演出回顧",
+      "time": "12/21 · 報道（演出 12/19–20）",
+      "source_label": "Asia Economy",
+      "source_tier": "C · 媒體報道"
+    }
+  }
+}

@@ -1,1 +1,172 @@
-{"schema":"kpulse-edition-copy.v1","edition":"2026-12-21","locale":"en","method":"independent-source-editing","chart_evidence":{"title":"Verified sources","summary":"FLO’s top 100 covers the Korean calendar day, not an official daily settlement. Melon’s midnight Top 100 and the archived Apple Music Korea top 100 are references only. Official daily charts are pending."},"news":{"0":{"headline":"Hyunjin releases solo single DANG","summary":"Melon lists DANG as a solo single released on Dec. 21.","tag":"Release","time":"12/21","source_label":"Melon","source_tier":"A · First-party source"},"1":{"headline":"Hong Jin Young releases 잘했어요","summary":"Her new digital single arrived on Dec. 21.","tag":"Release","time":"12/21 · 18:00 KST","source_label":"Melon","source_tier":"A · First-party source"},"2":{"headline":"M.C the MAX releases 파문(波紋) piece#1","summary":"The label preview named three songs: 겨울나기, 귀가 and 올해의 마지막 밤.","tag":"Release","time":"12/21 · 18:00 KST","source_label":"Melon","source_tier":"A · First-party source"},"3":{"headline":"Naul joins the 두번째 시그널 soundtrack","summary":"Melon dates Part 4 of the soundtrack to Dec. 21.","tag":"Release","time":"12/21","source_label":"Melon","source_tier":"A · First-party source"},"4":{"headline":"Yoon Do Hyun joins the 기프트 soundtrack","summary":"Melon dates Part 6 of the soundtrack to Dec. 21.","tag":"Release","time":"12/21","source_label":"Melon","source_tier":"A · First-party source"},"5":{"headline":"Stellive releases Our Little Christmas","summary":"The Dec. 21 release is separate from the previous day's livestream.","tag":"Release","time":"12/21","source_label":"Melon","source_tier":"A · First-party source"},"6":{"headline":"Four artists release Merry Christmas To You","summary":"Melon credits Kim Kyu Jong, Jung-ah, 현우 and 송형석 on the single.","tag":"Release","time":"12/21","source_label":"Melon","source_tier":"A · First-party source"},"7":{"headline":"IU opens preorders for Unknown Person","summary":"EDAM lists the digital release for Jan. 4 at 18:00 KST and the physical release for Jan. 5.","tag":"Preorder","time":"12/21 · 12:00 KST","source_label":"EDAM","source_tier":"A · First-party source"},"8":{"headline":"BTS-themed Night Out scheduled at Universal Studios Singapore","summary":"Weverse lists Dec. 21, 20:00 to Dec. 22, 01:00 local time. This is not a BTS concert.","tag":"Event","time":"12/21 · 21:00 KST","source_label":"Weverse","source_tier":"A · First-party source"},"9":{"headline":"XIA orchestra concert merchandise goes on sale","summary":"The official online sale runs through Dec. 27 at 23:59 KST; this is not the concert date.","tag":"Merchandise","time":"12/21 · 15:00 KST","source_label":"Weverse","source_tier":"A · First-party source"},"10":{"headline":"ONEUS brings Full Moon to Chicago","summary":"The venue lists Dec. 20 at 19:30 Chicago time, or Dec. 21 at 10:30 KST.","tag":"Concert","time":"12/21 · 10:30 KST","source_label":"Gateway Theater","source_tier":"A · First-party source"},"11":{"headline":"Lee Young Hyun opens fan presale for Pyeongtaek","summary":"The presale ends on Dec. 22 at 15:00 KST. The concert is scheduled for April 24, 2027.","tag":"Presale","time":"12/21 · 19:00 KST","source_label":"Ticketlink","source_tier":"A · First-party source"},"12":{"headline":"Tickets open for Hanbin Kim’s Take Five","summary":"Rolling Hall lists his fifth solo show for Jan. 22, 2027.","tag":"Tickets","time":"12/21 · 20:00 KST","source_label":"Rolling Hall","source_tier":"A · First-party source"}}}
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-21",
+  "locale": "en",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "Verified sources",
+    "summary": "The official Melon (100), Genie (200) and VIBE (300) daily rankings have been verified. FLO’s top 100 covers the Korean calendar day as a rolling chart, not an official daily settlement. Melon’s midnight snapshot is archived separately; the Apple Music and Bugs snapshots are references only."
+  },
+  "news": {
+    "0": {
+      "headline": "Hyunjin releases solo single DANG",
+      "summary": "Melon lists DANG as a solo single released on Dec. 21.",
+      "tag": "Release",
+      "time": "12/21",
+      "source_label": "Melon",
+      "source_tier": "B · First-party source"
+    },
+    "1": {
+      "headline": "Hong Jin Young releases 잘했어요",
+      "summary": "Her new digital single arrived on Dec. 21.",
+      "tag": "Release",
+      "time": "12/21 · 18:00 KST",
+      "source_label": "Melon",
+      "source_tier": "B · First-party source"
+    },
+    "2": {
+      "headline": "M.C the MAX releases 파문(波紋) piece#1",
+      "summary": "The label preview named three songs: 겨울나기, 귀가 and 올해의 마지막 밤.",
+      "tag": "Release",
+      "time": "12/21 · 18:00 KST",
+      "source_label": "Melon",
+      "source_tier": "B · First-party source"
+    },
+    "3": {
+      "headline": "Naul joins the 두번째 시그널 soundtrack",
+      "summary": "Melon dates Part 4 of the soundtrack to Dec. 21.",
+      "tag": "Release",
+      "time": "12/21",
+      "source_label": "Melon",
+      "source_tier": "B · First-party source"
+    },
+    "4": {
+      "headline": "Yoon Do Hyun joins the 기프트 soundtrack",
+      "summary": "Melon dates Part 6 of the soundtrack to Dec. 21.",
+      "tag": "Release",
+      "time": "12/21",
+      "source_label": "Melon",
+      "source_tier": "B · First-party source"
+    },
+    "5": {
+      "headline": "Stellive releases Our Little Christmas",
+      "summary": "The Dec. 21 release is separate from the previous day's livestream.",
+      "tag": "Release",
+      "time": "12/21",
+      "source_label": "Melon",
+      "source_tier": "B · First-party source"
+    },
+    "6": {
+      "headline": "Four artists release Merry Christmas To You",
+      "summary": "Melon credits Kim Kyu Jong, Jung-ah, 현우 and 송형석 on the single.",
+      "tag": "Release",
+      "time": "12/21",
+      "source_label": "Melon",
+      "source_tier": "B · First-party source"
+    },
+    "7": {
+      "headline": "IU opens preorders for Unknown Person",
+      "summary": "EDAM lists the digital release for Jan. 4 at 18:00 KST and the physical release for Jan. 5.",
+      "tag": "Preorder",
+      "time": "12/21 · 12:00 KST",
+      "source_label": "EDAM",
+      "source_tier": "B · First-party source"
+    },
+    "8": {
+      "headline": "BTS-themed Night Out scheduled at Universal Studios Singapore",
+      "summary": "Weverse lists Dec. 21, 20:00 to Dec. 22, 01:00 local time. This is not a BTS concert.",
+      "tag": "Event",
+      "time": "12/21 · 21:00 KST",
+      "source_label": "Weverse",
+      "source_tier": "B · First-party source"
+    },
+    "9": {
+      "headline": "XIA orchestra concert merchandise goes on sale",
+      "summary": "The official online sale runs through Dec. 27 at 23:59 KST; this is not the concert date.",
+      "tag": "Merchandise",
+      "time": "12/21 · 15:00 KST",
+      "source_label": "Weverse",
+      "source_tier": "B · First-party source"
+    },
+    "10": {
+      "headline": "ONEUS brings Full Moon to Chicago",
+      "summary": "The venue lists Dec. 20 at 19:30 Chicago time, or Dec. 21 at 10:30 KST.",
+      "tag": "Concert",
+      "time": "12/21 · 10:30 KST",
+      "source_label": "Gateway Theater",
+      "source_tier": "B · First-party source"
+    },
+    "11": {
+      "headline": "Lee Young Hyun opens fan presale for Pyeongtaek",
+      "summary": "The presale ends on Dec. 22 at 15:00 KST. The concert is scheduled for April 24, 2027.",
+      "tag": "Presale",
+      "time": "12/21 · 19:00 KST",
+      "source_label": "Ticketlink",
+      "source_tier": "B · First-party source"
+    },
+    "12": {
+      "headline": "Tickets open for Hanbin Kim’s Take Five",
+      "summary": "Rolling Hall lists his fifth solo show for Jan. 22, 2027.",
+      "tag": "Tickets",
+      "time": "12/21 · 20:00 KST",
+      "source_label": "Rolling Hall",
+      "source_tier": "B · First-party source"
+    },
+    "13": {
+      "headline": "ZEROBASEONE previews FINE CONTROL",
+      "summary": "The seventh mini-album was teased on Dec. 21; release is set for Jan. 18, 2027, at 6 p.m. KST.",
+      "tag": "Comeback preview",
+      "time": "12/21 · 00:00 KST",
+      "source_label": "News1",
+      "source_tier": "C · Media report"
+    },
+    "14": {
+      "headline": "ONF previews tenth mini-album NOCTURNE",
+      "summary": "A trailer debuted Dec. 21. Two Seoul concerts are scheduled for Jan. 9–10, 2027, at KBS Arena.",
+      "tag": "Comeback preview",
+      "time": "12/21 · 00:00 KST",
+      "source_label": "iMBC",
+      "source_tier": "C · Media report"
+    },
+    "15": {
+      "headline": "DAY6 wraps sold-out year-end concerts",
+      "summary": "A Dec. 21 report confirmed that all three Dec. 18–20 concerts at Seoul's KSPO DOME sold out, with seating open around the stage.",
+      "tag": "Concert recap",
+      "time": "12/21 · Report (concert 12/18–20)",
+      "source_label": "TenAsia",
+      "source_tier": "C · Media report"
+    },
+    "16": {
+      "headline": "BESTie's Love Options continues its resurgence",
+      "summary": "A Dec. 21 report counted entries across six services' overall and genre charts in 44 markets during Dec. 11–21, rather than a single global daily ranking.",
+      "tag": "Chart report",
+      "time": "12/21 · Report",
+      "source_label": "Newspim",
+      "source_tier": "C · Media report"
+    },
+    "17": {
+      "headline": "WOODZ tops Genie's year-end chart again",
+      "summary": "Genie's 2026 streaming-and-download ranking, released on Dec. 21, put Drowning first, Hwasa's Good Goodbye second and a HANRORO song third.",
+      "tag": "Chart report",
+      "time": "12/21 · Report",
+      "source_label": "EDAILY",
+      "source_tier": "C · Media report"
+    },
+    "18": {
+      "headline": "Ok Jin-uk announces Calling You",
+      "summary": "A Dec. 21 report confirmed the digital single is scheduled for Dec. 24 at 6 p.m. KST.",
+      "tag": "Release preview",
+      "time": "12/21 · Report",
+      "source_label": "Dispatch",
+      "source_tier": "C · Media report"
+    },
+    "19": {
+      "headline": "Jin Jin-gyeong sells out first Seoul concerts",
+      "summary": "The organizer confirmed on Dec. 21 that both the initial Dec. 19 show and added Dec. 20 show at Baekam Art Hall sold out.",
+      "tag": "Concert recap",
+      "time": "12/21 · Report (concert 12/19–20)",
+      "source_label": "Asia Economy",
+      "source_tier": "C · Media report"
+    }
+  }
+}

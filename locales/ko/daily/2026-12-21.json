@@ -1,1 +1,172 @@
-{"schema":"kpulse-edition-copy.v1","edition":"2026-12-21","locale":"ko","method":"independent-source-editing","chart_evidence":{"title":"출처 확인","summary":"FLO 100위는 21일 한국 시간의 24시간 누적 순위이며 공식 일간 집계가 아닙니다. 멜론 자정 TOP100 및 Apple Music 한국 100위 기록은 참고용이며 공식 일간 차트는 확인 중입니다."},"news":{"0":{"headline":"현진, 솔로 싱글 ‘DANG’ 발매","summary":"멜론은 ‘DANG’을 12월 21일 발매된 솔로 싱글로 소개했다.","tag":"발매","time":"12/21","source_label":"Melon","source_tier":"A · 공식 자료"},"1":{"headline":"홍진영, ‘잘했어요’ 발매","summary":"12월 21일 새 디지털 싱글을 공개했다.","tag":"발매","time":"12/21 · 18:00 KST","source_label":"Melon","source_tier":"A · 공식 자료"},"2":{"headline":"M.C the MAX, ‘파문(波紋) piece#1’ 발매","summary":"소속사 예고에는 ‘겨울나기’, ‘귀가’, ‘올해의 마지막 밤’이 소개됐다.","tag":"발매","time":"12/21 · 18:00 KST","source_label":"Melon","source_tier":"A · 공식 자료"},"3":{"headline":"나얼, ‘두번째 시그널’ OST Part.4 참여","summary":"멜론에 12월 21일 발매로 등록됐다.","tag":"발매","time":"12/21","source_label":"Melon","source_tier":"A · 공식 자료"},"4":{"headline":"윤도현, ‘기프트’ OST Part.6 참여","summary":"멜론에 12월 21일 발매로 등록됐다.","tag":"발매","time":"12/21","source_label":"Melon","source_tier":"A · 공식 자료"},"5":{"headline":"스텔라이브, ‘Our Little Christmas’ 발매","summary":"12월 21일 발매로, 전날 라이브 방송과는 별개다.","tag":"발매","time":"12/21","source_label":"Melon","source_tier":"A · 공식 자료"},"6":{"headline":"김규종·정아·현우·송형석, ‘Merry Christmas To You’ 발매","summary":"멜론은 싱글에 네 사람을 참여 아티스트로 표기했다.","tag":"발매","time":"12/21","source_label":"Melon","source_tier":"A · 공식 자료"},"7":{"headline":"아이유, ‘Unknown Person’ 예약 판매 시작","summary":"EDAM 공지에 따르면 음원은 1월 4일 오후 6시, 음반은 1월 5일 공개된다.","tag":"예약 판매","time":"12/21 · 12:00 KST","source_label":"EDAM","source_tier":"A · 공식 자료"},"8":{"headline":"싱가포르 유니버설 스튜디오, BTS 테마 행사 일정","summary":"위버스 공지상 현지 시간 21일 오후 8시부터 22일 오전 1시까지이며, BTS 공연은 아니다.","tag":"행사","time":"12/21 · 21:00 KST","source_label":"Weverse","source_tier":"A · 공식 자료"},"9":{"headline":"김준수 오케스트라 콘서트 공식 MD 판매 시작","summary":"온라인 판매는 12월 27일 밤 11시 59분까지이며, 공연 일정과는 별개다.","tag":"굿즈","time":"12/21 · 15:00 KST","source_label":"Weverse","source_tier":"A · 공식 자료"},"10":{"headline":"원어스 ‘Full Moon’ 시카고 공연","summary":"공연장 공지 기준 현지 12월 20일 오후 7시 30분, 한국 시간 21일 오전 10시 30분이다.","tag":"공연","time":"12/21 · 10:30 KST","source_label":"Gateway Theater","source_tier":"A · 공식 자료"},"11":{"headline":"이영현 평택 공연 팬클럽 선예매 시작","summary":"선예매는 22일 오후 3시까지이며, 공연은 2027년 4월 24일 예정이다.","tag":"선예매","time":"12/21 · 19:00 KST","source_label":"Ticketlink","source_tier":"A · 공식 자료"},"12":{"headline":"한빈킴 ‘Take Five’ 예매 시작","summary":"롤링홀 공지에 따르면 다섯 번째 단독 공연은 2027년 1월 22일 열린다.","tag":"티켓 오픈","time":"12/21 · 20:00 KST","source_label":"Rolling Hall","source_tier":"A · 공식 자료"}}}
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-21",
+  "locale": "ko",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "출처 확인",
+    "summary": "멜론 공식 일간 100위, 지니 200위, VIBE 300위를 확인했습니다. FLO 100위는 한국 시간 21일 하루를 포함하는 24시간 누적 순위이며 공식 일간 집계는 아닙니다. 멜론 자정 스냅샷은 별도 보관하며 Apple Music 및 벅스 스냅샷은 참고용입니다."
+  },
+  "news": {
+    "0": {
+      "headline": "현진, 솔로 싱글 ‘DANG’ 발매",
+      "summary": "멜론은 ‘DANG’을 12월 21일 발매된 솔로 싱글로 소개했다.",
+      "tag": "발매",
+      "time": "12/21",
+      "source_label": "Melon",
+      "source_tier": "B · 공식 자료"
+    },
+    "1": {
+      "headline": "홍진영, ‘잘했어요’ 발매",
+      "summary": "12월 21일 새 디지털 싱글을 공개했다.",
+      "tag": "발매",
+      "time": "12/21 · 18:00 KST",
+      "source_label": "Melon",
+      "source_tier": "B · 공식 자료"
+    },
+    "2": {
+      "headline": "M.C the MAX, ‘파문(波紋) piece#1’ 발매",
+      "summary": "소속사 예고에는 ‘겨울나기’, ‘귀가’, ‘올해의 마지막 밤’이 소개됐다.",
+      "tag": "발매",
+      "time": "12/21 · 18:00 KST",
+      "source_label": "Melon",
+      "source_tier": "B · 공식 자료"
+    },
+    "3": {
+      "headline": "나얼, ‘두번째 시그널’ OST Part.4 참여",
+      "summary": "멜론에 12월 21일 발매로 등록됐다.",
+      "tag": "발매",
+      "time": "12/21",
+      "source_label": "Melon",
+      "source_tier": "B · 공식 자료"
+    },
+    "4": {
+      "headline": "윤도현, ‘기프트’ OST Part.6 참여",
+      "summary": "멜론에 12월 21일 발매로 등록됐다.",
+      "tag": "발매",
+      "time": "12/21",
+      "source_label": "Melon",
+      "source_tier": "B · 공식 자료"
+    },
+    "5": {
+      "headline": "스텔라이브, ‘Our Little Christmas’ 발매",
+      "summary": "12월 21일 발매로, 전날 라이브 방송과는 별개다.",
+      "tag": "발매",
+      "time": "12/21",
+      "source_label": "Melon",
+      "source_tier": "B · 공식 자료"
+    },
+    "6": {
+      "headline": "김규종·정아·현우·송형석, ‘Merry Christmas To You’ 발매",
+      "summary": "멜론은 싱글에 네 사람을 참여 아티스트로 표기했다.",
+      "tag": "발매",
+      "time": "12/21",
+      "source_label": "Melon",
+      "source_tier": "B · 공식 자료"
+    },
+    "7": {
+      "headline": "아이유, ‘Unknown Person’ 예약 판매 시작",
+      "summary": "EDAM 공지에 따르면 음원은 1월 4일 오후 6시, 음반은 1월 5일 공개된다.",
+      "tag": "예약 판매",
+      "time": "12/21 · 12:00 KST",
+      "source_label": "EDAM",
+      "source_tier": "B · 공식 자료"
+    },
+    "8": {
+      "headline": "싱가포르 유니버설 스튜디오, BTS 테마 행사 일정",
+      "summary": "위버스 공지상 현지 시간 21일 오후 8시부터 22일 오전 1시까지이며, BTS 공연은 아니다.",
+      "tag": "행사",
+      "time": "12/21 · 21:00 KST",
+      "source_label": "Weverse",
+      "source_tier": "B · 공식 자료"
+    },
+    "9": {
+      "headline": "김준수 오케스트라 콘서트 공식 MD 판매 시작",
+      "summary": "온라인 판매는 12월 27일 밤 11시 59분까지이며, 공연 일정과는 별개다.",
+      "tag": "굿즈",
+      "time": "12/21 · 15:00 KST",
+      "source_label": "Weverse",
+      "source_tier": "B · 공식 자료"
+    },
+    "10": {
+      "headline": "원어스 ‘Full Moon’ 시카고 공연",
+      "summary": "공연장 공지 기준 현지 12월 20일 오후 7시 30분, 한국 시간 21일 오전 10시 30분이다.",
+      "tag": "공연",
+      "time": "12/21 · 10:30 KST",
+      "source_label": "Gateway Theater",
+      "source_tier": "B · 공식 자료"
+    },
+    "11": {
+      "headline": "이영현 평택 공연 팬클럽 선예매 시작",
+      "summary": "선예매는 22일 오후 3시까지이며, 공연은 2027년 4월 24일 예정이다.",
+      "tag": "선예매",
+      "time": "12/21 · 19:00 KST",
+      "source_label": "Ticketlink",
+      "source_tier": "B · 공식 자료"
+    },
+    "12": {
+      "headline": "한빈킴 ‘Take Five’ 예매 시작",
+      "summary": "롤링홀 공지에 따르면 다섯 번째 단독 공연은 2027년 1월 22일 열린다.",
+      "tag": "티켓 오픈",
+      "time": "12/21 · 20:00 KST",
+      "source_label": "Rolling Hall",
+      "source_tier": "B · 공식 자료"
+    },
+    "13": {
+      "headline": "제로베이스원, 'FINE CONTROL' 예고",
+      "summary": "21일 미니 7집 예고 영상과 포스터를 공개했다. 발매 예정일은 2027년 1월 18일 오후 6시다.",
+      "tag": "컴백 예고",
+      "time": "12/21 · 00:00 KST",
+      "source_label": "News1",
+      "source_tier": "C · 언론 보도"
+    },
+    "14": {
+      "headline": "온앤오프, 미니 10집 'NOCTURNE' 예고",
+      "summary": "21일 공식 SNS에서 예고 영상을 공개했다. 2027년 1월 9~10일 서울 KBS 아레나 단독 공연도 예정돼 있다.",
+      "tag": "컴백 예고",
+      "time": "12/21 · 00:00 KST",
+      "source_label": "iMBC",
+      "source_tier": "C · 언론 보도"
+    },
+    "15": {
+      "headline": "데이식스, 연말 'The Present' 매진 공연 마무리",
+      "summary": "21일 보도에 따르면 18~20일 서울 KSPO DOME에서 객석을 360도로 개방한 세 공연이 모두 매진됐다.",
+      "tag": "공연 후기",
+      "time": "12/21 · 보도 (공연 12/18–20)",
+      "source_label": "TenAsia",
+      "source_tier": "C · 언론 보도"
+    },
+    "16": {
+      "headline": "베스티 '연애의 조건' 역주행 지속",
+      "summary": "21일 보도는 11~21일 6개 서비스 종합·장르별 차트를 종합해 44개 국가·지역에 진입했다고 집계했다. 단일 일간 차트가 아니다.",
+      "tag": "차트 보도",
+      "time": "12/21 · 보도",
+      "source_label": "Newspim",
+      "source_tier": "C · 언론 보도"
+    },
+    "17": {
+      "headline": "WOODZ, 지니 연간 차트 2년 연속 1위",
+      "summary": "21일 공개된 2026년 스트리밍·다운로드 종합 연간 순위에서 'Drowning' 1위, 화사의 'Good Goodbye' 2위, 한로로의 곡 3위로 집계됐다.",
+      "tag": "차트 보도",
+      "time": "12/21 · 보도",
+      "source_label": "EDAILY",
+      "source_tier": "C · 언론 보도"
+    },
+    "18": {
+      "headline": "옥진욱, 디지털 싱글 'Calling You' 예고",
+      "summary": "21일 보도에 따르면 새 싱글은 24일 오후 6시 발매 예정이다.",
+      "tag": "발매 예고",
+      "time": "12/21 · 보도",
+      "source_label": "Dispatch",
+      "source_tier": "C · 언론 보도"
+    },
+    "19": {
+      "headline": "진진경, 첫 서울 단독 공연 이틀 매진",
+      "summary": "21일 공연기획사 발표를 인용한 보도에 따르면 백암아트홀 19일 공연과 추가된 20일 공연이 모두 매진됐다.",
+      "tag": "공연 후기",
+      "time": "12/21 · 보도 (공연 12/19–20)",
+      "source_label": "Asia Economy",
+      "source_tier": "C · 언론 보도"
+    }
+  }
+}
