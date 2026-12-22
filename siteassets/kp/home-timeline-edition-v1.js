@@ -51,7 +51,8 @@ const GSTAT=window.GSTAT=(window.KPReport.GSTAT||{});
     var bar=document.getElementById('nxPolBar'), lg=document.getElementById('nxPolLegend'),
         lst=document.getElementById('nxPolList');
     if(!bar) return;
-    var P=(NPLUS||{}).polarity||[], map={};
+    var P=Array.isArray((NPLUS||{}).polarity)?NPLUS.polarity:[], map={};
+    if(!P.length){bar.innerHTML='';lg.innerHTML='<span class="ixnote">暂无可核实的极性分类样本。</span>';lst.innerHTML='';return;}
     P.forEach(function(x){map[x.k]=x;});
     var order=['pos','neg','neu'], label={pos:'好',neg:'坏',neu:'中性'};
     bar.innerHTML=P.map(function(x){

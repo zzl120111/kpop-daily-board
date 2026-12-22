@@ -4,8 +4,8 @@
   "assembled_at": "2026-12-20T16:02:19.978Z",
   "timezone": "Asia/Seoul",
   "release_status": "published_daily",
-  "source_count": 6,
-  "row_count": 850,
+  "source_count": 7,
+  "row_count": 950,
   "news": [
     {
       "id": "rescene-woni",
@@ -1959,6 +1959,919 @@
           "rank": 200,
           "title": "삐딱하게 (Crooked)",
           "artist": "G-DRAGON"
+        }
+      ]
+    },
+    {
+      "key": "bugs",
+      "name": "Bugs",
+      "kind": "official_daily_song_chart",
+      "period": "12 月 20 日 Bugs 官方曲目日榜 · 100 名 · 平台公布升降",
+      "url": "https://music.bugs.co.kr/chart/track/day/total?chartdate=20261220",
+      "chart_date": "2026-12-20",
+      "source_header": "2026.12.20 · 일간 · 곡 · 전체 장르",
+      "evidence": "official_site_browser_visible_date_full_100",
+      "captured_at_sgt": "2026-12-22 18:36 SGT",
+      "rows": [
+        {
+          "rank": 1,
+          "title": "꿈꾸던 어른이 되었나요?",
+          "artist": "머무르",
+          "platform_track_id": "33972776",
+          "track_url": "https://music.bugs.co.kr/track/33972776",
+          "delta": null,
+          "provider_movement": "—"
+        },
+        {
+          "rank": 2,
+          "title": "연애의 조건 (Love Options)",
+          "artist": "베스티(BESTie)",
+          "platform_track_id": "3239725",
+          "track_url": "https://music.bugs.co.kr/track/3239725",
+          "delta": 0,
+          "provider_movement": "0"
+        },
+        {
+          "rank": 3,
+          "title": "체포하겠어",
+          "artist": "아일릿(ILLIT)",
+          "platform_track_id": "6513869",
+          "track_url": "https://music.bugs.co.kr/track/6513869",
+          "delta": 0,
+          "provider_movement": "0"
+        },
+        {
+          "rank": 4,
+          "title": "Love is Blind (Feat. Jung Kook of BTS)",
+          "artist": "코드 쿤스트 & 정국",
+          "platform_track_id": "6520369",
+          "track_url": "https://music.bugs.co.kr/track/6520369",
+          "delta": 1,
+          "provider_movement": "+1"
+        },
+        {
+          "rank": 5,
+          "title": "NEON",
+          "artist": "A2O & A2O LITE",
+          "platform_track_id": "6511885",
+          "track_url": "https://music.bugs.co.kr/track/6511885",
+          "delta": -1,
+          "provider_movement": "-1"
+        },
+        {
+          "rank": 6,
+          "title": "With",
+          "artist": "RESCENE (리센느)",
+          "platform_track_id": "6514886",
+          "track_url": "https://music.bugs.co.kr/track/6514886",
+          "delta": 0,
+          "provider_movement": "0"
+        },
+        {
+          "rank": 7,
+          "title": "생각을 멈추다 보면",
+          "artist": "최유리",
+          "platform_track_id": "6223063",
+          "track_url": "https://music.bugs.co.kr/track/6223063",
+          "delta": 0,
+          "provider_movement": "0"
+        },
+        {
+          "rank": 8,
+          "title": "외사랑 (feat. 최유리)",
+          "artist": "진영 (GOT7)",
+          "platform_track_id": "6464604",
+          "track_url": "https://music.bugs.co.kr/track/6464604",
+          "delta": 0,
+          "provider_movement": "0"
+        },
+        {
+          "rank": 9,
+          "title": "All I Want for Christmas Is You",
+          "artist": "Mariah Carey(머라이어 캐리)",
+          "platform_track_id": "14776",
+          "track_url": "https://music.bugs.co.kr/track/14776",
+          "delta": 1,
+          "provider_movement": "+1"
+        },
+        {
+          "rank": 10,
+          "title": "BAD",
+          "artist": "ATEEZ(에이티즈)",
+          "platform_track_id": "132289374",
+          "track_url": "https://music.bugs.co.kr/track/132289374",
+          "delta": -1,
+          "provider_movement": "-1"
+        },
+        {
+          "rank": 11,
+          "title": "LOVE ATTACK",
+          "artist": "RESCENE (리센느)",
+          "platform_track_id": "6259115",
+          "track_url": "https://music.bugs.co.kr/track/6259115",
+          "delta": 1,
+          "provider_movement": "+1"
+        },
+        {
+          "rank": 12,
+          "title": "퇴사할게여 (Narr. 기안84)",
+          "artist": "소연 (SOYEON)",
+          "platform_track_id": "6506236",
+          "track_url": "https://music.bugs.co.kr/track/6506236",
+          "delta": -1,
+          "provider_movement": "-1"
+        },
+        {
+          "rank": 13,
+          "title": "Heavy Serenade",
+          "artist": "NMIXX",
+          "platform_track_id": "6463154",
+          "track_url": "https://music.bugs.co.kr/track/6463154",
+          "delta": 1,
+          "provider_movement": "+1"
+        },
+        {
+          "rank": 14,
+          "title": "삐그덕 (Feat. 아이유)",
+          "artist": "Crush",
+          "platform_track_id": "6512797",
+          "track_url": "https://music.bugs.co.kr/track/6512797",
+          "delta": 2,
+          "provider_movement": "+2"
+        },
+        {
+          "rank": 15,
+          "title": "Looks Can Kill",
+          "artist": "IVE (아이브)",
+          "platform_track_id": "6512717",
+          "track_url": "https://music.bugs.co.kr/track/6512717",
+          "delta": 2,
+          "provider_movement": "+2"
+        },
+        {
+          "rank": 16,
+          "title": "기립 (GiiiRIP)",
+          "artist": "BIGBANG (빅뱅)",
+          "platform_track_id": "6518333",
+          "track_url": "https://music.bugs.co.kr/track/6518333",
+          "delta": -3,
+          "provider_movement": "-3"
+        },
+        {
+          "rank": 17,
+          "title": "미장센",
+          "artist": "에픽하이 & 다비치",
+          "platform_track_id": "6511847",
+          "track_url": "https://music.bugs.co.kr/track/6511847",
+          "delta": 1,
+          "provider_movement": "+1"
+        },
+        {
+          "rank": 18,
+          "title": "REDRED",
+          "artist": "CORTIS (코르티스)",
+          "platform_track_id": "6455645",
+          "track_url": "https://music.bugs.co.kr/track/6455645",
+          "delta": 4,
+          "provider_movement": "+4"
+        },
+        {
+          "rank": 19,
+          "title": "백화요란 (Inside Out)",
+          "artist": "RESCENE (리센느)",
+          "platform_track_id": "6514887",
+          "track_url": "https://music.bugs.co.kr/track/6514887",
+          "delta": 0,
+          "provider_movement": "0"
+        },
+        {
+          "rank": 20,
+          "title": "갑자기",
+          "artist": "아이오아이(I.O.I)",
+          "platform_track_id": "6466675",
+          "track_url": "https://music.bugs.co.kr/track/6466675",
+          "delta": -5,
+          "provider_movement": "-5"
+        },
+        {
+          "rank": 21,
+          "title": "만찬가",
+          "artist": "태연 (TAEYEON)",
+          "platform_track_id": "6483975",
+          "track_url": "https://music.bugs.co.kr/track/6483975",
+          "delta": 0,
+          "provider_movement": "0"
+        },
+        {
+          "rank": 22,
+          "title": "Good Goodbye",
+          "artist": "화사 (HWASA)",
+          "platform_track_id": "6361285",
+          "track_url": "https://music.bugs.co.kr/track/6361285",
+          "delta": 2,
+          "provider_movement": "+2"
+        },
+        {
+          "rank": 23,
+          "title": "It′s Me",
+          "artist": "아일릿(ILLIT)",
+          "platform_track_id": "6460285",
+          "track_url": "https://music.bugs.co.kr/track/6460285",
+          "delta": 0,
+          "provider_movement": "0"
+        },
+        {
+          "rank": 24,
+          "title": "Drowning",
+          "artist": "WOODZ",
+          "platform_track_id": "6197438",
+          "track_url": "https://music.bugs.co.kr/track/6197438",
+          "delta": -4,
+          "provider_movement": "-4"
+        },
+        {
+          "rank": 25,
+          "title": "Santa Tell Me",
+          "artist": "Ariana Grande(아리아나 그란데)",
+          "platform_track_id": "3778011",
+          "track_url": "https://music.bugs.co.kr/track/3778011",
+          "delta": 0,
+          "provider_movement": "0"
+        },
+        {
+          "rank": 26,
+          "title": "사랑하게 될 거야",
+          "artist": "한로로",
+          "platform_track_id": "32944687",
+          "track_url": "https://music.bugs.co.kr/track/32944687",
+          "delta": 0,
+          "provider_movement": "0"
+        },
+        {
+          "rank": 27,
+          "title": "Deja Vu",
+          "artist": "RESCENE (리센느)",
+          "platform_track_id": "6320796",
+          "track_url": "https://music.bugs.co.kr/track/6320796",
+          "delta": 1,
+          "provider_movement": "+1"
+        },
+        {
+          "rank": 28,
+          "title": "첫 눈",
+          "artist": "EXO",
+          "platform_track_id": "3306856",
+          "track_url": "https://music.bugs.co.kr/track/3306856",
+          "delta": 6,
+          "provider_movement": "+6"
+        },
+        {
+          "rank": 29,
+          "title": "0+0",
+          "artist": "한로로",
+          "platform_track_id": "33625951",
+          "track_url": "https://music.bugs.co.kr/track/33625951",
+          "delta": 1,
+          "provider_movement": "+1"
+        },
+        {
+          "rank": 30,
+          "title": "Drip",
+          "artist": "ATEEZ(에이티즈)",
+          "platform_track_id": "134204020",
+          "track_url": "https://music.bugs.co.kr/track/134204020",
+          "delta": -3,
+          "provider_movement": "-3"
+        },
+        {
+          "rank": 31,
+          "title": "기쁨, 슬픔, 아름다운 마음",
+          "artist": "AKMU(악뮤)",
+          "platform_track_id": "6450136",
+          "track_url": "https://music.bugs.co.kr/track/6450136",
+          "delta": 1,
+          "provider_movement": "+1"
+        },
+        {
+          "rank": 32,
+          "title": "LEMONADE",
+          "artist": "aespa",
+          "platform_track_id": "6471298",
+          "track_url": "https://music.bugs.co.kr/track/6471298",
+          "delta": 1,
+          "provider_movement": "+1"
+        },
+        {
+          "rank": 33,
+          "title": "Popcorn",
+          "artist": "도경수(D.O.)",
+          "platform_track_id": "33167108",
+          "track_url": "https://music.bugs.co.kr/track/33167108",
+          "delta": 3,
+          "provider_movement": "+3"
+        },
+        {
+          "rank": 34,
+          "title": "사쿠란보",
+          "artist": "YENA (최예나)",
+          "platform_track_id": "6517569",
+          "track_url": "https://music.bugs.co.kr/track/6517569",
+          "delta": -3,
+          "provider_movement": "-3"
+        },
+        {
+          "rank": 35,
+          "title": "소문의 낙원",
+          "artist": "AKMU(악뮤)",
+          "platform_track_id": "6450133",
+          "track_url": "https://music.bugs.co.kr/track/6450133",
+          "delta": 2,
+          "provider_movement": "+2"
+        },
+        {
+          "rank": 36,
+          "title": "내게 사랑이 뭐냐고 물어본다면",
+          "artist": "로이킴",
+          "platform_track_id": "33324182",
+          "track_url": "https://music.bugs.co.kr/track/33324182",
+          "delta": -1,
+          "provider_movement": "-1"
+        },
+        {
+          "rank": 37,
+          "title": "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지",
+          "artist": "AKMU(악뮤)",
+          "platform_track_id": "31708907",
+          "track_url": "https://music.bugs.co.kr/track/31708907",
+          "delta": 1,
+          "provider_movement": "+1"
+        },
+        {
+          "rank": 38,
+          "title": "Snowman",
+          "artist": "Sia(시아)",
+          "platform_track_id": "5035960",
+          "track_url": "https://music.bugs.co.kr/track/5035960",
+          "delta": 2,
+          "provider_movement": "+2"
+        },
+        {
+          "rank": 39,
+          "title": "Unspecial",
+          "artist": "태연 (TAEYEON)",
+          "platform_track_id": "6519871",
+          "track_url": "https://music.bugs.co.kr/track/6519871",
+          "delta": 4,
+          "provider_movement": "+4"
+        },
+        {
+          "rank": 40,
+          "title": "봄 내음보다 너를",
+          "artist": "김나영",
+          "platform_track_id": "6103720",
+          "track_url": "https://music.bugs.co.kr/track/6103720",
+          "delta": -1,
+          "provider_movement": "-1"
+        },
+        {
+          "rank": 41,
+          "title": "RUDE!",
+          "artist": "Hearts2Hearts (하츠투하츠)",
+          "platform_track_id": "6426604",
+          "track_url": "https://music.bugs.co.kr/track/6426604",
+          "delta": 3,
+          "provider_movement": "+3"
+        },
+        {
+          "rank": 42,
+          "title": "Dear my crazy soulmate",
+          "artist": "아이유(IU)",
+          "platform_track_id": "6506728",
+          "track_url": "https://music.bugs.co.kr/track/6506728",
+          "delta": 3,
+          "provider_movement": "+3"
+        },
+        {
+          "rank": 43,
+          "title": "Pretty Girl",
+          "artist": "RESCENE (리센느)",
+          "platform_track_id": "6488138",
+          "track_url": "https://music.bugs.co.kr/track/6488138",
+          "delta": -2,
+          "provider_movement": "-2"
+        },
+        {
+          "rank": 44,
+          "title": "캐치 캐치",
+          "artist": "YENA (최예나)",
+          "platform_track_id": "6437154",
+          "track_url": "https://music.bugs.co.kr/track/6437154",
+          "delta": -15,
+          "provider_movement": "-15"
+        },
+        {
+          "rank": 45,
+          "title": "Prankstar (Feat. DPR IAN)",
+          "artist": "코드 쿤스트 & DPR IAN",
+          "platform_track_id": "6520368",
+          "track_url": "https://music.bugs.co.kr/track/6520368",
+          "delta": 7,
+          "provider_movement": "+7"
+        },
+        {
+          "rank": 46,
+          "title": "CRASH",
+          "artist": "ALLDAY PROJECT",
+          "platform_track_id": "6509515",
+          "track_url": "https://music.bugs.co.kr/track/6509515",
+          "delta": -4,
+          "provider_movement": "-4"
+        },
+        {
+          "rank": 47,
+          "title": "toxic till the end",
+          "artist": "로제(ROSÉ)",
+          "platform_track_id": "6274999",
+          "track_url": "https://music.bugs.co.kr/track/6274999",
+          "delta": 0,
+          "provider_movement": "0"
+        },
+        {
+          "rank": 48,
+          "title": "404 (New Era)",
+          "artist": "KiiiKiii (키키)",
+          "platform_track_id": "6410329",
+          "track_url": "https://music.bugs.co.kr/track/6410329",
+          "delta": 0,
+          "provider_movement": "0"
+        },
+        {
+          "rank": 49,
+          "title": "Whiplash",
+          "artist": "aespa",
+          "platform_track_id": "6266734",
+          "track_url": "https://music.bugs.co.kr/track/6266734",
+          "delta": 1,
+          "provider_movement": "+1"
+        },
+        {
+          "rank": 50,
+          "title": "멸종위기사랑",
+          "artist": "이찬혁",
+          "platform_track_id": "6323868",
+          "track_url": "https://music.bugs.co.kr/track/6323868",
+          "delta": -1,
+          "provider_movement": "-1"
+        },
+        {
+          "rank": 51,
+          "title": "Blue Valentine",
+          "artist": "NMIXX",
+          "platform_track_id": "6360689",
+          "track_url": "https://music.bugs.co.kr/track/6360689",
+          "delta": 0,
+          "provider_movement": "0"
+        },
+        {
+          "rank": 52,
+          "title": "모든 날, 모든 순간 (Every day, Every Moment)",
+          "artist": "폴킴(Paul Kim)",
+          "platform_track_id": "30994623",
+          "track_url": "https://music.bugs.co.kr/track/30994623",
+          "delta": -6,
+          "provider_movement": "-6"
+        },
+        {
+          "rank": 53,
+          "title": "입춘",
+          "artist": "한로로",
+          "platform_track_id": "32486385",
+          "track_url": "https://music.bugs.co.kr/track/32486385",
+          "delta": 1,
+          "provider_movement": "+1"
+        },
+        {
+          "rank": 54,
+          "title": "한 페이지가 될 수 있게",
+          "artist": "DAY6 (데이식스)",
+          "platform_track_id": "31650949",
+          "track_url": "https://music.bugs.co.kr/track/31650949",
+          "delta": 1,
+          "provider_movement": "+1"
+        },
+        {
+          "rank": 55,
+          "title": "Ditto",
+          "artist": "NewJeans",
+          "platform_track_id": "6184997",
+          "track_url": "https://music.bugs.co.kr/track/6184997",
+          "delta": 2,
+          "provider_movement": "+2"
+        },
+        {
+          "rank": 56,
+          "title": "너에게 닿기를",
+          "artist": "10CM",
+          "platform_track_id": "6292278",
+          "track_url": "https://music.bugs.co.kr/track/6292278",
+          "delta": -3,
+          "provider_movement": "-3"
+        },
+        {
+          "rank": 57,
+          "title": "주저하는 연인들을 위해",
+          "artist": "잔나비",
+          "platform_track_id": "31501137",
+          "track_url": "https://music.bugs.co.kr/track/31501137",
+          "delta": -1,
+          "provider_movement": "-1"
+        },
+        {
+          "rank": 58,
+          "title": "그대만 있다면 (여름날 우리 X 너드커넥션 (Nerd Connection))",
+          "artist": "너드커넥션(Nerd Connection)",
+          "platform_track_id": "6212711",
+          "track_url": "https://music.bugs.co.kr/track/6212711",
+          "delta": 1,
+          "provider_movement": "+1"
+        },
+        {
+          "rank": 59,
+          "title": "천상연",
+          "artist": "이창섭",
+          "platform_track_id": "6234453",
+          "track_url": "https://music.bugs.co.kr/track/6234453",
+          "delta": 6,
+          "provider_movement": "+6"
+        },
+        {
+          "rank": 60,
+          "title": "청춘만화",
+          "artist": "이무진",
+          "platform_track_id": "6265038",
+          "track_url": "https://music.bugs.co.kr/track/6265038",
+          "delta": 11,
+          "provider_movement": "+11"
+        },
+        {
+          "rank": 61,
+          "title": "뛰어(JUMP)",
+          "artist": "BLACKPINK",
+          "platform_track_id": "6323217",
+          "track_url": "https://music.bugs.co.kr/track/6323217",
+          "delta": 1,
+          "provider_movement": "+1"
+        },
+        {
+          "rank": 62,
+          "title": "그대 작은 나의 세상이 되어",
+          "artist": "카더가든",
+          "platform_track_id": "6065300",
+          "track_url": "https://music.bugs.co.kr/track/6065300",
+          "delta": 6,
+          "provider_movement": "+6"
+        },
+        {
+          "rank": 63,
+          "title": "BANG BANG",
+          "artist": "IVE (아이브)",
+          "platform_track_id": "6418109",
+          "track_url": "https://music.bugs.co.kr/track/6418109",
+          "delta": -2,
+          "provider_movement": "-2"
+        },
+        {
+          "rank": 64,
+          "title": "타임캡슐",
+          "artist": "다비치",
+          "platform_track_id": "6361665",
+          "track_url": "https://music.bugs.co.kr/track/6361665",
+          "delta": -6,
+          "provider_movement": "-6"
+        },
+        {
+          "rank": 65,
+          "title": "모르시나요(PROD.로코베리)",
+          "artist": "조째즈",
+          "platform_track_id": "6280276",
+          "track_url": "https://music.bugs.co.kr/track/6280276",
+          "delta": -2,
+          "provider_movement": "-2"
+        },
+        {
+          "rank": 66,
+          "title": "Golden",
+          "artist": "HUNTR/X & EJAE & AUDREY NUNA & REI AMI & KPop Demon Hunters Cast",
+          "platform_track_id": "125523552",
+          "track_url": "https://music.bugs.co.kr/track/125523552",
+          "delta": -6,
+          "provider_movement": "-6"
+        },
+        {
+          "rank": 67,
+          "title": "에피소드",
+          "artist": "이무진",
+          "platform_track_id": "6225822",
+          "track_url": "https://music.bugs.co.kr/track/6225822",
+          "delta": 2,
+          "provider_movement": "+2"
+        },
+        {
+          "rank": 68,
+          "title": "Pop Off Pop Off",
+          "artist": "KiiiKiii (키키)",
+          "platform_track_id": "6500936",
+          "track_url": "https://music.bugs.co.kr/track/6500936",
+          "delta": 2,
+          "provider_movement": "+2"
+        },
+        {
+          "rank": 69,
+          "title": "첫 만남은 계획대로 되지 않아",
+          "artist": "TWS (투어스)",
+          "platform_track_id": "6230613",
+          "track_url": "https://music.bugs.co.kr/track/6230613",
+          "delta": 9,
+          "provider_movement": "+9"
+        },
+        {
+          "rank": 70,
+          "title": "like JENNIE",
+          "artist": "제니 (JENNIE)",
+          "platform_track_id": "6292518",
+          "track_url": "https://music.bugs.co.kr/track/6292518",
+          "delta": -3,
+          "provider_movement": "-3"
+        },
+        {
+          "rank": 71,
+          "title": "Skibidi",
+          "artist": "소녀시대-효리수 (Girls' Generation-HRS)",
+          "platform_track_id": "6504761",
+          "track_url": "https://music.bugs.co.kr/track/6504761",
+          "delta": -7,
+          "provider_movement": "-7"
+        },
+        {
+          "rank": 72,
+          "title": "이 별로부터",
+          "artist": "아이유(IU)",
+          "platform_track_id": "6506727",
+          "track_url": "https://music.bugs.co.kr/track/6506727",
+          "delta": 5,
+          "provider_movement": "+5"
+        },
+        {
+          "rank": 73,
+          "title": "Welcome to the Show",
+          "artist": "DAY6 (데이식스)",
+          "platform_track_id": "33122824",
+          "track_url": "https://music.bugs.co.kr/track/33122824",
+          "delta": 8,
+          "provider_movement": "+8"
+        },
+        {
+          "rank": 74,
+          "title": "나는 반딧불",
+          "artist": "황가람",
+          "platform_track_id": "6266740",
+          "track_url": "https://music.bugs.co.kr/track/6266740",
+          "delta": -1,
+          "provider_movement": "-1"
+        },
+        {
+          "rank": 75,
+          "title": "Guitarist",
+          "artist": "도경수(D.O.)",
+          "platform_track_id": "34061998",
+          "track_url": "https://music.bugs.co.kr/track/34061998",
+          "delta": -9,
+          "provider_movement": "-9"
+        },
+        {
+          "rank": 76,
+          "title": "HAPPY",
+          "artist": "DAY6 (데이식스)",
+          "platform_track_id": "33122825",
+          "track_url": "https://music.bugs.co.kr/track/33122825",
+          "delta": -1,
+          "provider_movement": "-1"
+        },
+        {
+          "rank": 77,
+          "title": "사랑인가 봐",
+          "artist": "멜로망스(MeloMance)",
+          "platform_track_id": "6147666",
+          "track_url": "https://music.bugs.co.kr/track/6147666",
+          "delta": 11,
+          "provider_movement": "+11"
+        },
+        {
+          "rank": 78,
+          "title": "사랑은 봄비처럼... 이별은 겨울비처럼",
+          "artist": "임현정",
+          "platform_track_id": "443620",
+          "track_url": "https://music.bugs.co.kr/track/443620",
+          "delta": -6,
+          "provider_movement": "-6"
+        },
+        {
+          "rank": 79,
+          "title": "달리 표현할 수 없어요",
+          "artist": "로이킴",
+          "platform_track_id": "6367638",
+          "track_url": "https://music.bugs.co.kr/track/6367638",
+          "delta": -5,
+          "provider_movement": "-5"
+        },
+        {
+          "rank": 80,
+          "title": "I AM",
+          "artist": "IVE (아이브)",
+          "platform_track_id": "6195812",
+          "track_url": "https://music.bugs.co.kr/track/6195812",
+          "delta": 0,
+          "provider_movement": "0"
+        },
+        {
+          "rank": 81,
+          "title": "Magnetic",
+          "artist": "아일릿(ILLIT)",
+          "platform_track_id": "33133208",
+          "track_url": "https://music.bugs.co.kr/track/33133208",
+          "delta": 8,
+          "provider_movement": "+8"
+        },
+        {
+          "rank": 82,
+          "title": "Runaway",
+          "artist": "RESCENE (리센느)",
+          "platform_track_id": "6450604",
+          "track_url": "https://music.bugs.co.kr/track/6450604",
+          "delta": 8,
+          "provider_movement": "+8"
+        },
+        {
+          "rank": 83,
+          "title": "Hype Boy",
+          "artist": "NewJeans",
+          "platform_track_id": "6170217",
+          "track_url": "https://music.bugs.co.kr/track/6170217",
+          "delta": -7,
+          "provider_movement": "-7"
+        },
+        {
+          "rank": 84,
+          "title": "Less than a Lover",
+          "artist": "제니 (JENNIE)",
+          "platform_track_id": "6495171",
+          "track_url": "https://music.bugs.co.kr/track/6495171",
+          "delta": 0,
+          "provider_movement": "0"
+        },
+        {
+          "rank": 85,
+          "title": "Pinball",
+          "artist": "RESCENE (리센느)",
+          "platform_track_id": "6259117",
+          "track_url": "https://music.bugs.co.kr/track/6259117",
+          "delta": -6,
+          "provider_movement": "-6"
+        },
+        {
+          "rank": 86,
+          "title": "Die With A Smile",
+          "artist": "Lady Gaga & Bruno Mars",
+          "platform_track_id": "116131843",
+          "track_url": "https://music.bugs.co.kr/track/116131843",
+          "delta": -1,
+          "provider_movement": "-1"
+        },
+        {
+          "rank": 87,
+          "title": "BiiiG",
+          "artist": "BIGBANG (빅뱅)",
+          "platform_track_id": "6502948",
+          "track_url": "https://music.bugs.co.kr/track/6502948",
+          "delta": -1,
+          "provider_movement": "-1"
+        },
+        {
+          "rank": 88,
+          "title": "예뻤어",
+          "artist": "DAY6 (데이식스)",
+          "platform_track_id": "30540153",
+          "track_url": "https://music.bugs.co.kr/track/30540153",
+          "delta": 8,
+          "provider_movement": "+8"
+        },
+        {
+          "rank": 89,
+          "title": "Angel Bite",
+          "artist": "투모로우바이투게더",
+          "platform_track_id": "6517430",
+          "track_url": "https://music.bugs.co.kr/track/6517430",
+          "delta": -6,
+          "provider_movement": "-6"
+        },
+        {
+          "rank": 90,
+          "title": "Supernova",
+          "artist": "aespa",
+          "platform_track_id": "6245033",
+          "track_url": "https://music.bugs.co.kr/track/6245033",
+          "delta": -8,
+          "provider_movement": "-8"
+        },
+        {
+          "rank": 91,
+          "title": "소나기",
+          "artist": "이클립스 (ECLIPSE)",
+          "platform_track_id": "33144670",
+          "track_url": "https://music.bugs.co.kr/track/33144670",
+          "delta": -4,
+          "provider_movement": "-4"
+        },
+        {
+          "rank": 92,
+          "title": "APT.",
+          "artist": "로제 & Bruno Mars",
+          "platform_track_id": "6266460",
+          "track_url": "https://music.bugs.co.kr/track/6266460",
+          "delta": -1,
+          "provider_movement": "-1"
+        },
+        {
+          "rank": 93,
+          "title": "NOT CUTE ANYMORE",
+          "artist": "아일릿(ILLIT)",
+          "platform_track_id": "6381173",
+          "track_url": "https://music.bugs.co.kr/track/6381173",
+          "delta": -1,
+          "provider_movement": "-1"
+        },
+        {
+          "rank": 94,
+          "title": "REBEL HEART",
+          "artist": "IVE (아이브)",
+          "platform_track_id": "6281197",
+          "track_url": "https://music.bugs.co.kr/track/6281197",
+          "delta": 1,
+          "provider_movement": "+1"
+        },
+        {
+          "rank": 95,
+          "title": "Lemon Tang",
+          "artist": "Hearts2Hearts (하츠투하츠)",
+          "platform_track_id": "6480884",
+          "track_url": "https://music.bugs.co.kr/track/6480884",
+          "delta": -2,
+          "provider_movement": "-2"
+        },
+        {
+          "rank": 96,
+          "title": "고민중독",
+          "artist": "QWER",
+          "platform_track_id": "6239511",
+          "track_url": "https://music.bugs.co.kr/track/6239511",
+          "delta": -2,
+          "provider_movement": "-2"
+        },
+        {
+          "rank": 97,
+          "title": "널",
+          "artist": "이소라",
+          "platform_track_id": "6513726",
+          "track_url": "https://music.bugs.co.kr/track/6513726",
+          "delta": 0,
+          "provider_movement": "0"
+        },
+        {
+          "rank": 98,
+          "title": "크리스마스니까",
+          "artist": "성시경 & 박효신 & 이석훈 & 서인국 & VIXX(빅스)",
+          "platform_track_id": "2833747",
+          "track_url": "https://music.bugs.co.kr/track/2833747",
+          "delta": 4,
+          "provider_movement": "+4"
+        },
+        {
+          "rank": 99,
+          "title": "FAMOUS",
+          "artist": "ALLDAY PROJECT",
+          "platform_track_id": "6316357",
+          "track_url": "https://music.bugs.co.kr/track/6316357",
+          "delta": -1,
+          "provider_movement": "-1"
+        },
+        {
+          "rank": 100,
+          "title": "미리 메리 크리스마스 (feat. 천둥 Of MBLAQ)",
+          "artist": "아이유(IU)",
+          "platform_track_id": "2150697",
+          "track_url": "https://music.bugs.co.kr/track/2150697",
+          "delta": 3,
+          "provider_movement": "+3"
         }
       ]
     },
@@ -5395,10 +6308,6 @@
   "coverage_status": "available_sources_only",
   "excluded": [
     {
-      "platform": "bugs",
-      "reason": "Bugs 日榜参考 · ChartRadar 镜像标示 12 月 20 日更新，完整 100 名；榜期尚未由 Bugs 官方确认，不计入当期统计。"
-    },
-    {
       "platform": "youtube_mv_natural_day",
       "reason": "缺可比较的韩国午夜累计量"
     }
@@ -5923,7 +6832,7 @@
   ],
   "verified_panels": {
     "ranking_matrix_scope": "仅展示实录名次，不计算不同口径综合分",
-    "daily_comparison": "VIBE：按平台曲目 ID 对比 19 日与 20 日两份官方 Top 300；其他平台未核实同口径升降。"
+    "daily_comparison": "VIBE：按平台曲目 ID 对比 19 日与 20 日两份官方 Top 300；其他平台未核实同口径升降。 Bugs：平台公布日榜涨跌。"
   },
   "period_context": {
     "circle_digital": {
