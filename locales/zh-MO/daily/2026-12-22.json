@@ -1,0 +1,188 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-22",
+  "locale": "zh-MO",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "來源核實",
+    "summary": "22 日 Genie 官方日榜页面 200 名（与21日完整位次一致，暂定待复核）；FLO 百名為韓國曆日滾動統計。Melon 零時、Bugs 即時及 Captunes 快照只供參考；其他日榜待核。"
+  },
+  "news": {
+    "0": {
+      "headline": "ITZY 日本出道五周年推出《ALL IN》",
+      "summary": "Spotify 已列出六首歌，包括《Algorhythm - Final Ver.》及《THAT’S A NO NO》日語版。",
+      "tag": "新发行",
+      "time": "12/22 · JST",
+      "source_label": "Spotify / ITZY JAPAN",
+      "source_tier": "B · 官方来源"
+    },
+    "1": {
+      "headline": "玟星生日特別單曲專輯《BDAY RECORD : 1222》",
+      "summary": "RBW 公布22日推出，Spotify 現已列出完整4首歌曲。",
+      "tag": "发行",
+      "time": "12/22 · 已读回发行目录",
+      "source_label": "Spotify",
+      "source_tier": "B · 官方来源"
+    },
+    "2": {
+      "headline": "MBC 歌謠大祭典公布首批跨團合作陣容",
+      "summary": "活動於 12 月 31 日韓國時間晚上 8:50 播出，合作舞台包括鉉辰×SHOTARO、友榮×BAILEY、安宥真×WOOCHAN 等。",
+      "tag": "年末舞台",
+      "time": "12/22 · KST（公告）",
+      "source_label": "MBC",
+      "source_tier": "B · 官方来源"
+    },
+    "3": {
+      "headline": "A2O LITE、田小娟等將登 MBC 演藝大賞舞台",
+      "summary": "MBC 22 日公布 29 日晚上 8:50 的演出安排，A2O LITE 將演唱《NEON》，田小娟與旗安84合作。",
+      "tag": "年末舞台",
+      "time": "12/22 · 09:38 KST",
+      "source_label": "MBC",
+      "source_tier": "B · 官方来源"
+    },
+    "4": {
+      "headline": "ONF《NOCTURNE》確定回歸日期",
+      "summary": "繼 21 日預告公開後，22 日公布宣傳時間表，迷你十輯定於 2027 年 1 月 11 日韓國時間下午 6 時發行。",
+      "tag": "回归预告",
+      "time": "12/22 · KST（新时间表）",
+      "source_label": "Soompi",
+      "source_tier": "C · 媒体报道"
+    },
+    "5": {
+      "headline": "李茂珍首張正規專輯《?》定於1月12日發行",
+      "summary": "22 日報道指出，21 日公開的海報確認首張正規專輯在 2027 年 1 月 12 日韓國時間下午 6 時發行。",
+      "tag": "回归预告",
+      "time": "12/22 · 11:21 KST（报道）",
+      "source_label": "OSEN",
+      "source_tier": "C · 媒体报道"
+    },
+    "6": {
+      "headline": "THE BOYZ 上淵簽約 MUMW 拓展個人活動",
+      "summary": "22 日報道指 MUMW 將支援其個人音樂、音樂劇及演藝活動；他亦將參與 24 至 27 日的團體演唱會。",
+      "tag": "经纪动态",
+      "time": "12/22 · 11:12 KST",
+      "source_label": "News1",
+      "source_tier": "C · 媒体报道"
+    },
+    "7": {
+      "headline": "oftheblue 公開先行曲《풍선인간》特別影片",
+      "summary": "報道引述 JYP 消息，SQU4D 新男團公開特別影片；首張迷你專輯《out of the blue》預計於 2027 年 1 月 11 日韓國時間下午 6 時發行，共六曲。",
+      "tag": "出道预告",
+      "time": "12/22 · 09:43 KST",
+      "source_label": "JoyNews24（引述 JYP）",
+      "source_tier": "C · 媒体报道"
+    },
+    "8": {
+      "headline": "Loco 首次年末個人演唱會門票售罄",
+      "summary": "22 日報道確認他於 19 日在首爾明華 Live Hall 舉行首次年末個人演唱會，全場滿座，呼應第五張迷你專輯主題。",
+      "tag": "演出回顾",
+      "time": "12/22 · 报道（12/19演出）",
+      "source_label": "电子新闻",
+      "source_tier": "C · 媒体报道"
+    },
+    "9": {
+      "headline": "允浩與娜璉獲確認主持日本《音樂中心》",
+      "summary": "MBC 22 日公布兩人將共同主持明年 3 月 13 至 14 日於日本埼玉 Belluna Dome 舉行的演出。",
+      "tag": "演出预告",
+      "time": "12/22 · 新公告",
+      "source_label": "MBC",
+      "source_tier": "B · 官方来源"
+    },
+    "10": {
+      "headline": "IU 公開《Unknown Person》新一批相片",
+      "summary": "22 日公開的湖畔釣魚主題相片為第六張正式專輯預熱，專輯預定明年 1 月 4 日韓國時間晚上 6 時推出。",
+      "tag": "回归预告",
+      "time": "12/22",
+      "source_label": "Newsen",
+      "source_tier": "C · 媒体报道"
+    },
+    "11": {
+      "headline": "朴宰正將翻唱成始璄《아니면서》",
+      "summary": "經理人公司 22 日公布，同名新版本預定 12 月 29 日韓國時間晚上 6 時推出，原唱是成始璄。",
+      "tag": "发行预告",
+      "time": "12/22 · 公告",
+      "source_label": "E Today",
+      "source_tier": "C · 媒体报道"
+    },
+    "12": {
+      "headline": "Gwyn Dorado 推出翻唱《Goose’s Dream》",
+      "summary": "韓聯社指原唱為 Carnival；Spotify 現有韓語、英語及伴奏三個版本。",
+      "tag": "发行",
+      "time": "12/22 · 已读回发行目录",
+      "source_label": "Spotify",
+      "source_tier": "B · 官方来源"
+    },
+    "13": {
+      "headline": "周炫美堤川演唱會公開售票",
+      "summary": "場館官方公布《가요백년을 노래하다》演唱會門票於 12 月 22 日韓國時間下午 2 時開售。",
+      "tag": "开票",
+      "time": "12/22 · 14:00 KST",
+      "source_label": "堤川艺术殿堂",
+      "source_tier": "B · 官方来源"
+    },
+    "14": {
+      "headline": "KickFlip 首巡首爾站加開門票",
+      "summary": "22日韓國時間晚上7時加開部分視線或音響受限座位；首爾場次排在明年1月29日至31日。",
+      "tag": "开票",
+      "time": "12/22 · 19:00 KST",
+      "source_label": "Ticketlink",
+      "source_tier": "B · 官方来源"
+    },
+    "15": {
+      "headline": "SF9 元旦《Awesome Stage》開售",
+      "summary": "22日韓國時間晚上7時開售，兩場演出於明年1月1日及2日在首爾KBS Arena舉行。",
+      "tag": "开票",
+      "time": "12/22 · 19:00 KST",
+      "source_label": "Ticketlink",
+      "source_tier": "B · 官方来源"
+    },
+    "16": {
+      "headline": "BTS ARIRANG 新加坡站尾場排在22日",
+      "summary": "HYBE 列明17、19、20、22日四場國家體育場演出；星耀樟宜另有22至24日粉絲活動，尚未確認尾場完結。",
+      "tag": "活动",
+      "time": "12/22 · SGT",
+      "source_label": "HYBE / Weverse",
+      "source_tier": "B · 官方来源"
+    },
+    "17": {
+      "headline": "林英雄《Killing Voice》完整版公開",
+      "summary": "Dingo Music 官方 YouTube 於22日公開完整版，演唱曲目包括〈이제 나만 믿어요〉、〈사랑은 늘 도망가〉、〈우리들의 블루스〉、〈또또〉及〈London Boy〉。",
+      "tag": "节目",
+      "time": "12/22 · 18:00 KST（已公开）",
+      "source_label": "Dingo Music 官方视频",
+      "source_tier": "B · 官方来源"
+    },
+    "18": {
+      "headline": "Fin.K.L《White》挑戰短片約15小時達250萬觀看",
+      "summary": "GEMSTONE E&M 向傳媒披露，21日的 Instagram 片段約15小時獲250萬次觀看及7萬個讚，並非歌曲串流量。",
+      "tag": "榜情报道",
+      "time": "12/22 · 媒体报道",
+      "source_label": "Newsis",
+      "source_tier": "C · 媒体报道"
+    },
+    "19": {
+      "headline": "《Love is Blind》據報 Spotify 累計突破5500萬",
+      "summary": "22日報道引用截至20日的累計串流數據；CODE KUNST 與 Jung Kook 合作歌曲已超過5500萬次，並非22日單日數字。",
+      "tag": "榜情报道",
+      "time": "12/22 · 报道（数据截至12/20）",
+      "source_label": "Star News",
+      "source_tier": "C · 媒体报道"
+    },
+    "20": {
+      "headline": "ONEUS 完成《FULL MOON》美國七城巡演",
+      "summary": "12月22日韓媒報道，ONEUS 在當地20日芝加哥完成美國段尾場，明年1月16及17日東京、2月27日台北續演。",
+      "tag": "演出回顾",
+      "time": "12/22 · 08:45 KST（报道）",
+      "source_label": "Topstarnews / JTBC",
+      "source_tier": "C · 媒体报道"
+    },
+    "21": {
+      "headline": "Ailee 經紀公司發布個人近況聲明",
+      "summary": "A2Z Entertainment 22日證實 Ailee 與崔時訓協議結束婚姻，並表示 Ailee 將繼續藝人工作。不推測私人原因。",
+      "tag": "艺人公告",
+      "time": "12/22 · 08:20 KST（报道）",
+      "source_label": "OSEN / ChosunBiz（转述经纪公告）",
+      "source_tier": "C · 媒体报道"
+    }
+  }
+}

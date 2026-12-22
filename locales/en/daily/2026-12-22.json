@@ -1,0 +1,188 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-22",
+  "locale": "en",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "Verified sources",
+    "summary": "Genie: 200 rows displayed as Dec 22, identical ranks to Dec 21; provisional. FLO: 100 tracks over the Korean calendar day, rolling chart. Melon midnight, Bugs real-time and Captunes snapshots are reference only; other daily charts pending."
+  },
+  "news": {
+    "0": {
+      "headline": "ITZY releases Japan anniversary collection ALL IN",
+      "summary": "The six-track Spotify release includes Algorhythm – Final Ver. and THAT’S A NO NO in Japanese.",
+      "tag": "新发行",
+      "time": "12/22 · JST",
+      "source_label": "Spotify / ITZY JAPAN",
+      "source_tier": "B · 官方来源"
+    },
+    "1": {
+      "headline": "Moon Byul releases BDAY RECORD : 1222",
+      "summary": "Spotify now lists all four tracks, following RBW’s official Dec. 22 schedule.",
+      "tag": "发行",
+      "time": "12/22 · 已读回发行目录",
+      "source_label": "Spotify",
+      "source_tier": "B · 官方来源"
+    },
+    "2": {
+      "headline": "MBC Music Festival announces first collaborations",
+      "summary": "The Dec. 31 festival at 8:50 p.m. KST will feature Hyunjin and Shotaro, Wooyoung and Bailey, An Yujin and Woochan, and other collaborations.",
+      "tag": "年末舞台",
+      "time": "12/22 · KST（公告）",
+      "source_label": "MBC",
+      "source_tier": "B · 官方来源"
+    },
+    "3": {
+      "headline": "A2O LITE and Soyeon announced for MBC Entertainment Awards",
+      "summary": "MBC says the Dec. 29 program at 8:50 p.m. KST will feature NEON and a joint stage by Soyeon and Kian84.",
+      "tag": "年末舞台",
+      "time": "12/22 · 09:38 KST",
+      "source_label": "MBC",
+      "source_tier": "B · 官方来源"
+    },
+    "4": {
+      "headline": "ONF sets NOCTURNE comeback date",
+      "summary": "Following the Dec. 21 trailer, a Dec. 22 timetable confirms Jan. 11, 2027 at 6 p.m. KST.",
+      "tag": "回归预告",
+      "time": "12/22 · KST（新时间表）",
+      "source_label": "Soompi",
+      "source_tier": "C · 媒体报道"
+    },
+    "5": {
+      "headline": "Lee Mujin announces first studio album Question Mark",
+      "summary": "Dec. 22 reporting confirms his Dec. 21 teaser set the album for Jan. 12, 2027 at 6 p.m. KST.",
+      "tag": "回归预告",
+      "time": "12/22 · 11:21 KST（报道）",
+      "source_label": "OSEN",
+      "source_tier": "C · 媒体报道"
+    },
+    "6": {
+      "headline": "THE BOYZ's Sangyeon signs with MUMW for solo activities",
+      "summary": "Media report MUMW will support music and stage acting; Sangyeon is also scheduled for THE BOYZ's Dec. 24–27 concerts.",
+      "tag": "经纪动态",
+      "time": "12/22 · 11:12 KST",
+      "source_label": "News1",
+      "source_tier": "C · 媒体报道"
+    },
+    "7": {
+      "headline": "oftheblue previews debut with Balloon Human special video",
+      "summary": "JYP's announcement, reported on Dec. 22, says the six-track debut EP out of the blue is scheduled for Jan. 11, 2027 at 6 p.m. KST.",
+      "tag": "出道预告",
+      "time": "12/22 · 09:43 KST",
+      "source_label": "JoyNews24（引述 JYP）",
+      "source_tier": "C · 媒体报道"
+    },
+    "8": {
+      "headline": "Loco’s first year-end solo concert sells out",
+      "summary": "A Dec. 22 report confirms Loco’s sold-out Dec. 19 Seoul concert at Myeonghwa Live Hall, inspired by his fifth EP.",
+      "tag": "演出回顾",
+      "time": "12/22 · 报道（12/19演出）",
+      "source_label": "电子新闻",
+      "source_tier": "C · 媒体报道"
+    },
+    "9": {
+      "headline": "U-KNOW and NAYEON confirmed as Music Core Japan hosts",
+      "summary": "On Dec. 22 MBC confirmed the two as co-hosts for the March 13–14, 2027 shows at Belluna Dome in Saitama.",
+      "tag": "演出预告",
+      "time": "12/22 · 新公告",
+      "source_label": "MBC",
+      "source_tier": "B · 官方来源"
+    },
+    "10": {
+      "headline": "IU shares new lake-side teaser photographs",
+      "summary": "A Dec. 22 report describes her newly posted fishing-themed photos; the sixth studio album is due Jan. 4, 2027 at 6 p.m. KST.",
+      "tag": "回归预告",
+      "time": "12/22",
+      "source_label": "Newsen",
+      "source_tier": "C · 媒体报道"
+    },
+    "11": {
+      "headline": "Park Jae Jung announces Sung Si Kyung remake",
+      "summary": "His agency announced on Dec. 22 that the remake of Sung Si Kyung’s 아니면서 is scheduled for Dec. 29 at 6 p.m. KST.",
+      "tag": "发行预告",
+      "time": "12/22 · 公告",
+      "source_label": "E Today",
+      "source_tier": "C · 媒体报道"
+    },
+    "12": {
+      "headline": "Gwyn Dorado releases Goose’s Dream remake",
+      "summary": "Yonhap identifies Carnival as the original artist. Spotify now lists Korean, English and instrumental versions.",
+      "tag": "发行",
+      "time": "12/22 · 已读回发行目录",
+      "source_label": "Spotify",
+      "source_tier": "B · 官方来源"
+    },
+    "13": {
+      "headline": "Joo Hyun Mi’s Jecheon concert tickets go on sale",
+      "summary": "The official venue lists Dec. 22 at 2 p.m. KST as the ticket opening for her Singing a Century of Korean Music concert.",
+      "tag": "开票",
+      "time": "12/22 · 14:00 KST",
+      "source_label": "堤川艺术殿堂",
+      "source_tier": "B · 官方来源"
+    },
+    "14": {
+      "headline": "KickFlip opens additional Seoul tour tickets",
+      "summary": "Ticketlink lists a Dec. 22 7 p.m. KST opening for seats with restricted views or sound; Seoul shows are Jan. 29–31.",
+      "tag": "开票",
+      "time": "12/22 · 19:00 KST",
+      "source_label": "Ticketlink",
+      "source_tier": "B · 官方来源"
+    },
+    "15": {
+      "headline": "SF9’s New Year Awesome Stage tickets open",
+      "summary": "Ticketlink schedules sales for Dec. 22 at 7 p.m. KST, with the two Seoul KBS Arena shows on Jan. 1 and 2.",
+      "tag": "开票",
+      "time": "12/22 · 19:00 KST",
+      "source_label": "Ticketlink",
+      "source_tier": "B · 官方来源"
+    },
+    "16": {
+      "headline": "BTS Singapore ARIRANG final date scheduled Dec. 22",
+      "summary": "HYBE lists four stadium dates ending Dec. 22; a separate ARMY MADANG fan event at Jewel Changi is scheduled Dec. 22–24. Completion is not yet verified.",
+      "tag": "活动",
+      "time": "12/22 · SGT",
+      "source_label": "HYBE / Weverse",
+      "source_tier": "B · 官方来源"
+    },
+    "17": {
+      "headline": "Lim Young Woong’s full Killing Voice episode released",
+      "summary": "Dingo Music posted the full episode on its official YouTube channel on Dec. 22; it features songs including Trust in Me, Love Always Runs Away, Our Blues, Tto Tto and London Boy.",
+      "tag": "节目",
+      "time": "12/22 · 18:00 KST（已公开）",
+      "source_label": "Dingo Music 官方视频",
+      "source_tier": "B · 官方来源"
+    },
+    "18": {
+      "headline": "Fin.K.L’s White challenge draws 2.5 million views",
+      "summary": "GEMSTONE E&M told Newsis that the Dec. 21 Instagram clip amassed about 2.5 million views and 70,000 likes in roughly 15 hours; these are media-reported social metrics.",
+      "tag": "榜情报道",
+      "time": "12/22 · 媒体报道",
+      "source_label": "Newsis",
+      "source_tier": "C · 媒体报道"
+    },
+    "19": {
+      "headline": "Love is Blind reported past 55 million Spotify streams",
+      "summary": "A Dec. 22 report cites cumulative streams through Dec. 20 for CODE KUNST and Jung Kook’s collaboration; this is not a Dec. 22 daily chart figure.",
+      "tag": "榜情报道",
+      "time": "12/22 · 报道（数据截至12/20）",
+      "source_label": "Star News",
+      "source_tier": "C · 媒体报道"
+    },
+    "20": {
+      "headline": "ONEUS wraps seven-city U.S. FULL MOON tour",
+      "summary": "Reports on Dec. 22 confirm the Chicago finale on Dec. 20 local time. Tokyo shows on Jan. 16–17 and Taipei on Feb. 27 are scheduled.",
+      "tag": "演出回顾",
+      "time": "12/22 · 08:45 KST（报道）",
+      "source_label": "Topstarnews / JTBC",
+      "source_tier": "C · 媒体报道"
+    },
+    "21": {
+      "headline": "Ailee’s agency issues personal update",
+      "summary": "A2Z Entertainment confirmed on Dec. 22 that Ailee and Choi Si-hoon ended their marriage by mutual agreement. Her agency says she will continue her work as an artist.",
+      "tag": "艺人公告",
+      "time": "12/22 · 08:20 KST（报道）",
+      "source_label": "OSEN / ChosunBiz（转述经纪公告）",
+      "source_tier": "C · 媒体报道"
+    }
+  }
+}

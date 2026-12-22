@@ -1,0 +1,188 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-22",
+  "locale": "zh-CN",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "來源核實",
+    "summary": "22 日 Genie 官方日榜页面 200 名（与21日完整位次一致，暂定待复核）；FLO 100 名覆盖韩国自然日午夜边界（滚动榜）。Melon 零点 TOP100、Bugs 当日实时 100 和 Captunes 100 均为参考；Melon/Bugs 正式日榜、VIBE 与 Spotify 22 日榜待核。"
+  },
+  "news": {
+    "0": {
+      "headline": "ITZY 日本出道五周年发行《ALL IN》",
+      "summary": "日本官方确认12月22日数字发行。Spotify已读回完整六曲，含《Algorhythm - Final Ver.》及《THAT’S A NO NO》日语版。",
+      "tag": "新发行",
+      "time": "12/22 · JST",
+      "source_label": "Spotify / ITZY JAPAN",
+      "source_tier": "B · 官方来源"
+    },
+    "1": {
+      "headline": "玟星生日特别单曲专辑《BDAY RECORD : 1222》",
+      "summary": "RBW曾公告22日18时发行，现已在Spotify读回完整4曲，包括《Our Winter》《Make It Christmas》《11:11》《Nice 2 meet U》。",
+      "tag": "发行",
+      "time": "12/22 · 已读回发行目录",
+      "source_label": "Spotify",
+      "source_tier": "B · 官方来源"
+    },
+    "2": {
+      "headline": "MBC 歌谣大祭典公布首批跨团合作阵容",
+      "summary": "12月31日20:50 KST的庆典公布合作舞台，包括铉辰×SHOTARO、友荣×BAILEY、安宥真×WOOCHAN、Dynamicduo×CORTIS 等。",
+      "tag": "年末舞台",
+      "time": "12/22 · KST（公告）",
+      "source_label": "MBC",
+      "source_tier": "B · 官方来源"
+    },
+    "3": {
+      "headline": "A2O LITE、田小娟等将登 MBC 演艺大赏舞台",
+      "summary": "MBC 22日公布12月29日20:50 KST演艺大赏特别表演，A2O LITE 计划演唱《NEON》，田小娟与旗安84合作。",
+      "tag": "年末舞台",
+      "time": "12/22 · 09:38 KST",
+      "source_label": "MBC",
+      "source_tier": "B · 官方来源"
+    },
+    "4": {
+      "headline": "ONF《NOCTURNE》确定回归日期",
+      "summary": "继21日预告公开后，22日更新宣传时间表，迷你十辑定于2027年1月11日18:00 KST发行。",
+      "tag": "回归预告",
+      "time": "12/22 · KST（新时间表）",
+      "source_label": "Soompi",
+      "source_tier": "C · 媒体报道"
+    },
+    "5": {
+      "headline": "李茂珍首张正规专辑《?》定档1月12日",
+      "summary": "22日媒体报道：艺人21日公开的预告海报确定首张正规专辑《? (물음표)》将于2027年1月12日18时发行。",
+      "tag": "回归预告",
+      "time": "12/22 · 11:21 KST（报道）",
+      "source_label": "OSEN",
+      "source_tier": "C · 媒体报道"
+    },
+    "6": {
+      "headline": "THE BOYZ 上渊签约 MUMW 拓展个人活动",
+      "summary": "22日公司消息经媒体报道，MUMW将支持个人音乐、音乐剧与演艺活动。报道同时确认他将参加12月24日至27日的团体演唱会，不推断退团。",
+      "tag": "经纪动态",
+      "time": "12/22 · 11:12 KST",
+      "source_label": "News1",
+      "source_tier": "C · 媒体报道"
+    },
+    "7": {
+      "headline": "oftheblue 公开先行曲《풍선인간》特别视频",
+      "summary": "报道引述 JYP 的消息，SQU4D新男团公开特别视频，2027年1月11日18时首张迷你专辑《out of the blue》计划发行，共六曲。",
+      "tag": "出道预告",
+      "time": "12/22 · 09:43 KST",
+      "source_label": "JoyNews24（引述 JYP）",
+      "source_tier": "C · 媒体报道"
+    },
+    "8": {
+      "headline": "Loco 首次年末专场全场售罄",
+      "summary": "22日报道确认，他于19日在首尔明华Live Hall举行首次年末个人演唱会，门票售罄，演出融入第五张迷你专辑《쉬운생각》的主题。",
+      "tag": "演出回顾",
+      "time": "12/22 · 报道（12/19演出）",
+      "source_label": "电子新闻",
+      "source_tier": "C · 媒体报道"
+    },
+    "9": {
+      "headline": "允浩与娜琏获确认担任日本《音乐中心》主持",
+      "summary": "MBC 22日公布两人将共同主持2027年3月13–14日日本埼玉 Belluna Dome 演出；这是主持人新进展，并非当天演出。",
+      "tag": "演出预告",
+      "time": "12/22 · 新公告",
+      "source_label": "MBC",
+      "source_tier": "B · 官方来源"
+    },
+    "10": {
+      "headline": "IU 公布《Unknown Person》新一批照片",
+      "summary": "22日新公开的湖畔钓鱼主题照片为正规六辑预热；专辑排期为2027年1月4日18时（KST）。与21日预购新闻为不同进展。",
+      "tag": "回归预告",
+      "time": "12/22",
+      "source_label": "Newsen",
+      "source_tier": "C · 媒体报道"
+    },
+    "11": {
+      "headline": "朴宰正将翻唱成始璄《아니면서》",
+      "summary": "经纪方22日表示，他将于12月29日18时（KST）推出重新演绎的同名歌曲，原唱为成始璄。",
+      "tag": "发行预告",
+      "time": "12/22 · 公告",
+      "source_label": "E Today",
+      "source_tier": "C · 媒体报道"
+    },
+    "12": {
+      "headline": "Gwyn Dorado 发行翻唱《Goose’s Dream》",
+      "summary": "韩联社22日报道确认原曲为李笛、金东律组成的 Carnival 的《거위의 꿈》。Spotify 已读回韩语、英语及伴奏三轨。",
+      "tag": "发行",
+      "time": "12/22 · 已读回发行目录",
+      "source_label": "Spotify",
+      "source_tier": "B · 官方来源"
+    },
+    "13": {
+      "headline": "周炫美堤川演唱会开票",
+      "summary": "场馆官方预告12月22日14时开始售票，演出名称为《가요백년을 노래하다》，活动当天并非这次开票日期。",
+      "tag": "开票",
+      "time": "12/22 · 14:00 KST",
+      "source_label": "堤川艺术殿堂",
+      "source_tier": "B · 官方来源"
+    },
+    "14": {
+      "headline": "KickFlip 首巡首尔站开放一般售票及追加票",
+      "summary": "票务方确认22日19时开放部分视线、音响受限座位；正式首尔巡演安排为2027年1月29日至31日。",
+      "tag": "开票",
+      "time": "12/22 · 19:00 KST",
+      "source_label": "Ticketlink",
+      "source_tier": "B · 官方来源"
+    },
+    "15": {
+      "headline": "SF9 元旦《Awesome Stage》开票",
+      "summary": "官方售票通知确认22日19时开启两场门票销售；演出排在2027年1月1日和2日，地点为首尔KBS Arena。",
+      "tag": "开票",
+      "time": "12/22 · 19:00 KST",
+      "source_label": "Ticketlink",
+      "source_tier": "B · 官方来源"
+    },
+    "16": {
+      "headline": "BTS ARIRANG 新加坡站最后一场排在22日",
+      "summary": "HYBE 官方列出17、19、20、22日四场国家体育场演出。另于22至24日在星耀樟宜设 ARMY MADANG 主题活动（Weverse 41756）；演出完成仍待赛后核实。",
+      "tag": "活动",
+      "time": "12/22 · SGT",
+      "source_label": "HYBE / Weverse",
+      "source_tier": "B · 官方来源"
+    },
+    "17": {
+      "headline": "林英雄《Killing Voice》完整版上线",
+      "summary": "Dingo Music 官方 YouTube 22日公开完整版，曲目包括《이제 나만 믿어요》《사랑은 늘 도망가》《우리들의 블루스》《또또》和《London Boy》。",
+      "tag": "节目",
+      "time": "12/22 · 18:00 KST（已公开）",
+      "source_label": "Dingo Music 官方视频",
+      "source_tier": "B · 官方来源"
+    },
+    "18": {
+      "headline": "Fin.K.L《White》挑战短片约15小时达250万观看",
+      "summary": "22日经纪项目方 GEMSTONE E&M 向媒体披露，四人21日发布的 Instagram 短片约15小时累计250万观看及7万点赞；为社交媒体报道数字，不是歌曲播放量。",
+      "tag": "榜情报道",
+      "time": "12/22 · 媒体报道",
+      "source_label": "Newsis",
+      "source_tier": "C · 媒体报道"
+    },
+    "19": {
+      "headline": "《Love is Blind》被报道 Spotify 累计突破5500万",
+      "summary": "22日报道引用12月20日统计称，CODE KUNST 与 Jung Kook 合作的歌曲累计串流超过5500万。此为媒体所报历史累计值，非22日日榜。",
+      "tag": "榜情报道",
+      "time": "12/22 · 报道（数据截至12/20）",
+      "source_label": "Star News",
+      "source_tier": "C · 媒体报道"
+    },
+    "20": {
+      "headline": "ONEUS 完成《FULL MOON》美国七城巡演",
+      "summary": "12月22日韩媒报道，ONEUS 已于当地时间20日在芝加哥完成美国段尾场，明年1月16及17日东京、2月27日台北继续巡演。",
+      "tag": "演出回顾",
+      "time": "12/22 · 08:45 KST（报道）",
+      "source_label": "Topstarnews / JTBC",
+      "source_tier": "C · 媒体报道"
+    },
+    "21": {
+      "headline": "Ailee 经纪公司发布个人近况声明",
+      "summary": "A2Z Entertainment 22日公布，Ailee 与崔时训已协议结束婚姻，双方希望继续支持彼此前程。公司表示 Ailee 会继续履行艺人工作；不推测个人原因。",
+      "tag": "艺人公告",
+      "time": "12/22 · 08:20 KST（报道）",
+      "source_label": "OSEN / ChosunBiz（转述经纪公告）",
+      "source_tier": "C · 媒体报道"
+    }
+  }
+}

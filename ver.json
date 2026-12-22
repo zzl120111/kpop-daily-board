@@ -1,12 +1,12 @@
 {
   "v": "23.0.45",
   "chk": "494",
-  "day": "2026-12-20",
-  "ts": "2026-12-21 00:00:00",
+  "day": "2026-12-22",
+  "ts": "2026-12-23 00:00:00",
   "scope": "formal-pages",
   "daily_snapshot": {
-    "date": "2026-12-20",
-    "version": "26.12.20(1)"
+    "date": "2026-12-22",
+    "version": "26.12.22(1)"
   },
   "artist_library": {
     "schema": "k-pulse-public-artist-library-release.v1",
@@ -56,5 +56,5 @@
       "scope": "verified_departures_and_confirmations_not_current_roster"
     }
   },
-  "provisional": false
+  "provisional": true
 }

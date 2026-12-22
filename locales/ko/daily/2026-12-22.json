@@ -1,0 +1,188 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-22",
+  "locale": "ko",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "출처 확인",
+    "summary": "지니 22일 일간 페이지 200위는 21일과 동일하여 확인 대기, FLO 한국 날짜 24시간 집계 100위. 멜론 자정, 벅스 실시간 및 Captunes 스냅샷은 참고용이며 나머지 일간 차트는 확인 대기."
+  },
+  "news": {
+    "0": {
+      "headline": "ITZY 일본 데뷔 5주년 기념 ALL IN 발매",
+      "summary": "Spotify에서 Algorhythm - Final Ver. 및 THAT’S A NO NO 일본어 버전을 포함한 6곡 전체를 확인했다.",
+      "tag": "新发行",
+      "time": "12/22 · JST",
+      "source_label": "Spotify / ITZY JAPAN",
+      "source_tier": "B · 官方来源"
+    },
+    "1": {
+      "headline": "문별 생일 스페셜 싱글 발매",
+      "summary": "RBW의 22일 발매 안내 이후 Spotify에서 겨울이 오면 등 수록곡 4곡을 확인했다.",
+      "tag": "发行",
+      "time": "12/22 · 已读回发行目录",
+      "source_label": "Spotify",
+      "source_tier": "B · 官方来源"
+    },
+    "2": {
+      "headline": "MBC 가요대제전, 첫 컬래버레이션 라인업 공개",
+      "summary": "12월 31일 오후 8시 50분 방송에서 현진·쇼타로, 우영·베일리, 안유진·우찬, 다이나믹듀오·CORTIS 등이 협업할 예정이다.",
+      "tag": "年末舞台",
+      "time": "12/22 · KST（公告）",
+      "source_label": "MBC",
+      "source_tier": "B · 官方来源"
+    },
+    "3": {
+      "headline": "A2O LITE·소연, MBC 방송연예대상 축하 무대 예고",
+      "summary": "29일 오후 8시 50분 방송에 A2O LITE의 'NEON'과 소연·기안84의 합동 무대가 공개될 예정이다.",
+      "tag": "年末舞台",
+      "time": "12/22 · 09:38 KST",
+      "source_label": "MBC",
+      "source_tier": "B · 官方来源"
+    },
+    "4": {
+      "headline": "온앤오프, 'NOCTURNE' 컴백 날짜 확정",
+      "summary": "21일 예고 영상에 이어 22일 일정표가 공개됐으며 미니 10집은 2027년 1월 11일 오후 6시 발매 예정이다.",
+      "tag": "回归预告",
+      "time": "12/22 · KST（新时间表）",
+      "source_label": "Soompi",
+      "source_tier": "C · 媒体报道"
+    },
+    "5": {
+      "headline": "이무진, 첫 정규앨범 '?' 1월 12일 발매 예고",
+      "summary": "22일 보도에 따르면 21일 티저 포스터에서 2027년 1월 12일 오후 6시 첫 정규앨범 발매 일정이 공개됐다.",
+      "tag": "回归预告",
+      "time": "12/22 · 11:21 KST（报道）",
+      "source_label": "OSEN",
+      "source_tier": "C · 媒体报道"
+    },
+    "6": {
+      "headline": "더보이즈 상연, MUMW와 개인 활동 계약",
+      "summary": "22일 보도에 따르면 MUMW가 음악·뮤지컬·연기 활동을 지원한다. 상연은 24~27일 더보이즈 단독 콘서트에도 함께할 예정이다.",
+      "tag": "经纪动态",
+      "time": "12/22 · 11:12 KST",
+      "source_label": "News1",
+      "source_tier": "C · 媒体报道"
+    },
+    "7": {
+      "headline": "오브더블루, 선공개곡 '풍선인간' 스페셜 영상 공개",
+      "summary": "22일 JYP 발표를 인용한 보도에 따르면 데뷔 미니앨범 'out of the blue'는 2027년 1월 11일 오후 6시 발매 예정이며 6곡을 수록한다.",
+      "tag": "出道预告",
+      "time": "12/22 · 09:43 KST",
+      "source_label": "JoyNews24（引述 JYP）",
+      "source_tier": "C · 媒体报道"
+    },
+    "8": {
+      "headline": "로꼬 첫 연말 단독 콘서트 매진",
+      "summary": "22일 보도에 따르면 19일 서울 명화라이브홀에서 첫 연말 단독 공연을 전석 매진으로 마쳤다. 다섯 번째 미니앨범의 주제를 담았다.",
+      "tag": "演出回顾",
+      "time": "12/22 · 报道（12/19演出）",
+      "source_label": "电子新闻",
+      "source_tier": "C · 媒体报道"
+    },
+    "9": {
+      "headline": "유노윤호·나연, 일본 음악중심 MC 확정",
+      "summary": "MBC는 22일 두 사람이 2027년 3월 13~14일 사이타마 벨루나돔 공연의 공동 MC를 맡는다고 발표했다.",
+      "tag": "演出预告",
+      "time": "12/22 · 新公告",
+      "source_label": "MBC",
+      "source_tier": "B · 官方来源"
+    },
+    "10": {
+      "headline": "아이유, 호숫가 낚시 콘셉트 새 사진 공개",
+      "summary": "22일 공개된 사진은 정규 6집 예고 콘텐츠다. 음반은 2027년 1월 4일 오후 6시 발매 예정이다.",
+      "tag": "回归预告",
+      "time": "12/22",
+      "source_label": "Newsen",
+      "source_tier": "C · 媒体报道"
+    },
+    "11": {
+      "headline": "박재정, 성시경의 아니면서 리메이크 예고",
+      "summary": "소속사는 22일 원곡을 재해석한 싱글이 29일 오후 6시에 공개될 예정이라고 밝혔다.",
+      "tag": "发行预告",
+      "time": "12/22 · 公告",
+      "source_label": "E Today",
+      "source_tier": "C · 媒体报道"
+    },
+    "12": {
+      "headline": "도라도 거위의 꿈 리메이크 발매",
+      "summary": "원곡은 카니발의 노래이며 Spotify에서 한국어·영어·연주 버전 3곡을 확인했다.",
+      "tag": "发行",
+      "time": "12/22 · 已读回发行目录",
+      "source_label": "Spotify",
+      "source_tier": "B · 官方来源"
+    },
+    "13": {
+      "headline": "주현미 제천 공연 티켓 오픈",
+      "summary": "제천예술의전당은 가요백년을 노래하다 공연의 예매 개시를 22일 오후 2시로 안내했다.",
+      "tag": "开票",
+      "time": "12/22 · 14:00 KST",
+      "source_label": "堤川艺术殿堂",
+      "source_tier": "B · 官方来源"
+    },
+    "14": {
+      "headline": "킥플립 서울 첫 투어 추가 좌석 오픈",
+      "summary": "티켓링크는 22일 오후 7시 시야·음향 제한 좌석 추가 오픈을 안내했다. 서울 공연은 내년 1월 29~31일 예정이다.",
+      "tag": "开票",
+      "time": "12/22 · 19:00 KST",
+      "source_label": "Ticketlink",
+      "source_tier": "B · 官方来源"
+    },
+    "15": {
+      "headline": "SF9 새해 어썸스테이지 예매 오픈",
+      "summary": "22일 오후 7시 예매가 시작되며 공연은 내년 1월 1~2일 서울 KBS아레나로 예정됐다.",
+      "tag": "开票",
+      "time": "12/22 · 19:00 KST",
+      "source_label": "Ticketlink",
+      "source_tier": "B · 官方来源"
+    },
+    "16": {
+      "headline": "BTS 싱가포르 마지막 공연 일정 22일",
+      "summary": "하이브는 17·19·20·22일 네 차례 공연 일정을 공개했다. 주얼 창이 ARMY MADANG 행사도 22~24일 예정이다. 공연 종료 여부는 별도 확인한다.",
+      "tag": "活动",
+      "time": "12/22 · SGT",
+      "source_label": "HYBE / Weverse",
+      "source_tier": "B · 官方来源"
+    },
+    "17": {
+      "headline": "임영웅 킬링보이스 본편 공개",
+      "summary": "딩고뮤직 공식 유튜브 채널이 22일 본편을 공개했다. 이제 나만 믿어요, 사랑은 늘 도망가, 우리들의 블루스, 또또, London Boy 등이 포함됐다.",
+      "tag": "节目",
+      "time": "12/22 · 18:00 KST（已公开）",
+      "source_label": "Dingo Music 官方视频",
+      "source_tier": "B · 官方来源"
+    },
+    "18": {
+      "headline": "핑클 화이트 챌린지 약 15시간 만에 250만뷰",
+      "summary": "젬스톤이앤엠은 22일 보도를 통해 전날 인스타그램 영상이 약 15시간 만에 250만 조회·7만 좋아요를 기록했다고 밝혔다. 음원 재생수와 별개다.",
+      "tag": "榜情报道",
+      "time": "12/22 · 媒体报道",
+      "source_label": "Newsis",
+      "source_tier": "C · 媒体报道"
+    },
+    "19": {
+      "headline": "코드 쿤스트·정국 Love is Blind 누적 5500만 보도",
+      "summary": "22일 보도는 20일 기준 스포티파이 누적 재생 5500만 회 돌파를 전했다. 22일 일간 재생수는 아니다.",
+      "tag": "榜情报道",
+      "time": "12/22 · 报道（数据截至12/20）",
+      "source_label": "Star News",
+      "source_tier": "C · 媒体报道"
+    },
+    "20": {
+      "headline": "원어스, FULL MOON 미국 7개 도시 투어 마무리",
+      "summary": "22일 보도에 따르면 현지시간 20일 시카고에서 미국 투어를 마쳤으며 내년 도쿄 1월 16·17일, 타이베이 2월 27일 공연을 이어갈 예정이다.",
+      "tag": "演出回顾",
+      "time": "12/22 · 08:45 KST（报道）",
+      "source_label": "Topstarnews / JTBC",
+      "source_tier": "C · 媒体报道"
+    },
+    "21": {
+      "headline": "에일리 소속사, 공식 입장 발표",
+      "summary": "A2Z엔터테인먼트는 22일 에일리와 최시훈이 합의로 혼인 관계를 정리했다고 밝혔으며 에일리는 아티스트 활동을 이어갈 예정이다.",
+      "tag": "艺人公告",
+      "time": "12/22 · 08:20 KST（报道）",
+      "source_label": "OSEN / ChosunBiz（转述经纪公告）",
+      "source_tier": "C · 媒体报道"
+    }
+  }
+}
