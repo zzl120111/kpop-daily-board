@@ -183,6 +183,62 @@
       "time": "12/22 · 08:20 KST（报道）",
       "source_label": "OSEN / ChosunBiz（转述经纪公告）",
       "source_tier": "C · 媒体报道"
+    },
+    "22": {
+      "headline": "AND2BLE Sequence 02: Attraction fan signing",
+      "summary": "The official schedule listed an in-person and one-to-one video fan signing at 20:00 KST on Dec. 22, with 50 places in each format (10 video places per member). The scheduled event, not its completion, has been verified.",
+      "tag": "Official schedule",
+      "time": "12/22 · 20:00 KST (scheduled)",
+      "source_label": "AND2BLE / Weverse 官方公告",
+      "source_tier": "B · Official source"
+    },
+    "23": {
+      "headline": "CORTIS member SEONGHYEON to adjust participation at SBS stage",
+      "summary": "BIGHIT MUSIC announced on Dec. 22 that SEONGHYEON plans to perform at SBS Gayo Daejeon on Dec. 25 with limited movement and no choreography. This is not a cancellation; subsequent participation remains subject to updates.",
+      "tag": "Schedule change",
+      "time": "12/22 · KST (official notice)",
+      "source_label": "BIGHIT MUSIC / Weverse",
+      "source_tier": "B · Official source"
+    },
+    "24": {
+      "headline": "ADOR clarifies MINJI acting-management discussions",
+      "summary": "ADOR says it is meeting specialist acting agencies to support MINJI’s acting work. No final decision has been made; any outsourced management would cover acting only, and her affiliation with ADOR remains unchanged.",
+      "tag": "Management",
+      "time": "12/22 · 19:46 KST (report)",
+      "source_label": "韩联社（转述 ADOR）",
+      "source_tier": "C · Media report"
+    },
+    "25": {
+      "headline": "Former WA$$UP member NADA announces marriage plans",
+      "summary": "NADA shared a personal milestone on her public social account on Dec. 22. Media reported a wedding planned for January 2027. Only her public announcement is recorded, without private partner details.",
+      "tag": "Artist announcement",
+      "time": "12/22 · 21:03 KST (report)",
+      "source_label": "News1（转述本人公开消息）",
+      "source_tier": "C · Media report"
+    },
+    "26": {
+      "headline": "KOMCA approves revised registration rules for AI-assisted music",
+      "summary": "The Korea Music Copyright Association approved a revised rule on Dec. 22, reportedly effective from January 2027. Registration and royalties depend on recognized human creative contribution, not blanket copyright for fully automated AI works.",
+      "tag": "Industry",
+      "time": "12/22 · 19:24 KST (report)",
+      "source_label": "韩联社",
+      "source_tier": "C · Media report"
+    },
+    "27": {
+      "headline": "i-dle’s 2026 group and solo activities reviewed",
+      "summary": "SBS reviewed i-dle’s year on Dec. 22, including Mono, the ninth mini album We made, group tours and individual music, performance and screen work. This is a retrospective, not a new release or performance on Dec. 22.",
+      "tag": "Annual review",
+      "time": "12/22 · 11:06 KST (report)",
+      "source_label": "SBS",
+      "source_tier": "C · Media report"
+    },
+    "28": {
+      "headline": "Kukmin Ilbo reviews the K-pop market and charts in 2026",
+      "summary": "On Dec. 22, Kukmin Ilbo cited Circle Chart: physical album sales reached about 100.93 million in January–November, above 92.89 million for all of 2025. The article examines veteran comebacks, newcomers and older songs regaining popularity. These are not daily chart results.",
+      "tag": "Industry annual review",
+      "time": "12/22 · 17:36 KST (report)",
+      "source_label": "Kukmin Ilbo",
+      "source_tier": "C · Media report"
     }
   }
 }

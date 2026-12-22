@@ -183,6 +183,62 @@
       "time": "12/22 · 08:20 KST（报道）",
       "source_label": "OSEN / ChosunBiz（转述经纪公告）",
       "source_tier": "C · 媒体报道"
+    },
+    "22": {
+      "headline": "AND2BLE《Sequence 02: Attraction》簽售",
+      "summary": "官方原定於12月22日20:00（韓國時間）舉辦實體及一對一視像簽售；現場50人、視像50人，每位成員提供10個視像名額。僅核對官方日程，尚未確認實際舉行。",
+      "tag": "官方日程",
+      "time": "12/22 · 20:00 KST（原定）",
+      "source_label": "AND2BLE / Weverse 官方公告",
+      "source_tier": "B · 官方來源"
+    },
+    "23": {
+      "headline": "CORTIS 成員 SEONGHYEON 調整 SBS 舞台參與方式",
+      "summary": "BIGHIT MUSIC 22日公告，SEONGHYEON 將於12月25日 SBS 歌謠大戰以減少動作、不進行編舞的形式參與；目前並非取消演出，後續安排依公告更新。",
+      "tag": "日程調整",
+      "time": "12/22 · KST（官方公告）",
+      "source_label": "BIGHIT MUSIC / Weverse",
+      "source_tier": "B · 官方來源"
+    },
+    "24": {
+      "headline": "ADOR 就 MINJI 演員業務委託作出說明",
+      "summary": "ADOR 表示正與多家演員經紀公司洽談為 MINJI 提供演藝活動支援，尚無最終決定。擬委託範圍僅限演戲業務，ADOR 所屬關係不變。",
+      "tag": "經紀動態",
+      "time": "12/22 · 19:46 KST（報道）",
+      "source_label": "韩联社（转述 ADOR）",
+      "source_tier": "C · 媒體報道"
+    },
+    "25": {
+      "headline": "前 WA$$UP 成員 NADA 公布結婚消息",
+      "summary": "NADA 22日透過公開社交平台帳號分享人生新階段；媒體報道婚禮預計於2027年1月舉行。僅記錄藝人本人公開消息，不披露非公眾伴侶私人資料。",
+      "tag": "藝人公告",
+      "time": "12/22 · 21:03 KST（報道）",
+      "source_label": "News1（转述本人公开消息）",
+      "source_tier": "C · 媒體報道"
+    },
+    "26": {
+      "headline": "KOMCA 通過 AI 輔助音樂登記規則修訂案",
+      "summary": "韓國音樂版權協會22日理事會通過相關修訂案，據報道預計於2027年1月起實施。登記與版稅分配以可認定的人類創作貢獻為條件，不等於純AI自動生成作品一律享有版權。",
+      "tag": "行業動態",
+      "time": "12/22 · 19:24 KST（報道）",
+      "source_label": "韩联社",
+      "source_tier": "C · 媒體報道"
+    },
+    "27": {
+      "headline": "i-dle 2026年度團體與個人活動回顧",
+      "summary": "SBS 22日報道，i-dle 今年推出《Mono》和迷你九輯《We made》，展開團體巡演及成員個人音樂、演出與影視活動。此為年度回顧，並非22日新增發行或現場演出。",
+      "tag": "年度活動回顧",
+      "time": "12/22 · 11:06 KST（報道）",
+      "source_label": "SBS",
+      "source_tier": "C · 媒體報道"
+    },
+    "28": {
+      "headline": "《國民日報》回顧2026年K-pop市場與音源變化",
+      "summary": "《國民日報》22日引述Circle Chart數據：今年1至11月K-pop實體專輯銷量約1.0093億張，已超過2025年全年約9289萬張；報道亦回顧資深藝人回歸、新人音源成績及舊歌翻紅，並非22日日榜。",
+      "tag": "業界年度回顧",
+      "time": "12/22 · 17:36 KST（報道）",
+      "source_label": "Kukmin Ilbo",
+      "source_tier": "C · 媒體報道"
     }
   }
 }
