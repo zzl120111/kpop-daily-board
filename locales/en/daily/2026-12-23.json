@@ -207,6 +207,38 @@
       "time": "12/23 · 17:32 KST",
       "source_label": "SBS / JYP",
       "source_tier": "C · Media report"
+    },
+    "25": {
+      "headline": "ADOR clarifies Minji acting arrangements",
+      "summary": "Hankook Ilbo reported on Dec 23 that ADOR is considering outsourcing only acting activities, while remaining Minji’s management agency. No partner or role has been announced.",
+      "tag": "Management",
+      "time": "12/23 · 08:17 KST",
+      "source_label": "Hankook Ilbo / ADOR",
+      "source_tier": "C · Media report"
+    },
+    "26": {
+      "headline": "KOMCA clarifies AI-assisted music registration principles",
+      "summary": "Kyunghyang reported on Dec 23 that the Dec 22 board decision requires substantial human creative control; prompt-only input is insufficient and no simple AI-use percentage determines authorship. This does not establish registration of any particular song.",
+      "tag": "Industry",
+      "time": "12/23 · 16:54 KST",
+      "source_label": "Kyunghyang / KOMCA",
+      "source_tier": "C · Media report"
+    },
+    "27": {
+      "headline": "UNB announces first comeback in eight years",
+      "summary": "The comeback schedule unveiled at midnight KST on Dec 23 sets a digital release for Jan 13, 2027 at noon KST. No performance results or long-term plans are implied.",
+      "tag": "Release",
+      "time": "12/23 · 00:00 KST",
+      "source_label": "Soompi / UNB",
+      "source_tier": "C · Media report"
+    },
+    "28": {
+      "headline": "SBS Gayo announces a hip-hop collaboration stage",
+      "summary": "A Dec 23 report confirms CL, MEOVV and ALLDAY PROJECT for a special hip-hop stage, including a female unit of all five MEOVV members and Annie, Bailey and Youngseo. The exact broadcast day is not confirmed.",
+      "tag": "Performance",
+      "time": "12/23 · 08:30 KST",
+      "source_label": "SWTV / The Black Label",
+      "source_tier": "C · Media report"
     }
   },
   "news_insights": {
