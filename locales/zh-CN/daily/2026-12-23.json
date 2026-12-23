@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "來源核實",
-    "summary": "FLO 100名覆盖23日韩国自然日；Melon 24日00时TOP100与Captunes 23日100名均为参考。Genie、Bugs、VIBE及Spotify完整榜待核。"
+    "summary": "FLO 100名覆盖23日韩国自然日；Spotify 官方23日韩国Top50完整歌单（非UTC日榜）。Melon零点100、Captunes 100、Genie日期冲突200均为参考。Bugs与VIBE正式榜待核。"
   },
   "news": {
     "0": {
@@ -62,6 +62,134 @@
       "tag": "粉丝内容",
       "time": "12/23 · 10:53 KST",
       "source_label": "KBS WORLD / Newsis",
+      "source_tier": "C · 媒体报道"
+    },
+    "7": {
+      "headline": "Fantagio澄清车银优合同减值并非解约",
+      "summary": "亚洲经济23日报道：Fantagio于22日解释，合同款减值反映外部审计对服役空窗及合同期限等因素的会计判断，并不代表宣布解约或否定退役后的活动。",
+      "tag": "回应",
+      "time": "12/23 · 17:47 KST",
+      "source_label": "亚洲经济",
+      "source_tier": "C · 媒体报道"
+    },
+    "8": {
+      "headline": "Aurora结束AtHeart成员活动，团体将以六人继续",
+      "summary": "TITAN CONTENT于23日公告，经与健康休养中的Aurora及其家人协商，决定结束她的团体活动。AtHeart将以六人阵容活动。",
+      "tag": "成员变动",
+      "time": "12/23 · 17:42 KST",
+      "source_label": "Edaily / TITAN CONTENT公告",
+      "source_tier": "C · 媒体报道"
+    },
+    "9": {
+      "headline": "Hearts2Hearts《RUDE!》获NME年度K-pop歌曲第一",
+      "summary": "据Newsis 23日报道，NME于22日当地时间发布年度编辑榜，前三名分别为Hearts2Hearts《RUDE!》、KiiiKiii《404 (New Era)》、NMIXX《Crescendo》。",
+      "tag": "成绩",
+      "time": "12/23 · 09:29 KST",
+      "source_label": "Newsis / NME",
+      "source_tier": "C · 媒体报道"
+    },
+    "10": {
+      "headline": "CORTIS《GREENGREEN》重返Billboard 200",
+      "summary": "BIGHIT MUSIC于23日称，12月26日刊期的Billboard 200榜单中该专辑位列177，累计上榜22周。",
+      "tag": "成绩",
+      "time": "12/23 · 09:40 KST",
+      "source_label": "OSEN / BIGHIT MUSIC",
+      "source_tier": "C · 媒体报道"
+    },
+    "11": {
+      "headline": "NouerA公布2027年欧洲巡演五城",
+      "summary": "23日公布4月2日至11日的慕尼黑、伦敦、巴黎、阿姆斯特丹、科隆五城巡演，预计12月27日18:00 KST开票；新EP《TOAST》定于1月6日18:00 KST发行。",
+      "tag": "演出",
+      "time": "12/23 · 07:28 KST",
+      "source_label": "iMBC / Noua Entertainment",
+      "source_tier": "C · 媒体报道"
+    },
+    "12": {
+      "headline": "ATRP首支女团PIPPP公开出道预热内容",
+      "summary": "ATRP于23日说明，22日开放团队官网与社媒并公开动画MV《Aurora》；五人女团预计2027年1月发行首张EP《PINK AURORA》，尚无确切出道日。",
+      "tag": "预告",
+      "time": "12/23 · 10:05 KST",
+      "source_label": "Sports Kyunghyang / ATRP",
+      "source_tier": "C · 媒体报道"
+    },
+    "13": {
+      "headline": "Kihyun圣诞粉丝派对将于24日举行",
+      "summary": "Starship 23日介绍前一日发布的排练视频；演出《KIKI TOWN : CHRISTMAS TO YOO》定于24日20:00 KST在首尔延世大学大讲堂举行。",
+      "tag": "演出",
+      "time": "12/23 · 14:48 KST",
+      "source_label": "SWTV / Starship",
+      "source_tier": "C · 媒体报道"
+    },
+    "14": {
+      "headline": "LAVIN公布《Holiday》首组概念照",
+      "summary": "Fan Entertainment于23日中午发布数字单曲首组概念照，计划25日公布第二组，26日发行该曲。",
+      "tag": "预告",
+      "time": "12/23 · 13:08 KST",
+      "source_label": "TopStarNews / Fan Entertainment",
+      "source_tier": "C · 媒体报道"
+    },
+    "15": {
+      "headline": "成始璄将于平安夜发行抒情单曲",
+      "summary": "经纪方23日确认，12月24日18:00 KST将公开《사랑이 눈에 보이는 것보다 가까이 있음》（Love is closer than it appears）；12月31日至1月3日于首尔KSPO Dome举行年末巡演。",
+      "tag": "预告",
+      "time": "12/23 · 09:50 KST",
+      "source_label": "韩联社 / SK Jaewon",
+      "source_tier": "C · 媒体报道"
+    },
+    "16": {
+      "headline": "媒体报道BESTie筹备2027年全员新作",
+      "summary": "JoyNews24于23日援引多名业内人士，报道BESTie正筹备2027年全员新作，具体回归时间仍未确定；并报道称27日将在澳门举行见面会。",
+      "tag": "预告",
+      "time": "12/23 · 报道",
+      "source_label": "JoyNews24（业内人士）",
+      "source_tier": "C · 媒体报道"
+    },
+    "17": {
+      "headline": "RIIZE公布2026年度成绩回顾",
+      "summary": "SM于23日回顾：6月EP《II》成为团体第4张百万销量作品，首轮世界巡演累计42万名观众，年度国内外奖项共14座。计划2027年第一季度推出第二张正规专辑。",
+      "tag": "成绩",
+      "time": "12/23 · 10:40 KST",
+      "source_label": "News1 / SM",
+      "source_tier": "C · 媒体报道"
+    },
+    "18": {
+      "headline": "BTS《ARIRANG》在Billboard 200累计上榜39周",
+      "summary": "美国Billboard 12月26日刊期榜中，BTS第五张正规专辑排名81，累计39周上榜。主打《SWIM》Global 200第65、Global Excl. US第32。",
+      "tag": "成绩",
+      "time": "12/23 · 09:31 KST",
+      "source_label": "ETNews / Billboard",
+      "source_tier": "C · 媒体报道"
+    },
+    "19": {
+      "headline": "MOKA恢复活动后首支五人官方内容《Pop》节日版",
+      "summary": "NewsEn 23日报道：HYBE LABELS于22日发布《Pop (Holiday Ver.)》特别影片，五位成员共同出演，是MOKA宣布恢复活动后的首个官方内容。",
+      "tag": "成员动态",
+      "time": "12/23 · 11:59 KST",
+      "source_label": "NewsEn / BELIFT LAB",
+      "source_tier": "C · 媒体报道"
+    },
+    "20": {
+      "headline": "TWS《Love Options》翻唱舞台视频累计破千万",
+      "summary": "PLEDIS于23日确认，KBS Kpop于14日公开的SHINYU、DOHOON、YOUNGJAE、KYUNGMIN四人翻唱BESTie原曲的视频，在22日20:20 KST累计突破1000万次。",
+      "tag": "成绩",
+      "time": "12/23 · 11:57 KST",
+      "source_label": "Sports Kyunghyang / PLEDIS",
+      "source_tier": "C · 媒体报道"
+    },
+    "21": {
+      "headline": "Galaxy确认G-DRAGON合约仍有效，规划个人活动",
+      "summary": "Galaxy Corporation代表23日向记者表示合约仍有充分剩余期限，正在支持BIGBANG世界巡演，并计划新音乐及个人巡演。具体时间、地点未公布。",
+      "tag": "回应",
+      "time": "12/23 · 13:46 KST",
+      "source_label": "韩联社 / Galaxy Corporation",
+      "source_tier": "C · 媒体报道"
+    },
+    "22": {
+      "headline": "安宥真将连续第五年担任SBS歌谣大战年末主持",
+      "summary": "NewsEn 23日报道：安宥真将于24日与TXT的YEONJUN及RIIZE的SUNGCHAN共同主持首日节目，并以IVE成员身份登台。",
+      "tag": "演出",
+      "time": "12/23 · 18:23 KST",
+      "source_label": "NewsEn / SBS",
       "source_tier": "C · 媒体报道"
     }
   },

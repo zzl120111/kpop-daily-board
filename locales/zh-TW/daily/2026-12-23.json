@@ -5,64 +5,192 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "來源核實",
-    "summary": "FLO 100名覆盖23日韓国自然日；Melon 24日00時TOP100與Captunes 23日100名均為参考。Genie、Bugs、VIBE及Spotify完整榜待核。"
+    "summary": "FLO 100名涵蓋23日韓國自然日；Spotify官方23日韓國Top50完整歌單（非UTC日榜）。Melon午夜100名、Captunes 100名與Genie日期衝突200名均為參考。Bugs與VIBE正式榜待核。"
   },
   "news": {
     "0": {
-      "headline": "Lee Know 將發行首張個人特別專辑《KNOW》",
-      "summary": "JYP確认首張個人特別專辑定於2027年1月19日14:00 KST發行，預告片於23日公開。",
+      "headline": "Lee Know 將發行首張個人特別專輯《KNOW》",
+      "summary": "JYP確認首張個人特別專輯定於2027年1月19日14:00 KST發行，預告片於23日公開。",
       "tag": "預告",
       "time": "12/23 · 10:23 KST",
-      "source_label": "JYP / 韩联社",
-      "source_tier": "B · 官方来源"
+      "source_label": "JYP / 韓聯社",
+      "source_tier": "B · 官方來源"
     },
     "1": {
-      "headline": "Fin.K.L 四人音樂综艺確定首播",
-      "summary": "KBS2音樂真人秀《핑클컴퍼니》記錄四人筹备新歌，2027年1月15日20:30 KST首播。",
-      "tag": "节目",
+      "headline": "Fin.K.L 四人音樂實境節目確定首播",
+      "summary": "KBS2音樂實境節目《핑클컴퍼니》記錄四人籌備新歌，2027年1月15日20:30 KST首播。",
+      "tag": "節目",
       "time": "12/23 · 10:06 KST",
-      "source_label": "韩联社",
-      "source_tier": "C · 媒体報道"
+      "source_label": "韓聯社",
+      "source_tier": "C · 媒體報導"
     },
     "2": {
       "headline": "ONF 公開《NOCTURNE》五首曲目",
-      "summary": "23日零時公開第十張迷你專辑曲目表，共五首，計劃2027年1月11日18:00 KST發行。",
+      "summary": "23日零時公開第十張迷你專輯曲目表，共五首，計畫2027年1月11日18:00 KST發行。",
       "tag": "預告",
       "time": "12/23 · 00:00 KST",
-      "source_label": "Single List（引述经纪方）",
-      "source_tier": "C · 媒体報道"
+      "source_label": "Single List（引述經紀方）",
+      "source_tier": "C · 媒體報導"
     },
     "3": {
-      "headline": "Jimin《Like Crazy》Spotify累計15亿播放",
-      "summary": "BIGHIT表示该曲累計達到15亿次，為Jimin第二首達此里程碑的歌曲；並非單日播放量。",
+      "headline": "Jimin《Like Crazy》Spotify累計15億次播放",
+      "summary": "BIGHIT表示該曲累計達到15億次，為Jimin第二首達此里程碑的歌曲；並非單日播放量。",
       "tag": "紀錄",
       "time": "12/23 · 11:00 KST",
-      "source_label": "韩联社（引述BIGHIT）",
-      "source_tier": "C · 媒体報道"
+      "source_label": "韓聯社（引述BIGHIT）",
+      "source_tier": "C · 媒體報導"
     },
     "4": {
-      "headline": "YooA 公布三城個人见面會",
-      "summary": "2027年1月17日首尔、1月30日台北、2月27日东京；為公開未来安排，不是已完成演出。",
+      "headline": "YooA 公布三城個人見面會",
+      "summary": "2027年1月17日首爾、1月30日臺北、2月27日東京；為公開未來安排，不是已完成演出。",
       "tag": "演出",
       "time": "12/23 · 报道",
       "source_label": "KBS WORLD",
-      "source_tier": "C · 媒体報道"
+      "source_tier": "C · 媒體報導"
     },
     "5": {
-      "headline": "Felix 因流感休息並缺席錄制",
-      "summary": "OSEN於23日報道Felix因甲型流感休息、未参加相关錄制；後续活動以經紀方公告為準。",
+      "headline": "Felix 因流感休息並缺席錄影",
+      "summary": "OSEN於23日報導Felix因A型流感休息、未參加相關錄影；後續活動以經紀方公告為準。",
       "tag": "健康與活動",
       "time": "12/23 · 17:34 KST",
       "source_label": "OSEN",
-      "source_tier": "C · 媒体報道"
+      "source_tier": "C · 媒體報導"
     },
     "6": {
-      "headline": "CNBLUE 年末翻唱及演唱會動态",
-      "summary": "23日報道：22日發布Wham!《Last Christmas》樂队翻唱視頻；2027年2月首尔KSPO DOME演出報道為全場次售罄。",
-      "tag": "粉丝内容",
+      "headline": "CNBLUE 年末翻唱及演唱會動態",
+      "summary": "23日報導：22日發布Wham!《Last Christmas》樂團翻唱影片；2027年2月首爾KSPO DOME演出據報全場次售罄。",
+      "tag": "粉絲內容",
       "time": "12/23 · 10:53 KST",
       "source_label": "KBS WORLD / Newsis",
-      "source_tier": "C · 媒体報道"
+      "source_tier": "C · 媒體報導"
+    },
+    "7": {
+      "headline": "Fantagio澄清車銀優合約減值並非解約",
+      "summary": "亞洲經濟23日報導：Fantagio於22日解釋，合約款項減值反映外部審計對服役空窗及合約期限等因素的會計判斷，並非宣布解約或否定退役後的活動。",
+      "tag": "回應",
+      "time": "12/23 · 17:47 KST",
+      "source_label": "亞洲經濟",
+      "source_tier": "C · 媒體報導"
+    },
+    "8": {
+      "headline": "Aurora結束AtHeart成員活動，團體將以六人繼續",
+      "summary": "TITAN CONTENT於23日公告，經與健康休養中的Aurora及其家人協商，決定結束她的團體活動。AtHeart將以六人陣容活動。",
+      "tag": "成員變動",
+      "time": "12/23 · 17:42 KST",
+      "source_label": "Edaily / TITAN CONTENT公告",
+      "source_tier": "C · 媒體報導"
+    },
+    "9": {
+      "headline": "Hearts2Hearts《RUDE!》獲NME年度K-pop歌曲第一",
+      "summary": "據Newsis 23日報導，NME於22日當地時間發佈年度編輯評選榜，前三名為Hearts2Hearts《RUDE!》、KiiiKiii《404 (New Era)》及NMIXX《Crescendo》。",
+      "tag": "成績",
+      "time": "12/23 · 09:29 KST",
+      "source_label": "Newsis / NME",
+      "source_tier": "C · 媒體報導"
+    },
+    "10": {
+      "headline": "CORTIS《GREENGREEN》重返Billboard 200",
+      "summary": "BIGHIT MUSIC於23日稱，12月26日刊期的Billboard 200榜單中該專輯排名177，累計上榜22週。",
+      "tag": "成績",
+      "time": "12/23 · 09:40 KST",
+      "source_label": "OSEN / BIGHIT MUSIC",
+      "source_tier": "C · 媒體報導"
+    },
+    "11": {
+      "headline": "NouerA公布2027年歐洲巡演五城",
+      "summary": "23日公布4月2日至11日的慕尼黑、倫敦、巴黎、阿姆斯特丹、科隆五城巡演，預計12月27日18:00 KST開售門票；新EP《TOAST》定於1月6日18:00 KST發行。",
+      "tag": "演出",
+      "time": "12/23 · 07:28 KST",
+      "source_label": "iMBC / Noua Entertainment",
+      "source_tier": "C · 媒體報導"
+    },
+    "12": {
+      "headline": "ATRP首支女團PIPPP公開出道預熱內容",
+      "summary": "ATRP於23日說明，22日開放團隊官網與社交媒體並公開動畫MV《Aurora》；五人女團預計2027年1月發行首張EP《PINK AURORA》，尚無確切出道日。",
+      "tag": "預告",
+      "time": "12/23 · 10:05 KST",
+      "source_label": "Sports Kyunghyang / ATRP",
+      "source_tier": "C · 媒體報導"
+    },
+    "13": {
+      "headline": "Kihyun聖誕粉絲派對將於24日舉行",
+      "summary": "Starship 23日介紹前一日發佈的排練影片；演出《KIKI TOWN : CHRISTMAS TO YOO》定於24日20:00 KST在首爾延世大學大講堂舉行。",
+      "tag": "演出",
+      "time": "12/23 · 14:48 KST",
+      "source_label": "SWTV / Starship",
+      "source_tier": "C · 媒體報導"
+    },
+    "14": {
+      "headline": "LAVIN公布《Holiday》首組概念照",
+      "summary": "Fan Entertainment於23日中午發佈數位單曲首組概念照，計畫25日公布第二組，26日發行該曲。",
+      "tag": "預告",
+      "time": "12/23 · 13:08 KST",
+      "source_label": "TopStarNews / Fan Entertainment",
+      "source_tier": "C · 媒體報導"
+    },
+    "15": {
+      "headline": "成始璄將於平安夜發行抒情單曲",
+      "summary": "經紀方23日確認，12月24日18:00 KST將公開《사랑이 눈에 보이는 것보다 가까이 있음》（Love is closer than it appears）；12月31日至1月3日於首爾KSPO Dome舉行年末演出。",
+      "tag": "預告",
+      "time": "12/23 · 09:50 KST",
+      "source_label": "韓聯社 / SK Jaewon",
+      "source_tier": "C · 媒體報導"
+    },
+    "16": {
+      "headline": "媒體報導BESTie籌備2027年全員新作",
+      "summary": "JoyNews24於23日援引多名業內人士，報導BESTie正籌備2027年全員新作，具體回歸時間仍未確定；並報導27日將在澳門舉行見面會。",
+      "tag": "預告",
+      "time": "12/23 · 报道",
+      "source_label": "JoyNews24（业内人士）",
+      "source_tier": "C · 媒體報導"
+    },
+    "17": {
+      "headline": "RIIZE公布2026年度成績回顧",
+      "summary": "SM於23日回顧：6月EP《II》成為團體第4張百萬銷量作品，首輪世界巡演累計42萬名觀眾，年度國內外獎項共14座。計畫2027年第一季推出第二張正式專輯。",
+      "tag": "成績",
+      "time": "12/23 · 10:40 KST",
+      "source_label": "News1 / SM",
+      "source_tier": "C · 媒體報導"
+    },
+    "18": {
+      "headline": "BTS《ARIRANG》在Billboard 200累計上榜39週",
+      "summary": "美國Billboard 12月26日刊期榜中，BTS第五張正式專輯排名81，累計39週上榜。主打《SWIM》Global 200第65、Global Excl. US第32。",
+      "tag": "成績",
+      "time": "12/23 · 09:31 KST",
+      "source_label": "ETNews / Billboard",
+      "source_tier": "C · 媒體報導"
+    },
+    "19": {
+      "headline": "MOKA恢復活動後首支五人官方內容《Pop》節日版",
+      "summary": "NewsEn 23日報導：HYBE LABELS於22日發佈《Pop (Holiday Ver.)》特別影片，五位成員共同出演，是MOKA宣布恢復活動後的首個官方內容。",
+      "tag": "成員動態",
+      "time": "12/23 · 11:59 KST",
+      "source_label": "NewsEn / BELIFT LAB",
+      "source_tier": "C · 媒體報導"
+    },
+    "20": {
+      "headline": "TWS《Love Options》翻唱舞台影片累計破千萬",
+      "summary": "PLEDIS於23日確認，KBS Kpop於14日公開的SHINYU、DOHOON、YOUNGJAE、KYUNGMIN四人翻唱BESTie原曲的影片，在22日20:20 KST累計突破1000萬次。",
+      "tag": "成績",
+      "time": "12/23 · 11:57 KST",
+      "source_label": "Sports Kyunghyang / PLEDIS",
+      "source_tier": "C · 媒體報導"
+    },
+    "21": {
+      "headline": "Galaxy確認G-DRAGON合約仍有效，規劃個人活動",
+      "summary": "Galaxy Corporation代表23日向記者表示合約仍有充分剩餘期限，正在支持BIGBANG世界巡演，並計畫新音樂及個人巡演。具體時間、地點未公布。",
+      "tag": "回應",
+      "time": "12/23 · 13:46 KST",
+      "source_label": "韓聯社 / Galaxy Corporation",
+      "source_tier": "C · 媒體報導"
+    },
+    "22": {
+      "headline": "安宥真將連續第五年擔任SBS歌謠大戰年末主持",
+      "summary": "NewsEn 23日報導：安宥真將於24日與TXT的YEONJUN及RIIZE的SUNGCHAN共同主持首日節目，並以IVE成員身分登台。",
+      "tag": "演出",
+      "time": "12/23 · 18:23 KST",
+      "source_label": "NewsEn / SBS",
+      "source_tier": "C · 媒體報導"
     }
   },
   "news_insights": {

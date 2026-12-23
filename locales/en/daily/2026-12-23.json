@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "Verified sources",
-    "summary": "FLO: 100 tracks over the Dec 23 Korean calendar day. Melon midnight and Captunes Dec 23: 100 each, reference only. Genie, Bugs, VIBE and Spotify pending."
+    "summary": "FLO: 100 songs over the Dec 23 Korean calendar day. Official Dec 23 Spotify Korea Top 50 playlist, not verified UTC daily streams. Melon midnight 100, Captunes 100 and Genie 200 (date conflict) are references. Bugs and VIBE pending."
   },
   "news": {
     "0": {
@@ -62,6 +62,134 @@
       "tag": "Fan content",
       "time": "Dec 23 · 10:53",
       "source_label": "KBS WORLD / Newsis",
+      "source_tier": "C · Media report"
+    },
+    "7": {
+      "headline": "Fantagio clarifies Cha Eunwoo contract impairment",
+      "summary": "The Asia Business Daily reported on December 23 that Fantagio's December 22 statement described the impairment as an auditor's accounting judgment including the military-service hiatus and remaining contract term, rather than an announcement of termination.",
+      "tag": "Statement",
+      "time": "12/23 · 17:47 KST",
+      "source_label": "亚洲经济",
+      "source_tier": "C · Media report"
+    },
+    "8": {
+      "headline": "Aurora leaves AtHeart; group continues with six members",
+      "summary": "TITAN CONTENT announced on December 23 that after discussions with Aurora and her family during her health-related hiatus, her group activities would conclude. AtHeart plans to continue as six.",
+      "tag": "Lineup change",
+      "time": "12/23 · 17:42 KST",
+      "source_label": "Edaily / TITAN CONTENT公告",
+      "source_tier": "C · Media report"
+    },
+    "9": {
+      "headline": "Hearts2Hearts' RUDE! tops NME's K-pop year-end list",
+      "summary": "Newsis reported on December 23 that NME's editorial list released on December 22 local time ranked RUDE! first, KiiiKiii's 404 (New Era) second and NMIXX's Crescendo third.",
+      "tag": "Milestone",
+      "time": "12/23 · 09:29 KST",
+      "source_label": "Newsis / NME",
+      "source_tier": "C · Media report"
+    },
+    "10": {
+      "headline": "CORTIS' GREENGREEN returns to Billboard 200",
+      "summary": "BIGHIT MUSIC said on December 23 that the album ranked No. 177 on the December 26 chart, marking its 22nd total chart week.",
+      "tag": "Milestone",
+      "time": "12/23 · 09:40 KST",
+      "source_label": "OSEN / BIGHIT MUSIC",
+      "source_tier": "C · Media report"
+    },
+    "11": {
+      "headline": "NouerA announces five European tour stops",
+      "summary": "The December 23 announcement lists Munich, London, Paris, Amsterdam and Cologne from April 2 to 11, 2027. Ticket sales begin December 27 at 18:00 KST; TOAST is due January 6 at 18:00 KST.",
+      "tag": "Event",
+      "time": "12/23 · 07:28 KST",
+      "source_label": "iMBC / Noua Entertainment",
+      "source_tier": "C · Media report"
+    },
+    "12": {
+      "headline": "ATRP introduces its first girl group PIPPP",
+      "summary": "ATRP said on December 23 that it had launched the group's official channels and animated Aurora video the previous day. The five-member group plans to debut with PINK AURORA in January 2027; an exact date is not yet given.",
+      "tag": "Preview",
+      "time": "12/23 · 10:05 KST",
+      "source_label": "Sports Kyunghyang / ATRP",
+      "source_tier": "C · Media report"
+    },
+    "13": {
+      "headline": "KIHYUN prepares Christmas Eve fan party",
+      "summary": "Starship described a rehearsal video on December 23. KIKI TOWN : CHRISTMAS TO YOO takes place on December 24 at 20:00 KST at Yonsei University auditorium, Seoul.",
+      "tag": "Event",
+      "time": "12/23 · 14:48 KST",
+      "source_label": "SWTV / Starship",
+      "source_tier": "C · Media report"
+    },
+    "14": {
+      "headline": "LAVIN reveals Holiday concept photos",
+      "summary": "Fan Entertainment shared the first concept photos at noon on December 23. A second set is planned on December 25, ahead of the December 26 digital single release.",
+      "tag": "Preview",
+      "time": "12/23 · 13:08 KST",
+      "source_label": "TopStarNews / Fan Entertainment",
+      "source_tier": "C · Media report"
+    },
+    "15": {
+      "headline": "Sung Si Kyung to release a Christmas Eve ballad",
+      "summary": "His agency confirmed on December 23 that Love is closer than it appears will be released December 24 at 18:00 KST. His year-end concerts run from December 31 to January 3 at Seoul KSPO Dome.",
+      "tag": "Preview",
+      "time": "12/23 · 09:50 KST",
+      "source_label": "韩联社 / SK Jaewon",
+      "source_tier": "C · Media report"
+    },
+    "16": {
+      "headline": "BESTie reportedly preparing 2027 full-group release",
+      "summary": "JoyNews24 cited multiple industry sources on December 23 who said the group is preparing new music for 2027, with no exact date. The report also mentions a December 27 Macau fan meeting.",
+      "tag": "Preview",
+      "time": "12/23 · reported",
+      "source_label": "JoyNews24（业内人士）",
+      "source_tier": "C · Media report"
+    },
+    "17": {
+      "headline": "RIIZE reviews its 2026 achievements",
+      "summary": "SM's December 23 review says II became its fourth million-seller, its first world tour drew 420,000 attendees and it received 14 awards domestically and abroad. A second studio album is planned for Q1 2027.",
+      "tag": "Milestone",
+      "time": "12/23 · 10:40 KST",
+      "source_label": "News1 / SM",
+      "source_tier": "C · Media report"
+    },
+    "18": {
+      "headline": "BTS' ARIRANG marks 39 weeks on Billboard 200",
+      "summary": "The December 26 Billboard 200 chart places ARIRANG at No. 81, its 39th chart week. SWIM ranks 65 on Global 200 and 32 on Global Excl. US.",
+      "tag": "Milestone",
+      "time": "12/23 · 09:31 KST",
+      "source_label": "ETNews / Billboard",
+      "source_tier": "C · Media report"
+    },
+    "19": {
+      "headline": "ILLIT shares first official five-member content following MOKA's return",
+      "summary": "NewsEn reported on December 23 that HYBE LABELS shared the Pop (Holiday Ver.) special film on December 22, featuring all five members for the first official content since MOKA announced her return.",
+      "tag": "Member update",
+      "time": "12/23 · 11:59 KST",
+      "source_label": "NewsEn / BELIFT LAB",
+      "source_tier": "C · Media report"
+    },
+    "20": {
+      "headline": "TWS Love Options cover video reaches 10 million views",
+      "summary": "PLEDIS said on December 23 that the KBS Kpop video of SHINYU, DOHOON, YOUNGJAE and KYUNGMIN covering BESTie's song reached 10 million cumulative views at about 20:20 KST on December 22.",
+      "tag": "Milestone",
+      "time": "12/23 · 11:57 KST",
+      "source_label": "Sports Kyunghyang / PLEDIS",
+      "source_tier": "C · Media report"
+    },
+    "21": {
+      "headline": "Galaxy says G-DRAGON's contract remains valid",
+      "summary": "Galaxy Corporation's CEO told reporters on December 23 that substantial contract time remains. The company supports BIGBANG's tour and plans new music and a solo tour, with dates unannounced.",
+      "tag": "Statement",
+      "time": "12/23 · 13:46 KST",
+      "source_label": "韩联社 / Galaxy Corporation",
+      "source_tier": "C · Media report"
+    },
+    "22": {
+      "headline": "Ahn Yujin to host SBS Gayo Daejeon for fifth consecutive year",
+      "summary": "NewsEn reported on December 23 that Ahn Yujin will host the December 24 broadcast with TXT's YEONJUN and RIIZE's SUNGCHAN and perform as a member of IVE.",
+      "tag": "Event",
+      "time": "12/23 · 18:23 KST",
+      "source_label": "NewsEn / SBS",
       "source_tier": "C · Media report"
     }
   },

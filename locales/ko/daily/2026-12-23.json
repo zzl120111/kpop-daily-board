@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "출처 확인",
-    "summary": "FLO 100곡은 23일 한국 날짜에 해당하는 24시간 집계다. Melon 자정 및 Captunes 23일 각 100곡은 참고이며, Genie·Bugs·VIBE·Spotify 전체 순위는 확인 대기 중이다."
+    "summary": "FLO 100곡은 23일 한국 날짜의 24시간 집계다. 스포티파이 공식 23일 한국 Top 50 플레이리스트이며 UTC 일간 스트리밍 집계는 확인되지 않았다. 멜론 자정 100곡, Captunes 100곡, 날짜가 충돌하는 지니 200곡은 참고 자료다. 벅스와 VIBE는 확인 대기 중."
   },
   "news": {
     "0": {
@@ -62,6 +62,134 @@
       "tag": "팬 콘텐츠",
       "time": "12/23 · 10:53",
       "source_label": "KBS WORLD / Newsis",
+      "source_tier": "C · 언론 보도"
+    },
+    "7": {
+      "headline": "판타지오, 차은우 전속계약 손상차손 관련 해명",
+      "summary": "아시아경제는 23일 판타지오가 22일 낸 입장을 보도했다. 군 복무로 인한 공백과 잔여 계약기간 등을 고려한 외부감사인의 회계적 판단이며 계약 해지를 발표한 것은 아니다.",
+      "tag": "입장",
+      "time": "12/23 · 17:47 KST",
+      "source_label": "亚洲经济",
+      "source_tier": "C · 언론 보도"
+    },
+    "8": {
+      "headline": "앳하트 아우로라 탈퇴, 6인 체제로 활동",
+      "summary": "타이탄콘텐츠는 23일 건강상 휴식 중인 아우로라 및 가족과 협의해 그룹 활동을 마무리하기로 했다고 알렸다. 앳하트는 6인 체제로 활동할 예정이다.",
+      "tag": "멤버 변동",
+      "time": "12/23 · 17:42 KST",
+      "source_label": "Edaily / TITAN CONTENT公告",
+      "source_tier": "C · 언론 보도"
+    },
+    "9": {
+      "headline": "하츠투하츠 'RUDE!' NME 올해의 K팝 1위",
+      "summary": "뉴시스는 23일 NME가 22일 현지시간 발표한 연말 편집자 선정 순위에서 하츠투하츠, 키키의 '404 (New Era)', 엔믹스의 'Crescendo'가 각각 1~3위를 차지했다고 보도했다.",
+      "tag": "기록",
+      "time": "12/23 · 09:29 KST",
+      "source_label": "Newsis / NME",
+      "source_tier": "C · 언론 보도"
+    },
+    "10": {
+      "headline": "코르티스 'GREENGREEN' 빌보드 200 재진입",
+      "summary": "빅히트 뮤직은 23일 12월 26일 자 빌보드 200에서 앨범이 177위에 올라 통산 22주째 차트에 이름을 올렸다고 밝혔다.",
+      "tag": "기록",
+      "time": "12/23 · 09:40 KST",
+      "source_label": "OSEN / BIGHIT MUSIC",
+      "source_tier": "C · 언론 보도"
+    },
+    "11": {
+      "headline": "누에라, 2027년 유럽 5개 도시 투어 발표",
+      "summary": "23일 공개된 일정은 2027년 4월 2~11일 뮌헨, 런던, 파리, 암스테르담, 쾰른 공연이다. 티켓 예매는 12월 27일 18시, 새 미니앨범 'TOAST'는 1월 6일 18시 발매 예정이다.",
+      "tag": "공연",
+      "time": "12/23 · 07:28 KST",
+      "source_label": "iMBC / Noua Entertainment",
+      "source_tier": "C · 언론 보도"
+    },
+    "12": {
+      "headline": "ATRP 첫 걸그룹 핍(PIPPP) 데뷔 예고",
+      "summary": "ATRP는 23일 전날 공식 채널과 애니메이션 'Aurora' 뮤직비디오를 공개했다고 밝혔다. 5인조 핍은 2027년 1월 'PINK AURORA'로 정식 데뷔할 예정이며 정확한 날짜는 아직 미공개다.",
+      "tag": "예고",
+      "time": "12/23 · 10:05 KST",
+      "source_label": "Sports Kyunghyang / ATRP",
+      "source_tier": "C · 언론 보도"
+    },
+    "13": {
+      "headline": "기현, 크리스마스이브 팬 파티 예고",
+      "summary": "스타쉽은 23일 전날 공개한 연습 영상을 소개했다. 'KIKI TOWN : CHRISTMAS TO YOO'는 24일 오후 8시 서울 연세대학교 대강당에서 열린다.",
+      "tag": "공연",
+      "time": "12/23 · 14:48 KST",
+      "source_label": "SWTV / Starship",
+      "source_tier": "C · 언론 보도"
+    },
+    "14": {
+      "headline": "래빈 'Holiday' 첫 콘셉트 포토 공개",
+      "summary": "팬엔터테인먼트는 23일 정오 첫 콘셉트 사진을 공개했다. 25일 두 번째 사진 공개를 거쳐 26일 디지털 싱글을 발매할 예정이다.",
+      "tag": "예고",
+      "time": "12/23 · 13:08 KST",
+      "source_label": "TopStarNews / Fan Entertainment",
+      "source_tier": "C · 언론 보도"
+    },
+    "15": {
+      "headline": "성시경, 크리스마스이브 발라드 신곡 발표",
+      "summary": "소속사는 23일 '사랑이 눈에 보이는 것보다 가까이 있음'이 24일 18시 발매된다고 밝혔다. 12월 31일부터 1월 3일까지 서울 KSPO돔에서 연말 공연을 연다.",
+      "tag": "예고",
+      "time": "12/23 · 09:50 KST",
+      "source_label": "韩联社 / SK Jaewon",
+      "source_tier": "C · 언론 보도"
+    },
+    "16": {
+      "headline": "베스티, 2027년 완전체 신보 준비 보도",
+      "summary": "조이뉴스24는 23일 복수의 가요계 관계자를 인용해 베스티가 내년 완전체 신보를 준비 중이며 정확한 컴백 시기는 미정이라고 보도했다. 27일 마카오 팬미팅 일정도 전했다.",
+      "tag": "예고",
+      "time": "12/23 · 보도",
+      "source_label": "JoyNews24（业内人士）",
+      "source_tier": "C · 언론 보도"
+    },
+    "17": {
+      "headline": "라이즈, 2026년 활동 결산 공개",
+      "summary": "SM은 23일 미니 2집 'II'가 통산 네 번째 밀리언셀러가 됐고 첫 월드투어 관객 42만 명, 국내외 시상식 14개 트로피를 기록했다고 정리했다. 2027년 1분기 정규 2집을 예고했다.",
+      "tag": "기록",
+      "time": "12/23 · 10:40 KST",
+      "source_label": "News1 / SM",
+      "source_tier": "C · 언론 보도"
+    },
+    "18": {
+      "headline": "방탄소년단 'ARIRANG' 빌보드 200 39주 차트인",
+      "summary": "12월 26일 자 빌보드 200에서 'ARIRANG'은 81위로 39주째 차트에 들었다. 'SWIM'은 글로벌 200 65위, 글로벌(미국 제외) 32위를 기록했다.",
+      "tag": "기록",
+      "time": "12/23 · 09:31 KST",
+      "source_label": "ETNews / Billboard",
+      "source_tier": "C · 언론 보도"
+    },
+    "19": {
+      "headline": "아일릿, 모카 활동 재개 후 첫 5인 공식 콘텐츠",
+      "summary": "뉴스엔은 23일 하이브 레이블즈가 전날 'Pop (Holiday Ver.)' 스페셜 필름을 공개했다고 보도했다. 모카의 복귀 소식 이후 처음 공개된 5인 완전체 공식 콘텐츠다.",
+      "tag": "멤버 활동",
+      "time": "12/23 · 11:59 KST",
+      "source_label": "NewsEn / BELIFT LAB",
+      "source_tier": "C · 언론 보도"
+    },
+    "20": {
+      "headline": "투어스 '연애의 조건' 커버 영상 1000만 조회",
+      "summary": "플레디스는 23일 신유, 도훈, 영재, 경민이 베스티 원곡을 커버한 KBS Kpop 영상이 22일 오후 8시 20분께 누적 1000만 조회를 기록했다고 밝혔다.",
+      "tag": "기록",
+      "time": "12/23 · 11:57 KST",
+      "source_label": "Sports Kyunghyang / PLEDIS",
+      "source_tier": "C · 언론 보도"
+    },
+    "21": {
+      "headline": "갤럭시, 지드래곤 계약 유효·솔로 활동 계획 밝혀",
+      "summary": "갤럭시코퍼레이션 대표는 23일 전속계약 기간이 많이 남았다고 설명했다. 빅뱅 투어를 지원 중이며 새 음악 및 솔로 투어도 계획하고 있으나 구체 일정은 미공개다.",
+      "tag": "입장",
+      "time": "12/23 · 13:46 KST",
+      "source_label": "韩联社 / Galaxy Corporation",
+      "source_tier": "C · 언론 보도"
+    },
+    "22": {
+      "headline": "안유진, 5년 연속 SBS 연말 가요대전 MC",
+      "summary": "뉴스엔은 23일 안유진이 24일 투모로우바이투게더 연준, 라이즈 성찬과 함께 진행하고 아이브 멤버로 무대에도 오른다고 보도했다.",
+      "tag": "공연",
+      "time": "12/23 · 18:23 KST",
+      "source_label": "NewsEn / SBS",
       "source_tier": "C · 언론 보도"
     }
   },
