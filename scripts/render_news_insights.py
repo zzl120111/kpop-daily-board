@@ -15,13 +15,14 @@ copy={
 'en':{'title':'News insights','basis':'Counts are based on the verified items in this edition. They measure coverage, not popularity or public sentiment.','topics':'Story topics','release':'Music releases','events':'Shows and lineups','content':'Teasers and fan content','legal':'Legal and disputes','other':'Other updates','sources':'Source breakdown','official':'Official, authorized ticketing, or release platforms','reported':'Original reporting by named media','mixed':'Independently corroborated','unspecified':'Source type unconfirmed','all':'Total items','detail':'See related stories','legal_updates':'Legal and dispute updates','no_legal':'No verified legal or dispute updates in this edition.','comment':'Comment sentiment','no_comment':'There is no verified comment sample for this edition, so sentiment and trends are not shown.'},
 'ko':{'title':'뉴스 분석','basis':'이번 일보에서 확인한 뉴스만 집계했습니다. 수치는 기사 건수이며 인기 순위나 여론을 뜻하지 않습니다.','topics':'뉴스 주제','release':'음원 발매','events':'공연 및 출연진','content':'티저 및 팬 콘텐츠','legal':'법무·분쟁','other':'기타 소식','sources':'출처별 집계','official':'공식·공인 예매·발매 플랫폼','reported':'언론사 원문 보도','mixed':'독립 출처 교차 확인','unspecified':'출처 유형 미확인','all':'전체 건수','detail':'관련 소식 보기','legal_updates':'법무·분쟁 진행 상황','no_legal':'이번 일보에는 확인된 법무·분쟁 소식이 없습니다.','comment':'댓글 감성','no_comment':'검증된 댓글 표본이 없어 감성 점수와 추이를 표시하지 않습니다.'}
 }
-topicmap={'单曲发行':'release','迷你专辑':'release','专辑发行':'release','先行曲':'release','专辑':'release','演唱会':'events','音乐节':'events','演出阵容':'events','演出':'events','预告':'content','粉丝内容':'content','法务与争议':'legal'}
+topicmap={'发行':'release','单曲发行':'release','迷你专辑':'release','专辑发行':'release','先行曲':'release','专辑':'release','演唱会':'events','音乐节':'events','演出阵容':'events','演出':'events','预告':'content','粉丝内容':'content','法务与争议':'legal'}
 groups={}
 sources={}
 for i,n in enumerate(d['news']):
  assert n.get('source') and n.get('title') and n.get('time')
  topic=topicmap.get(n['tag'],'legal' if n.get('topic')=='legal_dispute' else 'other')
  tier=n.get('source_tier','official' if day=='2026-12-18' and i<7 else 'unspecified')
+ if tier=='media' or n.get('source_category')=='media':tier='reported'
  if tier not in ('official','reported','mixed'):tier='unspecified'
  groups.setdefault(topic,[]).append((i,n))
  sources.setdefault(tier,[]).append((i,n))
