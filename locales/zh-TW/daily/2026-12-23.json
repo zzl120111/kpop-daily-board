@@ -1,0 +1,89 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-23",
+  "locale": "zh-TW",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "來源核實",
+    "summary": "FLO 100名覆盖23日韓国自然日；Melon 24日00時TOP100與Captunes 23日100名均為参考。Genie、Bugs、VIBE及Spotify完整榜待核。"
+  },
+  "news": {
+    "0": {
+      "headline": "Lee Know 將發行首張個人特別專辑《KNOW》",
+      "summary": "JYP確认首張個人特別專辑定於2027年1月19日14:00 KST發行，預告片於23日公開。",
+      "tag": "預告",
+      "time": "12/23 · 10:23 KST",
+      "source_label": "JYP / 韩联社",
+      "source_tier": "B · 官方来源"
+    },
+    "1": {
+      "headline": "Fin.K.L 四人音樂综艺確定首播",
+      "summary": "KBS2音樂真人秀《핑클컴퍼니》記錄四人筹备新歌，2027年1月15日20:30 KST首播。",
+      "tag": "节目",
+      "time": "12/23 · 10:06 KST",
+      "source_label": "韩联社",
+      "source_tier": "C · 媒体報道"
+    },
+    "2": {
+      "headline": "ONF 公開《NOCTURNE》五首曲目",
+      "summary": "23日零時公開第十張迷你專辑曲目表，共五首，計劃2027年1月11日18:00 KST發行。",
+      "tag": "預告",
+      "time": "12/23 · 00:00 KST",
+      "source_label": "Single List（引述经纪方）",
+      "source_tier": "C · 媒体報道"
+    },
+    "3": {
+      "headline": "Jimin《Like Crazy》Spotify累計15亿播放",
+      "summary": "BIGHIT表示该曲累計達到15亿次，為Jimin第二首達此里程碑的歌曲；並非單日播放量。",
+      "tag": "紀錄",
+      "time": "12/23 · 11:00 KST",
+      "source_label": "韩联社（引述BIGHIT）",
+      "source_tier": "C · 媒体報道"
+    },
+    "4": {
+      "headline": "YooA 公布三城個人见面會",
+      "summary": "2027年1月17日首尔、1月30日台北、2月27日东京；為公開未来安排，不是已完成演出。",
+      "tag": "演出",
+      "time": "12/23 · 报道",
+      "source_label": "KBS WORLD",
+      "source_tier": "C · 媒体報道"
+    },
+    "5": {
+      "headline": "Felix 因流感休息並缺席錄制",
+      "summary": "OSEN於23日報道Felix因甲型流感休息、未参加相关錄制；後续活動以經紀方公告為準。",
+      "tag": "健康與活動",
+      "time": "12/23 · 17:34 KST",
+      "source_label": "OSEN",
+      "source_tier": "C · 媒体報道"
+    },
+    "6": {
+      "headline": "CNBLUE 年末翻唱及演唱會動态",
+      "summary": "23日報道：22日發布Wham!《Last Christmas》樂队翻唱視頻；2027年2月首尔KSPO DOME演出報道為全場次售罄。",
+      "tag": "粉丝内容",
+      "time": "12/23 · 10:53 KST",
+      "source_label": "KBS WORLD / Newsis",
+      "source_tier": "C · 媒体報道"
+    }
+  },
+  "news_insights": {
+    "title": "新聞分析",
+    "basis": "以下統計只使用本期已查證的新聞。數字是收錄則數，不代表熱搜名次或社群輿情。",
+    "topics": "新聞類別",
+    "release": "音源發行",
+    "events": "演出與陣容",
+    "content": "預告與粉絲內容",
+    "legal": "法務與爭議",
+    "other": "其他動態",
+    "sources": "來源組成",
+    "official": "官方、授權售票或發行平台",
+    "reported": "具名媒體報導原文",
+    "mixed": "多方來源交叉確認",
+    "unspecified": "來源類型待確認",
+    "all": "本期總計",
+    "detail": "查看這些新聞",
+    "legal_updates": "法務與爭議進展",
+    "no_legal": "本期未查證到可刊登的法務或爭議進展。",
+    "comment": "留言情緒",
+    "no_comment": "本期沒有可核實的留言樣本，因此不呈現情緒分數或趨勢。"
+  }
+}

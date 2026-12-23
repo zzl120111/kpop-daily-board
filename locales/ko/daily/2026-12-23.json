@@ -1,0 +1,89 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-23",
+  "locale": "ko",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "출처 확인",
+    "summary": "FLO 100곡은 23일 한국 날짜에 해당하는 24시간 집계다. Melon 자정 및 Captunes 23일 각 100곡은 참고이며, Genie·Bugs·VIBE·Spotify 전체 순위는 확인 대기 중이다."
+  },
+  "news": {
+    "0": {
+      "headline": "리노 첫 솔로 스페셜 앨범 KNOW 예고",
+      "summary": "JYP는 2027년 1월 19일 오후 2시 발매를 확인했다. 23일 트레일러가 공개됐다.",
+      "tag": "예고",
+      "time": "12/23 · 10:23",
+      "source_label": "JYP / 韩联社",
+      "source_tier": "B · 공식 출처"
+    },
+    "1": {
+      "headline": "핑클 음악 리얼리티 방송 첫방 확정",
+      "summary": "네 멤버의 신곡 준비를 담은 KBS2 핑클컴퍼니가 2027년 1월 15일 오후 8시 30분 첫 방송된다.",
+      "tag": "방송",
+      "time": "12/23 · 10:06",
+      "source_label": "韩联社",
+      "source_tier": "C · 언론 보도"
+    },
+    "2": {
+      "headline": "온앤오프 NOCTURNE 트랙리스트 공개",
+      "summary": "23일 0시 미니 10집 수록곡 5곡이 공개됐다. 2027년 1월 11일 오후 6시 발매 예정이다.",
+      "tag": "예고",
+      "time": "12/23 · 00:00",
+      "source_label": "Single List（引述经纪方）",
+      "source_tier": "C · 언론 보도"
+    },
+    "3": {
+      "headline": "지민 Like Crazy 스포티파이 15억 스트리밍",
+      "summary": "빅히트에 따르면 지민의 두 번째 15억 스트리밍 곡이다. 일간 수치가 아닌 누적 재생량이다.",
+      "tag": "기록",
+      "time": "12/23 · 11:00",
+      "source_label": "韩联社（引述BIGHIT）",
+      "source_tier": "C · 언론 보도"
+    },
+    "4": {
+      "headline": "유아 아시아 솔로 팬미팅 일정",
+      "summary": "2027년 1월 17일 서울, 1월 30일 타이베이, 2월 27일 도쿄에서 개최 예정이다.",
+      "tag": "공연",
+      "time": "12/23 · 보도",
+      "source_label": "KBS WORLD",
+      "source_tier": "C · 언론 보도"
+    },
+    "5": {
+      "headline": "필릭스 독감으로 휴식 및 녹화 불참",
+      "summary": "OSEN은 23일 A형 독감으로 휴식하며 녹화에 불참했다고 보도했다. 이후 일정은 소속사 공지를 따른다.",
+      "tag": "건강·일정",
+      "time": "12/23 · 17:34",
+      "source_label": "OSEN",
+      "source_tier": "C · 언론 보도"
+    },
+    "6": {
+      "headline": "씨엔블루 캐럴 커버 및 콘서트 소식",
+      "summary": "23일 보도에 따르면 22일 Wham!의 Last Christmas 커버 영상이 공개됐고, 2027년 2월 서울 KSPO DOME 공연은 전 회차 매진됐다.",
+      "tag": "팬 콘텐츠",
+      "time": "12/23 · 10:53",
+      "source_label": "KBS WORLD / Newsis",
+      "source_tier": "C · 언론 보도"
+    }
+  },
+  "news_insights": {
+    "title": "뉴스 분석",
+    "basis": "이번 일보에서 확인한 뉴스만 집계했습니다. 수치는 기사 건수이며 인기 순위나 여론을 뜻하지 않습니다.",
+    "topics": "뉴스 주제",
+    "release": "음원 발매",
+    "events": "공연 및 출연진",
+    "content": "티저 및 팬 콘텐츠",
+    "legal": "법무·분쟁",
+    "other": "기타 소식",
+    "sources": "출처별 집계",
+    "official": "공식·공인 예매·발매 플랫폼",
+    "reported": "언론사 원문 보도",
+    "mixed": "독립 출처 교차 확인",
+    "unspecified": "출처 유형 미확인",
+    "all": "전체 건수",
+    "detail": "관련 소식 보기",
+    "legal_updates": "법무·분쟁 진행 상황",
+    "no_legal": "이번 일보에는 확인된 법무·분쟁 소식이 없습니다.",
+    "comment": "댓글 감성",
+    "no_comment": "검증된 댓글 표본이 없어 감성 점수와 추이를 표시하지 않습니다."
+  }
+}

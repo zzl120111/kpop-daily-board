@@ -1,0 +1,3398 @@
+{
+  "schema": "kpulse-daily-edition.v1",
+  "report_date": "2026-12-23",
+  "assembled_at": "2026-12-24T00:00:00+08:00",
+  "timezone": "Asia/Seoul",
+  "release_status": "published_daily",
+  "source_count": 1,
+  "row_count": 100,
+  "news": [
+    {
+      "id": "lee-know-know-1223",
+      "artist": "Lee Know",
+      "tag": "预告",
+      "time": "12/23 · 10:23 KST",
+      "title": "Lee Know 将发行首张个人特别专辑《KNOW》",
+      "summary": "JYP确认首张个人特别专辑定于2027年1月19日14:00 KST发行，预告片于23日公开。",
+      "source": "https://straykids.jype.com/notice/fpux7qjr?NoticeNumber=1487",
+      "source_text": "JYP / 韩联社",
+      "source_category": "official",
+      "source_tier": "official"
+    },
+    {
+      "id": "finkl-company-1223",
+      "artist": "Fin.K.L",
+      "tag": "节目",
+      "time": "12/23 · 10:06 KST",
+      "title": "Fin.K.L 四人音乐综艺确定首播",
+      "summary": "KBS2音乐真人秀《핑클컴퍼니》记录四人筹备新歌，2027年1月15日20:30 KST首播。",
+      "source": "https://www.yna.co.kr/view/AKR20261223054100005",
+      "source_text": "韩联社",
+      "source_category": "media",
+      "source_tier": "reported"
+    },
+    {
+      "id": "onf-nocturne-tracks-1223",
+      "artist": "ONF",
+      "tag": "预告",
+      "time": "12/23 · 00:00 KST",
+      "title": "ONF 公开《NOCTURNE》五首曲目",
+      "summary": "23日零时公开第十张迷你专辑曲目表，共五首，计划2027年1月11日18:00 KST发行。",
+      "source": "https://www.slist.kr/news/articleView.html?idxno=791862",
+      "source_text": "Single List（引述经纪方）",
+      "source_category": "media",
+      "source_tier": "reported"
+    },
+    {
+      "id": "jimin-like-crazy-15b-1223",
+      "artist": "Jimin",
+      "tag": "纪录",
+      "time": "12/23 · 11:00 KST",
+      "title": "Jimin《Like Crazy》Spotify累计15亿播放",
+      "summary": "BIGHIT表示该曲累计达到15亿次，为Jimin第二首达此里程碑的歌曲；并非单日播放量。",
+      "source": "https://www.yna.co.kr/amp/view/AKR20261223073900005",
+      "source_text": "韩联社（引述BIGHIT）",
+      "source_category": "media",
+      "source_tier": "reported"
+    },
+    {
+      "id": "yooa-fanmeeting-1223",
+      "artist": "YooA",
+      "tag": "演出",
+      "time": "12/23 · 报道",
+      "title": "YooA 公布三城个人见面会",
+      "summary": "2027年1月17日首尔、1月30日台北、2月27日东京；为公开未来安排，不是已完成演出。",
+      "source": "https://world.kbs.co.kr/service/contents_view.htm?board_seq=473661&id=&lang=k&menu_cate=enternews",
+      "source_text": "KBS WORLD",
+      "source_category": "media",
+      "source_tier": "reported"
+    },
+    {
+      "id": "felix-influenza-1223",
+      "artist": "Felix",
+      "tag": "健康与活动",
+      "time": "12/23 · 17:34 KST",
+      "title": "Felix 因流感休息并缺席录制",
+      "summary": "OSEN于23日报道Felix因甲型流感休息、未参加相关录制；后续活动以经纪方公告为准。",
+      "source": "https://www5.osen.co.kr/article/G1112926629",
+      "source_text": "OSEN",
+      "source_category": "media",
+      "source_tier": "reported"
+    },
+    {
+      "id": "cnblue-christmas-1223",
+      "artist": "CNBLUE",
+      "tag": "粉丝内容",
+      "time": "12/23 · 10:53 KST",
+      "title": "CNBLUE 年末翻唱及演唱会动态",
+      "summary": "23日报道：22日发布Wham!《Last Christmas》乐队翻唱视频；2027年2月首尔KSPO DOME演出报道为全场次售罄。",
+      "source": "https://world.kbs.co.kr/service/contents_view.htm?board_seq=473656&id=&lang=k&menu_cate=enternews&page=",
+      "source_text": "KBS WORLD / Newsis",
+      "source_category": "media",
+      "source_tier": "reported"
+    }
+  ],
+  "platforms": [
+    {
+      "key": "flo",
+      "name": "FLO",
+      "kind": "rolling_24h_natural_day_window",
+      "period": "23日韩国自然日完整24小时滚动榜 · 24日00:00 KST截止 · 非正式日榜结算",
+      "url": "https://www.music-flo.com/browse",
+      "evidence": "https://www.music-flo.com/browse",
+      "rows": [
+        {
+          "rank": 1,
+          "platform_track_id": "593496108",
+          "title": "꿈꾸던 어른이 되었나요?",
+          "artist": "머무르",
+          "delta": null
+        },
+        {
+          "rank": 2,
+          "platform_track_id": "3609137",
+          "title": "연애의 조건",
+          "artist": "베스티 (BESTie)",
+          "delta": null
+        },
+        {
+          "rank": 3,
+          "platform_track_id": "568152509",
+          "title": "이 밤을 빌려 말해요",
+          "artist": "PLAVE",
+          "delta": null
+        },
+        {
+          "rank": 4,
+          "platform_track_id": "614158747",
+          "title": "체포하겠어",
+          "artist": "아일릿(ILLIT)",
+          "delta": null
+        },
+        {
+          "rank": 5,
+          "platform_track_id": "611656860",
+          "title": "NEON",
+          "artist": "A2O LITE & A2O",
+          "delta": null
+        },
+        {
+          "rank": 6,
+          "platform_track_id": "611484711",
+          "title": "Star Trace",
+          "artist": "PLAVE",
+          "delta": null
+        },
+        {
+          "rank": 7,
+          "platform_track_id": "619893419",
+          "title": "Lowkey",
+          "artist": "PLAVE & RIIZE",
+          "delta": null
+        },
+        {
+          "rank": 8,
+          "platform_track_id": "611484709",
+          "title": "푸른 하늘에 단비",
+          "artist": "PLAVE",
+          "delta": null
+        },
+        {
+          "rank": 9,
+          "platform_track_id": "611484716",
+          "title": "The Answer Is Yes",
+          "artist": "PLAVE",
+          "delta": null
+        },
+        {
+          "rank": 10,
+          "platform_track_id": "611484720",
+          "title": "Rewind",
+          "artist": "PLAVE",
+          "delta": null
+        },
+        {
+          "rank": 11,
+          "platform_track_id": "611484705",
+          "title": "꾼",
+          "artist": "PLAVE",
+          "delta": null
+        },
+        {
+          "rank": 12,
+          "platform_track_id": "614547418",
+          "title": "With",
+          "artist": "RESCENE (리센느)",
+          "delta": null
+        },
+        {
+          "rank": 13,
+          "platform_track_id": "613347986",
+          "title": "Star Trace (Future House Remix by jeonghyeon)",
+          "artist": "PLAVE",
+          "delta": null
+        },
+        {
+          "rank": 14,
+          "platform_track_id": "512384615",
+          "title": "LOVE ATTACK",
+          "artist": "RESCENE (리센느)",
+          "delta": null
+        },
+        {
+          "rank": 15,
+          "platform_track_id": "612604884",
+          "title": "Star Trace (Afro Remix by IMLAY)",
+          "artist": "PLAVE",
+          "delta": 1
+        },
+        {
+          "rank": 16,
+          "platform_track_id": "589207608",
+          "title": "BAD",
+          "artist": "ATEEZ(에이티즈)",
+          "delta": -1
+        },
+        {
+          "rank": 17,
+          "platform_track_id": "488840554",
+          "title": "생각을 멈추다 보면",
+          "artist": "최유리",
+          "delta": null
+        },
+        {
+          "rank": 18,
+          "platform_track_id": "606236882",
+          "title": "퇴사할게여 (Narr. 기안84)",
+          "artist": "소연 (SOYEON)",
+          "delta": null
+        },
+        {
+          "rank": 19,
+          "platform_track_id": "3778011",
+          "title": "Santa Tell Me",
+          "artist": "Ariana Grande",
+          "delta": null
+        },
+        {
+          "rank": 20,
+          "platform_track_id": "448241048",
+          "title": "사랑은 늘 도망가",
+          "artist": "임영웅",
+          "delta": 1
+        },
+        {
+          "rank": 21,
+          "platform_track_id": "585001170",
+          "title": "REDRED",
+          "artist": "CORTIS (코르티스)",
+          "delta": -1
+        },
+        {
+          "rank": 22,
+          "platform_track_id": "421022419",
+          "title": "All I Want for Christmas Is You",
+          "artist": "Mariah Carey",
+          "delta": null
+        },
+        {
+          "rank": 23,
+          "platform_track_id": "588355132",
+          "title": "갑자기",
+          "artist": "아이오아이 (I.O.I)",
+          "delta": null
+        },
+        {
+          "rank": 24,
+          "platform_track_id": "453344141",
+          "title": "우리들의 블루스",
+          "artist": "임영웅",
+          "delta": null
+        },
+        {
+          "rank": 25,
+          "platform_track_id": "588335895",
+          "title": "외사랑 (feat. 최유리)",
+          "artist": "진영",
+          "delta": null
+        },
+        {
+          "rank": 26,
+          "platform_track_id": "586525769",
+          "title": "It′s Me",
+          "artist": "아일릿(ILLIT)",
+          "delta": null
+        },
+        {
+          "rank": 27,
+          "platform_track_id": "587629094",
+          "title": "Heavy Serenade",
+          "artist": "NMIXX",
+          "delta": null
+        },
+        {
+          "rank": 28,
+          "platform_track_id": "606663770",
+          "title": "또또",
+          "artist": "임영웅",
+          "delta": 1
+        },
+        {
+          "rank": 29,
+          "platform_track_id": "553308721",
+          "title": "순간을 영원처럼",
+          "artist": "임영웅",
+          "delta": 2
+        },
+        {
+          "rank": 30,
+          "platform_track_id": "433363674",
+          "title": "Make It To Christmas",
+          "artist": "Alessia Cara",
+          "delta": -2
+        },
+        {
+          "rank": 31,
+          "platform_track_id": "606663771",
+          "title": "부디 행복해질 것",
+          "artist": "임영웅",
+          "delta": 2
+        },
+        {
+          "rank": 32,
+          "platform_track_id": "606663769",
+          "title": "Baila",
+          "artist": "임영웅",
+          "delta": 4
+        },
+        {
+          "rank": 33,
+          "platform_track_id": "553308728",
+          "title": "그댈 위한 멜로디",
+          "artist": "임영웅",
+          "delta": 4
+        },
+        {
+          "rank": 34,
+          "platform_track_id": "612980813",
+          "title": "Looks Can Kill",
+          "artist": "IVE (아이브)",
+          "delta": -4
+        },
+        {
+          "rank": 35,
+          "platform_track_id": "606663773",
+          "title": "모래 알갱이 RE",
+          "artist": "임영웅",
+          "delta": 4
+        },
+        {
+          "rank": 36,
+          "platform_track_id": "606663774",
+          "title": "사랑은 늘 도망가 RE",
+          "artist": "임영웅",
+          "delta": 4
+        },
+        {
+          "rank": 37,
+          "platform_track_id": "606663766",
+          "title": "모이세",
+          "artist": "임영웅",
+          "delta": 4
+        },
+        {
+          "rank": 38,
+          "platform_track_id": "620763893",
+          "title": "Love is Blind (Feat. Jung Kook of BTS)",
+          "artist": "코드 쿤스트 (CODE KUNST) & 정국",
+          "delta": -6
+        },
+        {
+          "rank": 39,
+          "platform_track_id": "606663775",
+          "title": "A Bientot RE",
+          "artist": "임영웅",
+          "delta": 5
+        },
+        {
+          "rank": 40,
+          "platform_track_id": "606663777",
+          "title": "New York",
+          "artist": "임영웅",
+          "delta": 3
+        },
+        {
+          "rank": 41,
+          "platform_track_id": "606663776",
+          "title": "살아온 우리에게",
+          "artist": "임영웅",
+          "delta": 4
+        },
+        {
+          "rank": 42,
+          "platform_track_id": "606663772",
+          "title": "미워요 RE",
+          "artist": "임영웅",
+          "delta": 4
+        },
+        {
+          "rank": 43,
+          "platform_track_id": "553308732",
+          "title": "나는야 HERO",
+          "artist": "임영웅",
+          "delta": 4
+        },
+        {
+          "rank": 44,
+          "platform_track_id": "472113713",
+          "title": "Drowning",
+          "artist": "WOODZ",
+          "delta": -10
+        },
+        {
+          "rank": 45,
+          "platform_track_id": "3306856",
+          "title": "첫 눈",
+          "artist": "EXO",
+          "delta": -10
+        },
+        {
+          "rank": 46,
+          "platform_track_id": "595170660",
+          "title": "만찬가",
+          "artist": "태연 (TAEYEON)",
+          "delta": -8
+        },
+        {
+          "rank": 47,
+          "platform_track_id": "558421855",
+          "title": "Good Goodbye",
+          "artist": "화사 (HWASA)",
+          "delta": -5
+        },
+        {
+          "rank": 48,
+          "platform_track_id": "546315173",
+          "title": "Deja Vu",
+          "artist": "RESCENE (리센느)",
+          "delta": null
+        },
+        {
+          "rank": 49,
+          "platform_track_id": "516706177",
+          "title": "내게 사랑이 뭐냐고 물어본다면",
+          "artist": "로이킴",
+          "delta": null
+        },
+        {
+          "rank": 50,
+          "platform_track_id": "5035960",
+          "title": "Snowman",
+          "artist": "Sia",
+          "delta": null
+        },
+        {
+          "rank": 51,
+          "platform_track_id": "614547419",
+          "title": "백화요란 (Inside Out)",
+          "artist": "RESCENE (리센느)",
+          "delta": null
+        },
+        {
+          "rank": 52,
+          "platform_track_id": "502171414",
+          "title": "Popcorn",
+          "artist": "도경수(D.O.)",
+          "delta": null
+        },
+        {
+          "rank": 53,
+          "platform_track_id": "445148279",
+          "title": "봄 내음보다 너를",
+          "artist": "김나영",
+          "delta": null
+        },
+        {
+          "rank": 54,
+          "platform_track_id": "2833747",
+          "title": "크리스마스니까",
+          "artist": "성시경 & 박효신 & 이석훈 & 서인국 & VIXX (빅스)",
+          "delta": null
+        },
+        {
+          "rank": 55,
+          "platform_track_id": "449495994",
+          "title": "눈이 오잖아(Feat.헤이즈)",
+          "artist": "이무진",
+          "delta": null
+        },
+        {
+          "rank": 56,
+          "platform_track_id": "595700972",
+          "title": "Pretty Girl",
+          "artist": "RESCENE (리센느)",
+          "delta": 1
+        },
+        {
+          "rank": 57,
+          "platform_track_id": "421404293",
+          "title": "Underneath the Tree",
+          "artist": "Kelly Clarkson",
+          "delta": -1
+        },
+        {
+          "rank": 58,
+          "platform_track_id": "582965807",
+          "title": "기쁨, 슬픔, 아름다운 마음",
+          "artist": "AKMU (악뮤)",
+          "delta": null
+        },
+        {
+          "rank": 59,
+          "platform_track_id": "80279378",
+          "title": "Must Have Love (우리들의 겨울)",
+          "artist": "SG워너비 & 브라운아이드걸스",
+          "delta": null
+        },
+        {
+          "rank": 60,
+          "platform_track_id": "578656016",
+          "title": "캐치 캐치",
+          "artist": "YENA (최예나)",
+          "delta": null
+        },
+        {
+          "rank": 61,
+          "platform_track_id": "455517915",
+          "title": "빛이 나는 사람",
+          "artist": "김호중",
+          "delta": 4
+        },
+        {
+          "rank": 62,
+          "platform_track_id": "500184579",
+          "title": "그대... 떠나도",
+          "artist": "김호중",
+          "delta": 4
+        },
+        {
+          "rank": 63,
+          "platform_track_id": "500184590",
+          "title": "함께 가 줄래",
+          "artist": "김호중",
+          "delta": 4
+        },
+        {
+          "rank": 64,
+          "platform_track_id": "500184592",
+          "title": "쏜살",
+          "artist": "김호중",
+          "delta": 4
+        },
+        {
+          "rank": 65,
+          "platform_track_id": "500184583",
+          "title": "봄날에",
+          "artist": "김호중",
+          "delta": 4
+        },
+        {
+          "rank": 66,
+          "platform_track_id": "500184586",
+          "title": "바람이 부는 날엔",
+          "artist": "김호중",
+          "delta": 4
+        },
+        {
+          "rank": 67,
+          "platform_track_id": "500184593",
+          "title": "별 헤는 밤",
+          "artist": "김호중",
+          "delta": 6
+        },
+        {
+          "rank": 68,
+          "platform_track_id": "480717292",
+          "title": "그대만 있다면 (여름날 우리 X 너드커넥션 (Nerd Connection))",
+          "artist": "너드커넥션 (Nerd Connection)",
+          "delta": -6
+        },
+        {
+          "rank": 69,
+          "platform_track_id": "427675419",
+          "title": "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지",
+          "artist": "AKMU (악뮤)",
+          "delta": -6
+        },
+        {
+          "rank": 70,
+          "platform_track_id": "558552862",
+          "title": "타임캡슐",
+          "artist": "다비치",
+          "delta": -9
+        },
+        {
+          "rank": 71,
+          "platform_track_id": "481296937",
+          "title": "사랑하게 될 거야",
+          "artist": "한로로",
+          "delta": -7
+        },
+        {
+          "rank": 72,
+          "platform_track_id": "576104327",
+          "title": "RUDE!",
+          "artist": "Hearts2Hearts (하츠투하츠)",
+          "delta": -1
+        },
+        {
+          "rank": 73,
+          "platform_track_id": "590800422",
+          "title": "LEMONADE",
+          "artist": "aespa",
+          "delta": -1
+        },
+        {
+          "rank": 74,
+          "platform_track_id": "534453177",
+          "title": "어제보다 슬픈 오늘",
+          "artist": "우디 (Woody)",
+          "delta": null
+        },
+        {
+          "rank": 75,
+          "platform_track_id": "2150697",
+          "title": "미리 메리 크리스마스 (FEAT. 천둥 OF MBLAQ)",
+          "artist": "아이유 (IU)",
+          "delta": null
+        },
+        {
+          "rank": 76,
+          "platform_track_id": "532700908",
+          "title": "Flower",
+          "artist": "오반(OVAN)",
+          "delta": null
+        },
+        {
+          "rank": 77,
+          "platform_track_id": "496016865",
+          "title": "천상연",
+          "artist": "이창섭",
+          "delta": null
+        },
+        {
+          "rank": 78,
+          "platform_track_id": "618756865",
+          "title": "기립 (GiiiRIP)",
+          "artist": "BIGBANG (빅뱅)",
+          "delta": null
+        },
+        {
+          "rank": 79,
+          "platform_track_id": "556743381",
+          "title": "Blue Valentine",
+          "artist": "NMIXX",
+          "delta": null
+        },
+        {
+          "rank": 80,
+          "platform_track_id": "500376789",
+          "title": "소나기",
+          "artist": "이클립스 (ECLIPSE)",
+          "delta": null
+        },
+        {
+          "rank": 81,
+          "platform_track_id": "588388214",
+          "title": "마음의 숲",
+          "artist": "조선힙합",
+          "delta": null
+        },
+        {
+          "rank": 82,
+          "platform_track_id": "550039771",
+          "title": "0+0",
+          "artist": "한로로",
+          "delta": null
+        },
+        {
+          "rank": 83,
+          "platform_track_id": "3387407",
+          "title": "너의 모든 순간",
+          "artist": "성시경",
+          "delta": 1
+        },
+        {
+          "rank": 84,
+          "platform_track_id": "449928712",
+          "title": "인사",
+          "artist": "범진",
+          "delta": -1
+        },
+        {
+          "rank": 85,
+          "platform_track_id": "525499540",
+          "title": "모르시나요(PROD.로코베리)",
+          "artist": "조째즈",
+          "delta": null
+        },
+        {
+          "rank": 86,
+          "platform_track_id": "571984528",
+          "title": "404 (New Era)",
+          "artist": "KiiiKiii (키키)",
+          "delta": null
+        },
+        {
+          "rank": 87,
+          "platform_track_id": "613369354",
+          "title": "삐그덕 (Feat. 아이유)",
+          "artist": "Crush",
+          "delta": null
+        },
+        {
+          "rank": 88,
+          "platform_track_id": "574160394",
+          "title": "BANG BANG",
+          "artist": "IVE (아이브)",
+          "delta": null
+        },
+        {
+          "rank": 89,
+          "platform_track_id": "582965804",
+          "title": "소문의 낙원",
+          "artist": "AKMU (악뮤)",
+          "delta": 1
+        },
+        {
+          "rank": 90,
+          "platform_track_id": "547753393",
+          "title": "멸종위기사랑",
+          "artist": "이찬혁",
+          "delta": -1
+        },
+        {
+          "rank": 91,
+          "platform_track_id": "618014327",
+          "title": "사쿠란보",
+          "artist": "YENA (최예나)",
+          "delta": null
+        },
+        {
+          "rank": 92,
+          "platform_track_id": "446012174",
+          "title": "다정히 내 이름을 부르면",
+          "artist": "경서예지 & 전건호",
+          "delta": null
+        },
+        {
+          "rank": 93,
+          "platform_track_id": "3318679",
+          "title": "Last Christmas",
+          "artist": "Ariana Grande",
+          "delta": 1
+        },
+        {
+          "rank": 94,
+          "platform_track_id": "517156107",
+          "title": "Whiplash",
+          "artist": "aespa",
+          "delta": -1
+        },
+        {
+          "rank": 95,
+          "platform_track_id": "447338636",
+          "title": "가까운 듯 먼 그대여",
+          "artist": "카더가든",
+          "delta": null
+        },
+        {
+          "rank": 96,
+          "platform_track_id": "611314985",
+          "title": "Drip",
+          "artist": "ATEEZ(에이티즈)",
+          "delta": 1
+        },
+        {
+          "rank": 97,
+          "platform_track_id": "3800162",
+          "title": "Text Me Merry Christmas (feat. Kristen Bell)",
+          "artist": "Straight No Chaser",
+          "delta": -1
+        },
+        {
+          "rank": 98,
+          "platform_track_id": "585401542",
+          "title": "떠나가요, 떠나지마요 : 시대를 초월한 마음",
+          "artist": "순순희(기태) & 백예슬",
+          "delta": null
+        },
+        {
+          "rank": 99,
+          "platform_track_id": "522311944",
+          "title": "toxic till the end",
+          "artist": "로제 (ROSÉ)",
+          "delta": null
+        },
+        {
+          "rank": 100,
+          "platform_track_id": "609093439",
+          "title": "CRASH",
+          "artist": "ALLDAY PROJECT",
+          "delta": null
+        }
+      ]
+    }
+  ],
+  "coverage_status": "available_sources_only",
+  "excluded": [
+    {
+      "platform": "Melon",
+      "reason": "23日结束边界 · 24日00:00 KST TOP100完整快照 · 非正式日榜"
+    },
+    {
+      "platform": "Genie",
+      "reason": "23日目标榜期待核：页面实际显示24日"
+    },
+    {
+      "platform": "Bugs",
+      "reason": "23日正式日榜待核：官网503"
+    },
+    {
+      "platform": "VIBE",
+      "reason": "23日榜待核：页面未呈现可核榜位"
+    },
+    {
+      "platform": "Spotify KR",
+      "reason": "23日官方韩国Top50待核：网页仅可读部分且无明确日期"
+    },
+    {
+      "platform": "Apple Music KR",
+      "reason": "23日 Captunes 韩国 Top100 第三方同日期参考 · 非官方结算"
+    }
+  ],
+  "localizations": [
+    "zh-CN",
+    "zh-TW",
+    "zh-HK",
+    "zh-MO",
+    "en",
+    "ko"
+  ],
+  "dated_supplements": [],
+  "verified_panels": {
+    "ranking_matrix_scope": "仅FLO 100名当天滚动窗口；其他快照参考，不计算跨口径综合分",
+    "daily_comparison": "正式日榜仍待核，无相同口径正式日榜跨日涨跌。"
+  },
+  "period_context": {
+    "circle_digital": {
+      "source": "https://circlechart.kr/page_chart/onoff.circle?hitYear=2026&nationGbn=T&serviceGbn=ALL&targetTime=50&termGbn=week&yearTime=3",
+      "week": 50,
+      "from": "2026-12-06",
+      "to": "2026-12-12",
+      "rows": [
+        {
+          "rank": 1,
+          "title": "꿈꾸던 어른이 되었나요?",
+          "artist": "머무르",
+          "streams": null,
+          "index": 18789681,
+          "d": null
+        },
+        {
+          "rank": 2,
+          "title": "체포하겠어",
+          "artist": "아일릿(ILLIT)",
+          "streams": null,
+          "index": 14179093,
+          "d": null
+        },
+        {
+          "rank": 3,
+          "title": "NEON",
+          "artist": "A2O, A2O LITE",
+          "streams": null,
+          "index": 13488171,
+          "d": null
+        },
+        {
+          "rank": 4,
+          "title": "연애의 조건 (Love Options)",
+          "artist": "베스티 (BESTie)",
+          "streams": null,
+          "index": 11948292,
+          "d": null
+        },
+        {
+          "rank": 5,
+          "title": "With",
+          "artist": "RESCENE (리센느)",
+          "streams": null,
+          "index": 10544278,
+          "d": null
+        },
+        {
+          "rank": 6,
+          "title": "LOVE ATTACK",
+          "artist": "RESCENE (리센느)",
+          "streams": null,
+          "index": 9379930,
+          "d": null
+        },
+        {
+          "rank": 7,
+          "title": "생각을 멈추다 보면",
+          "artist": "최유리",
+          "streams": null,
+          "index": 9290469,
+          "d": null
+        },
+        {
+          "rank": 8,
+          "title": "REDRED",
+          "artist": "CORTIS (코르티스)",
+          "streams": null,
+          "index": 8244661,
+          "d": null
+        },
+        {
+          "rank": 9,
+          "title": "퇴사할게여 (Narr. 기안84)",
+          "artist": "소연 (SOYEON)",
+          "streams": null,
+          "index": 8211488,
+          "d": null
+        },
+        {
+          "rank": 10,
+          "title": "백화요란 (Inside Out)",
+          "artist": "RESCENE (리센느)",
+          "streams": null,
+          "index": 7718698,
+          "d": null
+        },
+        {
+          "rank": 11,
+          "title": "Love is Blind (Feat. Jung Kook of BTS)",
+          "artist": "코드 쿤스트 (CODE KUNST)",
+          "streams": null,
+          "index": 7169691,
+          "d": null
+        },
+        {
+          "rank": 12,
+          "title": "BAD",
+          "artist": "ATEEZ (에이티즈)",
+          "streams": null,
+          "index": 7111923,
+          "d": null
+        },
+        {
+          "rank": 13,
+          "title": "갑자기",
+          "artist": "아이오아이 (I.O.I)",
+          "streams": null,
+          "index": 6908877,
+          "d": null
+        },
+        {
+          "rank": 14,
+          "title": "It`s Me",
+          "artist": "아일릿(ILLIT)",
+          "streams": null,
+          "index": 6845251,
+          "d": null
+        },
+        {
+          "rank": 15,
+          "title": "Drowning",
+          "artist": "WOODZ (조승연)",
+          "streams": null,
+          "index": 6771651,
+          "d": null
+        }
+      ],
+      "unit": "circle_digital_index"
+    },
+    "circle_global_kpop": {
+      "source": "https://circlechart.kr/page_chart/global.circle?termGbn=week&yyyymmdd=20261206",
+      "week": 50,
+      "from": "2026-12-06",
+      "to": "2026-12-12",
+      "rows": [
+        {
+          "rank": 1,
+          "title": "연애의 조건 (Love Options)",
+          "artist": "베스티 (BESTie)",
+          "streams": null,
+          "index": null,
+          "d": null
+        },
+        {
+          "rank": 2,
+          "title": "꿈꾸던 어른이 되었나요?",
+          "artist": "머무르",
+          "streams": null,
+          "index": null,
+          "d": null
+        },
+        {
+          "rank": 3,
+          "title": "Love is Blind (Feat. Jung Kook of BTS)",
+          "artist": "코드 쿤스트 (CODE KUNST)",
+          "streams": null,
+          "index": null,
+          "d": null
+        },
+        {
+          "rank": 4,
+          "title": "체포하겠어",
+          "artist": "아일릿(ILLIT)",
+          "streams": null,
+          "index": null,
+          "d": null
+        },
+        {
+          "rank": 5,
+          "title": "Golden",
+          "artist": "HUNTR/X, EJAE, AUDREY NUNA, REI AMI, KPop Demon Hunters Cast",
+          "streams": null,
+          "index": null,
+          "d": null
+        },
+        {
+          "rank": 6,
+          "title": "SWIM",
+          "artist": "방탄소년단",
+          "streams": null,
+          "index": null,
+          "d": null
+        },
+        {
+          "rank": 7,
+          "title": "NEON",
+          "artist": "A2O, A2O LITE",
+          "streams": null,
+          "index": null,
+          "d": null
+        },
+        {
+          "rank": 8,
+          "title": "It`s Me",
+          "artist": "아일릿(ILLIT)",
+          "streams": null,
+          "index": null,
+          "d": null
+        },
+        {
+          "rank": 9,
+          "title": "APT.",
+          "artist": "로제 (ROSE), Bruno Mars",
+          "streams": null,
+          "index": null,
+          "d": null
+        },
+        {
+          "rank": 10,
+          "title": "REDRED",
+          "artist": "CORTIS (코르티스)",
+          "streams": null,
+          "index": null,
+          "d": null
+        }
+      ],
+      "unit": "rank"
+    },
+    "historical_mv": {
+      "from": "2026-12-04",
+      "to": "2026-12-13",
+      "provider": "Kworb",
+      "source_archive": "./2026-12-17.html#yt",
+      "source_date_timezone_unverified": true,
+      "latest_kst_natural_day_available": false,
+      "sample_video_count": 15,
+      "totals": [
+        {
+          "date": "2026-12-04",
+          "views": 10413149
+        },
+        {
+          "date": "2026-12-05",
+          "views": 10492832
+        },
+        {
+          "date": "2026-12-06",
+          "views": 9115732
+        },
+        {
+          "date": "2026-12-07",
+          "views": 8826799
+        },
+        {
+          "date": "2026-12-08",
+          "views": 8799040
+        },
+        {
+          "date": "2026-12-09",
+          "views": 8812531
+        },
+        {
+          "date": "2026-12-10",
+          "views": 8589775
+        },
+        {
+          "date": "2026-12-11",
+          "views": 9815168
+        },
+        {
+          "date": "2026-12-12",
+          "views": 10226768
+        },
+        {
+          "date": "2026-12-13",
+          "views": 9734641
+        }
+      ],
+      "video_rows": [
+        {
+          "slug": "illit",
+          "group": "ILLIT",
+          "title": "ILLIT '체포하겠어' Official MV",
+          "vid": "V2V9-9VhYJo",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            1459488,
+            1448650,
+            1199352,
+            1199352,
+            1168962,
+            1118280,
+            1118280,
+            1254925,
+            1311144,
+            1303105
+          ],
+          "lastDate": "2026-12-13",
+          "last": 1303105,
+          "prev": 1311144,
+          "d": -8039,
+          "pct": -0.6,
+          "d7": 8.7,
+          "total": 12581538
+        },
+        {
+          "slug": "kpop_top",
+          "group": "ILLIT",
+          "title": "ILLIT (아일릿) ‘It’s Me’ Official MV",
+          "vid": "bMhDJ0S0OBA",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            1106472,
+            1100918,
+            971688,
+            971688,
+            982503,
+            1000488,
+            1000488,
+            1146511,
+            1206552,
+            1196352
+          ],
+          "lastDate": "2026-12-13",
+          "last": 1196352,
+          "prev": 1206552,
+          "d": -10200,
+          "pct": -0.8,
+          "d7": 23.1,
+          "total": 10683660
+        },
+        {
+          "slug": "kpop_top",
+          "group": "KATSEYE",
+          "title": "KATSEYE (캣츠아이) \"Animal\" Official MV",
+          "vid": "m7k9UMcHbr0",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            1018608,
+            1009954,
+            810408,
+            810408,
+            803188,
+            790992,
+            790992,
+            949722,
+            1015056,
+            1006213
+          ],
+          "lastDate": "2026-12-13",
+          "last": 1006213,
+          "prev": 1015056,
+          "d": -8843,
+          "pct": -0.9,
+          "d7": 24.2,
+          "total": 9005541
+        },
+        {
+          "slug": "kpop_top",
+          "group": "LISA",
+          "title": "LISA - SaWaDiKa (Official Music Video)",
+          "vid": "FyS5dAywkEo",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            1282780,
+            1444801,
+            1383388,
+            1182646,
+            1143560,
+            1172682,
+            1024795,
+            1153004,
+            1163809,
+            990889
+          ],
+          "lastDate": "2026-12-13",
+          "last": 990889,
+          "prev": 1163809,
+          "d": -172920,
+          "pct": -14.9,
+          "d7": -28.4,
+          "total": 11942354
+        },
+        {
+          "slug": "kpop_top",
+          "group": "LE SSERAFIM",
+          "title": "LE SSERAFIM (르세라핌) x ILLIT (아일릿) x KATSEYE (캣츠아이) 'ICONIC BY MISTAKE' Official MV",
+          "vid": "27C4pfRsf9g",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            756264,
+            751267,
+            635232,
+            635232,
+            653005,
+            682512,
+            682512,
+            786547,
+            829368,
+            821453
+          ],
+          "lastDate": "2026-12-13",
+          "last": 821453,
+          "prev": 829368,
+          "d": -7915,
+          "pct": -1,
+          "d7": 29.3,
+          "total": 7233392
+        },
+        {
+          "slug": "kpop_top",
+          "group": "KATSEYE",
+          "title": "KATSEYE (캣츠아이) 'Hootie Frutti' Official MV",
+          "vid": "is8UDe2PhKQ",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            832368,
+            824458,
+            641976,
+            641976,
+            635920,
+            625680,
+            625680,
+            745299,
+            794472,
+            787161
+          ],
+          "lastDate": "2026-12-13",
+          "last": 787161,
+          "prev": 794472,
+          "d": -7311,
+          "pct": -0.9,
+          "d7": 22.6,
+          "total": 7154990
+        },
+        {
+          "slug": "kpop_top",
+          "group": "BTS",
+          "title": "BTS (방탄소년단) '2.0' Official MV",
+          "vid": "_gyultVTesk",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            778416,
+            775439,
+            706368,
+            706368,
+            701447,
+            693168,
+            693168,
+            750738,
+            774432,
+            771121
+          ],
+          "lastDate": "2026-12-13",
+          "last": 771121,
+          "prev": 774432,
+          "d": -3311,
+          "pct": -0.4,
+          "d7": 9.2,
+          "total": 7350665
+        },
+        {
+          "slug": "a2o",
+          "group": "A2O",
+          "title": "A2O LITE 'NEON' Official Video",
+          "vid": "D968qfUZMUE",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            884958,
+            895452,
+            806413,
+            734091,
+            708685,
+            740633,
+            731045,
+            840726,
+            871980,
+            743833
+          ],
+          "lastDate": "2026-12-13",
+          "last": 743833,
+          "prev": 871980,
+          "d": -128147,
+          "pct": -14.7,
+          "d7": -7.8,
+          "total": 7957816
+        },
+        {
+          "slug": "kpop_top",
+          "group": "KATSEYE",
+          "title": "KATSEYE (캣츠아이) \"Gameboy” Official MV",
+          "vid": "-bC4iak3kxg",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            655896,
+            649888,
+            511584,
+            511584,
+            501290,
+            483984,
+            483984,
+            570782,
+            606504,
+            603308
+          ],
+          "lastDate": "2026-12-13",
+          "last": 603308,
+          "prev": 606504,
+          "d": -3196,
+          "pct": -0.5,
+          "d7": 17.9,
+          "total": 5578804
+        },
+        {
+          "slug": "kpop_top",
+          "group": "ATEEZ",
+          "title": "ATEEZ(에이티즈) - 'BAD' Official MV",
+          "vid": "-q_S27LbNKU",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            470704,
+            467045,
+            426457,
+            407000,
+            406548,
+            439274,
+            438398,
+            503445,
+            525639,
+            461736
+          ],
+          "lastDate": "2026-12-13",
+          "last": 461736,
+          "prev": 525639,
+          "d": -63903,
+          "pct": -12.2,
+          "d7": 8.3,
+          "total": 4546246
+        },
+        {
+          "slug": "kpop_top",
+          "group": "LISA",
+          "title": "LISA - Tarantino (Official Music Video)",
+          "vid": "-5ZXrO_lYSA",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            542331,
+            516992,
+            442348,
+            450338,
+            484666,
+            432550,
+            350888,
+            395797,
+            425461,
+            360002
+          ],
+          "lastDate": "2026-12-13",
+          "last": 360002,
+          "prev": 425461,
+          "d": -65459,
+          "pct": -15.4,
+          "d7": -18.6,
+          "total": 4401373
+        },
+        {
+          "slug": "newjeans",
+          "group": "NewJeans",
+          "title": "NewJeans (뉴진스) 'OMG' Official MV (Performance ver.1)",
+          "vid": "sVTy_wmn5SU",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            256992,
+            245431,
+            226032,
+            226032,
+            251416,
+            261864,
+            251003,
+            283464,
+            283464,
+            276513
+          ],
+          "lastDate": "2026-12-13",
+          "last": 276513,
+          "prev": 283464,
+          "d": -6951,
+          "pct": -2.5,
+          "d7": 22.3,
+          "total": 2562211
+        },
+        {
+          "slug": "newjeans",
+          "group": "NewJeans",
+          "title": "NewJeans (뉴진스) 'Super Shy' Official MV",
+          "vid": "ArmDp-zijuc",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            121752,
+            116945,
+            108864,
+            108864,
+            118906,
+            122976,
+            117908,
+            149304,
+            149304,
+            146843
+          ],
+          "lastDate": "2026-12-13",
+          "last": 146843,
+          "prev": 149304,
+          "d": -2461,
+          "pct": -1.6,
+          "d7": 34.9,
+          "total": 1261666
+        },
+        {
+          "slug": "ive",
+          "group": "IVE",
+          "title": "IVE 아이브 'I AM' MV",
+          "vid": "6ZUIwj3FgUY",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            131496,
+            134304,
+            134334,
+            131784,
+            131784,
+            140288,
+            157200,
+            157200,
+            142555,
+            144240
+          ],
+          "lastDate": "2026-12-13",
+          "last": 144240,
+          "prev": 142555,
+          "d": 1685,
+          "pct": 1.2,
+          "d7": 7.4,
+          "total": 1405185
+        },
+        {
+          "slug": "enhypen",
+          "group": "ENHYPEN",
+          "title": "ENHYPEN (엔하이픈) 'Bite Me' Official MV",
+          "vid": "wXFLzODIdUI",
+          "dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "vals": [
+            114624,
+            111288,
+            111288,
+            109436,
+            107160,
+            107160,
+            123434,
+            127704,
+            127028,
+            121872
+          ],
+          "lastDate": "2026-12-13",
+          "last": 121872,
+          "prev": 127028,
+          "d": -5156,
+          "pct": -4.1,
+          "d7": 9.5,
+          "total": 1160994
+        }
+      ],
+      "sort": "descending views on last complete archived day, 2026-12-13"
+    }
+  },
+  "reference_charts": [
+    {
+      "platform": "melon",
+      "kind": "midnight_snapshot",
+      "source": "https://www.melon.com/chart/index.htm?dayTime=2026122400",
+      "chart_date": "2026-12-23",
+      "source_header": "2026.12.24 00:00",
+      "include_in_current_period": false,
+      "rows": [
+        {
+          "rank": 1,
+          "title": "꿈꾸던 어른이 되었나요?",
+          "artist": "머무르",
+          "album": "꿈꾸던 어른이 되었나요?",
+          "platform_track_id": "602290711",
+          "delta": 0,
+          "raw_movement": "순위 동일 0"
+        },
+        {
+          "rank": 2,
+          "title": "연애의 조건 (Love Options)",
+          "artist": "베스티",
+          "album": "연애의 조건",
+          "platform_track_id": "4277838",
+          "delta": 0,
+          "raw_movement": "순위 동일 0"
+        },
+        {
+          "rank": 3,
+          "title": "체포하겠어",
+          "artist": "아일릿(ILLIT)",
+          "album": "BREAK EVEN",
+          "platform_track_id": "603709840",
+          "delta": 0,
+          "raw_movement": "순위 동일 0"
+        },
+        {
+          "rank": 4,
+          "title": "With",
+          "artist": "RESCENE (리센느)",
+          "album": "PULSE",
+          "platform_track_id": "603712834",
+          "delta": 0,
+          "raw_movement": "순위 동일 0"
+        },
+        {
+          "rank": 5,
+          "title": "NEON",
+          "artist": "A2O, A2O LITE",
+          "album": "NEON",
+          "platform_track_id": "603382333",
+          "delta": 0,
+          "raw_movement": "순위 동일 0"
+        },
+        {
+          "rank": 6,
+          "title": "LOVE ATTACK",
+          "artist": "RESCENE (리센느)",
+          "album": "SCENEDROME",
+          "platform_track_id": "37928381",
+          "delta": 0,
+          "raw_movement": "순위 동일 0"
+        },
+        {
+          "rank": 7,
+          "title": "Love is Blind (Feat. Jung Kook of BTS)",
+          "artist": "코드 쿤스트 (CODE KUNST), 정국",
+          "album": "Prankstar",
+          "platform_track_id": "604165914",
+          "delta": 0,
+          "raw_movement": "순위 동일 0"
+        },
+        {
+          "rank": 8,
+          "title": "Drowning",
+          "artist": "WOODZ",
+          "album": "OO-LI",
+          "platform_track_id": "36397952",
+          "delta": 4,
+          "raw_movement": "단계 상승 4"
+        },
+        {
+          "rank": 9,
+          "title": "생각을 멈추다 보면",
+          "artist": "최유리",
+          "album": "생각을 멈추다 보면",
+          "platform_track_id": "36985781",
+          "delta": -1,
+          "raw_movement": "단계 하락 1"
+        },
+        {
+          "rank": 10,
+          "title": "백화요란 (Inside Out)",
+          "artist": "RESCENE (리센느)",
+          "album": "PULSE",
+          "platform_track_id": "603712835",
+          "delta": -1,
+          "raw_movement": "단계 하락 1"
+        },
+        {
+          "rank": 11,
+          "title": "Deja Vu",
+          "artist": "RESCENE (리센느)",
+          "album": "Dearest",
+          "platform_track_id": "39231685",
+          "delta": 0,
+          "raw_movement": "순위 동일 0"
+        },
+        {
+          "rank": 12,
+          "title": "기립 (GiiiRIP)",
+          "artist": "BIGBANG (빅뱅)",
+          "album": "기립 (GiiiRIP)",
+          "platform_track_id": "604028779",
+          "delta": 8,
+          "raw_movement": "단계 상승 8"
+        },
+        {
+          "rank": 13,
+          "title": "퇴사할게여 (Narr. 기안84)",
+          "artist": "소연 (SOYEON)",
+          "album": "끝내주는 인생",
+          "platform_track_id": "602862199",
+          "delta": -3,
+          "raw_movement": "단계 하락 3"
+        },
+        {
+          "rank": 14,
+          "title": "Pretty Girl",
+          "artist": "RESCENE (리센느)",
+          "album": "Pretty Girl - Special Single",
+          "platform_track_id": "602450078",
+          "delta": 0,
+          "raw_movement": "순위 동일 0"
+        },
+        {
+          "rank": 15,
+          "title": "첫 눈",
+          "artist": "EXO",
+          "album": "겨울 스페셜 앨범 '12월의 기적 (Miracles In December)'",
+          "platform_track_id": "4352438",
+          "delta": -2,
+          "raw_movement": "단계 하락 2"
+        },
+        {
+          "rank": 16,
+          "title": "Heavy Serenade",
+          "artist": "NMIXX",
+          "album": "Heavy Serenade",
+          "platform_track_id": "601879407",
+          "delta": 3,
+          "raw_movement": "단계 상승 3"
+        },
+        {
+          "rank": 17,
+          "title": "REDRED",
+          "artist": "CORTIS (코르티스)",
+          "album": "GREENGREEN",
+          "platform_track_id": "601807965",
+          "delta": -2,
+          "raw_movement": "단계 하락 2"
+        },
+        {
+          "rank": 18,
+          "title": "외사랑 (feat. 최유리)",
+          "artist": "진영 (GOT7)",
+          "album": "Said & Done",
+          "platform_track_id": "601983813",
+          "delta": -1,
+          "raw_movement": "단계 하락 1"
+        },
+        {
+          "rank": 19,
+          "title": "갑자기",
+          "artist": "아이오아이 (I.O.I)",
+          "album": "I.O.I 3rd MINI ALBUM [I.O.I : LOOP]",
+          "platform_track_id": "602024048",
+          "delta": -3,
+          "raw_movement": "단계 하락 3"
+        },
+        {
+          "rank": 20,
+          "title": "BAD",
+          "artist": "ATEEZ(에이티즈)",
+          "album": "GOLDEN HOUR : Part.5",
+          "platform_track_id": "602322595",
+          "delta": -2,
+          "raw_movement": "단계 하락 2"
+        },
+        {
+          "rank": 21,
+          "title": "Looks Can Kill",
+          "artist": "IVE (아이브)",
+          "album": "Looks Can Kill",
+          "platform_track_id": "603448999",
+          "delta": 0,
+          "raw_movement": "순위 동일 0"
+        },
+        {
+          "rank": 22,
+          "title": "만찬가",
+          "artist": "태연 (TAEYEON)",
+          "album": "J-POP REMAKE Vol.1",
+          "platform_track_id": "602377105",
+          "delta": 0,
+          "raw_movement": "순위 동일 0"
+        },
+        {
+          "rank": 23,
+          "title": "사랑은 늘 도망가",
+          "artist": "임영웅",
+          "album": "신사와 아가씨 OST Part.2",
+          "platform_track_id": "34061322",
+          "delta": 7,
+          "raw_movement": "단계 상승 7"
+        },
+        {
+          "rank": 24,
+          "title": "All I Want for Christmas Is You",
+          "artist": "Mariah Carey",
+          "album": "Merry Christmas (Deluxe Anniversary Edition)",
+          "platform_track_id": "14776",
+          "delta": -1,
+          "raw_movement": "단계 하락 1"
+        },
+        {
+          "rank": 25,
+          "title": "너의 모든 순간",
+          "artist": "성시경",
+          "album": "별에서 온 그대 OST Part.7",
+          "platform_track_id": "4446485",
+          "delta": 0,
+          "raw_movement": "순위 동일 0"
+        },
+        {
+          "rank": 26,
+          "title": "Runaway",
+          "artist": "RESCENE (리센느)",
+          "album": "Runaway",
+          "platform_track_id": "601719493",
+          "delta": 1,
+          "raw_movement": "단계 상승 1"
+        },
+        {
+          "rank": 27,
+          "title": "삐그덕 (Feat. 아이유)",
+          "artist": "Crush",
+          "album": "삐그덕 (Feat. 아이유)",
+          "platform_track_id": "603538665",
+          "delta": -3,
+          "raw_movement": "단계 하락 3"
+        },
+        {
+          "rank": 28,
+          "title": "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지",
+          "artist": "AKMU (악뮤)",
+          "album": "항해",
+          "platform_track_id": "32061975",
+          "delta": -2,
+          "raw_movement": "단계 하락 2"
+        },
+        {
+          "rank": 29,
+          "title": "Good Goodbye",
+          "artist": "화사 (HWASA)",
+          "album": "Good Goodbye",
+          "platform_track_id": "600287375",
+          "delta": -1,
+          "raw_movement": "단계 하락 1"
+        },
+        {
+          "rank": 30,
+          "title": "It′s Me",
+          "artist": "아일릿(ILLIT)",
+          "album": "MAMIHLAPINATAPAI",
+          "platform_track_id": "601899271",
+          "delta": -1,
+          "raw_movement": "단계 하락 1"
+        },
+        {
+          "rank": 31,
+          "title": "내게 사랑이 뭐냐고 물어본다면",
+          "artist": "로이킴",
+          "album": "내게 사랑이 뭐냐고 물어본다면",
+          "platform_track_id": "38104031",
+          "delta": 1,
+          "raw_movement": "단계 상승 1"
+        },
+        {
+          "rank": 32,
+          "title": "사랑하게 될 거야",
+          "artist": "한로로",
+          "album": "이상비행",
+          "platform_track_id": "36730261",
+          "delta": -1,
+          "raw_movement": "단계 하락 1"
+        },
+        {
+          "rank": 33,
+          "title": "우리들의 블루스",
+          "artist": "임영웅",
+          "album": "IM HERO",
+          "platform_track_id": "34908740",
+          "delta": 15,
+          "raw_movement": "단계 상승 15"
+        },
+        {
+          "rank": 34,
+          "title": "이 밤을 빌려 말해요",
+          "artist": "PLAVE",
+          "album": "이 밤을 빌려 말해요 (오늘 밤, 세계에서 이 사랑이 사라진다 해도 X PLAVE)",
+          "platform_track_id": "600791038",
+          "delta": 15,
+          "raw_movement": "단계 상승 15"
+        },
+        {
+          "rank": 35,
+          "title": "눈이 오잖아(Feat.헤이즈)",
+          "artist": "이무진",
+          "album": "눈이 오잖아(Feat.헤이즈)",
+          "platform_track_id": "34360855",
+          "delta": -2,
+          "raw_movement": "단계 하락 2"
+        },
+        {
+          "rank": 36,
+          "title": "기쁨, 슬픔, 아름다운 마음",
+          "artist": "AKMU (악뮤)",
+          "album": "개화",
+          "platform_track_id": "601719416",
+          "delta": -2,
+          "raw_movement": "단계 하락 2"
+        },
+        {
+          "rank": 37,
+          "title": "봄 내음보다 너를",
+          "artist": "김나영",
+          "album": "봄 내음보다 너를",
+          "platform_track_id": "33411344",
+          "delta": 6,
+          "raw_movement": "단계 상승 6"
+        },
+        {
+          "rank": 38,
+          "title": "또또",
+          "artist": "임영웅",
+          "album": "IM HERO 10",
+          "platform_track_id": "602951446",
+          "delta": 17,
+          "raw_movement": "단계 상승 17"
+        },
+        {
+          "rank": 39,
+          "title": "어제보다 슬픈 오늘",
+          "artist": "우디 (Woody)",
+          "album": "어제보다 슬픈 오늘",
+          "platform_track_id": "38733032",
+          "delta": -3,
+          "raw_movement": "단계 하락 3"
+        },
+        {
+          "rank": 40,
+          "title": "Pinball",
+          "artist": "RESCENE (리센느)",
+          "album": "SCENEDROME",
+          "platform_track_id": "37928383",
+          "delta": 1,
+          "raw_movement": "단계 상승 1"
+        },
+        {
+          "rank": 41,
+          "title": "HOME SWEET HOME (feat. 태양, 대성)",
+          "artist": "G-DRAGON",
+          "album": "HOME SWEET HOME (feat. 태양, 대성)",
+          "platform_track_id": "38242510",
+          "delta": -2,
+          "raw_movement": "단계 하락 2"
+        },
+        {
+          "rank": 42,
+          "title": "0+0",
+          "artist": "한로로",
+          "album": "자몽살구클럽",
+          "platform_track_id": "39504779",
+          "delta": -2,
+          "raw_movement": "단계 하락 2"
+        },
+        {
+          "rank": 43,
+          "title": "Popcorn",
+          "artist": "도경수(D.O.)",
+          "album": "성장 - THE 3RD MINI ALBUM",
+          "platform_track_id": "37473973",
+          "delta": 1,
+          "raw_movement": "단계 상승 1"
+        },
+        {
+          "rank": 44,
+          "title": "RUDE!",
+          "artist": "Hearts2Hearts (하츠투하츠)",
+          "album": "RUDE!",
+          "platform_track_id": "601332163",
+          "delta": -9,
+          "raw_movement": "단계 하락 9"
+        },
+        {
+          "rank": 45,
+          "title": "순간을 영원처럼",
+          "artist": "임영웅",
+          "album": "IM HERO 2",
+          "platform_track_id": "39765727",
+          "delta": 15,
+          "raw_movement": "단계 상승 15"
+        },
+        {
+          "rank": 46,
+          "title": "Blue Valentine",
+          "artist": "NMIXX",
+          "album": "Blue Valentine",
+          "platform_track_id": "600243411",
+          "delta": -4,
+          "raw_movement": "단계 하락 4"
+        },
+        {
+          "rank": 47,
+          "title": "LEMONADE",
+          "artist": "aespa",
+          "album": "LEMONADE - The 2nd Album",
+          "platform_track_id": "602115220",
+          "delta": -10,
+          "raw_movement": "단계 하락 10"
+        },
+        {
+          "rank": 48,
+          "title": "Seven (feat. Latto) - Clean Ver.",
+          "artist": "정국",
+          "album": "Seven (feat. Latto) - Clean Ver.",
+          "platform_track_id": "36617841",
+          "delta": 3,
+          "raw_movement": "단계 상승 3"
+        },
+        {
+          "rank": 49,
+          "title": "Finest Thing",
+          "artist": "RESCENE (리센느)",
+          "album": "PULSE",
+          "platform_track_id": "603712833",
+          "delta": 3,
+          "raw_movement": "단계 상승 3"
+        },
+        {
+          "rank": 50,
+          "title": "타임캡슐",
+          "artist": "다비치",
+          "album": "타임캡슐",
+          "platform_track_id": "600299706",
+          "delta": -5,
+          "raw_movement": "단계 하락 5"
+        },
+        {
+          "rank": 51,
+          "title": "천상연",
+          "artist": "이창섭",
+          "album": "천상연 (웹툰 '선녀외전' X 이창섭 (LEE CHANGSUB))",
+          "platform_track_id": "37228861",
+          "delta": -5,
+          "raw_movement": "단계 하락 5"
+        },
+        {
+          "rank": 52,
+          "title": "봄날",
+          "artist": "방탄소년단",
+          "album": "YOU NEVER WALK ALONE",
+          "platform_track_id": "30244931",
+          "delta": 2,
+          "raw_movement": "단계 상승 2"
+        },
+        {
+          "rank": 53,
+          "title": "캐치 캐치",
+          "artist": "YENA (최예나)",
+          "album": "LOVE CATCHER",
+          "platform_track_id": "601479669",
+          "delta": -15,
+          "raw_movement": "단계 하락 15"
+        },
+        {
+          "rank": 54,
+          "title": "그대만 있다면 (여름날 우리 X 너드커넥션 (Nerd Connection))",
+          "artist": "너드커넥션 (Nerd Connection)",
+          "album": "그대만 있다면 (여름날 우리 X 너드커넥션 (Nerd Connection))",
+          "platform_track_id": "36699489",
+          "delta": -7,
+          "raw_movement": "단계 하락 7"
+        },
+        {
+          "rank": 55,
+          "title": "MEME",
+          "artist": "RESCENE (리센느)",
+          "album": "PULSE",
+          "platform_track_id": "603712836",
+          "delta": 6,
+          "raw_movement": "단계 상승 6"
+        },
+        {
+          "rank": 56,
+          "title": "BiiiG",
+          "artist": "BIGBANG (빅뱅)",
+          "album": "BiiiG",
+          "platform_track_id": "602839323",
+          "delta": -3,
+          "raw_movement": "단계 하락 3"
+        },
+        {
+          "rank": 57,
+          "title": "Star Trace",
+          "artist": "PLAVE",
+          "album": "HYPERDRIVE",
+          "platform_track_id": "603339939",
+          "delta": 12,
+          "raw_movement": "단계 상승 12"
+        },
+        {
+          "rank": 58,
+          "title": "Dragon",
+          "artist": "RESCENE (리센느)",
+          "album": "PULSE",
+          "platform_track_id": "603712837",
+          "delta": 10,
+          "raw_movement": "단계 상승 10"
+        },
+        {
+          "rank": 59,
+          "title": "모든 날, 모든 순간 (Every day, Every Moment)",
+          "artist": "폴킴",
+          "album": "'키스 먼저 할까요?' OST Part.3",
+          "platform_track_id": "30962526",
+          "delta": -9,
+          "raw_movement": "단계 하락 9"
+        },
+        {
+          "rank": 60,
+          "title": "SWIM",
+          "artist": "방탄소년단",
+          "album": "ARIRANG",
+          "platform_track_id": "601555642",
+          "delta": 5,
+          "raw_movement": "단계 상승 5"
+        },
+        {
+          "rank": 61,
+          "title": "Dynamite",
+          "artist": "방탄소년단",
+          "album": "Dynamite (DayTime Version)",
+          "platform_track_id": "32872978",
+          "delta": -3,
+          "raw_movement": "단계 하락 3"
+        },
+        {
+          "rank": 62,
+          "title": "모르시나요(PROD.로코베리)",
+          "artist": "조째즈",
+          "album": "모르시나요",
+          "platform_track_id": "38429074",
+          "delta": -6,
+          "raw_movement": "단계 하락 6"
+        },
+        {
+          "rank": 63,
+          "title": "소나기",
+          "artist": "이클립스 (ECLIPSE)",
+          "album": "선재 업고 튀어 OST Part 1",
+          "platform_track_id": "37390939",
+          "delta": -6,
+          "raw_movement": "단계 하락 6"
+        },
+        {
+          "rank": 64,
+          "title": "toxic till the end",
+          "artist": "로제 (ROSÉ)",
+          "album": "rosie",
+          "platform_track_id": "38300904",
+          "delta": 0,
+          "raw_movement": "순위 동일 0"
+        },
+        {
+          "rank": 65,
+          "title": "주저하는 연인들을 위해",
+          "artist": "잔나비",
+          "album": "전설",
+          "platform_track_id": "31666417",
+          "delta": -3,
+          "raw_movement": "단계 하락 3"
+        },
+        {
+          "rank": 66,
+          "title": "Must Have Love",
+          "artist": "SG 워너비, 브라운아이드걸스",
+          "album": "SG워너비 & 브라운아이드걸스 싱글",
+          "platform_track_id": "1489805",
+          "delta": -7,
+          "raw_movement": "단계 하락 7"
+        },
+        {
+          "rank": 67,
+          "title": "그대 작은 나의 세상이 되어",
+          "artist": "카더가든",
+          "album": "부재",
+          "platform_track_id": "33241003",
+          "delta": 3,
+          "raw_movement": "단계 상승 3"
+        },
+        {
+          "rank": 68,
+          "title": "멸종위기사랑",
+          "artist": "이찬혁",
+          "album": "EROS",
+          "platform_track_id": "39307948",
+          "delta": -5,
+          "raw_movement": "단계 하락 5"
+        },
+        {
+          "rank": 69,
+          "title": "부디 행복해질 것",
+          "artist": "임영웅",
+          "album": "IM HERO 10",
+          "platform_track_id": "602951447",
+          "delta": "new",
+          "raw_movement": "순위 진입"
+        },
+        {
+          "rank": 70,
+          "title": "소문의 낙원",
+          "artist": "AKMU (악뮤)",
+          "album": "개화",
+          "platform_track_id": "601719413",
+          "delta": -4,
+          "raw_movement": "단계 하락 4"
+        },
+        {
+          "rank": 71,
+          "title": "헤어지자 말해요",
+          "artist": "박재정",
+          "album": "1집 Alone",
+          "platform_track_id": "36382580",
+          "delta": 4,
+          "raw_movement": "단계 상승 4"
+        },
+        {
+          "rank": 72,
+          "title": "Angel Bite",
+          "artist": "투모로우바이투게더",
+          "album": "PERFECT STORM",
+          "platform_track_id": "603801191",
+          "delta": 8,
+          "raw_movement": "단계 상승 8"
+        },
+        {
+          "rank": 73,
+          "title": "404 (New Era)",
+          "artist": "KiiiKiii (키키)",
+          "album": "Delulu Pack",
+          "platform_track_id": "601013499",
+          "delta": 0,
+          "raw_movement": "순위 동일 0"
+        },
+        {
+          "rank": 74,
+          "title": "청춘만화",
+          "artist": "이무진",
+          "album": "만화 (滿花)",
+          "platform_track_id": "38071559",
+          "delta": -7,
+          "raw_movement": "단계 하락 7"
+        },
+        {
+          "rank": 75,
+          "title": "첫 만남은 계획대로 되지 않아",
+          "artist": "TWS (투어스)",
+          "album": "Sparkling Blue",
+          "platform_track_id": "37140709",
+          "delta": -4,
+          "raw_movement": "단계 하락 4"
+        },
+        {
+          "rank": 76,
+          "title": "너에게 닿기를",
+          "artist": "10CM",
+          "album": "너에게 닿기를",
+          "platform_track_id": "38626852",
+          "delta": 0,
+          "raw_movement": "순위 동일 0"
+        },
+        {
+          "rank": 77,
+          "title": "나는 반딧불",
+          "artist": "황가람",
+          "album": "나는 반딧불",
+          "platform_track_id": "38123338",
+          "delta": 2,
+          "raw_movement": "단계 상승 2"
+        },
+        {
+          "rank": 78,
+          "title": "BANG BANG",
+          "artist": "IVE (아이브)",
+          "album": "REVIVE+",
+          "platform_track_id": "601237102",
+          "delta": 4,
+          "raw_movement": "단계 상승 4"
+        },
+        {
+          "rank": 79,
+          "title": "Whiplash",
+          "artist": "aespa",
+          "album": "Whiplash - The 5th Mini Album",
+          "platform_track_id": "38123332",
+          "delta": -7,
+          "raw_movement": "단계 하락 7"
+        },
+        {
+          "rank": 80,
+          "title": "한 페이지가 될 수 있게",
+          "artist": "DAY6 (데이식스)",
+          "album": "The Book of Us : Gravity",
+          "platform_track_id": "31927275",
+          "delta": -6,
+          "raw_movement": "단계 하락 6"
+        },
+        {
+          "rank": 81,
+          "title": "예뻤어",
+          "artist": "DAY6 (데이식스)",
+          "album": "Every DAY6 February",
+          "platform_track_id": "30232719",
+          "delta": 0,
+          "raw_movement": "순위 동일 0"
+        },
+        {
+          "rank": 82,
+          "title": "Love wins all",
+          "artist": "아이유",
+          "album": "The Winning",
+          "platform_track_id": "37145732",
+          "delta": -4,
+          "raw_movement": "단계 하락 4"
+        },
+        {
+          "rank": 83,
+          "title": "눈사람",
+          "artist": "정승환",
+          "album": "그리고 봄",
+          "platform_track_id": "30877002",
+          "delta": 5,
+          "raw_movement": "단계 상승 5"
+        },
+        {
+          "rank": 84,
+          "title": "크리스마스니까",
+          "artist": "성시경, 박효신, 이석훈, 서인국, VIXX (빅스)",
+          "album": "Jelly Christmas 2012 HEART PROJECT",
+          "platform_track_id": "3973781",
+          "delta": -7,
+          "raw_movement": "단계 하락 7"
+        },
+        {
+          "rank": 85,
+          "title": "노스탈지아",
+          "artist": "BIG Naughty (서동현)",
+          "album": "노스탈지아",
+          "platform_track_id": "602939768",
+          "delta": 1,
+          "raw_movement": "단계 상승 1"
+        },
+        {
+          "rank": 86,
+          "title": "청혼하지 않을 이유를 못 찾았어",
+          "artist": "이무진",
+          "album": "청혼하지 않을 이유를 못 찾았어",
+          "platform_track_id": "37375706",
+          "delta": -2,
+          "raw_movement": "단계 하락 2"
+        },
+        {
+          "rank": 87,
+          "title": "Santa Tell Me",
+          "artist": "Ariana Grande",
+          "album": "Santa Tell Me",
+          "platform_track_id": "5475060",
+          "delta": -2,
+          "raw_movement": "단계 하락 2"
+        },
+        {
+          "rank": 88,
+          "title": "HAPPY",
+          "artist": "DAY6 (데이식스)",
+          "album": "Fourever",
+          "platform_track_id": "37323944",
+          "delta": -1,
+          "raw_movement": "단계 하락 1"
+        },
+        {
+          "rank": 89,
+          "title": "사랑인가 봐",
+          "artist": "멜로망스",
+          "album": "사랑인가 봐 (사내맞선 OST 스페셜 트랙)",
+          "platform_track_id": "34657844",
+          "delta": -6,
+          "raw_movement": "단계 하락 6"
+        },
+        {
+          "rank": 90,
+          "title": "다정히 내 이름을 부르면",
+          "artist": "경서예지, 전건호",
+          "album": "다정히 내 이름을 부르면 (경서예지 x 전건호)",
+          "platform_track_id": "33496587",
+          "delta": 1,
+          "raw_movement": "단계 상승 1"
+        },
+        {
+          "rank": 91,
+          "title": "입춘",
+          "artist": "한로로",
+          "album": "입춘",
+          "platform_track_id": "34753369",
+          "delta": 4,
+          "raw_movement": "단계 상승 4"
+        },
+        {
+          "rank": 92,
+          "title": "오늘만 I LOVE YOU",
+          "artist": "BOYNEXTDOOR",
+          "album": "오늘만 I LOVE YOU",
+          "platform_track_id": "38426197",
+          "delta": 0,
+          "raw_movement": "순위 동일 0"
+        },
+        {
+          "rank": 93,
+          "title": "Welcome to the Show",
+          "artist": "DAY6 (데이식스)",
+          "album": "Fourever",
+          "platform_track_id": "37323943",
+          "delta": -3,
+          "raw_movement": "단계 하락 3"
+        },
+        {
+          "rank": 94,
+          "title": "뛰어(JUMP)",
+          "artist": "BLACKPINK",
+          "album": "뛰어(JUMP)",
+          "platform_track_id": "39298775",
+          "delta": -5,
+          "raw_movement": "단계 하락 5"
+        },
+        {
+          "rank": 95,
+          "title": "REBELS",
+          "artist": "이세계아이돌 (ISEGYE IDOL)",
+          "album": "Across Dimensions",
+          "platform_track_id": "603813508",
+          "delta": "new",
+          "raw_movement": "순위 진입"
+        },
+        {
+          "rank": 96,
+          "title": "Dear my crazy soulmate",
+          "artist": "아이유",
+          "album": "이 별로부터",
+          "platform_track_id": "603052340",
+          "delta": 0,
+          "raw_movement": "순위 동일 0"
+        },
+        {
+          "rank": 97,
+          "title": "Baila",
+          "artist": "임영웅",
+          "album": "IM HERO 10",
+          "platform_track_id": "602951445",
+          "delta": "new",
+          "raw_movement": "순위 진입"
+        },
+        {
+          "rank": 98,
+          "title": "Lemon Tang",
+          "artist": "Hearts2Hearts (하츠투하츠)",
+          "album": "Lemon Tang - The 2nd Mini Album",
+          "platform_track_id": "602313594",
+          "delta": -4,
+          "raw_movement": "단계 하락 4"
+        },
+        {
+          "rank": 99,
+          "title": "모이세",
+          "artist": "임영웅",
+          "album": "IM HERO 10",
+          "platform_track_id": "602951444",
+          "delta": "new",
+          "raw_movement": "순위 진입"
+        },
+        {
+          "rank": 100,
+          "title": "살아온 우리에게",
+          "artist": "임영웅",
+          "album": "IM HERO 10",
+          "platform_track_id": "602951452",
+          "delta": "new",
+          "raw_movement": "순위 진입"
+        }
+      ]
+    },
+    {
+      "platform": "apple_kr",
+      "kind": "third_party_snapshot",
+      "source": "https://captunes.com/charts/kr/songs?date=2026-12-23",
+      "chart_date": "2026-12-23",
+      "source_header": "Latest chart for Dec 23, 2026 · movement vs Dec 22, 2026",
+      "include_in_current_period": false,
+      "rows": [
+        {
+          "rank": 1,
+          "title": "Love Options",
+          "artist": "베스티",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "913803072"
+        },
+        {
+          "rank": 2,
+          "title": "Love is Blind (feat. Jung Kook)",
+          "artist": "CODE KUNST",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "6841269754"
+        },
+        {
+          "rank": 3,
+          "title": "체포하겠어",
+          "artist": "아일릿",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "6818511627"
+        },
+        {
+          "rank": 4,
+          "title": "NEON",
+          "artist": "A2O & A2O LITE",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "6820428730"
+        },
+        {
+          "rank": 5,
+          "title": "KISS N TELL",
+          "artist": "aespa",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "6790439171"
+        },
+        {
+          "rank": 6,
+          "title": "꿈꾸던 어른이 되었나요?",
+          "artist": "머무르",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "6781521710"
+        },
+        {
+          "rank": 7,
+          "title": "Ling Ling",
+          "artist": "검정치마",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "1644821665"
+        },
+        {
+          "rank": 8,
+          "title": "With",
+          "artist": "리센느",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "6828335406"
+        },
+        {
+          "rank": 9,
+          "title": "사랑한 만큼",
+          "artist": "팀",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "1608281417"
+        },
+        {
+          "rank": 10,
+          "title": "Heavy Serenade",
+          "artist": "NMIXX",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "1892954841"
+        },
+        {
+          "rank": 11,
+          "title": "REDRED",
+          "artist": "코르티스",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "1887671067"
+        },
+        {
+          "rank": 12,
+          "title": "All I Want for Christmas Is You",
+          "artist": "Mariah Carey",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "585972803"
+        },
+        {
+          "rank": 13,
+          "title": "RUDE!",
+          "artist": "Hearts2Hearts",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "1875146815"
+        },
+        {
+          "rank": 14,
+          "title": "LOVE ATTACK",
+          "artist": "리센느",
+          "delta": 3,
+          "raw_movement": "▲3Up 3 places",
+          "platform_track_id": "1764485170"
+        },
+        {
+          "rank": 15,
+          "title": "한시 오분 (1:05)",
+          "artist": "검정치마",
+          "delta": 4,
+          "raw_movement": "▲4Up 4 places",
+          "platform_track_id": "1242155573"
+        },
+        {
+          "rank": 16,
+          "title": "Inside Out",
+          "artist": "리센느",
+          "delta": -1,
+          "raw_movement": "▼1Down 1 place",
+          "platform_track_id": "6828335411"
+        },
+        {
+          "rank": 17,
+          "title": "Prankstar (feat. DPR IAN)",
+          "artist": "코드 쿤스트",
+          "delta": -1,
+          "raw_movement": "▼1Down 1 place",
+          "platform_track_id": "6841269752"
+        },
+        {
+          "rank": 18,
+          "title": "It's Me",
+          "artist": "아일릿",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "1887194026"
+        },
+        {
+          "rank": 19,
+          "title": "NO FUCKERY (feat. Young B & ARAHEUN) EExplicit",
+          "artist": "식케이 & 릴 모쉬핏",
+          "delta": -5,
+          "raw_movement": "▼5Down 5 places",
+          "platform_track_id": "6844928168"
+        },
+        {
+          "rank": 20,
+          "title": "사랑은 왜 해",
+          "artist": "최정철",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "1751254745"
+        },
+        {
+          "rank": 21,
+          "title": "Last Christmas (Single Version)",
+          "artist": "Wham!",
+          "delta": 1,
+          "raw_movement": "▲1Up 1 place",
+          "platform_track_id": "202117984"
+        },
+        {
+          "rank": 22,
+          "title": "하지하지마",
+          "artist": "GOT7",
+          "delta": -1,
+          "raw_movement": "▼1Down 1 place",
+          "platform_track_id": "942517540"
+        },
+        {
+          "rank": 23,
+          "title": "BAD",
+          "artist": "에이티즈",
+          "delta": 1,
+          "raw_movement": "▲1Up 1 place",
+          "platform_track_id": "6770401926"
+        },
+        {
+          "rank": 24,
+          "title": "삐그덕 (feat. 아이유)",
+          "artist": "Crush",
+          "delta": -1,
+          "raw_movement": "▼1Down 1 place",
+          "platform_track_id": "6822679368"
+        },
+        {
+          "rank": 25,
+          "title": "외사랑 (feat. 최유리)",
+          "artist": "진영",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "6766741789"
+        },
+        {
+          "rank": 26,
+          "title": "Angel Bite",
+          "artist": "투모로우바이투게더",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "6815062086"
+        },
+        {
+          "rank": 27,
+          "title": "생각을 멈추다 보면",
+          "artist": "최유리",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "1717383449"
+        },
+        {
+          "rank": 28,
+          "title": "SUN KISS",
+          "artist": "튜이드",
+          "delta": 1,
+          "raw_movement": "▲1Up 1 place",
+          "platform_track_id": "6795782855"
+        },
+        {
+          "rank": 29,
+          "title": "Lemon Tang",
+          "artist": "Hearts2Hearts",
+          "delta": -1,
+          "raw_movement": "▼1Down 1 place",
+          "platform_track_id": "6779521286"
+        },
+        {
+          "rank": 30,
+          "title": "Antifreeze",
+          "artist": "검정치마",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "1316404636"
+        },
+        {
+          "rank": 31,
+          "title": "The End Of The World (From “Avengers: Doomsday”)",
+          "artist": "SIENNA SPIRO",
+          "delta": 6,
+          "raw_movement": "▲6Up 6 places",
+          "platform_track_id": "6838484084"
+        },
+        {
+          "rank": 32,
+          "title": "눈사람",
+          "artist": "정승환",
+          "delta": -1,
+          "raw_movement": "▼1Down 1 place",
+          "platform_track_id": "1345295576"
+        },
+        {
+          "rank": 33,
+          "title": "404 (New Era)",
+          "artist": "키키",
+          "delta": -1,
+          "raw_movement": "▼1Down 1 place",
+          "platform_track_id": "1868617347"
+        },
+        {
+          "rank": 34,
+          "title": "첫 눈",
+          "artist": "EXO",
+          "delta": -1,
+          "raw_movement": "▼1Down 1 place",
+          "platform_track_id": "854908536"
+        },
+        {
+          "rank": 35,
+          "title": "Underneath the Tree",
+          "artist": "Kelly Clarkson",
+          "delta": 3,
+          "raw_movement": "▲3Up 3 places",
+          "platform_track_id": "1537216368"
+        },
+        {
+          "rank": 36,
+          "title": "Magnetic",
+          "artist": "아일릿",
+          "delta": -1,
+          "raw_movement": "▼1Down 1 place",
+          "platform_track_id": "1734500896"
+        },
+        {
+          "rank": 37,
+          "title": "영원은 그렇듯",
+          "artist": "리도어",
+          "delta": -3,
+          "raw_movement": "▼3Down 3 places",
+          "platform_track_id": "1733432325"
+        },
+        {
+          "rank": 38,
+          "title": "LEMONADE",
+          "artist": "aespa",
+          "delta": -2,
+          "raw_movement": "▼2Down 2 places",
+          "platform_track_id": "1893599773"
+        },
+        {
+          "rank": 39,
+          "title": "It's Beginning to Look a Lot like Christmas",
+          "artist": "Michael Bublé",
+          "delta": null,
+          "raw_movement": "RERe-entry",
+          "platform_track_id": "1831874211"
+        },
+        {
+          "rank": 40,
+          "title": "Santa Tell Me",
+          "artist": "Ariana Grande",
+          "delta": 4,
+          "raw_movement": "▲4Up 4 places",
+          "platform_track_id": "1444319982"
+        },
+        {
+          "rank": 41,
+          "title": "거리에서",
+          "artist": "성시경",
+          "delta": 1,
+          "raw_movement": "▲1Up 1 place",
+          "platform_track_id": "1543850904"
+        },
+        {
+          "rank": 42,
+          "title": "눈이 오잖아(feat. 헤이즈)",
+          "artist": "이무진",
+          "delta": -1,
+          "raw_movement": "▼1Down 1 place",
+          "platform_track_id": "1598537212"
+        },
+        {
+          "rank": 43,
+          "title": "EVERYTHING",
+          "artist": "검정치마",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "1242155576"
+        },
+        {
+          "rank": 44,
+          "title": "Rose (feat. Skinny Brown & Homeboy)",
+          "artist": "양홍원",
+          "delta": -4,
+          "raw_movement": "▼4Down 4 places",
+          "platform_track_id": "1453379466"
+        },
+        {
+          "rank": 45,
+          "title": "사랑으로",
+          "artist": "wave to earth",
+          "delta": -6,
+          "raw_movement": "▼6Down 6 places",
+          "platform_track_id": "1770274550"
+        },
+        {
+          "rank": 46,
+          "title": "Jingle Bell Rock",
+          "artist": "Bobby Helms",
+          "delta": 7,
+          "raw_movement": "▲7Up 7 places",
+          "platform_track_id": "1358462132"
+        },
+        {
+          "rank": 47,
+          "title": "Looks Can Kill",
+          "artist": "아이브",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "6820422075"
+        },
+        {
+          "rank": 48,
+          "title": "How Sweet",
+          "artist": "뉴진스",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "1744448416"
+        },
+        {
+          "rank": 49,
+          "title": "사랑하게 될 거야",
+          "artist": "한로로",
+          "delta": -3,
+          "raw_movement": "▼3Down 3 places",
+          "platform_track_id": "1703196825"
+        },
+        {
+          "rank": 50,
+          "title": "거리에서 (feat. ASH ISLAND)",
+          "artist": "릴러말즈",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "1702123117"
+        },
+        {
+          "rank": 51,
+          "title": "Hype Boy",
+          "artist": "뉴진스",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "1635469851"
+        },
+        {
+          "rank": 52,
+          "title": "OK OK OK (feat. ZICO) EExplicit",
+          "artist": "식케이 & 릴 모쉬핏",
+          "delta": -3,
+          "raw_movement": "▼3Down 3 places",
+          "platform_track_id": "6844928174"
+        },
+        {
+          "rank": 53,
+          "title": "Whiplash",
+          "artist": "aespa",
+          "delta": 1,
+          "raw_movement": "▲1Up 1 place",
+          "platform_track_id": "1772644601"
+        },
+        {
+          "rank": 54,
+          "title": "노스탈지아",
+          "artist": "BIG Naughty",
+          "delta": 1,
+          "raw_movement": "▲1Up 1 place",
+          "platform_track_id": "6805367598"
+        },
+        {
+          "rank": 55,
+          "title": "Pop Off Pop Off",
+          "artist": "키키",
+          "delta": 1,
+          "raw_movement": "▲1Up 1 place",
+          "platform_track_id": "6797774239"
+        },
+        {
+          "rank": 56,
+          "title": "ヒロイン",
+          "artist": "back number",
+          "delta": -4,
+          "raw_movement": "▼4Down 4 places",
+          "platform_track_id": "1451566361"
+        },
+        {
+          "rank": 57,
+          "title": "FOCUS",
+          "artist": "Hearts2Hearts",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "1841828520"
+        },
+        {
+          "rank": 58,
+          "title": "Attention",
+          "artist": "뉴진스",
+          "delta": 2,
+          "raw_movement": "▲2Up 2 places",
+          "platform_track_id": "1635469694"
+        },
+        {
+          "rank": 59,
+          "title": "0+0",
+          "artist": "한로로",
+          "delta": -1,
+          "raw_movement": "▼1Down 1 place",
+          "platform_track_id": "1828393595"
+        },
+        {
+          "rank": 60,
+          "title": "입춘",
+          "artist": "한로로",
+          "delta": -1,
+          "raw_movement": "▼1Down 1 place",
+          "platform_track_id": "1613687889"
+        },
+        {
+          "rank": 61,
+          "title": "Deja Vu",
+          "artist": "리센느",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "1822439986"
+        },
+        {
+          "rank": 62,
+          "title": "Next Level",
+          "artist": "aespa",
+          "delta": 3,
+          "raw_movement": "▲3Up 3 places",
+          "platform_track_id": "1567326688"
+        },
+        {
+          "rank": 63,
+          "title": "And July (feat. DEAN & dj friz)",
+          "artist": "헤이즈",
+          "delta": -1,
+          "raw_movement": "▼1Down 1 place",
+          "platform_track_id": "1569920439"
+        },
+        {
+          "rank": 64,
+          "title": "yours",
+          "artist": "데이먼스 이어",
+          "delta": -1,
+          "raw_movement": "▼1Down 1 place",
+          "platform_track_id": "1806264606"
+        },
+        {
+          "rank": 65,
+          "title": "Vancouver",
+          "artist": "BIG Naughty",
+          "delta": 1,
+          "raw_movement": "▲1Up 1 place",
+          "platform_track_id": "1622167332"
+        },
+        {
+          "rank": 66,
+          "title": "빌려온 고양이 (Do the Dance)",
+          "artist": "아일릿",
+          "delta": -2,
+          "raw_movement": "▼2Down 2 places",
+          "platform_track_id": "1817427565"
+        },
+        {
+          "rank": 67,
+          "title": "Lucky Girl Syndrome",
+          "artist": "아일릿",
+          "delta": 1,
+          "raw_movement": "▲1Up 1 place",
+          "platform_track_id": "1734501146"
+        },
+        {
+          "rank": 68,
+          "title": "사랑합니다...",
+          "artist": "팀",
+          "delta": 6,
+          "raw_movement": "▲6Up 6 places",
+          "platform_track_id": "1461449324"
+        },
+        {
+          "rank": 69,
+          "title": "toxic till the end",
+          "artist": "로제",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "1783280225"
+        },
+        {
+          "rank": 70,
+          "title": "Snowman",
+          "artist": "Sia",
+          "delta": 9,
+          "raw_movement": "▲9Up 9 places",
+          "platform_track_id": "1440098017"
+        },
+        {
+          "rank": 71,
+          "title": "Kaylee (feat. DIMO REX)",
+          "artist": "코드 쿤스트",
+          "delta": -4,
+          "raw_movement": "▼4Down 4 places",
+          "platform_track_id": "6841269755"
+        },
+        {
+          "rank": 72,
+          "title": "Flying High With U",
+          "artist": "빈첸",
+          "delta": -2,
+          "raw_movement": "▼2Down 2 places",
+          "platform_track_id": "1577892512"
+        },
+        {
+          "rank": 73,
+          "title": "CRASH",
+          "artist": "ALLDAY PROJECT",
+          "delta": -2,
+          "raw_movement": "▼2Down 2 places",
+          "platform_track_id": "6813395915"
+        },
+        {
+          "rank": 74,
+          "title": "STYLE",
+          "artist": "Hearts2Hearts",
+          "delta": -1,
+          "raw_movement": "▼1Down 1 place",
+          "platform_track_id": "1819694546"
+        },
+        {
+          "rank": 75,
+          "title": "Love Love Love (feat. 융진)",
+          "artist": "에픽하이",
+          "delta": -3,
+          "raw_movement": "▼3Down 3 places",
+          "platform_track_id": "1610108181"
+        },
+        {
+          "rank": 76,
+          "title": "Nicole Kidman EExplicit",
+          "artist": "ADÉLA",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "6792884088"
+        },
+        {
+          "rank": 77,
+          "title": "It's You (feat. NO:EL)",
+          "artist": "한요한",
+          "delta": -2,
+          "raw_movement": "▼2Down 2 places",
+          "platform_track_id": "1692738275"
+        },
+        {
+          "rank": 78,
+          "title": "hate that i made you love me",
+          "artist": "Ariana Grande",
+          "delta": 3,
+          "raw_movement": "▲3Up 3 places",
+          "platform_track_id": "6763656876"
+        },
+        {
+          "rank": 79,
+          "title": "사계",
+          "artist": "양홍원",
+          "delta": -2,
+          "raw_movement": "▼2Down 2 places",
+          "platform_track_id": "1573192803"
+        },
+        {
+          "rank": 80,
+          "title": "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지",
+          "artist": "악뮤",
+          "delta": 4,
+          "raw_movement": "▲4Up 4 places",
+          "platform_track_id": "1480802550"
+        },
+        {
+          "rank": 81,
+          "title": "Antifreeze",
+          "artist": "백예린",
+          "delta": -1,
+          "raw_movement": "▼1Down 1 place",
+          "platform_track_id": "1747314948"
+        },
+        {
+          "rank": 82,
+          "title": "Trip (feat. Hannah)",
+          "artist": "릴러말즈",
+          "delta": 1,
+          "raw_movement": "▲1Up 1 place",
+          "platform_track_id": "1608880079"
+        },
+        {
+          "rank": 83,
+          "title": "Sunflower (Spider-Man: Into the Spider-Verse)",
+          "artist": "Post Malone & Swae Lee",
+          "delta": 3,
+          "raw_movement": "▲3Up 3 places",
+          "platform_track_id": "1445949267"
+        },
+        {
+          "rank": 84,
+          "title": "ICONIC HEART (Korean Version)",
+          "artist": "Hearts2Hearts",
+          "delta": -2,
+          "raw_movement": "▼2Down 2 places",
+          "platform_track_id": "6816814498"
+        },
+        {
+          "rank": 85,
+          "title": "The Chase",
+          "artist": "Hearts2Hearts",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "1796402200"
+        },
+        {
+          "rank": 86,
+          "title": "그대 작은 나의 세상이 되어",
+          "artist": "카더가든",
+          "delta": 2,
+          "raw_movement": "▲2Up 2 places",
+          "platform_track_id": "1661608702"
+        },
+        {
+          "rank": 87,
+          "title": "그녀가 웃잖아",
+          "artist": "김형중",
+          "delta": -9,
+          "raw_movement": "▼9Down 9 places",
+          "platform_track_id": "1859904050"
+        },
+        {
+          "rank": 88,
+          "title": "KISS KISS KISS (Prod. by Hukky Shibaseki) [feat. SUNWOO]",
+          "artist": "나우아임영 & Royal 44",
+          "delta": -1,
+          "raw_movement": "▼1Down 1 place",
+          "platform_track_id": "1886030615"
+        },
+        {
+          "rank": 89,
+          "title": "Let It Snow! Let It Snow! Let It Snow!",
+          "artist": "Dean Martin",
+          "delta": 9,
+          "raw_movement": "▲9Up 9 places",
+          "platform_track_id": "1440830243"
+        },
+        {
+          "rank": 90,
+          "title": "좋은 밤 좋은 꿈",
+          "artist": "Nerd Connection",
+          "delta": 0,
+          "raw_movement": "–No change",
+          "platform_track_id": "1738889871"
+        },
+        {
+          "rank": 91,
+          "title": "그대만 있다면 (영화 '여름날 우리')",
+          "artist": "Nerd Connection",
+          "delta": -2,
+          "raw_movement": "▼2Down 2 places",
+          "platform_track_id": "1702792482"
+        },
+        {
+          "rank": 92,
+          "title": "사랑은 봄비처럼...이별은 겨울비처럼",
+          "artist": "임현정",
+          "delta": 3,
+          "raw_movement": "▲3Up 3 places",
+          "platform_track_id": "345400888"
+        },
+        {
+          "rank": 93,
+          "title": "주저하는 연인들을 위해",
+          "artist": "잔나비",
+          "delta": 3,
+          "raw_movement": "▲3Up 3 places",
+          "platform_track_id": "1456103133"
+        },
+        {
+          "rank": 94,
+          "title": "OMG",
+          "artist": "뉴진스",
+          "delta": -1,
+          "raw_movement": "▼1Down 1 place",
+          "platform_track_id": "1659513445"
+        },
+        {
+          "rank": 95,
+          "title": "A",
+          "artist": "GOT7",
+          "delta": -3,
+          "raw_movement": "▼3Down 3 places",
+          "platform_track_id": "892276877"
+        },
+        {
+          "rank": 96,
+          "title": "Ditto",
+          "artist": "뉴진스",
+          "delta": -2,
+          "raw_movement": "▼2Down 2 places",
+          "platform_track_id": "1657231962"
+        },
+        {
+          "rank": 97,
+          "title": "팅팅",
+          "artist": "UNCHILD",
+          "delta": 2,
+          "raw_movement": "▲2Up 2 places",
+          "platform_track_id": "6826963821"
+        },
+        {
+          "rank": 98,
+          "title": "Eyes (feat. Crush)",
+          "artist": "코드 쿤스트",
+          "delta": -7,
+          "raw_movement": "▼7Down 7 places",
+          "platform_track_id": "6841269756"
+        },
+        {
+          "rank": 99,
+          "title": "Moonride",
+          "artist": "Hearts2Hearts",
+          "delta": -2,
+          "raw_movement": "▼2Down 2 places",
+          "platform_track_id": "6807315057"
+        },
+        {
+          "rank": 100,
+          "title": "우리가 만약",
+          "artist": "권오선",
+          "delta": null,
+          "raw_movement": "RERe-entry",
+          "platform_track_id": "6844353149"
+        }
+      ]
+    }
+  ]
+}

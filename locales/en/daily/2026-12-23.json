@@ -1,0 +1,89 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-23",
+  "locale": "en",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "Verified sources",
+    "summary": "FLO: 100 tracks over the Dec 23 Korean calendar day. Melon midnight and Captunes Dec 23: 100 each, reference only. Genie, Bugs, VIBE and Spotify pending."
+  },
+  "news": {
+    "0": {
+      "headline": "Lee Know announces first solo special album KNOW",
+      "summary": "JYP confirmed a January 19, 2027, 14:00 KST release; the trailer appeared December 23.",
+      "tag": "Preview",
+      "time": "Dec 23 · 10:23",
+      "source_label": "JYP / 韩联社",
+      "source_tier": "B · Official source"
+    },
+    "1": {
+      "headline": "Fin.K.L music reality show sets premiere",
+      "summary": "The KBS2 show follows the four members preparing new music and premieres January 15, 2027, at 20:30 KST.",
+      "tag": "TV show",
+      "time": "Dec 23 · 10:06",
+      "source_label": "韩联社",
+      "source_tier": "C · Media report"
+    },
+    "2": {
+      "headline": "ONF reveals five NOCTURNE tracks",
+      "summary": "The tenth mini album track list appeared at midnight December 23; release is planned for January 11, 2027, at 18:00 KST.",
+      "tag": "Preview",
+      "time": "Dec 23 · 00:00",
+      "source_label": "Single List（引述经纪方）",
+      "source_tier": "C · Media report"
+    },
+    "3": {
+      "headline": "Jimin’s Like Crazy reaches 1.5 billion Spotify streams",
+      "summary": "BIGHIT reported the milestone, his second track to reach it; this is a cumulative figure, not daily streams.",
+      "tag": "Milestone",
+      "time": "Dec 23 · 11:00",
+      "source_label": "韩联社（引述BIGHIT）",
+      "source_tier": "C · Media report"
+    },
+    "4": {
+      "headline": "YooA announces solo fan meetings in three cities",
+      "summary": "The announced 2027 dates are Seoul January 17, Taipei January 30 and Tokyo February 27; these are upcoming events.",
+      "tag": "Event",
+      "time": "Dec 23 · reported",
+      "source_label": "KBS WORLD",
+      "source_tier": "C · Media report"
+    },
+    "5": {
+      "headline": "Felix rests due to influenza and misses recording",
+      "summary": "OSEN reported on December 23 that Felix was resting with influenza A and missed a recording; future activities are subject to agency notices.",
+      "tag": "Health / schedule",
+      "time": "Dec 23 · 17:34",
+      "source_label": "OSEN",
+      "source_tier": "C · Media report"
+    },
+    "6": {
+      "headline": "CNBLUE shares holiday cover and concert update",
+      "summary": "December 23 reports cover the December 22 Wham! cover video and sold-out February 2027 concerts at Seoul KSPO DOME.",
+      "tag": "Fan content",
+      "time": "Dec 23 · 10:53",
+      "source_label": "KBS WORLD / Newsis",
+      "source_tier": "C · Media report"
+    }
+  },
+  "news_insights": {
+    "title": "News insights",
+    "basis": "Counts are based on the verified items in this edition. They measure coverage, not popularity or public sentiment.",
+    "topics": "Story topics",
+    "release": "Music releases",
+    "events": "Shows and lineups",
+    "content": "Teasers and fan content",
+    "legal": "Legal and disputes",
+    "other": "Other updates",
+    "sources": "Source breakdown",
+    "official": "Official, authorized ticketing, or release platforms",
+    "reported": "Original reporting by named media",
+    "mixed": "Independently corroborated",
+    "unspecified": "Source type unconfirmed",
+    "all": "Total items",
+    "detail": "See related stories",
+    "legal_updates": "Legal and dispute updates",
+    "no_legal": "No verified legal or dispute updates in this edition.",
+    "comment": "Comment sentiment",
+    "no_comment": "There is no verified comment sample for this edition, so sentiment and trends are not shown."
+  }
+}

@@ -1,43 +1,12 @@
 {
-  "title": "20 日正式日报",
+  "title": "23 日正式日报",
   "published_scope": "formal-pages",
   "daily_snapshot": {
-    "date": "2026-12-20",
+    "date": "2026-12-23",
     "version": "26.12.20(1)"
   },
   "notes": [
-    "Genie 官网标示 20 日，已存 200 名，结算状态待核。FLO 100 名是截至 20 日 23:00 KST 的滚动观察，不是韩国自然日日榜。其他平台仍待核。"
+    "FLO 100名为韩国自然日24小时滚动窗口；Melon与Captunes各100参考；其他待核。"
   ],
-  "localized_notes": {
-    "zh-TW": {
-      "title": "來源核對",
-      "items": [
-        "Genie 官網顯示 20 日，已保存 200 名，結算狀態尚待確認。FLO 100 名為截至 20 日 23:00 KST 的滾動紀錄，非自然日結算。"
-      ]
-    },
-    "zh-HK": {
-      "title": "來源核實",
-      "items": [
-        "Genie 官網標示 20 日，已留存 200 位，結算狀態待核實。FLO 首 100 位截於 20 日 23:00 KST，屬滾動紀錄，並非自然日結算。"
-      ]
-    },
-    "zh-MO": {
-      "title": "來源核驗",
-      "items": [
-        "Genie 官方網站顯示 20 日，已保存 200 名，結算情況待核。FLO 100 名為截至 20 日 23:00 KST 的滾動觀察，並非韓國自然日榜。"
-      ]
-    },
-    "en": {
-      "title": "Verified sources",
-      "items": [
-        "Genie displayed Dec 20 and all 200 ranks were retained; settlement is unconfirmed. FLO’s 100-rank rolling snapshot ends at 23:00 KST and is not a calendar-day ranking."
-      ]
-    },
-    "ko": {
-      "title": "검증한 출처",
-      "items": [
-        "지니는 20일로 표시된 200위 전체를 보존했으나 집계 확정 여부는 미확인이다. FLO 100위는 20일 23시까지의 24시간 순위이며 달력 기준 일간 차트가 아니다."
-      ]
-    }
-  }
+  "localized_notes": {}
 }
