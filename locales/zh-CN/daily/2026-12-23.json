@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "來源核實",
-    "summary": "FLO 100名覆盖23日韩国自然日；Spotify 官方23日韩国Top50完整歌单（非UTC日榜）。Melon零点100、Captunes 100、Genie日期冲突200均为参考。Bugs与VIBE正式榜待核。"
+    "summary": "Melon 23日正式日榜100名已核；FLO 100名覆盖23日韩国自然日。Spotify官方23日韩国Top 50完整歌单（非UTC日榜）。Melon零点快照100名另存，Captunes 100名和Genie日期冲突200名仅供参考；Bugs、VIBE正式日榜待核。"
   },
   "news": {
     "0": {
@@ -263,6 +263,30 @@
       "time": "12/23 · 报道",
       "source_label": "Soompi / iNKODE声明",
       "source_tier": "C · 媒体报道"
+    },
+    "32": {
+      "tag": "演出",
+      "time": "12/23 · 公告",
+      "headline": "IVE 将于2027年7月在东京举行两场体育场演唱会",
+      "summary": "官方日本站23日公布2027年7月3日、4日东京MUFG Stadium演唱会，两场均为17:00 JST开演。",
+      "source_label": "IVE日本官方",
+      "source_tier": "B · 官方来源"
+    },
+    "33": {
+      "tag": "节目",
+      "time": "12/23 · 录制",
+      "headline": "IU 时隔约5年再次出演《You Quiz on the Block》",
+      "summary": "tvN确认IU于23日参加录制；24日进一步公布节目将于2027年1月6日20:45 KST播出。",
+      "source_label": "日刊体育 / tvN",
+      "source_tier": "C · 媒体报道"
+    },
+    "34": {
+      "tag": "发行",
+      "time": "12/23 · 18:00 KST",
+      "headline": "裴珍映与李娜英合作先行曲《Deja Vu》发行",
+      "summary": "Melon发行页确认两人合作先行曲于23日18:00 KST发行。",
+      "source_label": "Melon",
+      "source_tier": "B · 官方来源"
     }
   },
   "news_insights": {

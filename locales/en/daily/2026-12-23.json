@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "Verified sources",
-    "summary": "FLO: 100 songs over the Dec 23 Korean calendar day. Official Dec 23 Spotify Korea Top 50 playlist, not verified UTC daily streams. Melon midnight 100, Captunes 100 and Genie 200 (date conflict) are references. Bugs and VIBE pending."
+    "summary": "Melon: verified official Dec 23 daily top 100. FLO: 100 songs over the Dec 23 Korean calendar day. Spotify: official Dec 23 Korea Top 50 playlist, not verified UTC daily streams. The Melon midnight snapshot is retained separately; Captunes 100 and Genie 200 (date conflict) are references. Bugs and VIBE daily charts remain unverified."
   },
   "news": {
     "0": {
@@ -263,6 +263,30 @@
       "time": "12/23 · report",
       "source_label": "Soompi / iNKODE statement",
       "source_tier": "C · Media report"
+    },
+    "32": {
+      "tag": "Concert",
+      "time": "Dec 23 · announcement",
+      "headline": "IVE announces two Tokyo stadium concerts for July 2027",
+      "summary": "The official Japanese site announced shows at Tokyo MUFG Stadium on July 3 and 4, 2027, both starting at 17:00 JST.",
+      "source_label": "IVE Japan official",
+      "source_tier": "B · Official source"
+    },
+    "33": {
+      "tag": "TV",
+      "time": "Dec 23 · recording",
+      "headline": "IU returns to You Quiz on the Block after about five years",
+      "summary": "tvN confirmed that IU recorded on Dec 23; the Jan 6, 2027 broadcast at 20:45 KST was announced on Dec 24.",
+      "source_label": "Ilgan Sports / tvN",
+      "source_tier": "C · Media report"
+    },
+    "34": {
+      "tag": "Release",
+      "time": "Dec 23 · 18:00 KST",
+      "headline": "BAE JIN YOUNG and Lee Nayoung release collaboration Deja Vu",
+      "summary": "The Melon release page confirms a Dec 23 pre-release at 18:00 KST.",
+      "source_label": "Melon",
+      "source_tier": "B · Official source"
     }
   },
   "news_insights": {
