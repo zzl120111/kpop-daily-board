@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "來源核實",
-    "summary": "FLO 100名覆蓋韓國24日自然日；Melon 25日零時100名、Captunes 24日100名、Genie榜期衝突200名、Spotify 24日UTC官方歌單50名只供參考。Bugs、VIBE待核，Circle第51週。"
+    "summary": "FLO首100位及VIBE官方首300位涵蓋24日韓國曆日；VIBE於25日07:00 KST更新，81首上升、163首下跌、56首沒有方向標記，未公布幅度。Melon零時100位、Captunes100位、Genie榜期衝突200位、Spotify韓國官方歌單50位僅供參考。Melon日榜仍23日，Bugs24日數據待核實。Circle第51周為12月13至19日。"
   },
   "news": {
     "0": {
@@ -214,6 +214,86 @@
       "tag": "公益",
       "time": "12/24 · 報道",
       "source_label": "www.etnews.com",
+      "source_tier": "C · 媒體報道"
+    },
+    "26": {
+      "headline": "AHOF公布日本首次單獨粉絲見面會四場安排",
+      "summary": "24日報道確認東京及大阪各兩場，日期為2027年2月11日和18日；日本官方粉絲會22日公布時間。",
+      "tag": "演出",
+      "time": "12/24 · 報道",
+      "source_label": "world.kbs.co.kr",
+      "source_tier": "C · 媒體報道"
+    },
+    "27": {
+      "headline": "ALPHA DRIVE ONE公開首張日本單曲版本",
+      "summary": "2027年1月27日發行，1月20日先行公開音源及MV；官網列四種商品版本及三首曲目。",
+      "tag": "發行",
+      "time": "12/24 · 報道",
+      "source_label": "www.etnews.com",
+      "source_tier": "C · 媒體報道"
+    },
+    "28": {
+      "headline": "CLASS:y推出冬季單曲《White Lullaby》",
+      "summary": "官方Weverse確認24日韓國時間中午12時發行，CHAEWON參與詞曲創作。",
+      "tag": "發行",
+      "time": "12/24 · 報道",
+      "source_label": "weverse.io",
+      "source_tier": "C · 媒體報道"
+    },
+    "29": {
+      "headline": "NOWZ及NouerA三名成員缺席24日直播",
+      "summary": "公司公告YEONWOO因甲型流感缺席，JUNPYO及LIN因身體不適缺席聖誕直播。",
+      "tag": "健康",
+      "time": "12/24 · 報道",
+      "source_label": "kstarn.com",
+      "source_tier": "C · 媒體報道"
+    },
+    "30": {
+      "headline": "徐太志說明暫緩音樂活動，未宣佈退休",
+      "summary": "24日向粉絲說明因照顧家人及工作方式調整暫緩公開音樂活動，目前未定回歸時間。",
+      "tag": "活動",
+      "time": "12/24 · 報道",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "C · 媒體報道"
+    },
+    "31": {
+      "headline": "權俞利方準備就惡意網絡內容採取法律行動",
+      "summary": "24日藝人方表示已蒐集涉嫌誹謗及不實內容的資料，準備採取法律程序；暫無司法結果。",
+      "tag": "法務",
+      "time": "12/24 · 報道",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "C · 媒體報道"
+    },
+    "32": {
+      "headline": "CRAVITY公布聖誕粉絲派對新概念照",
+      "summary": "24日報道新概念照；官方票務確認25日韓國時間18時在首爾延世大學大禮堂舉行活動，預計100分鐘。",
+      "tag": "演出",
+      "time": "12/24 · 報道",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "C · 媒體報道"
+    },
+    "33": {
+      "headline": "USPEER團綜《TIME FOR US》最後一集公開",
+      "summary": "公司24日確認最後一集於23日晚公開；25日14時推出新曲，17時30分計劃首次公開舞台，均為韓國時間。",
+      "tag": "團綜",
+      "time": "12/24 · 報道",
+      "source_label": "swtvnews.com",
+      "source_tier": "C · 媒體報道"
+    },
+    "34": {
+      "headline": "Kep1er與vα-liv確定合作製作新歌",
+      "summary": "萬代南夢宮娛樂於24日公布，Kep1er與日本直播偶像企劃vα-liv將共同製作新歌及音樂影片；歌名和推出日期未定。",
+      "tag": "預告",
+      "time": "12/24 · 報道",
+      "source_label": "prtimes.com",
+      "source_tier": "官方公告"
+    },
+    "35": {
+      "headline": "ILLIT參與兒童冬季安全推廣",
+      "summary": "24日報道指ILLIT聯同韓國行政安全部，以DEARLIT角色配合兒童混音版歌曲製作安全推廣內容，成員擔任旁白。",
+      "tag": "公益",
+      "time": "12/24 · 報道",
+      "source_label": "rss.newsen.com",
       "source_tier": "C · 媒體報道"
     }
   },

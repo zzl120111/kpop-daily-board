@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "Verified sources",
-    "summary": "FLO 100 tracks cover the Korean calendar day Dec 24. Melon midnight 100, Captunes 100, Genie date-conflicting 200 and Spotify Dec 24 UTC official playlist 50 are references only. Bugs and VIBE remain unverified; Circle W51."
+    "summary": "FLO 100 and the official VIBE 300 cover the Korean calendar day of Dec 24. VIBE updated Dec 25 at 07:00 KST: 81 up, 163 down, 56 with no movement indicator; magnitudes not published. Melon midnight 100, Captunes 100, Genie date-conflicting 200 and Spotify Korean playlist 50 are references. Melon daily still Dec 23; Bugs Dec 24 unverified. Circle W51 covers Dec 13–19."
   },
   "news": {
     "0": {
@@ -278,6 +278,22 @@
       "tag": "Content",
       "time": "Dec 24 · reported",
       "source_label": "swtvnews.com",
+      "source_tier": "C · Media report"
+    },
+    "34": {
+      "headline": "Kep1er and vα-liv confirm a new collaboration song",
+      "summary": "Bandai Namco Entertainment announced on Dec 24 that Kep1er and the Japanese livestream idol project vα-liv will produce a new collaboration song and music video. The title and release date were not announced.",
+      "tag": "Preview",
+      "time": "Dec 24 · reported",
+      "source_label": "prtimes.com",
+      "source_tier": "Official notice"
+    },
+    "35": {
+      "headline": "ILLIT joins winter child-safety campaign",
+      "summary": "Dec 24 reporting described ILLIT’s partnership with the Korean Ministry of the Interior and Safety. The group narrated winter safety guidance using DEARLIT characters and the kids remix of their song.",
+      "tag": "Public service",
+      "time": "Dec 24 · reported",
+      "source_label": "rss.newsen.com",
       "source_tier": "C · Media report"
     }
   },

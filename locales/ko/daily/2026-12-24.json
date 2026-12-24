@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "출처 확인",
-    "summary": "FLO 100곡은 한국 시간 24일 하루를 포함합니다. 멜론 25일 0시 100곡, Captunes 24일 100곡, 날짜 상충 지니 200곡, Spotify 24일 UTC 업데이트 공식 플레이리스트 50곡은 참고용입니다. 벅스·VIBE 24일 미확인, Circle 51주."
+    "summary": "FLO 100곡 및 VIBE 공식 300곡은 한국 시간 24일 하루를 포함한다. VIBE는 25일 07:00 KST 갱신: 상승 81, 하락 163, 등락 표시 없음 56곡이며 구체적 순위 변동 폭은 미공개. 멜론 0시 100곡, Captunes 100곡, 날짜 상충 지니 200곡, Spotify 한국 공식 플레이리스트 50곡은 참고용. 멜론 일간은 23일, 벅스 24일 미확인. 써클 51주는 12월 13~19일."
   },
   "news": {
     "0": {
@@ -278,6 +278,22 @@
       "tag": "콘텐츠",
       "time": "12월 24일 · 보도",
       "source_label": "swtvnews.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "34": {
+      "headline": "케플러·vα-liv, 협업 신곡 제작 확정",
+      "summary": "반다이남코 엔터테인먼트는 24일 케플러와 일본 라이버 아이돌 vα-liv의 협업곡 및 공동 뮤직비디오 제작을 발표했다. 곡명과 발매일은 미정이다.",
+      "tag": "예고",
+      "time": "12월 24일 · 보도",
+      "source_label": "prtimes.com",
+      "source_tier": "공식 발표"
+    },
+    "35": {
+      "headline": "아일릿, 겨울철 어린이 안전 캠페인 참여",
+      "summary": "24일 보도에 따르면 아일릿은 행정안전부와 협력해 디어릿 캐릭터와 키즈 리믹스를 활용한 겨울철 안전 콘텐츠 내레이션에 참여했다.",
+      "tag": "공익",
+      "time": "12월 24일 · 보도",
+      "source_label": "rss.newsen.com",
       "source_tier": "C · 언론 보도"
     }
   },

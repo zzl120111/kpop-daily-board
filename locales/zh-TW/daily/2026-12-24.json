@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "來源核實",
-    "summary": "FLO 100名覆蓋韓國24日自然日；Melon 25日零時100名、Captunes 24日100名、Genie榜期衝突200名、Spotify 24日UTC官方歌單50名只供參考。Bugs、VIBE待核，Circle第51週。"
+    "summary": "FLO 100首及VIBE官方300首涵蓋24日韓國曆日；VIBE於25日07:00 KST更新，81首上升、163首下降、56首無方向標記，未公布幅度。Melon零點100首、Captunes100首、Genie日期衝突200首、Spotify韓國官方歌單50首為參考。Melon正式日榜仍23日，Bugs24日待查證。Circle第51週為12月13日至19日。"
   },
   "news": {
     "0": {
@@ -278,6 +278,22 @@
       "tag": "團綜",
       "time": "12/24 · 報道",
       "source_label": "swtvnews.com",
+      "source_tier": "C · 媒體報道"
+    },
+    "34": {
+      "headline": "Kep1er與vα-liv確定製作合作新曲",
+      "summary": "萬代南夢宮娛樂24日公布Kep1er將與日本直播偶像企劃vα-liv共同製作歌曲及MV，曲名與發行日期尚未公開。",
+      "tag": "預告",
+      "time": "12/24 · 報道",
+      "source_label": "prtimes.com",
+      "source_tier": "官方公告"
+    },
+    "35": {
+      "headline": "ILLIT參與冬季兒童安全宣導",
+      "summary": "24日媒體報導，ILLIT與韓國行政安全部合作，利用DEARLIT角色及兒童混音版製作冬季安全宣導內容，團員參與旁白。",
+      "tag": "公益",
+      "time": "12/24 · 報道",
+      "source_label": "rss.newsen.com",
       "source_tier": "C · 媒體報道"
     }
   },

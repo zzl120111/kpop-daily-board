@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "來源核實",
-    "summary": "FLO 100名覆盖24日韩国自然日；Melon 25日00:00快照100名、Captunes 24日100名、Genie榜期冲突200名、Spotify 24日UTC官方歌单50名均为参考；Melon日榜仍23日，Bugs/VIBE 24日待核。Circle W51为12月13至19日。两日午夜24小时滚动榜按平台ID观察：12升、74降、3持平、11新进、11退出；非平台公布日榜升降。"
+    "summary": "FLO 100名与VIBE官方300名覆盖24日韩国自然日；VIBE在25日07:00 KST更新，81升、163降、56未标方向，无公布幅度。Melon零点100名、Captunes 100名、Genie日期冲突200名、Spotify韩国官方歌单50名均为参考。Melon正式日榜仍23日，Bugs24日待核。Circle W51为12月13至19日。"
   },
   "news": {
     "0": {
@@ -278,6 +278,22 @@
       "tag": "团综",
       "time": "12/24 · 报道",
       "source_label": "swtvnews.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "34": {
+      "headline": "Kep1er与vα-liv确认制作合作新曲",
+      "summary": "万代南梦宫娱乐24日发布公告，Kep1er将与日本虚拟直播偶像企划vα-liv共同制作新曲和MV，属于MR混合现实偶像项目。曲名、发行日尚未公布。",
+      "tag": "预告",
+      "time": "12/24 · 报道",
+      "source_label": "prtimes.com",
+      "source_tier": "官方公告"
+    },
+    "35": {
+      "headline": "ILLIT参与冬季儿童安全公益宣传",
+      "summary": "24日报道指出，ILLIT与韩国行政安全部合作，以DEARLIT官方角色配合《체포하겠어》儿童混音制作冬季安全宣传内容，成员参与旁白，介绍雪地与保暖安全。",
+      "tag": "公益",
+      "time": "12/24 · 报道",
+      "source_label": "rss.newsen.com",
       "source_tier": "C · 媒体报道"
     }
   },
