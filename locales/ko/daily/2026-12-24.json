@@ -1,0 +1,193 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-24",
+  "locale": "ko",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "출처 확인",
+    "summary": "FLO 100곡은 한국 시간 24일 하루를 포함합니다. 멜론 25일 0시 실시간 100곡, Captunes 24일 100곡, 날짜가 상충하는 지니 200곡은 참고용입니다. Spotify와 멜론 공식 일간 차트는 아직 23일이며 벅스·VIBE 24일 자료는 미확인입니다. 써클 51주는 12월 13~19일입니다."
+  },
+  "news": {
+    "0": {
+      "headline": "대성·소속사, 의료원에 2억 원 기부",
+      "summary": "24일 소속사는 고려대학교의료원에 의료 지원을 위한 공동 기부금 2억 원을 전달했다고 밝혔다.",
+      "tag": "기부",
+      "time": "12월 24일 · 보도",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "1": {
+      "headline": "더보이즈, 나흘간 단독 콘서트",
+      "summary": "9인 체제로 24~27일 서울 KSPO DOME 공연을 개최한다. 지난 11월 4회 공연 티켓이 모두 판매됐다.",
+      "tag": "공연",
+      "time": "12월 24일 · 보도",
+      "source_label": "world.kbs.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "2": {
+      "headline": "CNN 새해 전야 특집 예고",
+      "summary": "24일 보도에 따르면 스트레이 키즈와 아이들이 CNN 글로벌 새해 전야 특집에 등장할 예정이다.",
+      "tag": "공연",
+      "time": "12월 24일 · 보도",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "3": {
+      "headline": "에이티즈 멜론 연간 스트리밍 증가",
+      "summary": "올해 멜론 누적 스트리밍 약 7,582만 회로 지난해 약 2,814만 회보다 늘었다. 일간 집계가 아니다.",
+      "tag": "성과",
+      "time": "12월 24일 · 보도",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "4": {
+      "headline": "써클차트 51주차 결과 발표",
+      "summary": "12월 13~19일 베스티의 연애의 조건은 글로벌 K팝 차트 5주 연속 1위, 머무르는 디지털 차트 1위를 유지했다.",
+      "tag": "성과",
+      "time": "12월 24일 · 보도",
+      "source_label": "www.gpkorea.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "5": {
+      "headline": "SBS 가요대전 이틀간 개최",
+      "summary": "24~25일 KINTEX에서 공연하며 첫날 레드카펫 보도가 나왔다. 예정된 출연진과 실제 참석은 구분한다.",
+      "tag": "공연",
+      "time": "12월 24일 · 보도",
+      "source_label": "news.sbs.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "6": {
+      "headline": "더윈드 새 앨범 콘셉트 포토",
+      "summary": "21일, 23일, 24일 세 가지 포토를 공개했다. 미니 5집은 내년 1월 5일 발매 예정이다.",
+      "tag": "예고",
+      "time": "12월 24일 · 보도",
+      "source_label": "www.starnewskorea.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "7": {
+      "headline": "키빗업 루키아 공개 사과",
+      "summary": "23일 소속사 입장 이후 24일 루키아가 직접 사과문을 공개했다. 확인되지 않은 주장은 재인용하지 않는다.",
+      "tag": "법무·논란",
+      "time": "12월 24일 · 보도",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "8": {
+      "headline": "나우즈 연말 활동 결산",
+      "summary": "24일 보도에서 올해 활동을 돌아보고 27일 행사 계획을 소개했다.",
+      "tag": "활동",
+      "time": "12월 24일 · 보도",
+      "source_label": "www.etnews.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "9": {
+      "headline": "코르티스 REDRED 해외 매체 호평",
+      "summary": "NME 9위, 롤링스톤 인디아 3위, 할리우드 리포터 10위의 연말 편집자 선정 목록에 올랐다.",
+      "tag": "성과",
+      "time": "12월 24일 · 보도",
+      "source_label": "www.mt.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "10": {
+      "headline": "제로베이스원 Tempo 콘셉트 공개",
+      "summary": "24일 0시 다섯 멤버의 콘셉트 사진이 공개됐다. 미니 7집은 2027년 1월 18일 오후 6시 발매 예정이다.",
+      "tag": "예고",
+      "time": "12월 24일 · 보도",
+      "source_label": "www.sportsworldi.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "11": {
+      "headline": "엔하이픈 연간 주요 기록",
+      "summary": "스핀오프 싱글을 포함한 THE SIN 시리즈 누적 판매량이 약 550만 장에 도달했다. 빌보드 기록도 함께 소개됐다.",
+      "tag": "성과",
+      "time": "12월 24일 · 보도",
+      "source_label": "www.mk.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "12": {
+      "headline": "클로즈 유어 아이즈 NME 15위",
+      "summary": "24일 보도에 따르면 22일 공개된 NME 연말 선정곡 목록에서 Open Your Eyes가 15위를 기록했다.",
+      "tag": "성과",
+      "time": "12월 24일 · 보도",
+      "source_label": "www.etnews.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "13": {
+      "headline": "아이유 인스타그램 댓글 제한",
+      "summary": "23일 저녁부터 댓글이 제한됐다고 24일 보도됐다. 개인의 동기나 정치적 입장은 추정하지 않는다.",
+      "tag": "입장",
+      "time": "12월 24일 · 보도",
+      "source_label": "www.koreajoongangdaily.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "14": {
+      "headline": "최강창민, 삼성서울병원에 5천만 원 기부",
+      "summary": "24일 소속사와 병원은 경제적으로 어려운 소아·청소년 환자의 의료비를 위한 기부를 확인했다.",
+      "tag": "기부",
+      "time": "12월 24일 · 보도",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "15": {
+      "headline": "종호, 가요대전 불참 공지",
+      "summary": "KQ는 독감 진단과 행사 변경·연기를 알렸다. 25일 SBS 가요대전에는 불참 예정이다.",
+      "tag": "건강·일정",
+      "time": "12월 24일 · 보도",
+      "source_label": "ateez.kqent.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "16": {
+      "headline": "필릭스, 25일 가요대전 불참",
+      "summary": "24일 JYP는 독감 회복에 필요한 시간을 고려해 필릭스가 25일 무대에 함께하지 못한다고 밝혔다.",
+      "tag": "건강·일정",
+      "time": "12월 24일 · 보도",
+      "source_label": "www.spotvnews.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "17": {
+      "headline": "올아워즈 White Christmas 스트리트 버전 영상",
+      "summary": "24일 공식 채널에 기존 시즌송의 새로운 스트리트 버전 뮤직비디오를 공개했다.",
+      "tag": "팬 콘텐츠",
+      "time": "12월 24일 · 보도",
+      "source_label": "enews.imbc.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "18": {
+      "headline": "배진영·나영 듀엣곡 Deja Vu",
+      "summary": "24일 보도된 선공개곡은 23일 오후 6시에 발매됐다. 싱글 26은 29일 발매 예정이다.",
+      "tag": "발매",
+      "time": "12월 24일 · 보도",
+      "source_label": "www.starnewskorea.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "19": {
+      "headline": "유노윤호·나연 일본 음악중심 MC",
+      "summary": "22일 발표한 MC 라인업을 24일 보도했다. 2027년 3월 13~14일 베루나돔 공연 예정이다.",
+      "tag": "공연",
+      "time": "12월 24일 · 보도",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "C · 언론 보도"
+    }
+  },
+  "news_insights": {
+    "title": "뉴스 분석",
+    "basis": "이번 일보에서 확인한 뉴스만 집계했습니다. 수치는 기사 건수이며 인기 순위나 여론을 뜻하지 않습니다.",
+    "topics": "뉴스 주제",
+    "release": "음원 발매",
+    "events": "공연 및 출연진",
+    "content": "티저 및 팬 콘텐츠",
+    "legal": "법무·분쟁",
+    "other": "기타 소식",
+    "sources": "출처별 집계",
+    "official": "공식·공인 예매·발매 플랫폼",
+    "reported": "언론사 원문 보도",
+    "mixed": "독립 출처 교차 확인",
+    "unspecified": "출처 유형 미확인",
+    "all": "전체 건수",
+    "detail": "관련 소식 보기",
+    "legal_updates": "법무·분쟁 진행 상황",
+    "no_legal": "이번 일보에는 확인된 법무·분쟁 소식이 없습니다.",
+    "comment": "댓글 감성",
+    "no_comment": "검증된 댓글 표본이 없어 감성 점수와 추이를 표시하지 않습니다."
+  }
+}

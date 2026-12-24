@@ -1,0 +1,193 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-24",
+  "locale": "en",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "Verified sources",
+    "summary": "FLO: 100 songs covering the Korean calendar day of Dec 24. Melon’s midnight snapshot (100), Captunes Dec 24 (100), and Genie’s date-conflicting chart (200) are references only. Spotify and the official Melon daily chart are still dated Dec 23. Bugs and VIBE Dec 24 remain unverified. Circle W51 covers Dec 13–19."
+  },
+  "news": {
+    "0": {
+      "headline": "DAESUNG and his agency donate ₩200 million",
+      "summary": "His agency confirmed a joint donation to Korea University Medical Center for medical assistance on December 24.",
+      "tag": "Charity",
+      "time": "Dec 24 · reported",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "1": {
+      "headline": "THE BOYZ open four-night concert run",
+      "summary": "The nine members are scheduled at Seoul's KSPO Dome from December 24 to 27; all four shows sold out in November.",
+      "tag": "Event",
+      "time": "Dec 24 · reported",
+      "source_label": "world.kbs.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "2": {
+      "headline": "CNN New Year's Eve special",
+      "summary": "December 24 reports say the global New Year's Eve programme will feature special performances involving Stray Kids and i-dle.",
+      "tag": "Event",
+      "time": "Dec 24 · reported",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "3": {
+      "headline": "ATEEZ's Melon annual streams rise",
+      "summary": "Melon reported about 75.82 million streams this year, compared with around 28.14 million in the previous year; these are annual figures.",
+      "tag": "Milestone",
+      "time": "Dec 24 · reported",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "4": {
+      "headline": "Circle Chart releases week 51 results",
+      "summary": "For December 13–19, BESTie's Love Options was No. 1 on the global K-pop chart for a fifth week; 머무르 retained the digital lead.",
+      "tag": "Milestone",
+      "time": "Dec 24 · reported",
+      "source_label": "www.gpkorea.com",
+      "source_tier": "C · Media report"
+    },
+    "5": {
+      "headline": "SBS launches two-day Gayo Daejeon",
+      "summary": "The anniversary festival runs at KINTEX on December 24–25. The first-day red carpet was reported; scheduled performers are not necessarily confirmed attendees.",
+      "tag": "Event",
+      "time": "Dec 24 · reported",
+      "source_label": "news.sbs.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "6": {
+      "headline": "The Wind unveils further concept photos",
+      "summary": "Three concept photo sets were released on December 21, 23 and 24. The fifth EP is due January 5, 2027.",
+      "tag": "Preview",
+      "time": "Dec 24 · reported",
+      "source_label": "www.starnewskorea.com",
+      "source_tier": "C · Media report"
+    },
+    "7": {
+      "headline": "Rukia publishes apology",
+      "summary": "Rukia issued a public apology on December 24 after the agency's December 23 statement. Unverified allegations are not repeated.",
+      "tag": "Legal / dispute",
+      "time": "Dec 24 · reported",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "8": {
+      "headline": "NOWZ reviews its year",
+      "summary": "December 24 coverage reviewed the group's annual activities and mentioned a December 27 event.",
+      "tag": "Update",
+      "time": "Dec 24 · reported",
+      "source_label": "www.etnews.com",
+      "source_tier": "C · Media report"
+    },
+    "9": {
+      "headline": "REDRED makes three year-end top tens",
+      "summary": "CORTIS's track ranked ninth at NME, third at Rolling Stone India and tenth at The Hollywood Reporter; these are editorial selections.",
+      "tag": "Milestone",
+      "time": "Dec 24 · reported",
+      "source_label": "www.mt.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "10": {
+      "headline": "ZEROBASEONE reveals Tempo concept photos",
+      "summary": "Five members appear in the December 24 concept photos. FINE CONTROL is scheduled for January 18, 2027, at 6 p.m. KST.",
+      "tag": "Preview",
+      "time": "Dec 24 · reported",
+      "source_label": "www.sportsworldi.com",
+      "source_tier": "C · Media report"
+    },
+    "11": {
+      "headline": "ENHYPEN reports annual milestones",
+      "summary": "THE SIN series, including a spin-off single, reached approximately 5.5 million cumulative sales; reports also recalled Billboard milestones.",
+      "tag": "Milestone",
+      "time": "Dec 24 · reported",
+      "source_label": "www.mk.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "12": {
+      "headline": "Open Your Eyes ranks 15th at NME",
+      "summary": "December 24 reporting notes that NME placed the CLOSE YOUR EYES track 15th in its December 22 editorial list.",
+      "tag": "Milestone",
+      "time": "Dec 24 · reported",
+      "source_label": "www.etnews.com",
+      "source_tier": "C · Media report"
+    },
+    "13": {
+      "headline": "IU disables Instagram comments",
+      "summary": "Reports on December 24 confirmed comments had been restricted since December 23 evening; no motive or political stance is inferred.",
+      "tag": "Response",
+      "time": "Dec 24 · reported",
+      "source_label": "www.koreajoongangdaily.com",
+      "source_tier": "C · Media report"
+    },
+    "14": {
+      "headline": "MAX CHANGMIN donates ₩50 million",
+      "summary": "SM and Samsung Medical Center confirmed a donation to help economically vulnerable young patients on December 24.",
+      "tag": "Charity",
+      "time": "Dec 24 · reported",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "15": {
+      "headline": "JONGHO to miss SBS festival",
+      "summary": "KQ announced his influenza diagnosis and postponed or modified events, including his absence from the December 25 SBS Gayo Daejeon.",
+      "tag": "Health / schedule",
+      "time": "Dec 24 · reported",
+      "source_label": "ateez.kqent.com",
+      "source_tier": "C · Media report"
+    },
+    "16": {
+      "headline": "FELIX to sit out December 25 SBS show",
+      "summary": "JYP announced on December 24 that Felix needs further recovery time after his influenza A diagnosis.",
+      "tag": "Health / schedule",
+      "time": "Dec 24 · reported",
+      "source_label": "www.spotvnews.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "17": {
+      "headline": "ALL(H)OURS premieres street-version MV",
+      "summary": "A new street-version video for existing seasonal track White Christmas appeared on official channels on December 24.",
+      "tag": "Fan content",
+      "time": "Dec 24 · reported",
+      "source_label": "enews.imbc.com",
+      "source_tier": "C · Media report"
+    },
+    "18": {
+      "headline": "BAE JINYOUNG's duet with NAYOUNG",
+      "summary": "The December 24 report covers Deja Vu, released December 23 at 6 p.m. KST; single 26 is due December 29.",
+      "tag": "Release",
+      "time": "Dec 24 · reported",
+      "source_label": "www.starnewskorea.com",
+      "source_tier": "C · Media report"
+    },
+    "19": {
+      "headline": "U-KNOW and NAYEON to host in Japan",
+      "summary": "December 24 coverage confirms the two hosts announced December 22 for the March 13–14, 2027 Show! Music Core concerts at Belluna Dome.",
+      "tag": "Event",
+      "time": "Dec 24 · reported",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "C · Media report"
+    }
+  },
+  "news_insights": {
+    "title": "News insights",
+    "basis": "Counts are based on the verified items in this edition. They measure coverage, not popularity or public sentiment.",
+    "topics": "Story topics",
+    "release": "Music releases",
+    "events": "Shows and lineups",
+    "content": "Teasers and fan content",
+    "legal": "Legal and disputes",
+    "other": "Other updates",
+    "sources": "Source breakdown",
+    "official": "Official, authorized ticketing, or release platforms",
+    "reported": "Original reporting by named media",
+    "mixed": "Independently corroborated",
+    "unspecified": "Source type unconfirmed",
+    "all": "Total items",
+    "detail": "See related stories",
+    "legal_updates": "Legal and dispute updates",
+    "no_legal": "No verified legal or dispute updates in this edition.",
+    "comment": "Comment sentiment",
+    "no_comment": "There is no verified comment sample for this edition, so sentiment and trends are not shown."
+  }
+}

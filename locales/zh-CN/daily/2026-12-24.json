@@ -1,0 +1,193 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-24",
+  "locale": "zh-CN",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "來源核實",
+    "summary": "FLO 100名覆盖24日韩国自然日；Melon 25日00:00零点快照100名、Captunes 24日100名、Genie榜头与查询日期冲突200名，仅作参考。Melon正式日榜仍23日，Spotify仍23日，Bugs及VIBE正式24日数据待核。Circle第51周为12月13日至19日。"
+  },
+  "news": {
+    "0": {
+      "headline": "大声与所属公司捐赠2亿韩元",
+      "summary": "24日经纪公司宣布，大声与R&D Company共同向高丽大学医疗院捐赠2亿韩元，支持医疗援助。",
+      "tag": "公益",
+      "time": "12/24 · 报道",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "1": {
+      "headline": "THE BOYZ九人单独演唱会开幕",
+      "summary": "24日至27日，九名成员将在首尔KSPO DOME举行四场ZENERATION III演唱会；11月售票时四场售罄。",
+      "tag": "演出",
+      "time": "12/24 · 报道",
+      "source_label": "world.kbs.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "2": {
+      "headline": "CNN跨年特辑预告K-pop演出",
+      "summary": "24日媒体报道CNN跨年全球特辑将有Stray Kids与i-dle相关特别舞台。",
+      "tag": "演出",
+      "time": "12/24 · 报道",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "3": {
+      "headline": "Melon年度报告：ATEEZ播放量增至7582万次",
+      "summary": "24日媒体报道Melon年度数据：今年ATEEZ累计播放量约7582万次，高于上年约2814万次。",
+      "tag": "成绩",
+      "time": "12/24 · 报道",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "4": {
+      "headline": "Circle第51周主要榜单公布",
+      "summary": "24日公布的第51周榜期为12月13日至19日；BESTie的Love Options连续5周全球K-pop榜第一，머무르蝉联数字榜第一。",
+      "tag": "成绩",
+      "time": "12/24 · 报道",
+      "source_label": "www.gpkorea.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "5": {
+      "headline": "SBS歌谣大战开启30周年两日直播",
+      "summary": "24日和25日在KINTEX举行两日演出，24日媒体已报道首日红毯。SBS公布跨代合作舞台与大型演出安排。",
+      "tag": "演出",
+      "time": "12/24 · 报道",
+      "source_label": "news.sbs.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "6": {
+      "headline": "The Wind公开第三组新专辑概念照",
+      "summary": "21日、23日及24日依次发布三组概念照。第五张迷你专辑Second Wind : The Wind Sound计划2027年1月5日发行。",
+      "tag": "预告",
+      "time": "12/24 · 报道",
+      "source_label": "www.starnewskorea.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "7": {
+      "headline": "Rukia就近期争议公开道歉",
+      "summary": "24日Rukia在官方社交渠道公开道歉。此前公司的23日声明另行记录。",
+      "tag": "法务与争议",
+      "time": "12/24 · 报道",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "8": {
+      "headline": "NOWZ年度活动回顾与27日安排",
+      "summary": "24日媒体发布NOWZ年度活动回顾，并提及12月27日公开活动安排。",
+      "tag": "动态",
+      "time": "12/24 · 报道",
+      "source_label": "www.etnews.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "9": {
+      "headline": "REDRED入选三家海外媒体年度K-pop十佳",
+      "summary": "24日报道称REDRED在NME年度K-pop歌曲榜列第9、Rolling Stone India第3、The Hollywood Reporter第10。",
+      "tag": "成绩",
+      "time": "12/24 · 报道",
+      "source_label": "www.mt.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "10": {
+      "headline": "ZEROBASEONE公开FINE CONTROL概念照",
+      "summary": "24日0时韩国时间公开Tempo版概念照片，五名现任成员亮相。第七张迷你专辑计划2027年1月18日18时韩国时间发行。",
+      "tag": "预告",
+      "time": "12/24 · 报道",
+      "source_label": "www.sportsworldi.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "11": {
+      "headline": "ENHYPEN年度回顾：THE SIN系列销量里程碑",
+      "summary": "24日媒体年度报告提及THE SIN系列及衍生单曲累计约550万，并回顾Billboard 200榜首与Hot 100第93名的成绩。",
+      "tag": "成绩",
+      "time": "12/24 · 报道",
+      "source_label": "www.mk.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "12": {
+      "headline": "Open Your Eyes进入NME年度榜前15",
+      "summary": "24日媒体报道，英国音乐媒体NME于22日公布年度K-pop歌曲25佳，Open Your Eyes列第15。",
+      "tag": "成绩",
+      "time": "12/24 · 报道",
+      "source_label": "www.etnews.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "13": {
+      "headline": "IU关闭Instagram评论",
+      "summary": "24日媒体报道，IU自23日晚限制Instagram评论。未见本人或所属公司公开解释原因。",
+      "tag": "回应",
+      "time": "12/24 · 报道",
+      "source_label": "www.koreajoongangdaily.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "14": {
+      "headline": "最强昌珉向三星首尔医院捐款",
+      "summary": "24日SM及院方确认捐赠5000万韩元，资金用于经济困难的儿童及青少年患者医疗费用。",
+      "tag": "公益",
+      "time": "12/24 · 报道",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "15": {
+      "headline": "JONGHO因流感缺席25日歌谣大战",
+      "summary": "KQ于24日公告，JONGHO于22日确诊流感，24日见面活动改为视频形式并延期，25日SBS歌谣大战将缺席。",
+      "tag": "健康与活动",
+      "time": "12/24 · 报道",
+      "source_label": "ateez.kqent.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "16": {
+      "headline": "FELIX缺席25日SBS歌谣大战",
+      "summary": "24日JYP公告，经此前甲型流感诊断后需要继续休息，FELIX将不参加25日的SBS歌谣大战。",
+      "tag": "健康与活动",
+      "time": "12/24 · 报道",
+      "source_label": "www.spotvnews.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "17": {
+      "headline": "ALL(H)OURS发布White Christmas街头版MV",
+      "summary": "24日官方SNS与YouTube公开White Christmas街头版音乐视频；此前在日本行程中拍摄。",
+      "tag": "粉丝内容",
+      "time": "12/24 · 报道",
+      "source_label": "enews.imbc.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "18": {
+      "headline": "裴珍映与罗英合作曲Deja Vu",
+      "summary": "24日媒体报道，裴珍映于23日18时韩国时间发布与罗英合作的预发行曲Deja Vu，正式单曲26计划29日18时发行。",
+      "tag": "发行",
+      "time": "12/24 · 报道",
+      "source_label": "www.starnewskorea.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "19": {
+      "headline": "允浩与娜琏将主持日本音乐中心两日公演",
+      "summary": "24日报道22日公布主持阵容：2027年3月13至14日日本埼玉Belluna Dome的Show! Music Core由U-KNOW与NAYEON主持。",
+      "tag": "演出",
+      "time": "12/24 · 报道",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "C · 媒体报道"
+    }
+  },
+  "news_insights": {
+    "title": "新闻增强",
+    "basis": "从当期核实的新闻自动统计。数字表示收录条数，不是热搜排名或舆论倾向。",
+    "topics": "新闻类别",
+    "release": "音源发行",
+    "events": "演出与阵容",
+    "content": "预告与粉丝内容",
+    "legal": "法务与争议",
+    "other": "其他动态",
+    "sources": "来源构成",
+    "official": "官方、授权票务或发行平台",
+    "reported": "具名媒体原文",
+    "mixed": "多源交叉确认",
+    "unspecified": "来源类别待确认",
+    "all": "本期总数",
+    "detail": "查看这些条目",
+    "legal_updates": "法务与争议进展",
+    "no_legal": "本期没有经核实的法务与争议进展。",
+    "comment": "评论情绪",
+    "no_comment": "本期没有可核验的评论样本，不显示情绪分数或走势。"
+  }
+}

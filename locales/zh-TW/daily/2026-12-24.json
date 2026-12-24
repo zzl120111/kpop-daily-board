@@ -1,0 +1,193 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-24",
+  "locale": "zh-TW",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "來源核實",
+    "summary": "FLO 共100首涵蓋24日韓國曆日；Melon 25日零時快照100首、Captunes 24日100首、Genie榜單日期衝突200首只供參考。Spotify和Melon日榜仍為23日；Bugs、VIBE 24日資料尚待查證。Circle第51週為12月13日至19日。"
+  },
+  "news": {
+    "0": {
+      "headline": "大聲與經紀公司捐款2億韓元",
+      "summary": "24日經紀公司宣布與大聲共同捐助高麗大學醫療院，支援醫療援助。",
+      "tag": "公益",
+      "time": "12/24 · 報道",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "C · 媒體報道"
+    },
+    "1": {
+      "headline": "THE BOYZ展開四天演唱會",
+      "summary": "九名成員24至27日在首爾KSPO DOME演出，11月售票時四場皆已售罄。",
+      "tag": "演出",
+      "time": "12/24 · 報道",
+      "source_label": "world.kbs.co.kr",
+      "source_tier": "C · 媒體報道"
+    },
+    "2": {
+      "headline": "CNN跨年特別節目預告",
+      "summary": "24日報導指出，CNN全球跨年特輯將有Stray Kids與i-dle相關特別舞台。",
+      "tag": "演出",
+      "time": "12/24 · 報道",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "C · 媒體報道"
+    },
+    "3": {
+      "headline": "ATEEZ年度Melon串流突破7582萬",
+      "summary": "年度累計約7582萬次，較去年約2814萬次大幅增加；並非單日成績。",
+      "tag": "成績",
+      "time": "12/24 · 報道",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "C · 媒體報道"
+    },
+    "4": {
+      "headline": "Circle第51週榜單公布",
+      "summary": "12月13至19日榜期中，BESTie的Love Options連續第五週登頂全球K-pop榜，머무르仍居數位榜第一。",
+      "tag": "成績",
+      "time": "12/24 · 報道",
+      "source_label": "www.gpkorea.com",
+      "source_tier": "C · 媒體報道"
+    },
+    "5": {
+      "headline": "SBS歌謠大戰30週年兩日登場",
+      "summary": "24、25日於KINTEX舉行；媒體已報導首日紅毯，預定舞台不視為已確認出席。",
+      "tag": "演出",
+      "time": "12/24 · 報道",
+      "source_label": "news.sbs.co.kr",
+      "source_tier": "C · 媒體報道"
+    },
+    "6": {
+      "headline": "The Wind發布新專輯概念照",
+      "summary": "21、23及24日陸續公開三套概念照；第五張迷你專輯預定2027年1月5日發行。",
+      "tag": "預告",
+      "time": "12/24 · 報道",
+      "source_label": "www.starnewskorea.com",
+      "source_tier": "C · 媒體報道"
+    },
+    "7": {
+      "headline": "Rukia公開致歉",
+      "summary": "繼23日經紀公司聲明後，Rukia於24日發出公開道歉信。不轉述未證實的指控。",
+      "tag": "法務與爭議",
+      "time": "12/24 · 報道",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "C · 媒體報道"
+    },
+    "8": {
+      "headline": "NOWZ回顧年度活動",
+      "summary": "24日報導整理團體全年活動，亦提及27日的公開活動規劃。",
+      "tag": "動態",
+      "time": "12/24 · 報道",
+      "source_label": "www.etnews.com",
+      "source_tier": "C · 媒體報道"
+    },
+    "9": {
+      "headline": "CORTIS〈REDRED〉獲三家海外媒體年度十佳",
+      "summary": "NME第9、Rolling Stone India第3、The Hollywood Reporter第10；屬編輯評選。",
+      "tag": "成績",
+      "time": "12/24 · 報道",
+      "source_label": "www.mt.co.kr",
+      "source_tier": "C · 媒體報道"
+    },
+    "10": {
+      "headline": "ZEROBASEONE公開Tempo版概念照",
+      "summary": "24日凌晨五名成員亮相；FINE CONTROL預定2027年1月18日韓國時間18時發行。",
+      "tag": "預告",
+      "time": "12/24 · 報道",
+      "source_label": "www.sportsworldi.com",
+      "source_tier": "C · 媒體報道"
+    },
+    "11": {
+      "headline": "ENHYPEN公布年度里程碑",
+      "summary": "含衍生單曲的THE SIN系列累計銷量約550萬張，報導亦回顧Billboard榜單成績。",
+      "tag": "成績",
+      "time": "12/24 · 報道",
+      "source_label": "www.mk.co.kr",
+      "source_tier": "C · 媒體報道"
+    },
+    "12": {
+      "headline": "CLOSE YOUR EYES獲NME年度第15名",
+      "summary": "24日報導指出，22日公布的NME年度編輯選曲中，Open Your Eyes排名第15。",
+      "tag": "成績",
+      "time": "12/24 · 報道",
+      "source_label": "www.etnews.com",
+      "source_tier": "C · 媒體報道"
+    },
+    "13": {
+      "headline": "IU停用Instagram留言",
+      "summary": "24日媒體報導自23日晚起停止留言；不推測藝人的個人動機或政治立場。",
+      "tag": "回應",
+      "time": "12/24 · 報道",
+      "source_label": "www.koreajoongangdaily.com",
+      "source_tier": "C · 媒體報道"
+    },
+    "14": {
+      "headline": "最強昌珉捐助5000萬韓元",
+      "summary": "24日SM與三星首爾醫院確認，用於經濟弱勢兒少病患的醫療費用。",
+      "tag": "公益",
+      "time": "12/24 · 報道",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "C · 媒體報道"
+    },
+    "15": {
+      "headline": "JONGHO因流感將缺席歌謠大戰",
+      "summary": "KQ於24日公告活動調整及延期，並確定JONGHO不參加25日SBS歌謠大戰。",
+      "tag": "健康與活動",
+      "time": "12/24 · 報道",
+      "source_label": "ateez.kqent.com",
+      "source_tier": "C · 媒體報道"
+    },
+    "16": {
+      "headline": "FELIX將缺席25日SBS演出",
+      "summary": "24日JYP公告，FELIX確診A型流感後需休養，將不參與25日演出。",
+      "tag": "健康與活動",
+      "time": "12/24 · 報道",
+      "source_label": "www.spotvnews.co.kr",
+      "source_tier": "C · 媒體報道"
+    },
+    "17": {
+      "headline": "ALL(H)OURS公開街頭版MV",
+      "summary": "24日官方社群及影音頻道發布既有聖誕歌曲White Christmas的街頭版本音樂錄影帶。",
+      "tag": "粉絲內容",
+      "time": "12/24 · 報道",
+      "source_label": "enews.imbc.com",
+      "source_tier": "C · 媒體報道"
+    },
+    "18": {
+      "headline": "裴珍映與羅英推出合作曲Deja Vu",
+      "summary": "24日報導23日韓國時間18時已先行推出合作曲，新單曲26預定29日發行。",
+      "tag": "發行",
+      "time": "12/24 · 報道",
+      "source_label": "www.starnewskorea.com",
+      "source_tier": "C · 媒體報道"
+    },
+    "19": {
+      "headline": "允浩與娜璉將主持日本音樂中心",
+      "summary": "24日報導22日公布的主持名單；2027年3月13至14日於埼玉Belluna Dome演出。",
+      "tag": "演出",
+      "time": "12/24 · 報道",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "C · 媒體報道"
+    }
+  },
+  "news_insights": {
+    "title": "新聞分析",
+    "basis": "以下統計只使用本期已查證的新聞。數字是收錄則數，不代表熱搜名次或社群輿情。",
+    "topics": "新聞類別",
+    "release": "音源發行",
+    "events": "演出與陣容",
+    "content": "預告與粉絲內容",
+    "legal": "法務與爭議",
+    "other": "其他動態",
+    "sources": "來源組成",
+    "official": "官方、授權售票或發行平台",
+    "reported": "具名媒體報導原文",
+    "mixed": "多方來源交叉確認",
+    "unspecified": "來源類型待確認",
+    "all": "本期總計",
+    "detail": "查看這些新聞",
+    "legal_updates": "法務與爭議進展",
+    "no_legal": "本期未查證到可刊登的法務或爭議進展。",
+    "comment": "留言情緒",
+    "no_comment": "本期沒有可核實的留言樣本，因此不呈現情緒分數或趨勢。"
+  }
+}
