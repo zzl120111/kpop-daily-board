@@ -1,7 +1,7 @@
 {
   "schema": "kpulse-daily-edition.v1",
   "report_date": "2026-12-23",
-  "assembled_at": "2026-12-24T06:00:00+08:00",
+  "assembled_at": "2026-12-24T08:00:00+08:00",
   "timezone": "Asia/Seoul",
   "release_status": "published_daily",
   "source_count": 2,
@@ -354,6 +354,46 @@
       "source_text": "SWTV / The Black Label",
       "source_category": "media",
       "source_tier": "media"
+    },
+    {
+      "id": "exo-first-snow-1223",
+      "artist": "EXO",
+      "tag": "成绩",
+      "time": "12/23 · 11:35 KST",
+      "title": "EXO《初雪》再次进入圣诞季榜单报道",
+      "summary": "韩联社23日援引Circle数据报道，《初雪》在2023至2025年12月月榜连续领先；2026年目前仅有周榜累计观察，尚不能称本年12月月榜冠军。",
+      "source": "https://www.yna.co.kr/view/AKR20261223068000005?section=culture%2Fall",
+      "source_text": "韩联社 / Circle Chart",
+      "source_category": "media",
+      "source_tier": "media"
+    },
+    {
+      "id": "kiof-japan-fancon-1223",
+      "artist": "KISS OF LIFE",
+      "tag": "演出",
+      "time": "12/23 · 报道",
+      "title": "KISS OF LIFE日本三城粉丝演唱会公布售票安排",
+      "summary": "23日报道跟进19日首次公布、22日主办方发布的详情：2027年3月4日大阪、6日福冈、18日横滨。首轮会员预售12月28日18:00 JST开始；不是23日首次官宣。",
+      "source": "https://www.hansbiz.co.kr/news/articleView.html?idxno=897630",
+      "source_text": "Hansbiz / R&J",
+      "source_tier": "mixed",
+      "source_category": "mixed",
+      "additional_sources": [
+        "https://prtimes.com/main/html/rd/p/000000012.000112640.html"
+      ]
+    },
+    {
+      "id": "keyvitup-agency-1223",
+      "artist": "KEYVITUP / Rukia",
+      "tag": "法务与争议",
+      "time": "12/23 · 报道",
+      "title": "iNKODE就KEYVITUP成员Rukia争议致歉",
+      "summary": "经纪方23日公布道歉声明，并表示将针对虚假信息采取应对措施。仅记录正式声明，不转述未核实的私人传闻，也不推断后续司法结果。",
+      "source": "https://www.soompi.com/article/1900005wpp/keyvitups-agency-apologizes-for-rukias-controversy-warns-against-false-claims",
+      "source_text": "Soompi / iNKODE声明",
+      "source_category": "media",
+      "source_tier": "media",
+      "topic": "legal_dispute"
     }
   ],
   "platforms": [

@@ -239,6 +239,30 @@
       "time": "12/23 · 08:30 KST",
       "source_label": "SWTV / The Black Label",
       "source_tier": "C · Media report"
+    },
+    "29": {
+      "headline": "EXO’s First Snow draws renewed festive-chart attention",
+      "summary": "On Dec 23, Yonhap cited Circle data showing the song led the December monthly chart in 2023–25. The 2026 comparison uses available weekly totals; this December’s final monthly chart is not yet established.",
+      "tag": "Chart performance",
+      "time": "12/23 · 11:35 KST",
+      "source_label": "Yonhap / Circle Chart",
+      "source_tier": "C · Media report"
+    },
+    "30": {
+      "headline": "KISS OF LIFE announces ticket details for three Japanese fan concerts",
+      "summary": "Dec 23 coverage follows the Dec 19 announcement and organizer’s Dec 22 details: Osaka Mar 4, Fukuoka Mar 6 and Yokohama Mar 18, 2027. The first fan-club presale opens Dec 28 at 18:00 JST.",
+      "tag": "Performance",
+      "time": "12/23 · report",
+      "source_label": "Hansbiz / R&J",
+      "source_tier": "B · Corroborated sources"
+    },
+    "31": {
+      "headline": "iNKODE apologizes over controversy involving KEYVITUP member Rukia",
+      "summary": "The agency issued an apology on Dec 23 and said it would respond to false claims. This item records only the statement, without repeating unverified private rumors or predicting a legal outcome.",
+      "tag": "Legal and disputes",
+      "time": "12/23 · report",
+      "source_label": "Soompi / iNKODE statement",
+      "source_tier": "C · Media report"
     }
   },
   "news_insights": {

@@ -239,6 +239,30 @@
       "time": "12/23 · 08:30 KST",
       "source_label": "SWTV / The Black Label",
       "source_tier": "C · 媒體報道"
+    },
+    "29": {
+      "headline": "EXO《初雪》再次進入聖誕季榜單報導",
+      "summary": "韓聯社23日引述Circle數據報導，《初雪》在2023至2025年12月月榜連續領先；2026年現時只有週榜累計觀察，尚不能稱本年12月月榜冠軍。",
+      "tag": "成績",
+      "time": "12/23 · 11:35 KST",
+      "source_label": "韓聯社 / Circle Chart",
+      "source_tier": "C · 媒體報道"
+    },
+    "30": {
+      "headline": "KISS OF LIFE日本三城粉絲演唱會公布售票安排",
+      "summary": "23日報導跟進19日首次公布、22日主辦方發布的詳情：2027年3月4日大阪、6日福岡、18日橫濱。首輪會員預售12月28日18:00 JST開始，並非23日首次公布。",
+      "tag": "演出",
+      "time": "12/23 · 報道",
+      "source_label": "Hansbiz / R&J",
+      "source_tier": "B · 多源交叉確認"
+    },
+    "31": {
+      "headline": "iNKODE就KEYVITUP成員Rukia爭議致歉",
+      "summary": "經紀方23日公布道歉聲明，並表示將針對虛假資訊採取應對措施。僅記錄正式聲明，不轉述未核實的私人傳聞，亦不推斷後續司法結果。",
+      "tag": "法務與爭議",
+      "time": "12/23 · 報道",
+      "source_label": "Soompi / iNKODE聲明",
+      "source_tier": "C · 媒體報道"
     }
   },
   "news_insights": {
