@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "來源核實",
-    "summary": "FLO 共100首涵蓋24日韓國曆日；Melon 25日零時快照100首、Captunes 24日100首、Genie榜單日期衝突200首只供參考。Spotify和Melon日榜仍為23日；Bugs、VIBE 24日資料尚待查證。Circle第51週為12月13日至19日。"
+    "summary": "FLO 100名覆蓋韓國24日自然日；Melon 25日零時100名、Captunes 24日100名、Genie榜期衝突200名、Spotify 24日UTC官方歌單50名只供參考。Bugs、VIBE待核，Circle第51週。"
   },
   "news": {
     "0": {
@@ -166,6 +166,54 @@
       "tag": "演出",
       "time": "12/24 · 報道",
       "source_label": "sports.khan.co.kr",
+      "source_tier": "C · 媒體報道"
+    },
+    "20": {
+      "headline": "VIVIZ恢復原團名並公開新標誌",
+      "summary": "UNCORE於24日確認Eunha、SinB、Umji將以VIVIZ名義重新活動，接管原有官方社交媒體帳號，公開新標誌。",
+      "tag": "動態",
+      "time": "12/24 · 報道",
+      "source_label": "www.soompi.com",
+      "source_tier": "C · 媒體報道"
+    },
+    "21": {
+      "headline": "n.SSign七名成員申請暫停專屬合約效力",
+      "summary": "七名成員24日向法院申請臨時處分；NCH回應合約仍有效，將走法律程序。未有法院裁決。",
+      "tag": "法務與爭議",
+      "time": "12/24 · 報道",
+      "source_label": "nwww.newsis.com",
+      "source_tier": "C · 媒體報道"
+    },
+    "22": {
+      "headline": "FIFTY FIFTY公開管弦樂聖誕串燒",
+      "summary": "24日與44人管弦樂團合作公開三首既有歌曲的節日改編影片，與韓國河南市合作。",
+      "tag": "動態",
+      "time": "12/24 · 報道",
+      "source_label": "world.kbs.co.kr",
+      "source_tier": "C · 媒體報道"
+    },
+    "23": {
+      "headline": "IVE回應東京國立競技場演唱會安排",
+      "summary": "日本官網23日宣布2027年7月3日及4日在MUFG Stadium舉辦兩場演出；成員24日表示榮幸。",
+      "tag": "演出",
+      "time": "12/24 · 報道",
+      "source_label": "www.news1.kr",
+      "source_tier": "C · 媒體報道"
+    },
+    "24": {
+      "headline": "YooA首場個人亞洲見面會巡演首爾門票開售",
+      "summary": "經紀公司23日宣布首爾、台北、東京各兩場，首爾門票24日19:00 KST開始預售。",
+      "tag": "演出",
+      "time": "12/24 · 報道",
+      "source_label": "www.newsiesports.com",
+      "source_tier": "C · 媒體報道"
+    },
+    "25": {
+      "headline": "Karina獲選韓國麥當勞年末公益活動代言人",
+      "summary": "韓國麥當勞24日宣布Karina為公益活動宣傳模特兒，活動28日開始，指定商品按銷量累積捐款。",
+      "tag": "公益",
+      "time": "12/24 · 報道",
+      "source_label": "www.etnews.com",
       "source_tier": "C · 媒體報道"
     }
   },

@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "來源核實",
-    "summary": "FLO 100名覆盖24日韩国自然日；Melon 25日00:00零点快照100名、Captunes 24日100名、Genie榜头与查询日期冲突200名，仅作参考。Melon正式日榜仍23日，Spotify仍23日，Bugs及VIBE正式24日数据待核。Circle第51周为12月13日至19日。"
+    "summary": "FLO 100名覆盖24日韩国自然日；Melon 25日00:00快照100名、Captunes 24日100名、Genie榜期冲突200名、Spotify 24日UTC官方歌单50名均为参考；Melon日榜仍23日，Bugs/VIBE 24日待核。Circle W51为12月13至19日。两日午夜24小时滚动榜按平台ID观察：12升、74降、3持平、11新进、11退出；非平台公布日榜升降。"
   },
   "news": {
     "0": {
@@ -166,6 +166,54 @@
       "tag": "演出",
       "time": "12/24 · 报道",
       "source_label": "sports.khan.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "20": {
+      "headline": "VIVIZ恢复原团名并公开新标志",
+      "summary": "UNCORE于24日确认Eunha、SinB、Umji将重新以VIVIZ名称开展活动，并接管原有官方社交媒体渠道，公开团队新标志。",
+      "tag": "动态",
+      "time": "12/24 · 报道",
+      "source_label": "www.soompi.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "21": {
+      "headline": "n.SSign七名成员申请暂停专属合约效力",
+      "summary": "七名成员24日通过律师表示已向首尔中央地方法院申请临时处分，称团体活动意愿不变；NCH娱乐同日晚回应合同仍有效，将通过法律程序说明。",
+      "tag": "法务与争议",
+      "time": "12/24 · 报道",
+      "source_label": "nwww.newsis.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "22": {
+      "headline": "FIFTY FIFTY公开管弦乐圣诞串烧",
+      "summary": "24日0时公开与44人管弦乐团合作的节日音乐视频，三首既有曲目重新编排，与韩国河南市合作。",
+      "tag": "动态",
+      "time": "12/24 · 报道",
+      "source_label": "world.kbs.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "23": {
+      "headline": "IVE回应东京国立竞技场演唱会安排",
+      "summary": "日本官网23日已宣布IVE于2027年7月3日及4日在东京MUFG Stadium举办两场独演，两天17:00 JST开演；成员24日经Starship回应对此感到荣幸。",
+      "tag": "演出",
+      "time": "12/24 · 报道",
+      "source_label": "www.news1.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "24": {
+      "headline": "YooA首场个人亚洲见面会巡演首尔票开售",
+      "summary": "所属公司23日宣布，2027年1月17日首尔、1月30日台北及2月27日东京三地各办两场，24日19:00 KST开始首尔票预售。",
+      "tag": "演出",
+      "time": "12/24 · 报道",
+      "source_label": "www.newsiesports.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "25": {
+      "headline": "Karina获选韩国麦当劳年末公益活动代言人",
+      "summary": "韩国麦当劳24日宣布Karina为年末季节限定公益活动的宣传模特，活动将于28日开始，指定单品按销售量累积捐款。",
+      "tag": "公益",
+      "time": "12/24 · 报道",
+      "source_label": "www.etnews.com",
       "source_tier": "C · 媒体报道"
     }
   },

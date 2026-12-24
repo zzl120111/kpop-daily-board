@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "Verified sources",
-    "summary": "FLO: 100 songs covering the Korean calendar day of Dec 24. Melon’s midnight snapshot (100), Captunes Dec 24 (100), and Genie’s date-conflicting chart (200) are references only. Spotify and the official Melon daily chart are still dated Dec 23. Bugs and VIBE Dec 24 remain unverified. Circle W51 covers Dec 13–19."
+    "summary": "FLO 100 tracks cover the Korean calendar day Dec 24. Melon midnight 100, Captunes 100, Genie date-conflicting 200 and Spotify Dec 24 UTC official playlist 50 are references only. Bugs and VIBE remain unverified; Circle W51."
   },
   "news": {
     "0": {
@@ -166,6 +166,54 @@
       "tag": "Event",
       "time": "Dec 24 · reported",
       "source_label": "sports.khan.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "20": {
+      "headline": "VIVIZ restores group name and unveils a new logo",
+      "summary": "UNCORE said Eunha, SinB and Umji will resume as VIVIZ and take over their existing official social accounts.",
+      "tag": "Update",
+      "time": "Dec 24 · reported",
+      "source_label": "www.soompi.com",
+      "source_tier": "C · Media report"
+    },
+    "21": {
+      "headline": "Seven n.SSign members seek injunction over contracts",
+      "summary": "Seven members filed for suspension of exclusive contracts on Dec 24; NCH says contracts remain in effect and will respond legally. No ruling has been announced.",
+      "tag": "Legal / dispute",
+      "time": "Dec 24 · reported",
+      "source_label": "nwww.newsis.com",
+      "source_tier": "C · Media report"
+    },
+    "22": {
+      "headline": "FIFTY FIFTY releases orchestral Christmas medley",
+      "summary": "A Dec 24 video with a 44-member orchestra rearranged three existing songs in collaboration with Hanam.",
+      "tag": "Update",
+      "time": "Dec 24 · reported",
+      "source_label": "world.kbs.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "23": {
+      "headline": "IVE responds to Tokyo stadium concerts",
+      "summary": "The Japanese announcement on Dec 23 scheduled two concerts at MUFG Stadium on July 3–4, 2027; members said on Dec 24 they felt honored.",
+      "tag": "Event",
+      "time": "Dec 24 · reported",
+      "source_label": "www.news1.kr",
+      "source_tier": "C · Media report"
+    },
+    "24": {
+      "headline": "YooA Seoul tickets open for first solo Asian fanmeeting tour",
+      "summary": "The agency announced six performances in Seoul, Taipei and Tokyo; Seoul ticket sales opened Dec 24 at 19:00 KST.",
+      "tag": "Event",
+      "time": "Dec 24 · reported",
+      "source_label": "www.newsiesports.com",
+      "source_tier": "C · Media report"
+    },
+    "25": {
+      "headline": "Karina named model for McDonald’s Korea charity campaign",
+      "summary": "McDonald’s Korea announced Karina on Dec 24; the limited year-end campaign starts Dec 28 with donations tied to selected items.",
+      "tag": "Charity",
+      "time": "Dec 24 · reported",
+      "source_label": "www.etnews.com",
       "source_tier": "C · Media report"
     }
   },

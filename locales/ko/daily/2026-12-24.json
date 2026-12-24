@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "출처 확인",
-    "summary": "FLO 100곡은 한국 시간 24일 하루를 포함합니다. 멜론 25일 0시 실시간 100곡, Captunes 24일 100곡, 날짜가 상충하는 지니 200곡은 참고용입니다. Spotify와 멜론 공식 일간 차트는 아직 23일이며 벅스·VIBE 24일 자료는 미확인입니다. 써클 51주는 12월 13~19일입니다."
+    "summary": "FLO 100곡은 한국 시간 24일 하루를 포함합니다. 멜론 25일 0시 100곡, Captunes 24일 100곡, 날짜 상충 지니 200곡, Spotify 24일 UTC 업데이트 공식 플레이리스트 50곡은 참고용입니다. 벅스·VIBE 24일 미확인, Circle 51주."
   },
   "news": {
     "0": {
@@ -166,6 +166,54 @@
       "tag": "공연",
       "time": "12월 24일 · 보도",
       "source_label": "sports.khan.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "20": {
+      "headline": "비비지, 그룹명 회복과 새 로고 공개",
+      "summary": "언코어는 24일 은하·신비·엄지가 비비지로 활동을 재개하고 기존 공식 SNS를 인수한다고 밝혔다.",
+      "tag": "활동",
+      "time": "12월 24일 · 보도",
+      "source_label": "www.soompi.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "21": {
+      "headline": "엔싸인 멤버 7명, 전속계약 효력정지 신청",
+      "summary": "멤버 7명이 24일 가처분을 신청했다. nCH는 계약이 유효하다며 법적 절차에서 대응하겠다고 밝혔다. 법원 결정은 확인되지 않았다.",
+      "tag": "법무·논란",
+      "time": "12월 24일 · 보도",
+      "source_label": "nwww.newsis.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "22": {
+      "headline": "피프티 피프티, 오케스트라 크리스마스 메들리 공개",
+      "summary": "24일 44인조 오케스트라와 기존 세 곡을 재편곡한 영상이 공개됐다. 하남시와 협업했다.",
+      "tag": "활동",
+      "time": "12월 24일 · 보도",
+      "source_label": "world.kbs.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "23": {
+      "headline": "아이브, 도쿄 국립경기장 공연 소감",
+      "summary": "일본 공식 발표는 2027년 7월 3·4일 MUFG 스타디움 공연으로, 24일 멤버들이 영광이라는 소감을 밝혔다.",
+      "tag": "공연",
+      "time": "12월 24일 · 보도",
+      "source_label": "www.news1.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "24": {
+      "headline": "유아 첫 솔로 아시아 팬미팅 서울 예매 시작",
+      "summary": "서울·타이베이·도쿄 총 6회 공연을 발표했고 서울 예매는 24일 한국 시간 19시에 시작했다.",
+      "tag": "공연",
+      "time": "12월 24일 · 보도",
+      "source_label": "www.newsiesports.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "25": {
+      "headline": "카리나, 맥도날드 연말 기부 캠페인 모델",
+      "summary": "한국맥도날드는 24일 카리나를 모델로 발표했다. 28일 시작되는 캠페인은 지정 상품 판매에 따라 기부금을 적립한다.",
+      "tag": "기부",
+      "time": "12월 24일 · 보도",
+      "source_label": "www.etnews.com",
       "source_tier": "C · 언론 보도"
     }
   },
