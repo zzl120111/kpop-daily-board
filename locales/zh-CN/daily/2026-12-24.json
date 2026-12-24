@@ -50,7 +50,7 @@
     },
     "5": {
       "headline": "SBS歌谣大战开启30周年两日直播",
-      "summary": "24日和25日在KINTEX举行两日演出，24日媒体已报道首日红毯。SBS公布跨代合作舞台与大型演出安排。",
+      "summary": "24日和25日在KINTEX举行两日演出，24日媒体已报道首日红毯。SBS公布跨代合作舞台与大型演出安排。 24日第一天已实际举行，主持为TXT YEONJUN、IVE AN YUJIN、RIIZE SUNGCHAN；NMIXX表演《Birthday Wish》和《Heavy Serenade》，Hearts2Hearts致敬EXO《Growl》，RIIZE致敬H.O.T.《Hope》，RESCENE翻唱SHINHWA《Perfect Man》，BoA与MIYEON、MINNIE及&TEAM合作演出《No.1》收尾。",
       "tag": "演出",
       "time": "12/24 · 报道",
       "source_label": "news.sbs.co.kr",
@@ -214,6 +214,70 @@
       "tag": "公益",
       "time": "12/24 · 报道",
       "source_label": "www.etnews.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "26": {
+      "headline": "AHOF确认日本首次单独粉丝见面会四场安排",
+      "summary": "24日多家韩国媒体跟进，AHOF将于2027年2月11日东京、18日大阪各举行两场LOVE DELIVERY见面会。官方日本粉丝会员网站已于22日公布活动及两地开演时间，同日开放日本粉丝俱乐部。",
+      "tag": "演出",
+      "time": "12/24 · 报道",
+      "source_label": "world.kbs.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "27": {
+      "headline": "ALPHA DRIVE ONE公开首张日本单曲《青春同盟》版本细节",
+      "summary": "24日报道确认日本首张单曲《青春同盟》将于2027年1月27日发行，1月20日先行公开音源及MV。23日公布四种产品类型的包装：初回A、初回B、通常版、七种成员个人版；日本官网逐项列明三首曲目《アカツキ》《Saturday Night》《OMG! (Japanese Ver.)》。",
+      "tag": "发行",
+      "time": "12/24 · 报道",
+      "source_label": "www.etnews.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "28": {
+      "headline": "CLASS:y公布冬季单曲《White Lullaby》",
+      "summary": "所属公司24日介绍冬季数字单曲《White Lullaby》，成员CHAEWON参与词曲创作。官方Weverse标注24日12:00 KST发行，七名成员参与。团体计划26日举办国内见面会，31日出席Billboard Korea Night。",
+      "tag": "发行",
+      "time": "12/24 · 报道",
+      "source_label": "weverse.io",
+      "source_tier": "C · 媒体报道"
+    },
+    "29": {
+      "headline": "NOWZ与NouerA三名成员缺席24日直播",
+      "summary": "媒体汇总24日经纪公司公告：NOWZ成员YEONWOO因甲型流感缺席当天直播；NouerA成员JUNPYO与LIN因身体不适缺席当日圣诞YouTube直播。",
+      "tag": "健康",
+      "time": "12/24 · 报道",
+      "source_label": "kstarn.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "30": {
+      "headline": "徐太志公开说明暂缓音乐活动，并未宣布退休",
+      "summary": "徐太志24日通过本人渠道向粉丝说明，因照顾家人及音乐工作方式调整，目前暂缓公开音乐活动，尚不能确定恢复时间；本人明确不认为这等同退休。",
+      "tag": "活动",
+      "time": "12/24 · 报道",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "31": {
+      "headline": "权俞利方就网络恶意内容公告准备法律程序",
+      "summary": "权俞利方24日通过官方账号公开公告，称持续监测涉嫌恶意诽谤及虚假信息的内容，已收集材料并准备通过律师采取刑事及民事法律程序。",
+      "tag": "法务",
+      "time": "12/24 · 报道",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "32": {
+      "headline": "CRAVITY圣诞粉丝派对公开新概念照",
+      "summary": "24日报道跟进Starship于22日公开的圣诞派对概念照；官方售票公告确认25日18:00 KST在首尔延世大学大礼堂举办《Wish Upon A Star》，预计100分钟。",
+      "tag": "演出",
+      "time": "12/24 · 报道",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "33": {
+      "headline": "USPEER发布团综《TIME FOR US》最后一集",
+      "summary": "所属公司24日确认团综《TIME FOR US》于23日晚公开最终一集。25日14:00 KST将发行由SOYEON作曲的《사랑타령》，当日17:30 KST计划首次公开舞台；既有月历已列这两项。",
+      "tag": "团综",
+      "time": "12/24 · 报道",
+      "source_label": "swtvnews.com",
       "source_tier": "C · 媒体报道"
     }
   },

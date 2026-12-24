@@ -1,7 +1,7 @@
 {
   "schema": "kpulse-daily-edition.v1",
   "report_date": "2026-12-24",
-  "assembled_at": "2026-12-25T02:00:00+08:00",
+  "assembled_at": "2026-12-25 04:00 SGT",
   "timezone": "Asia/Seoul",
   "release_status": "published_daily",
   "source_count": 1,
@@ -78,12 +78,16 @@
       "tag": "演出",
       "time": "12/24 · 报道",
       "title": "SBS歌谣大战开启30周年两日直播",
-      "summary": "24日和25日在KINTEX举行两日演出，24日媒体已报道首日红毯。SBS公布跨代合作舞台与大型演出安排。",
-      "analysis": "实际红毯与未来舞台名单分别记录；不能以计划名单推断每位艺人实际出席。",
+      "summary": "24日和25日在KINTEX举行两日演出，24日媒体已报道首日红毯。SBS公布跨代合作舞台与大型演出安排。 24日第一天已实际举行，主持为TXT YEONJUN、IVE AN YUJIN、RIIZE SUNGCHAN；NMIXX表演《Birthday Wish》和《Heavy Serenade》，Hearts2Hearts致敬EXO《Growl》，RIIZE致敬H.O.T.《Hope》，RESCENE翻唱SHINHWA《Perfect Man》，BoA与MIYEON、MINNIE及&TEAM合作演出《No.1》收尾。",
+      "analysis": "实际红毯与未来舞台名单分别记录；不能以计划名单推断每位艺人实际出席。 这次是已经发生的现场舞台，不是新音源发行，也不代表音源成绩或奖项。25日仍属于计划当日，不得预写结果。",
       "source": "https://news.sbs.co.kr/amp/news.amp?news_id=N1008908256",
       "source_text": "news.sbs.co.kr",
       "source_category": "media",
-      "source_tier": "reported"
+      "source_tier": "reported",
+      "sources": [
+        "https://www.soompi.com/article/1900274wpp/watch-performances-from-2026-sbs-gayo-daejeon-day-1",
+        "https://ent.sbs.co.kr/amp/article.do?article_id=E10010326625"
+      ]
     },
     {
       "id": "20261224-news-7",
@@ -344,6 +348,178 @@
       "source_text": "www.etnews.com",
       "source_category": "media",
       "source_tier": "reported"
+    },
+    {
+      "id": "20261224-news-27",
+      "artist": "AHOF",
+      "tag": "演出",
+      "time": "12/24 · 报道",
+      "title": "AHOF确认日本首次单独粉丝见面会四场安排",
+      "summary": "24日多家韩国媒体跟进，AHOF将于2027年2月11日东京、18日大阪各举行两场LOVE DELIVERY见面会。官方日本粉丝会员网站已于22日公布活动及两地开演时间，同日开放日本粉丝俱乐部。",
+      "analysis": "这是24日的后续报道，首次公告为22日，按原公告记录日程；不将预售、场次或会员开放当作售罄结果。",
+      "source": "https://world.kbs.co.kr/service/contents_view.htm?board_seq=473692&id=&lang=k&menu_cate=enternews&page=",
+      "source_text": "world.kbs.co.kr",
+      "source_category": "media",
+      "source_tier": "reported",
+      "sources": [
+        "https://ahof.jp/news/detail/100139",
+        "https://fanplus.co.jp/news/detail/873",
+        "https://www.slist.kr/news/articleView.html?idxno=792122"
+      ],
+      "artistIds": [
+        "artist-ahof"
+      ],
+      "tone": "positive"
+    },
+    {
+      "id": "20261224-news-28",
+      "artist": "ALPHA DRIVE ONE",
+      "tag": "发行",
+      "time": "12/24 · 报道",
+      "title": "ALPHA DRIVE ONE公开首张日本单曲《青春同盟》版本细节",
+      "summary": "24日报道确认日本首张单曲《青春同盟》将于2027年1月27日发行，1月20日先行公开音源及MV。23日公布四种产品类型的包装：初回A、初回B、通常版、七种成员个人版；日本官网逐项列明三首曲目《アカツキ》《Saturday Night》《OMG! (Japanese Ver.)》。",
+      "analysis": "公告日期与实际发行日期必须区分。七种个人封面不是七张不同音乐专辑，也不应当据此计算销量或推断其他成员的合约状态。",
+      "source": "https://www.etnews.com/20261224000025",
+      "source_text": "www.etnews.com",
+      "source_category": "media",
+      "source_tier": "reported",
+      "sources": [
+        "https://www.alphadriveone.jp/posts/news/ggecxv",
+        "https://sports.khan.co.kr/article/202612240849003"
+      ],
+      "artistIds": [
+        "artist-alpha-drive-one"
+      ],
+      "tone": "positive"
+    },
+    {
+      "id": "20261224-news-29",
+      "artist": "CLASS:y / CHAEWON",
+      "tag": "发行",
+      "time": "12/24 · 报道",
+      "title": "CLASS:y公布冬季单曲《White Lullaby》",
+      "summary": "所属公司24日介绍冬季数字单曲《White Lullaby》，成员CHAEWON参与词曲创作。官方Weverse标注24日12:00 KST发行，七名成员参与。团体计划26日举办国内见面会，31日出席Billboard Korea Night。",
+      "analysis": "官方账号提供发行时点；个别媒体称18:00，采用官方12:00。词曲参与是创作署名，不等同于独立制作全部歌曲；未核实成绩不作推断。",
+      "source": "https://weverse.io/classy/highlight?hl=ko",
+      "source_text": "weverse.io",
+      "source_category": "media",
+      "source_tier": "reported",
+      "sources": [
+        "https://www1.osen.co.kr/article/G1112927012",
+        "https://m2.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02892966645681800"
+      ],
+      "artistIds": [
+        "artist-classy",
+        "member-classy-chaewon"
+      ],
+      "tone": "positive"
+    },
+    {
+      "id": "20261224-news-30",
+      "artist": "NOWZ / YEONWOO / NouerA / JUNPYO / LIN",
+      "tag": "健康",
+      "time": "12/24 · 报道",
+      "title": "NOWZ与NouerA三名成员缺席24日直播",
+      "summary": "媒体汇总24日经纪公司公告：NOWZ成员YEONWOO因甲型流感缺席当天直播；NouerA成员JUNPYO与LIN因身体不适缺席当日圣诞YouTube直播。",
+      "analysis": "是各自24日活动阵容调整，不能推断两团整体停工、后续活动取消或NouerA成员确诊流感。暂不把27日NOWZ粉丝聚会标为取消。",
+      "source": "https://kstarn.com/ko-kr/articles/6311",
+      "source_text": "kstarn.com",
+      "source_category": "media",
+      "source_tier": "reported",
+      "sources": [
+        "https://kstarn.com/en-us/articles/6311"
+      ],
+      "artistIds": [
+        "artist-nowz",
+        "member-nowz-yeonwoo",
+        "artist-nouera",
+        "member-nouera-junpyo",
+        "member-nouera-lin"
+      ],
+      "tone": "adverse"
+    },
+    {
+      "id": "20261224-news-31",
+      "artist": "SEO TAIJI",
+      "tag": "活动",
+      "time": "12/24 · 报道",
+      "title": "徐太志公开说明暂缓音乐活动，并未宣布退休",
+      "summary": "徐太志24日通过本人渠道向粉丝说明，因照顾家人及音乐工作方式调整，目前暂缓公开音乐活动，尚不能确定恢复时间；本人明确不认为这等同退休。",
+      "analysis": "应区分主动休息和正式退休；没有新专辑或演出日期的确认，不推测家人医疗细节。",
+      "source": "https://www.yna.co.kr/view/AKR20261224163300005?section=entertainment%2Fpop-song",
+      "source_text": "www.yna.co.kr",
+      "source_category": "media",
+      "source_tier": "reported",
+      "sources": [
+        "https://www.newsis.com/view/NISX20261224_0003923721",
+        "https://ent.sbs.co.kr/amp/article.do?article_id=E10010326679"
+      ],
+      "artistIds": [
+        "member-seotaiji-and-boys-seo-taiji"
+      ],
+      "tone": "neutral"
+    },
+    {
+      "id": "20261224-news-32",
+      "artist": "Girls’ Generation / YURI",
+      "tag": "法务",
+      "time": "12/24 · 报道",
+      "title": "权俞利方就网络恶意内容公告准备法律程序",
+      "summary": "权俞利方24日通过官方账号公开公告，称持续监测涉嫌恶意诽谤及虚假信息的内容，已收集材料并准备通过律师采取刑事及民事法律程序。",
+      "analysis": "这是艺人方宣告的法律行动准备，尚未核实起诉结果或司法认定；不传播网传指控，不将争议评论当作已证实事实。",
+      "source": "https://sports.khan.co.kr/article/202612242320003",
+      "source_text": "sports.khan.co.kr",
+      "source_category": "media",
+      "source_tier": "reported",
+      "sources": [
+        "https://www2.osen.co.kr/article/G1112927564"
+      ],
+      "artistIds": [
+        "artist-girls-generation",
+        "member-girls-generation-yuri"
+      ],
+      "tone": "adverse"
+    },
+    {
+      "id": "20261224-news-33",
+      "artist": "CRAVITY",
+      "tag": "演出",
+      "time": "12/24 · 报道",
+      "title": "CRAVITY圣诞粉丝派对公开新概念照",
+      "summary": "24日报道跟进Starship于22日公开的圣诞派对概念照；官方售票公告确认25日18:00 KST在首尔延世大学大礼堂举办《Wish Upon A Star》，预计100分钟。",
+      "analysis": "24日是后续报道，活动尚未举行；报道提及预售售罄，但没有公开售出票数，不推断观众规模。",
+      "source": "https://sports.khan.co.kr/en/article/202612240427007",
+      "source_text": "sports.khan.co.kr",
+      "source_category": "media",
+      "source_tier": "reported",
+      "sources": [
+        "https://www.ticketlink.co.kr/help/notice/66637",
+        "https://berriz.in/ko/cravity/notice/2879"
+      ],
+      "artistIds": [
+        "artist-cravity"
+      ],
+      "tone": "positive"
+    },
+    {
+      "id": "20261224-news-34",
+      "artist": "USPEER",
+      "tag": "团综",
+      "time": "12/24 · 报道",
+      "title": "USPEER发布团综《TIME FOR US》最后一集",
+      "summary": "所属公司24日确认团综《TIME FOR US》于23日晚公开最终一集。25日14:00 KST将发行由SOYEON作曲的《사랑타령》，当日17:30 KST计划首次公开舞台；既有月历已列这两项。",
+      "analysis": "团综最终一集是23日公开、24日报道的事项，不代表组合活动结束。新曲与舞台仍应标计划时间直至实际发生。",
+      "source": "https://swtvnews.com/news/newsview.php?ncode=1065569634730015",
+      "source_text": "swtvnews.com",
+      "source_category": "media",
+      "source_tier": "reported",
+      "sources": [
+        "https://www.news1.kr/entertain/music/6393204"
+      ],
+      "artistIds": [
+        "artist-uspeer"
+      ],
+      "tone": "neutral"
     }
   ],
   "platforms": [

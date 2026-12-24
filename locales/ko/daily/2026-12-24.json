@@ -50,7 +50,7 @@
     },
     "5": {
       "headline": "SBS 가요대전 이틀간 개최",
-      "summary": "24~25일 KINTEX에서 공연하며 첫날 레드카펫 보도가 나왔다. 예정된 출연진과 실제 참석은 구분한다.",
+      "summary": "24~25일 KINTEX에서 공연하며 첫날 레드카펫 보도가 나왔다. 예정된 출연진과 실제 참석은 구분한다. 24일 첫날 공연은 연준, 안유진, 성찬이 진행했다. NMIXX의 두 곡, Hearts2Hearts·RIIZE·RESCENE의 헌정 무대와 보아·미연·민니·&TEAM의 No.1 무대가 펼쳐졌다.",
       "tag": "공연",
       "time": "12월 24일 · 보도",
       "source_label": "news.sbs.co.kr",
@@ -214,6 +214,70 @@
       "tag": "기부",
       "time": "12월 24일 · 보도",
       "source_label": "www.etnews.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "26": {
+      "headline": "AHOF, 일본 첫 단독 팬미팅 4회 일정 확정",
+      "summary": "AHOF는 2027년 2월 11일 도쿄와 18일 오사카에서 각 2회 팬미팅을 진행한다. 일본 공식 팬클럽은 22일 일정과 시간을 공개했다.",
+      "tag": "공연",
+      "time": "12월 24일 · 보도",
+      "source_label": "world.kbs.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "27": {
+      "headline": "ALPHA DRIVE ONE, 일본 첫 싱글 상세 공개",
+      "summary": "일본 첫 싱글은 2027년 1월 27일 발매 예정이며 20일 음원과 뮤직비디오를 선공개한다. 공식 사이트는 4종 상품 유형과 3곡을 안내했다.",
+      "tag": "발매",
+      "time": "12월 24일 · 보도",
+      "source_label": "www.etnews.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "28": {
+      "headline": "CLASS:y, 겨울 싱글 White Lullaby 공개",
+      "summary": "공식 위버스에 따르면 24일 정오 겨울 싱글을 공개했으며 채원이 작사·작곡에 참여했다.",
+      "tag": "발매",
+      "time": "12월 24일 · 보도",
+      "source_label": "weverse.io",
+      "source_tier": "C · 언론 보도"
+    },
+    "29": {
+      "headline": "NOWZ·NouerA 멤버 3명, 24일 라이브 불참",
+      "summary": "소속사 공지에 따르면 연우는 A형 독감, 준표와 린은 건강 문제로 24일 라이브에 불참했다.",
+      "tag": "건강",
+      "time": "12월 24일 · 보도",
+      "source_label": "kstarn.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "30": {
+      "headline": "서태지, 음악 활동 잠정 중단…은퇴는 아냐",
+      "summary": "서태지는 가족 돌봄과 음악 작업 방식 변화로 공개 활동을 잠시 쉬며 복귀 시점은 미정이라고 팬들에게 전했다.",
+      "tag": "활동",
+      "time": "12월 24일 · 보도",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "31": {
+      "headline": "유리 측, 악의적 온라인 게시물 법적 대응 준비",
+      "summary": "24일 유리 측은 허위 사실 및 악성 게시물 관련 자료를 수집하고 법적 절차를 준비 중이라고 밝혔다. 결과는 확인되지 않았다.",
+      "tag": "법무",
+      "time": "12월 24일 · 보도",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "32": {
+      "headline": "CRAVITY, 크리스마스 팬파티 콘셉트 사진 공개",
+      "summary": "24일 보도는 새 콘셉트 사진을 소개했다. 25일 오후 6시 서울 연세대 대강당에서 약 100분간 팬파티가 예정돼 있다.",
+      "tag": "공연",
+      "time": "12월 24일 · 보도",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "33": {
+      "headline": "USPEER, TIME FOR US 최종회 공개",
+      "summary": "소속사는 23일 최종회를 공개했다고 24일 밝혔다. 신곡과 첫 무대는 25일 오후 2시와 5시 30분 예정이다.",
+      "tag": "콘텐츠",
+      "time": "12월 24일 · 보도",
+      "source_label": "swtvnews.com",
       "source_tier": "C · 언론 보도"
     }
   },

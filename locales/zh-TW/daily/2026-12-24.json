@@ -50,7 +50,7 @@
     },
     "5": {
       "headline": "SBS歌謠大戰30週年兩日登場",
-      "summary": "24、25日於KINTEX舉行；媒體已報導首日紅毯，預定舞台不視為已確認出席。",
+      "summary": "24、25日於KINTEX舉行；媒體已報導首日紅毯，預定舞台不視為已確認出席。 24日首日已舉行，由TXT YEONJUN、IVE AN YUJIN、RIIZE SUNGCHAN主持；NMIXX演唱兩首歌曲，Hearts2Hearts、RIIZE、RESCENE帶來致敬翻唱，BoA與MIYEON、MINNIE及&TEAM合作演出收尾。",
       "tag": "演出",
       "time": "12/24 · 報道",
       "source_label": "news.sbs.co.kr",
@@ -214,6 +214,70 @@
       "tag": "公益",
       "time": "12/24 · 報道",
       "source_label": "www.etnews.com",
+      "source_tier": "C · 媒體報道"
+    },
+    "26": {
+      "headline": "AHOF確認日本首次單獨粉絲見面會四場安排",
+      "summary": "24日報導確認AHOF將於2027年2月11日東京、18日大阪各舉行兩場見面會。日本官方粉絲會員網站22日公布場次與時間。",
+      "tag": "演出",
+      "time": "12/24 · 報道",
+      "source_label": "world.kbs.co.kr",
+      "source_tier": "C · 媒體報道"
+    },
+    "27": {
+      "headline": "ALPHA DRIVE ONE公開首張日本單曲《青春同盟》版本細節",
+      "summary": "日本首張單曲將於2027年1月27日發行，20日先行公開音源與MV。官網公布四種商品類型及三首曲目。",
+      "tag": "發行",
+      "time": "12/24 · 報道",
+      "source_label": "www.etnews.com",
+      "source_tier": "C · 媒體報道"
+    },
+    "28": {
+      "headline": "CLASS:y公布冬季單曲《White Lullaby》",
+      "summary": "官方Weverse確認24日韓國時間12時發行，成員CHAEWON參與詞曲創作。",
+      "tag": "發行",
+      "time": "12/24 · 報道",
+      "source_label": "weverse.io",
+      "source_tier": "C · 媒體報道"
+    },
+    "29": {
+      "headline": "NOWZ與NouerA三名成員缺席24日直播",
+      "summary": "經紀公司公告NOWZ成員YEONWOO因甲型流感缺席直播，NouerA成員JUNPYO與LIN因身體不適缺席聖誕直播。",
+      "tag": "健康",
+      "time": "12/24 · 報道",
+      "source_label": "kstarn.com",
+      "source_tier": "C · 媒體報道"
+    },
+    "30": {
+      "headline": "徐太志公開說明暫緩音樂活動，並未宣布退休",
+      "summary": "徐太志24日向粉絲說明因照顧家人及工作方式調整暫緩公開音樂活動，尚無確定復出時間，並非退休。",
+      "tag": "活動",
+      "time": "12/24 · 報道",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "C · 媒體報道"
+    },
+    "31": {
+      "headline": "權俞利方就網路惡意內容公告準備法律程序",
+      "summary": "24日藝人方公告已蒐集涉嫌誹謗及不實資訊的資料，準備透過律師採取法律程序；尚無司法結果。",
+      "tag": "法務",
+      "time": "12/24 · 報道",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "C · 媒體報道"
+    },
+    "32": {
+      "headline": "CRAVITY聖誕粉絲派對公開新概念照",
+      "summary": "24日報導跟進新概念照；官方售票公告確認25日韓國時間18時於首爾延世大學大禮堂舉辦派對，預計100分鐘。",
+      "tag": "演出",
+      "time": "12/24 · 報道",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "C · 媒體報道"
+    },
+    "33": {
+      "headline": "USPEER發布團綜《TIME FOR US》最後一集",
+      "summary": "公司24日確認團綜最後一集於23日晚公開。25日韓國時間14時發行新曲，17時30分預定首次公開舞台。",
+      "tag": "團綜",
+      "time": "12/24 · 報道",
+      "source_label": "swtvnews.com",
       "source_tier": "C · 媒體報道"
     }
   },

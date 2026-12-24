@@ -50,7 +50,7 @@
     },
     "5": {
       "headline": "SBS launches two-day Gayo Daejeon",
-      "summary": "The anniversary festival runs at KINTEX on December 24–25. The first-day red carpet was reported; scheduled performers are not necessarily confirmed attendees.",
+      "summary": "The anniversary festival runs at KINTEX on December 24–25. The first-day red carpet was reported; scheduled performers are not necessarily confirmed attendees. Day 1 took place on Dec 24, with TXT YEONJUN, IVE AN YUJIN and RIIZE SUNGCHAN hosting. NMIXX performed Birthday Wish and Heavy Serenade; Hearts2Hearts, RIIZE and RESCENE performed tribute covers; BoA, MIYEON, MINNIE and &TEAM closed with No.1.",
       "tag": "Event",
       "time": "Dec 24 · reported",
       "source_label": "news.sbs.co.kr",
@@ -214,6 +214,70 @@
       "tag": "Charity",
       "time": "Dec 24 · reported",
       "source_label": "www.etnews.com",
+      "source_tier": "C · Media report"
+    },
+    "26": {
+      "headline": "AHOF announces four first Japan fan meetings",
+      "summary": "AHOF will hold two LOVE DELIVERY meetings in Tokyo on Feb 11 and two in Osaka on Feb 18, 2027. The official Japanese fan club announced dates and times on Dec 22.",
+      "tag": "Events",
+      "time": "Dec 24 · reported",
+      "source_label": "world.kbs.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "27": {
+      "headline": "ALPHA DRIVE ONE reveals Japan debut single formats",
+      "summary": "The Japan debut single is scheduled for Jan 27, 2027, with music and MV advance release Jan 20. Four product formats were announced, with three tracks listed on the official site.",
+      "tag": "Release",
+      "time": "Dec 24 · reported",
+      "source_label": "www.etnews.com",
+      "source_tier": "C · Media report"
+    },
+    "28": {
+      "headline": "CLASS:y announces winter single White Lullaby",
+      "summary": "CLASS:y released the winter single at noon KST on Dec 24 according to Weverse; CHAEWON participated in writing and composition.",
+      "tag": "Release",
+      "time": "Dec 24 · reported",
+      "source_label": "weverse.io",
+      "source_tier": "C · Media report"
+    },
+    "29": {
+      "headline": "Three NOWZ and NouerA members miss Dec 24 livestreams",
+      "summary": "YEONWOO missed NOWZ’s stream due to influenza A; JUNPYO and LIN missed NouerA’s Christmas stream due to illness, according to agency notices.",
+      "tag": "Health",
+      "time": "Dec 24 · reported",
+      "source_label": "kstarn.com",
+      "source_tier": "C · Media report"
+    },
+    "30": {
+      "headline": "Seo Taiji pauses music activity, does not announce retirement",
+      "summary": "Seo Taiji described a temporary pause in public music activity due to family responsibilities and changes in his working approach, without a confirmed return date.",
+      "tag": "Activity",
+      "time": "Dec 24 · reported",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "31": {
+      "headline": "YURI’s side prepares legal action over malicious online content",
+      "summary": "YURI’s representatives said on Dec 24 they had collected evidence and were preparing legal procedures over allegedly false and defamatory online content; no case outcome has been confirmed.",
+      "tag": "Legal",
+      "time": "Dec 24 · reported",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "32": {
+      "headline": "CRAVITY reveals Christmas fan party concept photos",
+      "summary": "Dec 24 reporting covered new concept photos; ticketing confirms a fan party in Seoul at 18:00 KST Dec 25, expected to last 100 minutes.",
+      "tag": "Events",
+      "time": "Dec 24 · reported",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "33": {
+      "headline": "USPEER releases TIME FOR US finale",
+      "summary": "The agency confirmed that the final episode was published on Dec 23; a new single and first performance are scheduled for Dec 25 at 14:00 and 17:30 KST.",
+      "tag": "Content",
+      "time": "Dec 24 · reported",
+      "source_label": "swtvnews.com",
       "source_tier": "C · Media report"
     }
   },
