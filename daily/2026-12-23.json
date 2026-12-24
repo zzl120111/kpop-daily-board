@@ -1273,7 +1273,9 @@
           "album": "Real",
           "raw_movement": "단계 상승 20",
           "source_delta": 20,
-          "delta": 20
+          "delta": 20,
+          "platform_track_id": "3053259",
+          "id_evidence": "2026-12-23 Melon official daily chart; exact rank + title + artist + album, verified 2026-12-24 18:00 SGT"
         },
         {
           "rank": 77,
@@ -1337,7 +1339,9 @@
           "album": "CRASH",
           "raw_movement": "단계 하락 3",
           "source_delta": -3,
-          "delta": -3
+          "delta": -3,
+          "platform_track_id": "603175883",
+          "id_evidence": "2026-12-23 Melon official daily chart; exact rank + title + artist + album, verified 2026-12-24 18:00 SGT"
         },
         {
           "rank": 83,
@@ -1368,7 +1372,9 @@
           "album": "KPop Demon Hunters (Soundtrack from the Netflix Film)",
           "raw_movement": "단계 상승 1",
           "source_delta": 1,
-          "delta": 1
+          "delta": 1,
+          "platform_track_id": "39166708",
+          "id_evidence": "2026-12-23 Melon official daily chart; exact rank + title + artist + album, verified 2026-12-24 18:00 SGT"
         },
         {
           "rank": 86,
@@ -1388,7 +1394,9 @@
           "album": "Ruby",
           "raw_movement": "순위 동일 0",
           "source_delta": 0,
-          "delta": 0
+          "delta": 0,
+          "platform_track_id": "38629386",
+          "id_evidence": "2026-12-23 Melon official daily chart; exact rank + title + artist + album, verified 2026-12-24 18:00 SGT"
         },
         {
           "rank": 88,
@@ -1397,7 +1405,9 @@
           "album": "APT.",
           "raw_movement": "순위 동일 0",
           "source_delta": 0,
-          "delta": 0
+          "delta": 0,
+          "platform_track_id": "38120327",
+          "id_evidence": "2026-12-23 Melon official daily chart; exact rank + title + artist + album, verified 2026-12-24 18:00 SGT"
         },
         {
           "rank": 89,
@@ -1439,7 +1449,9 @@
           "album": "Wrapped In Red (Deluxe Version)",
           "raw_movement": "순위 진입",
           "source_delta": null,
-          "delta": null
+          "delta": null,
+          "platform_track_id": "4322520",
+          "id_evidence": "2026-12-23 Melon official daily chart; exact rank + title + artist + album, verified 2026-12-24 18:00 SGT"
         },
         {
           "rank": 93,
@@ -1448,7 +1460,9 @@
           "album": "Everyday Is Christmas (Snowman Deluxe Edition)",
           "raw_movement": "단계 상승 7",
           "source_delta": 7,
-          "delta": 7
+          "delta": 7,
+          "platform_track_id": "30717645",
+          "id_evidence": "2026-12-23 Melon official daily chart; exact rank + title + artist + album, verified 2026-12-24 18:00 SGT"
         },
         {
           "rank": 94,
@@ -1468,7 +1482,9 @@
           "album": "WhyKiiiKiii",
           "raw_movement": "단계 하락 4",
           "source_delta": -4,
-          "delta": -4
+          "delta": -4,
+          "platform_track_id": "602732384",
+          "id_evidence": "2026-12-23 Melon official daily chart; exact rank + title + artist + album, verified 2026-12-24 18:00 SGT"
         },
         {
           "rank": 96,
@@ -1477,7 +1493,9 @@
           "album": "Die With A Smile",
           "raw_movement": "단계 하락 3",
           "source_delta": -3,
-          "delta": -3
+          "delta": -3,
+          "platform_track_id": "37901626",
+          "id_evidence": "2026-12-23 Melon official daily chart; exact rank + title + artist + album, verified 2026-12-24 18:00 SGT"
         },
         {
           "rank": 97,
@@ -1508,7 +1526,9 @@
           "album": "Romantic 겨울",
           "raw_movement": "순위 동일 0",
           "source_delta": 0,
-          "delta": 0
+          "delta": 0,
+          "platform_track_id": "2511767",
+          "id_evidence": "2026-12-23 Melon official daily chart; exact rank + title + artist + album, verified 2026-12-24 18:00 SGT"
         },
         {
           "rank": 100,
@@ -2858,7 +2878,7 @@
     },
     {
       "platform": "Bugs",
-      "reason": "23日正式日榜待核：官网503"
+      "reason": "23日正式日榜待核：本轮HTTP403"
     },
     {
       "platform": "VIBE",
