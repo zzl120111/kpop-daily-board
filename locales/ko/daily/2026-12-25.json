@@ -1,0 +1,145 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-25",
+  "locale": "ko",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "출처 확인",
+    "summary": "FLO 100곡은 한국 시간 25일 하루를 포함한다. 멜론 26일 0시 TOP100과 Captunes 25일 100곡은 참고 자료다. 멜론 공식 일간은 24일이며 지니는 날짜 충돌 및 24일 200곡 ID와 일치한다. 벅스·VIBE·Spotify 25일 자료는 미확인이다. 써클 51주는 12월 13–19일이다."
+  },
+  "news": {
+    "0": {
+      "headline": "호시, 크리스마스 싱글 TTEOKBOKKI 발매",
+      "summary": "플레디스는 25일 오후 6시 발매를 공지했고 공식 음원 등록일도 25일이다. 호시는 작사·작곡에 참여했으며 2025년 8월 녹음한 것으로 보도됐다.",
+      "tag": "발매",
+      "time": "12월 25일 · 보도",
+      "source_label": "weverse.io",
+      "source_tier": "C · 언론 보도"
+    },
+    "1": {
+      "headline": "유스피어, 성탄 싱글 사랑타령 발매",
+      "summary": "멜론은 25일 발매를 기록했다. iMBC는 소연의 제작 참여를 보도했으며 이날 오후 5시 30분 예정된 첫 무대의 실연 여부는 별도 확인이 필요하다.",
+      "tag": "발매",
+      "time": "12월 25일 · 보도",
+      "source_label": "www.melon.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "2": {
+      "headline": "미연 첫 단독 팬콘 투어, 3개 도시 확정",
+      "summary": "서울 1월 31일 오후 6시(KST), 도쿄 2월 11일 오후 5시(JST), 마카오 2월 20일이다. 마카오 시작 시간은 아직 확인되지 않았다.",
+      "tag": "공연",
+      "time": "12월 25일 · 보도",
+      "source_label": "neverland-japan.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "3": {
+      "headline": "라잇썸 일본 미니 2집 NEW DAYS, 내년 3월 발매",
+      "summary": "24일 일본 공식 발표에는 2027년 3월 17일 발매와 신곡 4곡, 기존 곡 일본어 버전 1곡이 명시됐다. 25일 관련 보도가 이어졌다.",
+      "tag": "예고",
+      "time": "12월 25일 · 보도",
+      "source_label": "lightsum-official.jp",
+      "source_tier": "C · 언론 보도"
+    },
+    "4": {
+      "headline": "트리플에스 Lit Pop 발매",
+      "summary": "멜론은 25일 발매로 등록했다. 오후 2시 공개 보도가 있으며 24인조 시리즈 ASSEMBLE26 LOVE&POP 두 번째 파트의 세 번째 싱글이다.",
+      "tag": "발매",
+      "time": "12월 25일 · 보도",
+      "source_label": "www.melon.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "5": {
+      "headline": "SBS 가요대전 첫날 2049 동시간대 1위",
+      "summary": "닐슨코리아 수도권 24일 2부 기준 20~49세 시청률 0.9%로 동시간대 1위다. 전국 가구 전체 시청률과는 다르다.",
+      "tag": "공연",
+      "time": "12월 25일 · 보도",
+      "source_label": "ent.sbs.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "6": {
+      "headline": "SBS 가요대전 둘째 날 실연 영상 여러 팀 확인",
+      "summary": "공식 영상에서 스트레이 키즈 3곡, CL 2곡, 샤이니 메들리, 티아라 2곡과 코르티스의 비 곡 커버를 확인했다. 필릭스·종호 불참 및 성현의 참여 형태 조정은 기존 공지에 따르며 전체 곡목을 의미하지 않는다.",
+      "tag": "공연",
+      "time": "12월 25일 · 보도",
+      "source_label": "www.youtube.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "7": {
+      "headline": "에스파, 일본 뮤직스테이션 슈퍼 라이브 2026 출연 예정",
+      "summary": "일본 공식 편성은 16시 30분~23시 10분이며 17시대에 KISS N TELL 무대를 편성했다. 정확한 개인 등장 시각이나 실연 여부는 별도 확인이 필요하다.",
+      "tag": "공연",
+      "time": "12월 25일 · 보도",
+      "source_label": "aespa-official.jp",
+      "source_tier": "C · 언론 보도"
+    },
+    "8": {
+      "headline": "피원하모니 성탄 커버 영상 공개",
+      "summary": "25일 보도에 따르면 팀은 24일 아리아나 그란데 버전의 Santa Baby 커버 영상을 공개했다. 새 오리지널 음원으로 구분하지 않는다.",
+      "tag": "音乐",
+      "time": "12월 25일 · 보도",
+      "source_label": "www.newsen.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "9": {
+      "headline": "기현, 크리스마스 팬 파티 성료",
+      "summary": "25일 보도는 24일 서울 연세대 대강당 KIKI TOWN 팬 파티를 확인했다. Lazy Day, Domino, Stealin’ Air 등을 선보였다.",
+      "tag": "공연",
+      "time": "12월 25일 · 보도",
+      "source_label": "www2.osen.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "10": {
+      "headline": "슈퍼주니어-D&E 정규 2집 콘셉트 사진 공개",
+      "summary": "25일 여러 매체는 THE 15/15 Part 1 콘셉트 사진 3종을 보도했다. 발매는 2027년 1월 4일 오후 6시 예정이다.",
+      "tag": "예고",
+      "time": "12월 25일 · 보도",
+      "source_label": "www.bntnews.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "11": {
+      "headline": "TXT 미니앨범 2장 오리콘 연간 합산 20위권",
+      "summary": "25일 보도에 따르면 24일 발표한 오리콘 연간 합산 앨범 차트에서 미니 8집 10위, 9집 19위를 기록했다. 실제 집계 기간은 2025년 12월 8일~2026년 12월 13일이다.",
+      "tag": "榜单",
+      "time": "12월 25일 · 보도",
+      "source_label": "www.sportsworldi.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "12": {
+      "headline": "온앤오프, 미니 10집 NOCTURNE 콘셉트 사진 공개",
+      "summary": "25일 보도에 따르면 첫 콘셉트 사진이 이날 0시 공개됐다. 5곡을 담은 앨범은 와이엇이 전곡 작사에 참여했으며 2027년 1월 11일 오후 6시 발매 예정이다.",
+      "tag": "예고",
+      "time": "12월 25일 · 보도",
+      "source_label": "www2.newsen.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "13": {
+      "headline": "아홉, 크리스마스 Uptown Girl 커버 공개",
+      "summary": "25일 보도에 따르면 그룹은 24일 공식 채널에 웨스트라이프 버전의 커버 영상을 공개했다. 원곡은 빌리 조엘의 1983년 작품이다.",
+      "tag": "활동",
+      "time": "12월 25일 · 보도",
+      "source_label": "newsen.com",
+      "source_tier": "C · 언론 보도"
+    }
+  },
+  "news_insights": {
+    "title": "뉴스 분석",
+    "basis": "이번 일보에서 확인한 뉴스만 집계했습니다. 수치는 기사 건수이며 인기 순위나 여론을 뜻하지 않습니다.",
+    "topics": "뉴스 주제",
+    "release": "음원 발매",
+    "events": "공연 및 출연진",
+    "content": "티저 및 팬 콘텐츠",
+    "legal": "법무·분쟁",
+    "other": "기타 소식",
+    "sources": "출처별 집계",
+    "official": "공식·공인 예매·발매 플랫폼",
+    "reported": "언론사 원문 보도",
+    "mixed": "독립 출처 교차 확인",
+    "unspecified": "출처 유형 미확인",
+    "all": "전체 건수",
+    "detail": "관련 소식 보기",
+    "legal_updates": "법무·분쟁 진행 상황",
+    "no_legal": "이번 일보에는 확인된 법무·분쟁 소식이 없습니다.",
+    "comment": "댓글 감성",
+    "no_comment": "검증된 댓글 표본이 없어 감성 점수와 추이를 표시하지 않습니다."
+  }
+}
