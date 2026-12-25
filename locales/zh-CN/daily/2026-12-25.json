@@ -1,1 +1,185 @@
-{"schema":"kpulse-edition-copy.v1","edition":"2026-12-25","locale":"zh-CN","method":"independent-source-editing","chart_evidence":{"title":"來源核實","summary":"FLO 100名覆盖25日韩国自然日；Melon 26日00:00实时参考100名、Captunes 25日100名、Spotify韩国官方歌单50名（25日15:56:13 UTC更新，非自然日日榜）均为参考。Melon正式日榜仍24日；Genie日期冲突、Bugs及VIBE待核。Circle第51周（12月13日至19日）。"},"news":{"0":{"headline":"HOSHI公布圣诞单曲《TTEOKBOKKI》","summary":"PLEDIS官方公告25日韩国时间18:00上线；官方发行音轨页面标注12月25日发行，HOSHI参与词曲创作；据报道于2025年8月录制。","tag":"发行","time":"12/25 · 报道","source_label":"weverse.io","source_tier":"C · 媒体报道"},"1":{"headline":"USPEER圣诞单曲《사랑타령》正式发行","summary":"Melon已登记25日发行的单曲与曲目；iMBC报道SOYEON参与创作，25日17:30计划在기안가요제首演；不把计划称为实际舞台。","tag":"发行","time":"12/25 · 报道","source_label":"www.melon.com","source_tier":"C · 媒体报道"},"2":{"headline":"MIYEON首场个人粉丝演唱会拓展至三座城市","summary":"公司25日公布东京和澳门追加场：首尔1月31日18:00 KST、东京2月11日17:00 JST、澳门2月20日（时分尚待核）；首尔由YES24场馆确认。","tag":"演出","time":"12/25 · 报道","source_label":"neverland-japan.com","source_tier":"C · 媒体报道"},"3":{"headline":"LIGHTSUM日本迷你二辑《NEW DAYS》定于明年3月发行","summary":"24日日本官方公告，2027年3月17日发行，共5曲，包含4首新曲及一首既有歌曲的日语改编；两种CD版本。25日媒体报道跟进。","tag":"预告","time":"12/25 · 报道","source_label":"lightsum-official.jp","source_tier":"C · 媒体报道"},"4":{"headline":"tripleS《Lit Pop》正式发行","summary":"Melon明确25日发行；媒体报道14:00 KST上线，是24人团体《ASSEMBLE26 LOVE&POP》pt.2第三首单曲，经历粉丝投票、现场演出后推出正式音源。","tag":"发行","time":"12/25 · 报道","source_label":"www.melon.com","source_tier":"C · 媒体报道"},"5":{"headline":"SBS公布首日2049受众收视同档第一","summary":"SBS 25日报道，据尼尔森韩国，24日第二部首都圈20–49岁受众收视0.9%，同档第一；报道确认多组跨代合作。","tag":"演出","time":"12/25 · 报道","source_label":"ent.sbs.co.kr","source_tier":"C · 媒体报道"},"6":{"headline":"SBS第二日官方片段确认多组实际舞台","summary":"SBS已公开Stray Kids三首、CL两首、SHINee串烧、T-ARA《I Go Crazy Because of You》《Roly-Poly》与CORTIS翻唱Rain作品的实际舞台片段。此前FELIX及JONGHO缺席、SEONGHYEON参与形式调整按公告保留；不把已公布片段等同全部曲序。","tag":"演出","time":"12/25 · 报道","source_label":"www.youtube.com","source_tier":"C · 媒体报道"},"7":{"headline":"aespa参加日本Music Station SUPER LIVE 2026","summary":"日本官方公告确认12月25日节目从16:30开始至23:10 JST；朝日电视台提供的时间表列aespa在17:00时段安排《KISS N TELL》。","tag":"演出","time":"12/25 · 报道","source_label":"aespa-official.jp","source_tier":"C · 媒体报道"},"8":{"headline":"P1Harmony发布节日翻唱视频","summary":"25日媒体报道该团24日公开《Santa Baby》翻唱视频，参考Ariana Grande版本。","tag":"音乐","time":"12/25 · 报道","source_label":"www.newsen.com","source_tier":"C · 媒体报道"},"9":{"headline":"KIHYUN圣诞粉丝派对结束","summary":"25日报道24日在首尔延世大学大礼堂举行的KIKI TOWN个人粉丝派对；媒体确认《Lazy Day》《Domino》《Stealin’ Air》等实际表演。","tag":"演出","time":"12/25 · 报道","source_label":"www2.osen.co.kr","source_tier":"C · 媒体报道"},"10":{"headline":"SUPER JUNIOR-D&E公布新专辑概念照","summary":"25日多家媒体报道正轨二辑《THE 15/15 Part 1》三组概念照，定于2027年1月4日18:00 KST发行。","tag":"预告","time":"12/25 · 报道","source_label":"www.bntnews.co.kr","source_tier":"C · 媒体报道"},"11":{"headline":"TXT两张迷你专辑进入Oricon年度合算前20","summary":"韩国媒体25日报道Oricon 24日公布年度合算专辑榜，迷你八辑第10、九辑第19，统计期2025年12月8日至2026年12月13日。","tag":"榜单","time":"12/25 · 报道","source_label":"www.sportsworldi.com","source_tier":"C · 媒体报道"},"12":{"headline":"ONF公布迷你十辑《NOCTURNE》概念照","summary":"媒体25日报道，ONF当日零时公布首组概念照。新专辑5首，WYATT参与全部歌曲作词，计划2027年1月11日18:00 KST发行。","tag":"预告","time":"12/25 · 报道","source_label":"www2.newsen.com","source_tier":"C · 媒体报道"},"13":{"headline":"AHOF公开《Uptown Girl》节日翻唱","summary":"25日报道确认团体24日在官方频道发布翻唱视频，采用Westlife重制版本；歌曲原作为Billy Joel 1983年作品。","tag":"动态","time":"12/25 · 报道","source_label":"newsen.com","source_tier":"C · 媒体报道"}},"news_insights":{"title":"新闻增强","basis":"从当期核实的新闻自动统计。数字表示收录条数，不是热搜排名或舆论倾向。","topics":"新闻类别","release":"音源发行","events":"演出与阵容","content":"预告与粉丝内容","legal":"法务与争议","other":"其他动态","sources":"来源构成","official":"官方、授权票务或发行平台","reported":"具名媒体原文","mixed":"多源交叉确认","unspecified":"来源类别待确认","all":"本期总数","detail":"查看这些条目","legal_updates":"法务与争议进展","no_legal":"本期没有经核实的法务与争议进展。","comment":"评论情绪","no_comment":"本期没有可核验的评论样本，不显示情绪分数或走势。"}}
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-25",
+  "locale": "zh-CN",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "來源核實",
+    "summary": "FLO 100名覆盖25日韩国自然日；Melon 26日00:00实时参考100名、Captunes 25日100名、Spotify韩国官方歌单50名（25日15:56:13 UTC更新，非自然日日榜）均为参考。Melon正式日榜仍24日；Genie日期冲突、Bugs及VIBE待核。Circle第51周（12月13日至19日）。"
+  },
+  "news": {
+    "0": {
+      "headline": "HOSHI公布圣诞单曲《TTEOKBOKKI》",
+      "summary": "PLEDIS官方公告25日韩国时间18:00上线；官方发行音轨页面标注12月25日发行，HOSHI参与词曲创作；据报道于2025年8月录制。",
+      "tag": "发行",
+      "time": "12/25 · 报道",
+      "source_label": "weverse.io",
+      "source_tier": "C · 媒体报道"
+    },
+    "1": {
+      "headline": "USPEER圣诞单曲《사랑타령》正式发行",
+      "summary": "Melon已登记25日发行的单曲与曲目；iMBC报道SOYEON参与创作，25日17:30计划在기안가요제首演；不把计划称为实际舞台。",
+      "tag": "发行",
+      "time": "12/25 · 报道",
+      "source_label": "www.melon.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "2": {
+      "headline": "MIYEON首场个人粉丝演唱会拓展至三座城市",
+      "summary": "公司25日公布东京和澳门追加场：首尔1月31日18:00 KST、东京2月11日17:00 JST、澳门2月20日（时分尚待核）；首尔由YES24场馆确认。",
+      "tag": "演出",
+      "time": "12/25 · 报道",
+      "source_label": "neverland-japan.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "3": {
+      "headline": "LIGHTSUM日本迷你二辑《NEW DAYS》定于明年3月发行",
+      "summary": "24日日本官方公告，2027年3月17日发行，共5曲，包含4首新曲及一首既有歌曲的日语改编；两种CD版本。25日媒体报道跟进。",
+      "tag": "预告",
+      "time": "12/25 · 报道",
+      "source_label": "lightsum-official.jp",
+      "source_tier": "C · 媒体报道"
+    },
+    "4": {
+      "headline": "tripleS《Lit Pop》正式发行",
+      "summary": "Melon明确25日发行；媒体报道14:00 KST上线，是24人团体《ASSEMBLE26 LOVE&POP》pt.2第三首单曲，经历粉丝投票、现场演出后推出正式音源。",
+      "tag": "发行",
+      "time": "12/25 · 报道",
+      "source_label": "www.melon.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "5": {
+      "headline": "SBS公布首日2049受众收视同档第一",
+      "summary": "SBS 25日报道，据尼尔森韩国，24日第二部首都圈20–49岁受众收视0.9%，同档第一；报道确认多组跨代合作。",
+      "tag": "演出",
+      "time": "12/25 · 报道",
+      "source_label": "ent.sbs.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "6": {
+      "headline": "SBS第二日官方片段确认多组实际舞台",
+      "summary": "SBS已公开Stray Kids三首、CL两首、SHINee串烧、T-ARA《I Go Crazy Because of You》《Roly-Poly》与CORTIS翻唱Rain作品的实际舞台片段。此前FELIX及JONGHO缺席、SEONGHYEON参与形式调整按公告保留；不把已公布片段等同全部曲序。",
+      "tag": "演出",
+      "time": "12/25 · 报道",
+      "source_label": "www.youtube.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "7": {
+      "headline": "aespa参加日本Music Station SUPER LIVE 2026",
+      "summary": "日本官方公告确认12月25日节目从16:30开始至23:10 JST；朝日电视台提供的时间表列aespa在17:00时段安排《KISS N TELL》。",
+      "tag": "演出",
+      "time": "12/25 · 报道",
+      "source_label": "aespa-official.jp",
+      "source_tier": "C · 媒体报道"
+    },
+    "8": {
+      "headline": "P1Harmony发布节日翻唱视频",
+      "summary": "25日媒体报道该团24日公开《Santa Baby》翻唱视频，参考Ariana Grande版本。",
+      "tag": "音乐",
+      "time": "12/25 · 报道",
+      "source_label": "www.newsen.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "9": {
+      "headline": "KIHYUN圣诞粉丝派对结束",
+      "summary": "25日报道24日在首尔延世大学大礼堂举行的KIKI TOWN个人粉丝派对；媒体确认《Lazy Day》《Domino》《Stealin’ Air》等实际表演。",
+      "tag": "演出",
+      "time": "12/25 · 报道",
+      "source_label": "www2.osen.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "10": {
+      "headline": "SUPER JUNIOR-D&E公布新专辑概念照",
+      "summary": "25日多家媒体报道正轨二辑《THE 15/15 Part 1》三组概念照，定于2027年1月4日18:00 KST发行。",
+      "tag": "预告",
+      "time": "12/25 · 报道",
+      "source_label": "www.bntnews.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "11": {
+      "headline": "TXT两张迷你专辑进入Oricon年度合算前20",
+      "summary": "韩国媒体25日报道Oricon 24日公布年度合算专辑榜，迷你八辑第10、九辑第19，统计期2025年12月8日至2026年12月13日。",
+      "tag": "榜单",
+      "time": "12/25 · 报道",
+      "source_label": "www.sportsworldi.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "12": {
+      "headline": "ONF公布迷你十辑《NOCTURNE》概念照",
+      "summary": "媒体25日报道，ONF当日零时公布首组概念照。新专辑5首，WYATT参与全部歌曲作词，计划2027年1月11日18:00 KST发行。",
+      "tag": "预告",
+      "time": "12/25 · 报道",
+      "source_label": "www2.newsen.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "13": {
+      "headline": "AHOF公开《Uptown Girl》节日翻唱",
+      "summary": "25日报道确认团体24日在官方频道发布翻唱视频，采用Westlife重制版本；歌曲原作为Billy Joel 1983年作品。",
+      "tag": "动态",
+      "time": "12/25 · 报道",
+      "source_label": "newsen.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "14": {
+      "headline": "权俞利方面宣布对恶意网络内容准备法律行动",
+      "summary": "韩媒25日转述其官方社交账号公告：已通过监测及粉丝举报收集证据，正在准备刑事控告和民事索赔等法律程序。News1与Xportsnews指公告于24日发布。",
+      "tag": "权益",
+      "time": "12/25 · 报道",
+      "source_label": "www.news1.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "15": {
+      "headline": "n.SSign成员合约争议：公司回应合约目前仍有效",
+      "summary": "7名成员24日通过律师宣布向首尔中央地方法院申请暂停专属合约效力的临时措施。25日媒体转述NCH Entertainment回应，称现有合约仍有效，并将通过法律程序明确事实。",
+      "tag": "合约",
+      "time": "12/25 · 报道",
+      "source_label": "www.joynews24.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "16": {
+      "headline": "IVE安宥真主持舞台引发现场安全疑问",
+      "summary": "Newsen及iMBC于25日报道，24日节目画面出现异常红色光点，引发公众对现场安全的质疑。相关报道明确属于疑问，尚未找到主办方确认事件原因的公告。",
+      "tag": "演出安全",
+      "time": "12/25 · 报道",
+      "source_label": "www2.newsen.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "17": {
+      "headline": "KBS报道圣诞季歌曲榜单入围数量较上一年下降",
+      "summary": "KBS 25日15:21 KST报道，引用周三（23日）Genie日榜：前200名中12首圣诞相关曲目（韩国与海外各6首），上年同期为20首；当时没有圣诞相关歌曲进入前10名。",
+      "tag": "榜单观察",
+      "time": "12/25 · 报道",
+      "source_label": "rki.kbs.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "18": {
+      "headline": "Brown Eyed Girls重新排练经典歌曲《Abracadabra》",
+      "summary": "Sports Chosun 25日报道，团体在当天公开的视频中与原编舞者裴允静重新排练2009年的歌曲《Abracadabra》舞蹈，为回归进行准备。Newsis于26日零时跟进同一视频。",
+      "tag": "回归准备",
+      "time": "12/25 · 报道",
+      "source_label": "www.sportschosun.com",
+      "source_tier": "C · 媒体报道"
+    }
+  },
+  "news_insights": {
+    "title": "新闻增强",
+    "basis": "从当期核实的新闻自动统计。数字表示收录条数，不是热搜排名或舆论倾向。",
+    "topics": "新闻类别",
+    "release": "音源发行",
+    "events": "演出与阵容",
+    "content": "预告与粉丝内容",
+    "legal": "法务与争议",
+    "other": "其他动态",
+    "sources": "来源构成",
+    "official": "官方、授权票务或发行平台",
+    "reported": "具名媒体原文",
+    "mixed": "多源交叉确认",
+    "unspecified": "来源类别待确认",
+    "all": "本期总数",
+    "detail": "查看这些条目",
+    "legal_updates": "法务与争议进展",
+    "no_legal": "本期没有经核实的法务与争议进展。",
+    "comment": "评论情绪",
+    "no_comment": "本期没有可核验的评论样本，不显示情绪分数或走势。"
+  }
+}
