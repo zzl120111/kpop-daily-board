@@ -1,40 +1,9 @@
 {
   "schema": "kpulse-release-note.v1",
-  "id": "23.0.44-493",
-  "title": "补录 Melon 18 日正式日榜",
+  "id": "23.0.50-499",
+  "title": "补录 Spotify 韩国官方歌单参考",
   "items": [
-    "新增 Melon 12 月 18 日结算榜前十及平台升降，保留原实时快照，不重复计入当期汇总。"
+    "25日UTC更新的Spotify韩国官方Top50歌单50名，明确参考口径；原本25日刊FLO正式100、Melon零时及Captunes参考历史不变。"
   ],
-  "localizations": {
-    "zh-TW": {
-      "title": "補列 Melon 18 日正式日榜",
-      "items": [
-        "新增 12 月 18 日 Melon 結算榜前十名及平台名次變動，不影響原即時快照及本期統計。"
-      ]
-    },
-    "zh-HK": {
-      "title": "補錄 Melon 18 日正式日榜",
-      "items": [
-        "加入 Melon 12 月 18 日結算榜首十位及官方升跌，保留即時紀錄，不重複計入本期。"
-      ]
-    },
-    "zh-MO": {
-      "title": "補錄 Melon 18 日正式日榜",
-      "items": [
-        "增列 12 月 18 日 Melon 結算榜首十名及平台升跌，不重複計入原有統計。"
-      ]
-    },
-    "en": {
-      "title": "December 18 Melon daily chart added",
-      "items": [
-        "Added Melon’s finalized top 10 and publisher-reported movement without replacing the realtime snapshot or double-counting the edition totals."
-      ]
-    },
-    "ko": {
-      "title": "12월 18일 멜론 일간 차트 추가",
-      "items": [
-        "멜론 12월 18일 일간 확정 차트 상위 10곡과 순위 등락을 추가했습니다. 실시간 스냅샷과 이번 호의 합계에는 중복 반영하지 않았습니다."
-      ]
-    }
-  }
+  "localizations": {}
 }
