@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "Verified sources",
-    "summary": "Korean chart period December 26: 100 FLO official midnight rolling positions covering the full Korean calendar day. Melon midnight TOP100, Captunes Apple Music Korea 100 and Spotify Korea playlist 50 are a total of 250 reference positions. Official December 26 Melon, Genie, Bugs and VIBE charts are pending. Circle Week 51 covers December 13–19."
+    "summary": "Korean chart period December 26: 100 positions from the FLO midnight rolling 24-hour chart covering the full Korean calendar day. Genie returned the same 200 ranks and movements for two selected dates; the date remains unverified. Melon midnight TOP100, Captunes Apple Music Korea 100 and Spotify Korea playlist 50 remain 250 reference positions. Official December 26 Melon, Genie, Bugs and VIBE charts are pending. Circle Week 51 covers December 13–19."
   },
   "news": {
     "0": {
@@ -167,6 +167,30 @@
       "time": "Dec 26 · Report",
       "source_label": "vod.kbs.co.kr",
       "source_tier": "A · Official source"
+    },
+    "20": {
+      "headline": "Three BESTie members appear on Amazing Saturday",
+      "summary": "In tvN episode 448 on Dec 26, HYEYEON, DAHYE and HAERYUNG discussed reuniting and the renewed popularity of Love Options. HYEYEON described adjusting from trot singing to idol performances again.",
+      "tag": "Update",
+      "time": "Dec 26 · Report",
+      "source_label": "www6.newsen.com",
+      "source_tier": "C · Media report"
+    },
+    "21": {
+      "headline": "TUIDE perform GRLS with a special dance arrangement",
+      "summary": "Dec 26 reporting confirms the seven members performed GRLS from TUNE & PLAY at the SBS Gayo Daejeon on Dec 25, featuring house dancing and a unit dance battle. YI HANI also posted about the performance on Dec 26.",
+      "tag": "Performance",
+      "time": "Dec 26 · Report",
+      "source_label": "www.newsen.com",
+      "source_tier": "C · Media report"
+    },
+    "22": {
+      "headline": "BOYNEXTDOOR showcase ANIMAL in year-end performance",
+      "summary": "Dec 26 reporting confirms BOYNEXTDOOR performed a rearranged ANIMAL with a dance break at the SBS Gayo Daejeon on Dec 25. WOONHAK also hosted and joined special stages. Their Kuala Lumpur tour date was scheduled for Dec 26.",
+      "tag": "Performance",
+      "time": "Dec 26 · Report",
+      "source_label": "www3.newsen.com",
+      "source_tier": "C · Media report"
     }
   },
   "news_insights": {

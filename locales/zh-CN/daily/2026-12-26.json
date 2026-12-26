@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "來源核實",
-    "summary": "12月26日韩国榜期：FLO官方午夜24小时滚动榜100名，覆盖26日自然日；Melon 27日00:00 KST TOP100、Captunes第三方Apple Music韩国100、Spotify韩国官方歌单50合计250个参考榜位。Melon、Genie、Bugs及VIBE正式26日榜待核。Circle第51周（12月13日至19日）。"
+    "summary": "12月26日韩国榜期：FLO官方午夜24小时滚动榜100名，覆盖26日自然日；Melon 27日00:00 KST TOP100、Captunes第三方Apple Music韩国100、Spotify韩国官方歌单50合计250个参考榜位。Melon、Genie、Bugs及VIBE正式26日榜待核；Genie日期选择出现相同200个排名与升降，不纳入当期。Circle第51周（12月13日至19日）。"
   },
   "news": {
     "0": {
@@ -167,6 +167,30 @@
       "time": "12/26 · 报道",
       "source_label": "vod.kbs.co.kr",
       "source_tier": "A · 官方来源"
+    },
+    "20": {
+      "headline": "BESTie三成员参加《惊人的星期六》",
+      "summary": "26日播出的tvN第448期，BESTie成员HYEYEON、DAHYE、HAERYUNG分享重聚和旧曲《Love Options》走红后的经历，HYEYEON谈及从Trot唱法重新适应偶像舞台。",
+      "tag": "动态",
+      "time": "12/26 · 报道",
+      "source_label": "www6.newsen.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "21": {
+      "headline": "TUIDE以《GRLS》展示特别舞蹈编排",
+      "summary": "26日报道确认七名成员于25日SBS歌谣大战表演EP《TUNE & PLAY》收录曲《GRLS》，加入House舞蹈和分队舞蹈交锋；成员YI HANI同日公开回应演出。",
+      "tag": "演出",
+      "time": "12/26 · 报道",
+      "source_label": "www.newsen.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "22": {
+      "headline": "BOYNEXTDOOR以《ANIMAL》年末舞台亮相",
+      "summary": "26日报道确认BOYNEXTDOOR在25日SBS歌谣大战展示《ANIMAL》新编排及舞蹈段落；WOONHAK亦主持节目并参与特别舞台。26日另有吉隆坡巡演安排。",
+      "tag": "演出",
+      "time": "12/26 · 报道",
+      "source_label": "www3.newsen.com",
+      "source_tier": "C · 媒体报道"
     }
   },
   "news_insights": {

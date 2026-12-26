@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "來源核實",
-    "summary": "12月26日韓國榜期：FLO官方午夜24小時滾動榜100名；Melon 27日00:00 KST TOP100、Captunes第三方Apple Music韓國100、Spotify韓國官方歌單50，共250個參考榜位；Melon、Genie、Bugs、VIBE正式26日榜待核實。Circle第51周（12月13日至19日）。"
+    "summary": "韓國12月26日榜期：FLO午夜24小時滾動榜100名。Genie兩日選擇顯示相同200個排名及升降，日期待核。Melon午夜TOP100、Captunes韓國Apple Music 100及Spotify韓國播放清單50共250個參考榜位。Melon、Genie、Bugs及VIBE正式同日榜仍待核實。Circle第51週為12月13至19日。"
   },
   "news": {
     "0": {
@@ -167,6 +167,30 @@
       "time": "12/26 · 報道",
       "source_label": "vod.kbs.co.kr",
       "source_tier": "A · 官方來源"
+    },
+    "20": {
+      "headline": "BESTie三名成員亮相《驚人的星期六》",
+      "summary": "tvN於26日播出第448集，HYEYEON、DAHYE及HAERYUNG談組合重聚和《Love Options》翻紅；HYEYEON分享由演唱Trot重新適應偶像表演的經歷。",
+      "tag": "動態",
+      "time": "12/26 · 報道",
+      "source_label": "www6.newsen.com",
+      "source_tier": "C · 傳媒報道"
+    },
+    "21": {
+      "headline": "TUIDE以《GRLS》呈獻特別編舞",
+      "summary": "26日傳媒確認七名成員於25日SBS歌謠大戰演繹《TUNE & PLAY》內的《GRLS》，配上House舞蹈及分組舞蹈比拼；YI HANI同日公開談及演出。",
+      "tag": "演出",
+      "time": "12/26 · 報道",
+      "source_label": "www.newsen.com",
+      "source_tier": "C · 傳媒報道"
+    },
+    "22": {
+      "headline": "BOYNEXTDOOR登上《ANIMAL》年末舞台",
+      "summary": "26日傳媒確認BOYNEXTDOOR在25日SBS歌謠大戰演出新版編曲的《ANIMAL》及舞蹈段落；WOONHAK亦任主持及參與特別表演。26日另有吉隆坡巡演安排。",
+      "tag": "演出",
+      "time": "12/26 · 報道",
+      "source_label": "www3.newsen.com",
+      "source_tier": "C · 傳媒報道"
     }
   },
   "news_insights": {
