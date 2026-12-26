@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "Verified sources",
-    "summary": "Korean chart period December 26: 100 positions from the FLO midnight rolling 24-hour chart covering the full Korean calendar day. Genie returned the same 200 ranks and movements for two selected dates; the date remains unverified. Melon midnight TOP100, Captunes Apple Music Korea 100 and Spotify Korea playlist 50 remain 250 reference positions. Official December 26 Melon, Genie, Bugs and VIBE charts are pending. Circle Week 51 covers December 13–19."
+    "summary": "Korean chart date Dec 26: 100 FLO midnight rolling-chart positions and 300 official VIBE daily positions (published Dec 27 at 07:00 KST; one stream per ID over the previous calendar day), for 400 actual positions. Melon midnight 100, Captunes Apple Music Korea dated 100, and Spotify Korea playlist 50 are 250 reference positions. Official Dec 26 Melon, Genie and Bugs remain pending; duplicated Genie dates are archived, not counted. Circle Week 51 covers Dec 13–19."
   },
   "news": {
     "0": {
@@ -190,6 +190,22 @@
       "tag": "Performance",
       "time": "Dec 26 · Report",
       "source_label": "www3.newsen.com",
+      "source_tier": "C · Media report"
+    },
+    "23": {
+      "headline": "T-ARA year-end stage video passes two million views",
+      "summary": "Sports Kyunghyang reported on Dec. 26 that SBS's official video of the quartet's Dec. 25 Gayo Daejeon performance had surpassed two million cumulative views.",
+      "tag": "Milestone",
+      "time": "12/26 20:38 KST · Report",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "24": {
+      "headline": "Lee Hyori joins Park Chang-hak’s anniversary Songbook album",
+      "summary": "Newsis reported that Park Chang-hak's 35th-anniversary full-length project was released on Dec. 26, with Lee Hyori, Lee Sang-soon and other Korean and Brazilian musicians taking part.",
+      "tag": "Release",
+      "time": "12/26 19:29 KST · Report",
+      "source_label": "mobile.newsis.com",
       "source_tier": "C · Media report"
     }
   },

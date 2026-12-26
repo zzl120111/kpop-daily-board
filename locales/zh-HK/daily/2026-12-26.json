@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "來源核實",
-    "summary": "韓國12月26日榜期：FLO午夜24小時滾動榜100名。Genie兩日選擇顯示相同200個排名及升降，日期待核。Melon午夜TOP100、Captunes韓國Apple Music 100及Spotify韓國播放清單50共250個參考榜位。Melon、Genie、Bugs及VIBE正式同日榜仍待核實。Circle第51週為12月13至19日。"
+    "summary": "12月26日韓國榜期：FLO 午夜24小時官方滾動榜100名、VIBE官方日榜300名（27日韓國時間上午7時更新，前日零時起24小時每帳戶一次），合共400個實際榜位。Melon零時榜100名、Captunes韓國 Apple Music 日期快照100名及Spotify韓國官方歌單50名，合共250個參考榜位。Melon、Genie及Bugs正式26日榜待核；Genie重複日期排名只存檔。Circle第51周為12月13日至19日。"
   },
   "news": {
     "0": {
@@ -190,6 +190,22 @@
       "tag": "演出",
       "time": "12/26 · 報道",
       "source_label": "www3.newsen.com",
+      "source_tier": "C · 傳媒報道"
+    },
+    "23": {
+      "headline": "T-ARA年末舞台片段錄逾200萬觀看",
+      "summary": "《體育京鄉》26日晚報道，T-ARA四人於25日SBS歌謠大戰演出的官方頻道片段，觀看次數已突破200萬。",
+      "tag": "成績",
+      "time": "12/26 20:38 KST · 報道",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "C · 傳媒報道"
+    },
+    "24": {
+      "headline": "李孝利參與朴昌學35周年企劃唱片面世",
+      "summary": "紐西斯26日報道，朴昌學正式推出紀念從業35年的Songbook唱片，李孝利、李尚順及多位韓國和巴西音樂人參與製作。",
+      "tag": "發行",
+      "time": "12/26 19:29 KST · 報道",
+      "source_label": "mobile.newsis.com",
       "source_tier": "C · 傳媒報道"
     }
   },

@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "來源核實",
-    "summary": "12月26日韩国榜期：FLO官方午夜24小时滚动榜100名，覆盖26日自然日；Melon 27日00:00 KST TOP100、Captunes第三方Apple Music韩国100、Spotify韩国官方歌单50合计250个参考榜位。Melon、Genie、Bugs及VIBE正式26日榜待核；Genie日期选择出现相同200个排名与升降，不纳入当期。Circle第51周（12月13日至19日）。"
+    "summary": "12月26日韩国榜期：FLO官方午夜24小时滚动榜100名及VIBE官方日榜300名（27日07:00 KST更新，前日00:00起24小时，每ID一次），共400个实际榜位。Melon零时TOP100、Captunes韩国Apple Music日期快照100、Spotify韩国官方歌单50为250个参考榜位。Melon、Genie、Bugs正式26日榜待核；Genie重复日期存档不纳入当期。Circle第51周（12月13日至19日）。"
   },
   "news": {
     "0": {
@@ -190,6 +190,22 @@
       "tag": "演出",
       "time": "12/26 · 报道",
       "source_label": "www3.newsen.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "23": {
+      "headline": "T-ARA年末舞台视频累计突破200万观看",
+      "summary": "据《体育京乡》26日晚报道，SBS官方娱乐频道发布的T-ARA四人年末舞台视频累计播放量超过200万；原演出于25日举行。",
+      "tag": "成绩",
+      "time": "12/26 20:38 KST · 报道",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "24": {
+      "headline": "LEE HYORI参与的朴昌学35周年企划专辑发行",
+      "summary": "纽西斯26日报道，朴昌学纪念职业生涯35周年的Songbook正式专辑当天发行，参与者包括LEE HYORI、LEE SANG-SOON及多位韩国、巴西音乐人。",
+      "tag": "发行",
+      "time": "12/26 19:29 KST · 报道",
+      "source_label": "mobile.newsis.com",
       "source_tier": "C · 媒体报道"
     }
   },

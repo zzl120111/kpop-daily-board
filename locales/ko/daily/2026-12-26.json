@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "출처 확인",
-    "summary": "12월 26일 한국 기준 FLO 자정 기준 24시간 집계 100위입니다. 지니 날짜를 바꿔도 200개 순위와 등락이 같아 날짜를 확인 중입니다. 멜론 자정 TOP100, Captunes 한국 Apple Music 100위, Spotify 한국 플레이리스트 50위는 참고 순위 250개입니다. 멜론·지니·벅스·VIBE 26일 공식 일간차트는 확인 중입니다. 써클 51주차는 12월 13~19일입니다."
+    "summary": "12월 26일 한국 기준 FLO 자정 24시간 집계 100곡 및 VIBE 공식 일간 300곡(27일 오전 7시 KST 업데이트, 전일 0시부터 24시간 동안 ID당 1회 반영)으로 실제 순위 400개를 확인했다. Melon 자정 TOP100, Captunes Apple Music 한국 날짜별 100곡, Spotify 한국 공식 플레이리스트 50곡은 참고 순위 250개이다. Melon·Genie·Bugs 26일 공식 일간 순위는 확인 중이며 Genie 날짜 중복 자료는 제외했다. Circle 51주차는 12월 13~19일이다."
   },
   "news": {
     "0": {
@@ -190,6 +190,22 @@
       "tag": "공연",
       "time": "12/26 · 보도",
       "source_label": "www3.newsen.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "23": {
+      "headline": "티아라 연말 무대 영상 누적 조회 수 200만 돌파",
+      "summary": "스포츠경향은 26일 저녁 큐리·은정·효민·지연이 전날 SBS 가요대전에서 선보인 무대의 공식 영상이 누적 조회 수 200만 회를 넘겼다고 전했다.",
+      "tag": "성과",
+      "time": "12/26 20:38 KST · 보도",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "24": {
+      "headline": "이효리 참여 박창학 35주년 송북 정규 음반 발매",
+      "summary": "뉴시스에 따르면 박창학의 활동 35주년을 기리는 송북 프로젝트 정규 음반이 26일 발매됐으며 이효리, 이상순 등 한국과 브라질 음악가들이 함께했다.",
+      "tag": "발매",
+      "time": "12/26 19:29 KST · 보도",
+      "source_label": "mobile.newsis.com",
       "source_tier": "C · 언론 보도"
     }
   },
