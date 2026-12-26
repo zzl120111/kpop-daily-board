@@ -199,6 +199,22 @@
       "time": "12/25 · 보도",
       "source_label": "berriz.in",
       "source_tier": "A · 공식 공지"
+    },
+    "24": {
+      "headline": "코르티스 데뷔 미니앨범 스포티파이 9억 스트리밍 돌파",
+      "summary": "MBC는 25일 보도에서 22일 자 스포티파이 기준 COLOR OUTSIDE THE LINES의 누적 재생 수가 약 9억 153만 회를 넘었다고 전했다.",
+      "tag": "데이터 동향",
+      "time": "12/25 · 보도",
+      "source_label": "enews.imbc.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "25": {
+      "headline": "코르티스 REDRED 뮤직비디오 1억 뷰 돌파",
+      "summary": "MBC는 25일 4월 20일 공개된 뮤직비디오가 25일 오전 3시경 유튜브 조회 수 1억 회에 도달했다고 보도했다. FaSHioN에 이어 두 번째 억대 조회 기록이다.",
+      "tag": "데이터 동향",
+      "time": "12/25 · 보도",
+      "source_label": "enews.imbc.com",
+      "source_tier": "C · 언론 보도"
     }
   },
   "news_insights": {

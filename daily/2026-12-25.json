@@ -1,7 +1,7 @@
 {
   "schema": "kpulse-daily-edition.v1",
   "report_date": "2026-12-25",
-  "assembled_at": "2026-12-26T19:40:53.697734+08:00",
+  "assembled_at": "2026-12-26T19:56:17.510814+08:00",
   "timezone": "Asia/Seoul",
   "release_status": "published_daily",
   "source_count": 4,
@@ -361,6 +361,36 @@
       "id": "20261225-news-24",
       "time": "12/25 · 报道",
       "source_text": "berriz.in",
+      "event_date": "2026-12-25"
+    },
+    {
+      "id": "20261225-news-25",
+      "artist": "CORTIS",
+      "tag": "数据观察",
+      "time": "12/25 · 报道",
+      "title": "CORTIS出道迷你专辑Spotify累计播放突破9亿",
+      "summary": "MBC于12月25日报道，按12月22日Spotify数据，《COLOR OUTSIDE THE LINES》累计约9.0153亿次播放。",
+      "source": "https://enews.imbc.com/News/RetrieveNewsInfo/529310",
+      "sources": [],
+      "source_text": "enews.imbc.com",
+      "source_category": "source",
+      "source_tier": "media",
+      "analysis": "专辑累计数据，不代表单曲或25日日榜成绩。",
+      "event_date": "2026-12-25"
+    },
+    {
+      "id": "20261225-news-26",
+      "artist": "CORTIS",
+      "tag": "数据观察",
+      "time": "12/25 · 报道",
+      "title": "CORTIS《REDRED》MV突破1亿次观看",
+      "summary": "MBC于12月25日报道，4月20日发布的《REDRED》MV于25日韩国时间约3时达到1亿次观看。为继《FaSHioN》后该团第二支亿次MV。",
+      "source": "https://enews.imbc.com/News/RetrieveNewsInfo/529317",
+      "sources": [],
+      "source_text": "enews.imbc.com",
+      "source_category": "source",
+      "source_tier": "media",
+      "analysis": "媒体报道的累计观看里程碑，不等同当日MV播放增量。",
       "event_date": "2026-12-25"
     }
   ],

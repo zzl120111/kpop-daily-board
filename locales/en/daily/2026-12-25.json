@@ -199,6 +199,22 @@
       "time": "Dec 25 · reported",
       "source_label": "berriz.in",
       "source_tier": "A · Official announcement"
+    },
+    "24": {
+      "headline": "CORTIS debut EP passes 900 million Spotify streams",
+      "summary": "MBC reported on Dec 25 that Spotify data through Dec 22 put COLOR OUTSIDE THE LINES at about 901.53 million cumulative streams.",
+      "tag": "Data observation",
+      "time": "Dec 25 · reported",
+      "source_label": "enews.imbc.com",
+      "source_tier": "C · Media report"
+    },
+    "25": {
+      "headline": "CORTIS’s REDRED music video reaches 100 million views",
+      "summary": "MBC reported on Dec 25 that the music video, released Apr 20, reached 100 million YouTube views at about 3 a.m. KST on Dec 25. It is their second video to reach the milestone after FaSHioN.",
+      "tag": "Data observation",
+      "time": "Dec 25 · reported",
+      "source_label": "enews.imbc.com",
+      "source_tier": "C · Media report"
     }
   },
   "news_insights": {
