@@ -6813,7 +6813,7 @@
   "excluded": [
     {
       "platform": "Apple Music KR",
-      "reason": "2026-12-25 · Captunes同日第三方韩国区参考，日期可见。；不计入正式日榜。"
+      "reason": "正式25日榜仍未核实；24小时届满，以可追溯同日第三方快照作暂定实际，非正式榜。"
     },
     {
       "platform": "Spotify",
@@ -6821,7 +6821,7 @@
     },
     {
       "platform": "Genie",
-      "reason": "官网选25日页头仍26日；ChartRadar明确25日，250名仅作第三方参考。"
+      "reason": "正式25日榜仍未核实；24小时届满，以可追溯同日第三方快照作暂定实际，非正式榜。"
     }
   ],
   "localizations": [
@@ -7683,9 +7683,9 @@
       "source": "https://captunes.com/charts/kr/songs?date=2026-12-25",
       "chart_date": "2026-12-25",
       "source_header": "Dec 25, 2026",
-      "period_note": "2026-12-25 · Captunes韩国区第三方参考；26日06:03 SGT复查，非Apple官方日榜。涨跌为来源对24日公布的变化。",
+      "period_note": "2026-12-25 · 暂定实际（参考快照）· Captunes 第三方 Apple Music South Korea Top Songs 历史25日榜，完整100名；页面明示 Chart for Dec 25, 2026 · movement vs Dec 24, 2026，12/26 06:03 SGT复查已存，12/26 23:00后复核。非Apple官方日榜；源原升降留档，不作正式可比升降。",
       "referenceOnly": true,
-      "include_in_current_period": false,
+      "include_in_current_period": true,
       "rows": [
         {
           "rank": 1,
@@ -8987,7 +8987,9 @@
           "movementStatus": "down",
           "delta": -19
         }
-      ]
+      ],
+      "provisionalActual": true,
+      "provisional_since": "2026-12-26T23:00:00+08:00"
     },
     {
       "platform": "Spotify KR",
@@ -9407,9 +9409,9 @@
       "source": "https://www.chartradar.app/charts/genie/daily",
       "chart_date": "2026-12-25",
       "source_header": "ChartRadar chartUpdatedAt 2026-12-25 / fetchedAt 2026-12-26T03:00:20.960Z",
-      "period_note": "2026-12-25 · ChartRadar第三方Genie Daily Top250参考，chartUpdatedAt明确25日，26日11:00:20 SGT抓取；官网选25日仍页头26日，故不作为正式榜；升降依来源前榜位。",
+      "period_note": "2026-12-25 · 暂定实际（参考快照）· ChartRadar 第三方 Genie 25日榜期，250个实际连续榜位；网页标题 Top200 与结构化榜位250范围有差异，按实际收录标明；chartUpdatedAt=2026-12-25，12/26 11:00:20 SGT抓取；12/26 23:00后官网选25日却显示27日，正式25日榜仍未核实。来源原升降留档，不作正式可比升降。",
       "referenceOnly": true,
-      "include_in_current_period": false,
+      "include_in_current_period": true,
       "rows": [
         {
           "rank": 1,
@@ -12053,7 +12055,9 @@
           "raw_movement": "-9",
           "providerDailyDelta": -9
         }
-      ]
+      ],
+      "provisionalActual": true,
+      "provisional_since": "2026-12-26T23:00:00+08:00"
     }
   ],
   "archived_reference_charts": [
@@ -12869,5 +12873,10 @@
         }
       ]
     }
-  ]
+  ],
+  "provisional_row_count": 350,
+  "provisional_source_count": 2,
+  "effective_row_count": 950,
+  "pure_reference_row_count": 50,
+  "effective_source_count": 6
 }

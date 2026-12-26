@@ -36,7 +36,9 @@ const currentPeriod=document.querySelector("#circle[data-chart-period]")?.datase
 if(S.circle?.length)KPI.push(leader("Circle Digital",currentPeriod,"#6f78ff",S.circle));
 if(S.circleGl?.length)KPI.push(leader("Circle Global K-pop",currentPeriod,"#875bfe",S.circleGl));
 const CIRC_MAX = Math.max(0,...(S.circle||[]).map(r=>Number(r.index)||0));
-const CH = S.tabs.map(t=>({id:t.id,name:t.name+(t.referenceOnly?"（参考）":""),color:t.color}));
+const stageTab=t=>t.provisionalActual===true;
+const tabLabel=t=>t.name+(stageTab(t)?"（暂定实际·参考）":t.referenceOnly?"（参考）":"");
+const CH = S.tabs.map(t=>({id:t.id,name:tabLabel(t),color:t.color}));
 /* Preserve the source's credited artists. The official NEON video has its
    own verified performer; correct the MV labels by exact video identity only. */
 const liteNeonVideo=(S.yt||[]).find(v=>v.vid==='D968qfUZMUE');
@@ -539,8 +541,8 @@ function hl(txt){
   return esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+bq.length))+'</mark>'+esc(s.slice(i+bq.length));
 }
 const officialMove=r=>Number.isInteger(r.providerDailyDelta)?r.providerDailyDelta:null;
-const moveVal=(r,t)=>typeof r.snapDelta==='number'&&S.snapshotComparison?.supported?.includes(t.id)?r.snapDelta:officialMove(r);
-const moveNew=(r,t)=>r.providerDailyStatus==='new'||(S.snapshotComparison?.supported?.includes(t.id)&&r.snapStatus==='new');
+const moveVal=(r,t)=>stageTab(t)?null:typeof r.snapDelta==='number'&&S.snapshotComparison?.supported?.includes(t.id)?r.snapDelta:officialMove(r);
+const moveNew=(r,t)=>!stageTab(t)&&(r.providerDailyStatus==='new'||(S.snapshotComparison?.supported?.includes(t.id)&&r.snapStatus==='new'));
 function rowsFor(i){
   let out=S.tabs[i].rows.slice();
   if(bq){
@@ -562,7 +564,7 @@ function ranksOf(r){
   return S.tabs.map(t=>{
     
     const hit=t.rows.find(x=>nm(x.title)===kt&&homeRankSameIdentity(x.artist,r.artist));
-    return {name:t.name+(t.referenceOnly?"（参考）":""),color:t.color,rank:hit?hit.rank:null};
+    return {name:tabLabel(t),color:t.color,rank:hit?hit.rank:null};
   });
 }
 const artistKey=a=>{const direct=window.KPHomeArtists.known(a); if(direct)return _dia(direct).toLowerCase(); const k=_dia(nm(a)).replace(/@.*$/,'').replace(/\(.*?\)/g,'').replace(/\s+/g,' ').trim();const v=ALIAS[_aliasKey(a)]||ALIAS[k];return _dia(v||k).toLowerCase();};
@@ -643,7 +645,7 @@ function renderBoard(i){
   document.getElementById('boardBox').innerHTML = list.length? list.map((r,k)=>{
     const md=r.rank===1?'🥇':r.rank===2?'🥈':r.rank===3?'🥉':'';
     const d=moveVal(r,t), source=t.movementSource||t.name, src=' title="'+esc(source+' · '+S.prevDate+' → '+S.date)+'"';
-    const rk=moveNew(r,t)?'<span class="rk new"'+src+'>NEW</span>':
+    const rk=stageTab(t)?'':moveNew(r,t)?'<span class="rk new"'+src+'>NEW</span>':
       r.providerDailyStatus==='reentry'?'<span class="rk new"'+src+'>RE</span>':
       d===null?'':d>0?'<span class="rk up"'+src+'>▲+'+d+'</span>':d<0?'<span class="rk dn"'+src+'>▼'+d+'</span>':'<span class="rk eq"'+src+'>=</span>';
     const workCredit=window.KPTrackCredits?.find(r.title,r.artist);
@@ -662,7 +664,7 @@ function renderBoard(i){
       return `本榜没有匹配「${esc(bq)}」的曲目，换个关键词试试${tip}`;
     })()}</div>`;
   const hit=document.getElementById('bhit');
-  if(hit){ const tag=t.referenceOnly?(S.date>="2026-12-22"?(!t.rows.length?"待发布 · ":t.id==="melon"&&t.sub.includes("00:00 KST")?"零点参考 · ":"榜期待核参考 · "):t.id==="bugs"?"榜期待核参考 · ":t.id==="melon"&&t.sub.includes("00:00 KST")?"零点参考 · ":"19 日参考 · "):"";hit.title=t.referenceOnly?t.sub:"";hit.textContent=tag+(bq? `${rows.length} 命中${fuzzyHit?' · 模糊':''}` : `${Math.min(blimit,t.rows.length)} / ${t.rows.length}`); }
+  if(hit){ const tag=stageTab(t)?'暂定实际 · 参考快照 · ':t.referenceOnly?(S.date>="2026-12-22"?(!t.rows.length?"待发布 · ":t.id==="melon"&&t.sub.includes("00:00 KST")?"零点参考 · ":"榜期待核参考 · "):t.id==="bugs"?"榜期待核参考 · ":t.id==="melon"&&t.sub.includes("00:00 KST")?"零点参考 · ":"19 日参考 · "):"";hit.title=t.referenceOnly?t.sub:"";hit.textContent=tag+(bq? `${rows.length} 命中${fuzzyHit?' · 模糊':''}` : `${Math.min(blimit,t.rows.length)} / ${t.rows.length}`); }
 }
 function switchBoard(i){
   i=(i+S.tabs.length)%S.tabs.length;
