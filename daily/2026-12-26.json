@@ -129,13 +129,17 @@
       "tag": "演出",
       "time": "12/26 · 报道",
       "title": "KBS演艺大赏40周年：NAYEON主持、RESCENE出席",
-      "summary": "26日晚KBS演艺大赏在首尔KBS大厅举行，TWICE NAYEON共同主持；RESCENE实际登上红毯，并列于祝贺演出阵容。",
-      "analysis": "不将主持、出席或预计表演认定为获奖成绩。",
+      "summary": "26日晚KBS演艺大赏在首尔KBS大厅举行，TWICE NAYEON共同主持；RESCENE登上红毯，并实际表演《LOVE ATTACK》《WITH》，KBS公开实况片段；成员WONI、MINAMI亦担任颁奖嘉宾。",
+      "analysis": "主持、颁奖与实际表演均为活动记录，不认定为获奖成绩。",
       "source": "https://www.mk.co.kr/news/entertainment/12243373",
       "source_text": "www.mk.co.kr",
       "source_category": "media",
       "source_tier": "media",
-      "id": "20261226-news-10"
+      "id": "20261226-news-10",
+      "sources": [
+        "https://vod.kbs.co.kr/index.html?broadcast_complete_yn=N&contents_id=K02_PS-2026219287-01-000_MFSC4&program_code=T2026-0720&program_id=PS-2026219287-01-000&section_code=04&section_id=28882&sname=vod&source=smr&stype=vod",
+        "https://www.spotvnews.co.kr/news/articleView.html?idxno=1027011"
+      ]
     },
     {
       "artist": "AND2BLE / GYUVIN / YUJIN",
@@ -227,6 +231,57 @@
       "source_category": "media",
       "source_tier": "media",
       "id": "20261226-news-17"
+    },
+    {
+      "artist": "LAVIN",
+      "tag": "发行",
+      "time": "12/26 · 报道",
+      "title": "LAVIN发布年末单曲《Holiday》",
+      "summary": "26日12:00 KST，曾为NINE.i成员的LAVIN发布数字单曲《Holiday》，参与作词、作曲及编曲。Melon同日新碟页确认该作品已发行。",
+      "analysis": "这是个人作品，不记作NINE.i团体回归；尚未确认音源排名。",
+      "source": "https://www.news1.kr/entertainment/music/6399130",
+      "source_text": "www.news1.kr",
+      "source_category": "media",
+      "source_tier": "media",
+      "sources": [
+        "https://www.melon.com/new/album/index.htm",
+        "https://m3.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01413686645682456"
+      ],
+      "id": "20261226-news-18"
+    },
+    {
+      "artist": "MONSTA X / KIHYUN",
+      "tag": "动态",
+      "time": "12/26 · 报道",
+      "title": "KIHYUN公开圣诞粉丝派对实况片段",
+      "summary": "26日报道，STARSHIP于25日公开KIHYUN在24日个人粉丝派对表演《White Christmas》的实况短片。",
+      "analysis": "此前已报道派对结束；本条记录其后公开的表演影像，不计为新的数字音源发行。",
+      "source": "https://www.bntnews.co.kr/article/view/bnt202612260128",
+      "source_text": "www.bntnews.co.kr",
+      "source_category": "media",
+      "source_tier": "media",
+      "sources": [
+        "https://www1.osen.co.kr/article/G1112928162"
+      ],
+      "id": "20261226-news-19"
+    },
+    {
+      "artist": "JAEJOONG / izna BANG JEEMIN",
+      "tag": "奖项",
+      "time": "12/26 · 报道",
+      "title": "JAEJOONG与BANG JEEMIN获KBS演艺大赏表彰",
+      "summary": "26日第40周年KBS演艺大赏，JAEJOONG凭《新商品上市 便利餐厅》与李灿元共同获得人气奖；izna成员BANG JEEMIN与《Music Bank》搭档金宰元同获最佳搭档奖。",
+      "analysis": "以上是电视综艺及主持成就，非音乐节目音源一位或音乐大奖。",
+      "source": "https://vod.kbs.co.kr/index.html?broadcast_complete_yn=N&contents_id=K02_PS-2026219287-01-000_MFSC6&program_code=T2026-0720&program_id=PS-2026219287-01-000&section_code=04&section_id=28882&sname=vod&source=smr&stype=vod",
+      "source_text": "vod.kbs.co.kr",
+      "source_category": "official",
+      "source_tier": "official",
+      "sources": [
+        "https://vod.kbs.co.kr/index.html?broadcast_complete_yn=N&contents_id=K02_PS-2026219286-01-000_MFSC14&program_code=T2026-0720&program_id=PS-2026219286-01-000&section_code=04&section_id=28882&sname=vod&source=smr&stype=vod",
+        "https://www.osen.co.kr/article/G1112928491",
+        "https://www.news1.kr/entertain/broadcast-tv/6399193"
+      ],
+      "id": "20261226-news-20"
     }
   ],
   "platforms": [

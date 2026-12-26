@@ -82,7 +82,7 @@
     },
     "9": {
       "headline": "Nayeon hosts KBS awards; RESCENE attend",
-      "summary": "The Dec 26 awards took place at KBS Hall. TWICE’s Nayeon co-hosted, and RESCENE appeared on the red carpet.",
+      "summary": "NAYEON co-hosted the KBS Entertainment Awards in Seoul on Dec 26. RESCENE attended the red carpet and performed LOVE ATTACK and WITH, confirmed in KBS footage; WONI and MINAMI also presented an award.",
       "tag": "Performance",
       "time": "Dec 26 · Report",
       "source_label": "www.mk.co.kr",
@@ -143,6 +143,30 @@
       "time": "Dec 26 · Report",
       "source_label": "www.dispatch.co.kr",
       "source_tier": "C · Media report"
+    },
+    "17": {
+      "headline": "LAVIN releases year-end single Holiday",
+      "summary": "The former NINE.i member released the digital single at noon KST on Dec 26 and contributed to the lyrics, composition and arrangement. Melon lists the release for the same day.",
+      "tag": "Release",
+      "time": "Dec 26 · Report",
+      "source_label": "www.news1.kr",
+      "source_tier": "C · Media report"
+    },
+    "18": {
+      "headline": "KIHYUN shares a Christmas fan-party live clip",
+      "summary": "Reports on Dec 26 confirmed that STARSHIP shared footage on Dec 25 of KIHYUN performing White Christmas at his Dec 24 solo fan party.",
+      "tag": "Update",
+      "time": "Dec 26 · Report",
+      "source_label": "www.bntnews.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "19": {
+      "headline": "JAEJOONG and BANG JEEMIN recognised at the KBS Entertainment Awards",
+      "summary": "At the 40th-anniversary ceremony on Dec 26, JAEJOONG shared the Popularity Award with Lee Chan-won for his work on Fun-Staurant. izna’s BANG JEEMIN and her Music Bank co-host Kim Jae-won shared a Best Couple award.",
+      "tag": "Award",
+      "time": "Dec 26 · Report",
+      "source_label": "vod.kbs.co.kr",
+      "source_tier": "A · Official source"
     }
   },
   "news_insights": {

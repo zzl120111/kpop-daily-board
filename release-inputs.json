@@ -1,12 +1,13 @@
 {
-  "title": "补录 Spotify 韩国官方歌单参考",
+  "title": "26日新闻补录",
   "published_scope": "formal-pages",
   "daily_snapshot": {
-    "date": "2026-12-25",
-    "version": "26.12.22(1)"
+    "date": "2026-12-26",
+    "version": "26.12.26(2)"
   },
   "notes": [
-    "25日UTC更新的Spotify韩国官方Top50歌单50名，明确参考口径；原本25日刊FLO正式100、Melon零时及Captunes参考历史不变。"
+    "26日新增三条已核新闻，补RESCENE实况，共20条。",
+    "榜单暂维持100正式、250参考，待同日正式数据。"
   ],
   "localized_notes": {}
 }

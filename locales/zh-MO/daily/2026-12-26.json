@@ -82,7 +82,7 @@
     },
     "9": {
       "headline": "KBS演藝大賞40週年：NAYEON主持、RESCENE出席",
-      "summary": "26日晚KBS演藝大賞在首爾KBS大廳舉行，TWICE NAYEON共同主持；RESCENE實際登上紅毯，並列於祝賀演出陣容。",
+      "summary": "26日晚KBS演藝大賞在首爾KBS大廳舉行，TWICE NAYEON共同主持；RESCENE出席紅地氈及演出《LOVE ATTACK》《WITH》，KBS公開實況片段；WONI與MINAMI亦擔任頒獎嘉賓。",
       "tag": "演出",
       "time": "12/26 · 報道",
       "source_label": "www.mk.co.kr",
@@ -143,6 +143,30 @@
       "time": "12/26 · 報道",
       "source_label": "www.dispatch.co.kr",
       "source_tier": "C · 媒體報導"
+    },
+    "17": {
+      "headline": "LAVIN發行年末單曲《Holiday》",
+      "summary": "26日韓國時間中午12時，前NINE.i成員LAVIN發行數碼單曲《Holiday》，並參與作詞、作曲和編曲。Melon同日新碟名單已收錄作品。",
+      "tag": "發行",
+      "time": "12/26 · 報道",
+      "source_label": "www.news1.kr",
+      "source_tier": "C · 媒體報道"
+    },
+    "18": {
+      "headline": "KIHYUN公開聖誕粉絲聚會實況",
+      "summary": "據26日報道，STARSHIP於25日公開KIHYUN演唱《White Christmas》的實況短片，錄於24日的個人粉絲聚會。",
+      "tag": "動態",
+      "time": "12/26 · 報道",
+      "source_label": "www.bntnews.co.kr",
+      "source_tier": "C · 媒體報道"
+    },
+    "19": {
+      "headline": "JAEJOONG與BANG JEEMIN在KBS演藝大賞獲獎",
+      "summary": "26日40周年KBS演藝大賞，JAEJOONG與李燦元獲人氣獎，前者參演《新商品上市 便利餐廳》；izna的BANG JEEMIN和《Music Bank》主持搭檔金宰元獲最佳搭檔獎。",
+      "tag": "獎項",
+      "time": "12/26 · 報道",
+      "source_label": "vod.kbs.co.kr",
+      "source_tier": "A · 官方來源"
     }
   },
   "news_insights": {

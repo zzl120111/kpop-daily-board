@@ -82,7 +82,7 @@
     },
     "9": {
       "headline": "나연·리센느, KBS 연예대상 참석",
-      "summary": "26일 KBS 연예대상에서 나연이 공동 진행을 맡았고 리센느가 레드카펫에 올랐다.",
+      "summary": "26일 서울 KBS홀에서 열린 연예대상을 트와이스 나연이 공동 진행했다. 리센느는 레드카펫에 참석해 LOVE ATTACK과 WITH를 공연했고 KBS가 실황을 공개했다. 원이와 미나미는 시상자로도 나섰다.",
       "tag": "공연",
       "time": "12/26 · 보도",
       "source_label": "www.mk.co.kr",
@@ -143,6 +143,30 @@
       "time": "12/26 · 보도",
       "source_label": "www.dispatch.co.kr",
       "source_tier": "C · 언론 보도"
+    },
+    "17": {
+      "headline": "래빈, 연말 싱글 Holiday 발매",
+      "summary": "나인아이 출신 래빈(LAVIN)은 26일 정오 디지털 싱글 Holiday를 발표했다. 작사·작곡·편곡에도 참여했으며 멜론의 당일 신보 목록에서도 발매를 확인했다.",
+      "tag": "발매",
+      "time": "12/26 · 보도",
+      "source_label": "www.news1.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "18": {
+      "headline": "기현, 크리스마스 팬 파티 실황 영상 공개",
+      "summary": "26일 보도에 따르면 스타쉽은 25일 기현이 24일 개인 팬 파티에서 선보인 White Christmas 무대 실황 영상을 공개했다.",
+      "tag": "소식",
+      "time": "12/26 · 보도",
+      "source_label": "www.bntnews.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "19": {
+      "headline": "김재중·방지민, KBS 연예대상 수상",
+      "summary": "26일 40주년 KBS 연예대상에서 신상출시 편스토랑의 김재중이 이찬원과 인기상을 공동 수상했다. izna 방지민과 뮤직뱅크 공동 MC 김재원은 베스트 커플상을 받았다.",
+      "tag": "수상",
+      "time": "12/26 · 보도",
+      "source_label": "vod.kbs.co.kr",
+      "source_tier": "A · 공식 출처"
     }
   },
   "news_insights": {
