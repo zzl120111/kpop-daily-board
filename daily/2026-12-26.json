@@ -96,7 +96,8 @@
       "source_text": "m.ohmynews.com",
       "source_category": "media",
       "source_tier": "media",
-      "id": "20261226-news-7"
+      "id": "20261226-news-7",
+      "topic": "legal_dispute"
     },
     {
       "artist": "AILEE",
@@ -165,7 +166,8 @@
       "source_text": "nwww.newsis.com",
       "source_category": "media",
       "source_tier": "media",
-      "id": "20261226-news-12"
+      "id": "20261226-news-12",
+      "topic": "legal_dispute"
     },
     {
       "artist": "ATEEZ",
