@@ -1,0 +1,169 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-26",
+  "locale": "en",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "Verified sources",
+    "summary": "Korean chart period December 26: 100 FLO official midnight rolling positions covering the full Korean calendar day. Melon midnight TOP100, Captunes Apple Music Korea 100 and Spotify Korea playlist 50 are a total of 250 reference positions. Official December 26 Melon, Genie, Bugs and VIBE charts are pending. Circle Week 51 covers December 13–19."
+  },
+  "news": {
+    "0": {
+      "headline": "SEOLA to release Blind Spot",
+      "summary": "Media reported a Dec 26 release at 18:00 KST, with two Seoul fan meetings on Dec 27 at 14:00 and 18:00.",
+      "tag": "Release",
+      "time": "Dec 26 · Report",
+      "source_label": "www3.osen.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "1": {
+      "headline": "KiiiKiii stage Christmas performances",
+      "summary": "A Dec 26 report confirmed the group’s Dec 25 SBS festival appearance, including a first live stage and festive arrangements.",
+      "tag": "Performance",
+      "time": "Dec 26 · Report",
+      "source_label": "www4.osen.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "2": {
+      "headline": "TREASURE perform ZOOM ZOOM and SHOCK",
+      "summary": "The Dec 26 report confirmed both songs at the Dec 25 SBS festival; a Thailand New Year’s Eve appearance is planned.",
+      "tag": "Performance",
+      "time": "Dec 26 · Report",
+      "source_label": "osen.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "3": {
+      "headline": "TWS cover a Fin.K.L classic",
+      "summary": "A Dec 26 report confirmed the Dec 25 performance of Eternal Love; Shinyu also hosted and sang with Jisoo and Woonhak.",
+      "tag": "Performance",
+      "time": "Dec 26 · Report",
+      "source_label": "www.osen.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "4": {
+      "headline": "AND2BLE perform a holiday arrangement",
+      "summary": "The Dec 26 report confirms a festive French Kissing arrangement and T-ARA cover at the Dec 25 SBS festival.",
+      "tag": "Performance",
+      "time": "Dec 26 · Report",
+      "source_label": "www2.osen.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "5": {
+      "headline": "USPEER’s first live performance confirmed",
+      "summary": "OSEN confirmed that the group premiered Sarang Taryeong at Kian’s festival on Dec 25, closing the charity event.",
+      "tag": "Performance",
+      "time": "Dec 26 · Report",
+      "source_label": "www.osen.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "6": {
+      "headline": "Groups urge Rain to cancel Yangon show",
+      "summary": "On Dec 26, 34 Myanmar democracy organizations in Korea published a joint letter requesting cancellation of Rain’s Yangon New Year’s Eve show.",
+      "tag": "Rights",
+      "time": "Dec 26 · Report",
+      "source_label": "m.ohmynews.com",
+      "source_tier": "C · Media report"
+    },
+    "7": {
+      "headline": "Ailee performs at Incheon holiday event",
+      "summary": "Ailee performed at Paradise City between 14:40 and 15:20 on Dec 26; she had previously described her divorce as mutual and without fault.",
+      "tag": "Performance",
+      "time": "Dec 26 · Report",
+      "source_label": "www5.osen.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "8": {
+      "headline": "BTS Jakarta concerts receive immigration support",
+      "summary": "Indonesia prepared expedited entry for staff; the Dec 26 report cites an estimated 180,000 attendees over three shows and projected spending of IDR 1.9–2.8tn.",
+      "tag": "Industry",
+      "time": "Dec 26 · Report",
+      "source_label": "view.asiae.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "9": {
+      "headline": "Nayeon hosts KBS awards; RESCENE attend",
+      "summary": "The Dec 26 awards took place at KBS Hall. TWICE’s Nayeon co-hosted, and RESCENE appeared on the red carpet.",
+      "tag": "Performance",
+      "time": "Dec 26 · Report",
+      "source_label": "www.mk.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "10": {
+      "headline": "AND2BLE members join Mnet holiday special",
+      "summary": "A Dec 26 report confirmed Gyuvin and Yujin joined the Dec 25 Mnet variety special and participated in interactive games.",
+      "tag": "Update",
+      "time": "Dec 26 · Report",
+      "source_label": "www1.osen.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "11": {
+      "headline": "AtHeart agency announces legal protection measures",
+      "summary": "TITAN CONTENT stated on Dec 26 that it plans legal measures against unverified claims and malicious defamation concerning Nahyun.",
+      "tag": "Rights",
+      "time": "Dec 26 · Report",
+      "source_label": "nwww.newsis.com",
+      "source_tier": "C · Media report"
+    },
+    "12": {
+      "headline": "ATEEZ announce first Tokyo Dome concerts",
+      "summary": "KQ’s announcement reported on Dec 26 confirms Tokyo Dome concerts on May 12–13, 2027, added to previously announced Japan dates.",
+      "tag": "Preview",
+      "time": "Dec 26 · Report",
+      "source_label": "mobile.newsis.com",
+      "source_tier": "C · Media report"
+    },
+    "13": {
+      "headline": "MISAMO announce eight shows in four Japanese cities",
+      "summary": "A Dec 26 report confirms Fukuoka and Aichi in May, Osaka in June, and Tokyo Dome on June 30 and July 1.",
+      "tag": "Preview",
+      "time": "Dec 26 · Report",
+      "source_label": "nwww.newsis.com",
+      "source_tier": "C · Media report"
+    },
+    "14": {
+      "headline": "Omega Sapien releases first folk EP",
+      "summary": "CAM confirmed on Dec 26 that the seven-track acoustic EP was released on Dec 25 after being completed before military service.",
+      "tag": "Release",
+      "time": "Dec 26 · Report",
+      "source_label": "files.newsis.com",
+      "source_tier": "C · Media report"
+    },
+    "15": {
+      "headline": "SBS shares Lisa’s Las Vegas residency behind the scenes",
+      "summary": "SBS reported on Dec 26 that the Dec 25 finale earned 3.9% household viewership in the capital area, peaking at 4.5%, and covered Lisa’s residency finale.",
+      "tag": "Update",
+      "time": "Dec 26 · Report",
+      "source_label": "ent.sbs.co.kr",
+      "source_tier": "A · Official source"
+    },
+    "16": {
+      "headline": "Hongjoong shares soundtrack from film music-director debut",
+      "summary": "A Dec 26 report confirmed the official audio of NOTHING LEFT was posted Dec 25 at noon for the film Hallucination, his music-director debut.",
+      "tag": "Update",
+      "time": "Dec 26 · Report",
+      "source_label": "www.dispatch.co.kr",
+      "source_tier": "C · Media report"
+    }
+  },
+  "news_insights": {
+    "title": "News insights",
+    "basis": "Counts are based on the verified items in this edition. They measure coverage, not popularity or public sentiment.",
+    "topics": "Story topics",
+    "release": "Music releases",
+    "events": "Shows and lineups",
+    "content": "Teasers and fan content",
+    "legal": "Legal and disputes",
+    "other": "Other updates",
+    "sources": "Source breakdown",
+    "official": "Official, authorized ticketing, or release platforms",
+    "reported": "Original reporting by named media",
+    "mixed": "Independently corroborated",
+    "unspecified": "Source type unconfirmed",
+    "all": "Total items",
+    "detail": "See related stories",
+    "legal_updates": "Legal and dispute updates",
+    "no_legal": "No verified legal or dispute updates in this edition.",
+    "comment": "Comment sentiment",
+    "no_comment": "There is no verified comment sample for this edition, so sentiment and trends are not shown."
+  }
+}

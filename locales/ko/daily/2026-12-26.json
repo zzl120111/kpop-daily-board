@@ -1,0 +1,169 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-26",
+  "locale": "ko",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "출처 확인",
+    "summary": "12월 26일 한국 집계: FLO 자정 기준 24시간 차트 100위. 멜론 27일 00시 TOP100, Captunes 애플뮤직 한국 100곡, 스포티파이 한국 공식 플레이리스트 50곡은 총 250개 참고 순위입니다. 멜론·지니·벅스·바이브 26일 공식 일간 차트는 확인 대기 중입니다. 써클 51주는 12월 13~19일입니다."
+  },
+  "news": {
+    "0": {
+      "headline": "설아, 신보 Blind Spot 공개 예정",
+      "summary": "26일 오후 6시 발매 예정이며 27일 서울에서 오후 2시·6시 두 차례 팬미팅을 연다고 보도됐다.",
+      "tag": "발매",
+      "time": "12/26 · 보도",
+      "source_label": "www3.osen.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "1": {
+      "headline": "키키, 크리스마스 무대 공개",
+      "summary": "26일 보도는 25일 SBS 가요대전 첫 공개 무대와 크리스마스 편곡을 확인했다.",
+      "tag": "공연",
+      "time": "12/26 · 보도",
+      "source_label": "www4.osen.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "2": {
+      "headline": "트레저, ZOOM ZOOM·SHOCK 무대",
+      "summary": "26일 보도는 25일 SBS 가요대전 두 곡의 무대를 확인했으며, 31일 태국 공연도 예고했다.",
+      "tag": "공연",
+      "time": "12/26 · 보도",
+      "source_label": "osen.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "3": {
+      "headline": "투어스, 핑클 영원한 사랑 커버",
+      "summary": "26일 보도는 25일 핑클 영원한 사랑 무대와 신유·지수·운학의 공동 진행 및 특별 무대를 확인했다.",
+      "tag": "공연",
+      "time": "12/26 · 보도",
+      "source_label": "www.osen.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "4": {
+      "headline": "앤더블, French Kissing 캐럴 버전 무대",
+      "summary": "26일 보도는 25일 SBS 가요대전 캐럴 편곡 및 티아라 커버 무대를 확인했다.",
+      "tag": "공연",
+      "time": "12/26 · 보도",
+      "source_label": "www2.osen.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "5": {
+      "headline": "유스피어, 사랑타령 첫 무대 확인",
+      "summary": "26일 OSEN은 25일 기안가요제 엔딩에서 신곡 사랑타령 첫 공연이 열렸다고 보도했다.",
+      "tag": "공연",
+      "time": "12/26 · 보도",
+      "source_label": "www.osen.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "6": {
+      "headline": "미얀마 단체들, 비 양곤 공연 취소 요청",
+      "summary": "26일 재한 미얀마 민주화 단체 34곳이 비와 소속사에 양곤 공연 취소를 요청했다. 취소 확정은 아니다.",
+      "tag": "권익",
+      "time": "12/26 · 보도",
+      "source_label": "m.ohmynews.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "7": {
+      "headline": "에일리, 인천 연말 행사 공연",
+      "summary": "26일 오후 2시40분부터 3시20분까지 인천 파라다이스시티에서 공연했다. 사생활 추측은 하지 않는다.",
+      "tag": "공연",
+      "time": "12/26 · 보도",
+      "source_label": "www5.osen.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "8": {
+      "headline": "BTS 자카르타 공연, 입국 지원",
+      "summary": "26일 보도는 인도네시아의 신속 입국 지원을 전했다. 3회 공연 관객 18만 명 및 소비 전망은 예상치다.",
+      "tag": "산업",
+      "time": "12/26 · 보도",
+      "source_label": "view.asiae.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "9": {
+      "headline": "나연·리센느, KBS 연예대상 참석",
+      "summary": "26일 KBS 연예대상에서 나연이 공동 진행을 맡았고 리센느가 레드카펫에 올랐다.",
+      "tag": "공연",
+      "time": "12/26 · 보도",
+      "source_label": "www.mk.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "10": {
+      "headline": "앤더블 김규빈·한유진, Mnet 예능 출연",
+      "summary": "26일 보도는 두 멤버가 25일 Mnet 크리스마스 특별편에 출연했다고 확인했다.",
+      "tag": "소식",
+      "time": "12/26 · 보도",
+      "source_label": "www1.osen.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "11": {
+      "headline": "앳하트 나현 측, 권익 보호 대응 발표",
+      "summary": "26일 타이탄 콘텐츠는 나현 관련 미확인 주장과 악성 비방에 법적 대응 방침을 밝혔다.",
+      "tag": "권익",
+      "time": "12/26 · 보도",
+      "source_label": "nwww.newsis.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "12": {
+      "headline": "에이티즈, 도쿄돔 첫 공연 확정",
+      "summary": "26일 소속사 발표에 따르면 2027년 5월 12~13일 도쿄돔 공연이 추가됐다.",
+      "tag": "예고",
+      "time": "12/26 · 보도",
+      "source_label": "mobile.newsis.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "13": {
+      "headline": "미사모, 일본 4개 도시 8회 투어",
+      "summary": "26일 보도는 2027년 5월 후쿠오카·아이치, 6월 오사카, 6월30일과 7월1일 도쿄 공연을 확인했다.",
+      "tag": "예고",
+      "time": "12/26 · 보도",
+      "source_label": "nwww.newsis.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "14": {
+      "headline": "오메가사피엔, 첫 포크 EP 발매",
+      "summary": "26일 CAM은 25일 입대 전 완성한 7곡의 포크 EP 기타와 나를 발매했다고 밝혔다.",
+      "tag": "발매",
+      "time": "12/26 · 보도",
+      "source_label": "files.newsis.com",
+      "source_tier": "C · 언론 보도"
+    },
+    "15": {
+      "headline": "SBS, 리사 라스베이거스 공연 비하인드",
+      "summary": "26일 SBS는 25일 방송의 수도권 가구 시청률 3.9%, 최고 4.5% 및 리사 마지막 공연 현장을 공개했다.",
+      "tag": "소식",
+      "time": "12/26 · 보도",
+      "source_label": "ent.sbs.co.kr",
+      "source_tier": "A · 공식 출처"
+    },
+    "16": {
+      "headline": "홍중, 음악감독 데뷔작 OST 공개",
+      "summary": "26일 보도는 25일 정오 영화 할루시네이션 OST NOTHING LEFT 공식 오디오 공개를 확인했다.",
+      "tag": "소식",
+      "time": "12/26 · 보도",
+      "source_label": "www.dispatch.co.kr",
+      "source_tier": "C · 언론 보도"
+    }
+  },
+  "news_insights": {
+    "title": "뉴스 분석",
+    "basis": "이번 일보에서 확인한 뉴스만 집계했습니다. 수치는 기사 건수이며 인기 순위나 여론을 뜻하지 않습니다.",
+    "topics": "뉴스 주제",
+    "release": "음원 발매",
+    "events": "공연 및 출연진",
+    "content": "티저 및 팬 콘텐츠",
+    "legal": "법무·분쟁",
+    "other": "기타 소식",
+    "sources": "출처별 집계",
+    "official": "공식·공인 예매·발매 플랫폼",
+    "reported": "언론사 원문 보도",
+    "mixed": "독립 출처 교차 확인",
+    "unspecified": "출처 유형 미확인",
+    "all": "전체 건수",
+    "detail": "관련 소식 보기",
+    "legal_updates": "법무·분쟁 진행 상황",
+    "no_legal": "이번 일보에는 확인된 법무·분쟁 소식이 없습니다.",
+    "comment": "댓글 감성",
+    "no_comment": "검증된 댓글 표본이 없어 감성 점수와 추이를 표시하지 않습니다."
+  }
+}

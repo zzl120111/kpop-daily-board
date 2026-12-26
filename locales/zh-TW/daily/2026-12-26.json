@@ -1,0 +1,169 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-26",
+  "locale": "zh-TW",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "來源核實",
+    "summary": "12月26日韓國榜期：FLO官方午夜24小時滾動榜100名；Melon 27日00:00 KST TOP100、Captunes第三方Apple Music韓國100、Spotify韓國官方歌單50，共250個參考榜位；Melon、Genie、Bugs、VIBE正式26日榜待查證。Circle第51週（12月13日至19日）。"
+  },
+  "news": {
+    "0": {
+      "headline": "SEOLA年末新作《Blind Spot》",
+      "summary": "12月26日報導稱新作定於當天18:00 KST發行；27日14:00及18:00在首爾舉辦兩場個人粉絲會，巡演延至東京。",
+      "tag": "發行",
+      "time": "12/26 · 報導",
+      "source_label": "www3.osen.co.kr",
+      "source_tier": "C · 媒體報導"
+    },
+    "1": {
+      "headline": "KiiiKiii聖誕舞台呈現新編排",
+      "summary": "26日報導確認25日SBS歌謠大戰演出，包括首次公開舞台及節慶編排，回顧2026年兩張迷你專輯。",
+      "tag": "演出",
+      "time": "12/26 · 報導",
+      "source_label": "www4.osen.co.kr",
+      "source_tier": "C · 媒體報導"
+    },
+    "2": {
+      "headline": "TREASURE以《ZOOM ZOOM》《SHOCK》登台",
+      "summary": "26日韓媒確認兩首作品於25日SBS歌謠大戰現場演出；團體計劃31日在泰國參加跨年活動。",
+      "tag": "演出",
+      "time": "12/26 · 報導",
+      "source_label": "osen.co.kr",
+      "source_tier": "C · 媒體報導"
+    },
+    "3": {
+      "headline": "TWS翻唱Fin.K.L經典歌曲",
+      "summary": "26日報導確認25日TWS演出Fin.K.L《永遠的愛》；成員SHINYU與JISOO及WOONHAK共同主持並演唱節日歌曲。",
+      "tag": "演出",
+      "time": "12/26 · 報導",
+      "source_label": "www.osen.co.kr",
+      "source_tier": "C · 媒體報導"
+    },
+    "4": {
+      "headline": "AND2BLE公開節慶版《French Kissing》舞台",
+      "summary": "26日報導確認25日SBS舞台採用節慶改編，亦有T-ARA作品翻唱；31日計劃參加MBC歌謠大祭典。",
+      "tag": "演出",
+      "time": "12/26 · 報導",
+      "source_label": "www2.osen.co.kr",
+      "source_tier": "C · 媒體報導"
+    },
+    "5": {
+      "headline": "USPEER新曲首演實況獲得確認",
+      "summary": "26日OSEN確認25日聖誕單曲《사랑타령》在기안가요제首演，團體擔任壓軸；演出收益用於公益。",
+      "tag": "演出",
+      "time": "12/26 · 報導",
+      "source_label": "www.osen.co.kr",
+      "source_tier": "C · 媒體報導"
+    },
+    "6": {
+      "headline": "RAIN緬甸跨年演出受到團體反對",
+      "summary": "26日在韓34個緬甸民主運動團體公開聯名抗議函，要求RAIN與經紀方取消仰光跨年演出。",
+      "tag": "權益",
+      "time": "12/26 · 報導",
+      "source_label": "m.ohmynews.com",
+      "source_tier": "C · 媒體報導"
+    },
+    "7": {
+      "headline": "AILEE於仁川公開活動演唱",
+      "summary": "26日14:40至15:20在仁川Paradise City參加冬季活動，演唱多首既有代表作；此前本人說明協議離婚、雙方無過錯。",
+      "tag": "演出",
+      "time": "12/26 · 報導",
+      "source_label": "www5.osen.co.kr",
+      "source_tier": "C · 媒體報導"
+    },
+    "8": {
+      "headline": "BTS雅加達三場巡演獲當地通關支持",
+      "summary": "26日報導，印尼移民部門準備為演職人員快速通關；26、27、29日雅加達三場演出預計18萬人次，旅遊消費預測1.9–2.8萬億印尼盾。",
+      "tag": "產業",
+      "time": "12/26 · 報導",
+      "source_label": "view.asiae.co.kr",
+      "source_tier": "C · 媒體報導"
+    },
+    "9": {
+      "headline": "KBS演藝大賞40週年：NAYEON主持、RESCENE出席",
+      "summary": "26日晚KBS演藝大賞在首爾KBS大廳舉行，TWICE NAYEON共同主持；RESCENE實際登上紅毯，並列於祝賀演出陣容。",
+      "tag": "演出",
+      "time": "12/26 · 報導",
+      "source_label": "www.mk.co.kr",
+      "source_tier": "C · 媒體報導"
+    },
+    "10": {
+      "headline": "AND2BLE兩成員參加Mnet聖誕綜藝",
+      "summary": "26日報導確認金奎彬與韓維辰參加25日Mnet《아이돌 두근두근 클럽》聖誕特別篇，參與互動遊戲及個人展示。",
+      "tag": "動態",
+      "time": "12/26 · 報導",
+      "source_label": "www1.osen.co.kr",
+      "source_tier": "C · 媒體報導"
+    },
+    "11": {
+      "headline": "AtHeart成員NAHYUN方面宣布保護藝人權益",
+      "summary": "TITAN CONTENT於26日公告，對網路上未經確認的說法和惡意詆毀準備依法處理，以保護旗下藝人。",
+      "tag": "權益",
+      "time": "12/26 · 報導",
+      "source_label": "nwww.newsis.com",
+      "source_tier": "C · 媒體報導"
+    },
+    "12": {
+      "headline": "ATEEZ首次東京巨蛋演唱會追加確定",
+      "summary": "26日KQ消息確認2027年5月12、13日東京巨蛋兩場，繼此前東京代代木與神戶四場計劃後追加。",
+      "tag": "預告",
+      "time": "12/26 · 報導",
+      "source_label": "mobile.newsis.com",
+      "source_tier": "C · 媒體報導"
+    },
+    "13": {
+      "headline": "MISAMO 2027日本四城八場巡演",
+      "summary": "26日報導：2027年5月25–26福岡、5月29–30愛知、6月19–20大阪、6月30及7月1日東京。24日日本官方已開通專屬粉絲俱樂部及預售。",
+      "tag": "預告",
+      "time": "12/26 · 報導",
+      "source_label": "nwww.newsis.com",
+      "source_tier": "C · 媒體報導"
+    },
+    "14": {
+      "headline": "Omega Sapien首次民謠EP《기타와 나》",
+      "summary": "26日CAM向媒體確認其首張民謠EP於25日發行，共7首，入伍前完成；以吉他為中心，探索個人演唱。",
+      "tag": "發行",
+      "time": "12/26 · 報導",
+      "source_label": "files.newsis.com",
+      "source_tier": "C · 媒體報導"
+    },
+    "15": {
+      "headline": "SBS綜藝公開LISA拉斯維加斯駐演幕後",
+      "summary": "26日SBS公布25日綜藝季終數據，首都圈家庭收視3.9%、最高4.5%；節目記錄LISA拉斯維加斯駐演最後一場的幕後工作。",
+      "tag": "動態",
+      "time": "12/26 · 報導",
+      "source_label": "ent.sbs.co.kr",
+      "source_tier": "A · 官方來源"
+    },
+    "16": {
+      "headline": "HONGJOONG公開電影音樂導演作品OST",
+      "summary": "26日報導確認25日12:00公開電影《할루시네이션》OST《NOTHING LEFT》官方音軌；這是其首次擔任電影音樂導演的作品。",
+      "tag": "動態",
+      "time": "12/26 · 報導",
+      "source_label": "www.dispatch.co.kr",
+      "source_tier": "C · 媒體報導"
+    }
+  },
+  "news_insights": {
+    "title": "新聞分析",
+    "basis": "以下統計只使用本期已查證的新聞。數字是收錄則數，不代表熱搜名次或社群輿情。",
+    "topics": "新聞類別",
+    "release": "音源發行",
+    "events": "演出與陣容",
+    "content": "預告與粉絲內容",
+    "legal": "法務與爭議",
+    "other": "其他動態",
+    "sources": "來源組成",
+    "official": "官方、授權售票或發行平台",
+    "reported": "具名媒體報導原文",
+    "mixed": "多方來源交叉確認",
+    "unspecified": "來源類型待確認",
+    "all": "本期總計",
+    "detail": "查看這些新聞",
+    "legal_updates": "法務與爭議進展",
+    "no_legal": "本期未查證到可刊登的法務或爭議進展。",
+    "comment": "留言情緒",
+    "no_comment": "本期沒有可核實的留言樣本，因此不呈現情緒分數或趨勢。"
+  }
+}

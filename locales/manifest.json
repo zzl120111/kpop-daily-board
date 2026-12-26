@@ -2,35 +2,35 @@
   "schema": "kpulse-locale-packs.v1",
   "default": "zh-CN",
   "shared_facts": "../daily/",
-  "release_revision": "25-20261226-provisional2300",
+  "release_revision": "20261227-0000",
   "locales": {
     "zh-CN": {
       "edition_path": "zh-CN/daily/{date}.json",
-      "sha256": "4c984e889905a6aec1a225625f1c6963fb062b1e25c2daeeb38146126f684491",
+      "sha256": "4d6508fc7ff8308942263d35f6619d83a037bb08a2ec03adee5b8dd19af16f2d",
       "ui_path": "zh-CN/ui-interface-v1.json",
       "ui_sha256": "9fc0bdb0b60c114341c150812bcc0c6361fa10806d0874d455f93002ef6e8b3a"
     },
     "zh-TW": {
       "edition_path": "zh-TW/daily/{date}.json",
-      "sha256": "4f841092f979e75c6729707c24ac414ba56c259898172e715e3129c4b2a2b722",
+      "sha256": "bc263ed7468e51041276a0a4182e7f96a4ac6b2ae60be41c9f30e8ef5f9d763d",
       "ui_path": "zh-TW/ui-interface-v1.json",
       "ui_sha256": "e2ae129bd2f11e27be832c0b15a9f4ae79115dcde79ec290fbe5aa1c45cf23d0"
     },
     "en": {
       "edition_path": "en/daily/{date}.json",
-      "sha256": "a25c25eace0bbd095b4187364f6aac7b37f57b7d760f9731abae3f6dab2020f0",
+      "sha256": "1b2b0c67e36dcdf8057dcbc928a1570db9beded902048bc73945ddbc081fde1e",
       "ui_path": "en/ui-interface-v1.json",
       "ui_sha256": "f6b25eb8c6a746c1809cb7c779857f97724c646d91258de7f62c6aa0145fe812"
     },
     "ko": {
       "edition_path": "ko/daily/{date}.json",
-      "sha256": "4afc594b67b3d0f490c056a8fe5762ceed8f847c0861cbe4cb6a87879ea15cbe",
+      "sha256": "d1ac2476ac968184cad47aae03d1d034a5ce7fa9afe0eb419b86c1d31837407a",
       "ui_path": "ko/ui-interface-v1.json",
       "ui_sha256": "712bcd7e6b1996b0d13d6608da78edbdb9fc7ef84b5ac07ae7f1c79d3eea66cd"
     }
   },
   "publication": "Reviewed Pages copies only. Source repositories are private and browsers never fetch directly from them.",
-  "edition": "2026-12-25",
+  "edition": "2026-12-26",
   "interface_revision": "23.0.20",
   "regional_interfaces": {
     "zh-HK": {
