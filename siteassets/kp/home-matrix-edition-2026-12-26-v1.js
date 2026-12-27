@@ -490,21 +490,23 @@ function dbHint(qRaw,host){
     const row=field?.closest(host==='mxNote'?'.focusbar':'.btools');
     row?.insertAdjacentElement('afterend',el);
   }
+  // The shared search index contains verified public identities even before the
+  // optional database has loaded. Keep those hits visible if that load fails.
+  const hits=(window.__dbFuzzy?window.__dbFuzzy(q,8):[]);
   if(!window.__LIBV&&window.__ensureLib){
-    el.innerHTML='<span class="lb">正在读取公开资料…</span>';el.style.display='';
+    if(!hits.length){el.innerHTML='<span class="lb">正在读取公开资料…</span>';el.style.display='';}
     if(!hintLoads.has(host)){
       hintLoads.add(host);
       window.__ensureLib().then(()=>{
         hintLoads.delete(host);
-        if(field?.value.trim())dbHint(field.value,host);
+        if(field?.value.trim()&&window.__LIBV)dbHint(field.value,host);
       }).catch(()=>{
         hintLoads.delete(host);
-        if(field?.value.trim())el.innerHTML='<span class="lb">暂未加载资料库，榜单筛选仍可使用。</span>';
+        if(field?.value.trim()&&!window.__dbFuzzy?.(field.value,8)?.length)el.innerHTML='<span class="lb">暂未加载资料库，榜单筛选仍可使用。</span>';
       });
     }
-    return;
+    if(!hits.length)return;
   }
-  const hits=(window.__dbFuzzy?window.__dbFuzzy(q,8):[]);
   if(!hits.length){ el.innerHTML=''; el.style.display='none'; return; }
   el.style.display='';
   el.innerHTML='<span class="lb">资料库命中</span>'+hits.map(x=>
@@ -516,7 +518,11 @@ document.addEventListener('click',e=>{
   const c=e.target.closest&&e.target.closest('.dbhint .chip');
   if(!c)return;
   e.preventDefault();e.stopImmediatePropagation();
-  if(c.dataset.memberId)window.__openMember?.(c.dataset.memberId);
+  if(c.dataset.memberId){
+    const id=c.dataset.memberId;
+    if(window.KPMemberFacts?.get(id)||window.KPArtistIdentity?.get(id))window.__openMemberRoute?.(id);
+    else window.__openMember?.(id);
+  }
   else if(c.dataset.artist)window.__openHomeArtist?.(c.dataset.artist);
 });
 const mq=document.getElementById('q');
