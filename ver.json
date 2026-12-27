@@ -1,12 +1,12 @@
 {
   "v": "23.0.50",
-  "chk": "505",
+  "chk": "508",
   "day": "2026-12-26",
-  "ts": "2026-12-27 08:00:00",
+  "ts": "2026-12-27 23:00:00",
   "scope": "formal-pages",
   "daily_snapshot": {
     "date": "2026-12-26",
-    "version": "26.12.26(5)"
+    "version": "26.12.26(8)"
   },
   "artist_library": {
     "schema": "k-pulse-public-artist-library-release.v1",
