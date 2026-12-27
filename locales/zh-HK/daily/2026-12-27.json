@@ -1,0 +1,100 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-27",
+  "locale": "zh-HK",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "來源核實",
+    "summary": "12月27日韩国榜期：FLO官方午夜24小时滚动榜100名，Spotify韩国官方播放列表50名仅参考，合计150个唯一榜位（正式100、暂定0、纯参考50）。Melon、Genie、Bugs、VIBE、Spotify正式日榜、Apple Music待核，不套用旧日数据。Circle第51周（12月13日至19日）独立列出。"
+  },
+  "news": {
+    "0": {
+      "headline": "YOUNGHOON演唱會上公開2月入伍消息",
+      "summary": "27日首爾KSPO DOME尾場演唱會上，YOUNGHOON稱預計2027年2月中旬入伍，並安撫歌迷團體仍會活動。",
+      "tag": "日程",
+      "time": "12/27 · 现场",
+      "source_label": "enews.imbc.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "1": {
+      "headline": "LEE KNOW首張個人特別大碟《KNOW》公布曲目",
+      "summary": "27日報道指JYP已公開5首歌的名單及預告圖片；先行單曲定於明年1月12日下午2時（韓國時間）出爐，大碟與主打歌1月19日同一時間推出。",
+      "tag": "发行",
+      "time": "12/27 · 报道",
+      "source_label": "news.jtbc.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "2": {
+      "headline": "IU新歌《White Blackberry》安排兩款MV",
+      "summary": "EDAM已發布Side B預告，兩款正式MV將於明年1月7日及20日推出。新大碟《Unknown Person》定於1月4日下午6時（韓國時間）發行，全碟12首均由IU獨力填詞。",
+      "tag": "发行",
+      "time": "12/27 · 报道",
+      "source_label": "www.news1.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "3": {
+      "headline": "J.Y. Park完成首爾《WET》年尾個唱",
+      "summary": "27日JYP稱歌手於24至26日完成三場首爾奧林匹克廳個唱，以海灘派對及現場樂隊為主題，明年1月30至31日東京、2月27日台北繼續演出。",
+      "tag": "演出",
+      "time": "12/27 · 报道",
+      "source_label": "www.newsis.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "4": {
+      "headline": "NOWZ出道滿千日　公開紀念內容",
+      "summary": "CUBE於27日零時推出紀念內容，並安排當晚6時（韓國時間）在首爾Ilji Art Hall舉行歌迷見面會，來年1月23日澳門、30日台北有粉絲演唱會。",
+      "tag": "纪念",
+      "time": "12/27 · 当日",
+      "source_label": "www.k-trendynews.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "5": {
+      "headline": "MBC歌謠大祭典公布第二輪Crossover舞台",
+      "summary": "27日公布追加組合，包括SOOBIN與崔有利、LNGSHOT與IShowSpeed，以及HAYOUNG、LILY、YUHA、STELLA合作；BESTie亦會出場，節目31日晚8時50分（韓國時間）直播。",
+      "tag": "节目",
+      "time": "12/27 · 公告",
+      "source_label": "www.slist.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "6": {
+      "headline": "oftheblue出道前率先發布新曲MV",
+      "summary": "27日報道，SQU4D旗下男團已於26日公開《Don't Forget Sweet》MV，首張迷你專輯及主打歌《100번 Bye》定於明年1月11日下午6時（韓國時間）發行。",
+      "tag": "发行",
+      "time": "12/27 · 报道",
+      "source_label": "www.tenasia.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "7": {
+      "headline": "N.Flying首度進駐首爾KSPO DOME",
+      "summary": "聖誕演唱會24至26日三場爆滿結束，末場宣佈明年6月在首爾KSPO DOME舉行《&CON6》，27日媒體確認有關消息。",
+      "tag": "演出",
+      "time": "12/27 · 报道",
+      "source_label": "www.ize.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "8": {
+      "headline": "SEOLHYUN三首劇集原聲歌進入Melon HOT100",
+      "summary": "27日報道指Netflix劇集《천천히 강렬하게》25日發行的三首原聲歌均於一日內打入Melon HOT100新歌榜。",
+      "tag": "成绩",
+      "time": "12/27 · 报道",
+      "source_label": "www.tenasia.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "9": {
+      "headline": "JUNG KOOK《GOLDEN》累積銷量突破310萬張",
+      "summary": "27日報道引用Circle數據，專輯累積銷量逾310萬張，2026年第50周專輯榜第28，零售專輯榜第49。",
+      "tag": "成绩",
+      "time": "12/27 · 报道",
+      "source_label": "www.tenasia.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "10": {
+      "headline": "AND2BLE重現T-ARA《Bo Peep Bo Peep》舞蹈",
+      "summary": "26日官方頻道上載練習片段，五位成員重現年尾SBS特別翻唱舞台；27日媒體跟進，未宣布新音源。",
+      "tag": "内容",
+      "time": "12/27 · 报道",
+      "source_label": "www.etnews.com",
+      "source_tier": "C · 媒体报道"
+    }
+  }
+}

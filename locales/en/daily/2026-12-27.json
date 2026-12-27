@@ -1,0 +1,121 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-27",
+  "locale": "en",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "Verified sources",
+    "summary": "Dec 27: 100 official FLO midnight rolling positions, 50 Spotify Korea playlist reference positions only; no other verified daily chart. Circle week 51 (Dec 13–19) is separate."
+  },
+  "news": {
+    "0": {
+      "headline": "THE BOYZ’s YOUNGHOON announces February enlistment",
+      "summary": "At the Seoul KSPO DOME concert on December 27, YOUNGHOON said he had received his notice and expects to enlist in mid-February 2027. He reassured fans that the group would continue its activities.",
+      "tag": "Schedule",
+      "time": "12/27 · 现场",
+      "source_label": "enews.imbc.com",
+      "source_tier": "C · Media report"
+    },
+    "1": {
+      "headline": "LEE KNOW reveals five tracks for first special solo album KNOW",
+      "summary": "JYP unveiled the track list and trailer photos. Phone Me (Feat. PENOMECO) is scheduled for January 12, 2027 at 14:00 KST; KNOW and its title track You or Nothing are scheduled for January 19 at the same time.",
+      "tag": "Release",
+      "time": "12/27 · 报道",
+      "source_label": "news.jtbc.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "2": {
+      "headline": "IU plans two White Blackberry music videos",
+      "summary": "EDAM has released the Side B teaser. Side A and Side B are due January 7 and 20, respectively. IU's 12-track sixth studio album Unknown Person, for which she wrote all the lyrics, is scheduled for January 4 at 18:00 KST.",
+      "tag": "Release",
+      "time": "12/27 · 报道",
+      "source_label": "www.news1.kr",
+      "source_tier": "C · Media report"
+    },
+    "3": {
+      "headline": "J.Y. Park wraps three Seoul WET concerts",
+      "summary": "JYP confirmed on December 27 that three concerts at Seoul Olympic Hall on December 24–26 had concluded, featuring a beach-party concept and live band. Tokyo dates are January 30–31, followed by Taipei on February 27.",
+      "tag": "Performance",
+      "time": "12/27 · 报道",
+      "source_label": "www.newsis.com",
+      "source_tier": "C · Media report"
+    },
+    "4": {
+      "headline": "NOWZ marks its 1,000th day since debut",
+      "summary": "Cube posted an anniversary message at midnight on December 27 and scheduled a fan meeting at Seoul's Ilji Art Hall at 18:00 KST. Fan concerts in Macau on January 23 and Taipei on January 30 are also announced.",
+      "tag": "纪念",
+      "time": "12/27 · 当日",
+      "source_label": "www.k-trendynews.com",
+      "source_tier": "C · Media report"
+    },
+    "5": {
+      "headline": "MBC unveils second round of Gayo Daejejeon collaborations",
+      "summary": "The December 31 broadcast at 20:50 KST will feature collaborations including SOOBIN with Choi Yu Ree, LNGSHOT with IShowSpeed, and HAYOUNG, LILY, YUHA and STELLA. BESTie has joined the lineup.",
+      "tag": "节目",
+      "time": "12/27 · 公告",
+      "source_label": "www.slist.kr",
+      "source_tier": "C · Media report"
+    },
+    "6": {
+      "headline": "oftheblue previews a music video from debut EP",
+      "summary": "Reports on December 27 confirm the SQU4D group released the video for Don't Forget Sweet on December 26, ahead of its debut EP out of the blue and title track 100번 Bye on January 11, 2027 at 18:00 KST.",
+      "tag": "Release",
+      "time": "12/27 · 报道",
+      "source_label": "www.tenasia.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "7": {
+      "headline": "N.Flying announces first KSPO DOME solo concerts",
+      "summary": "After three sold-out Christmas concerts in Seoul from December 24 to 26, N.Flying announced &CON6 at KSPO DOME in June 2027, its first solo concert at the venue.",
+      "tag": "Performance",
+      "time": "12/27 · 报道",
+      "source_label": "www.ize.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "8": {
+      "headline": "SEOLHYUN’s three drama soundtrack tracks enter Melon HOT100",
+      "summary": "December 27 reports say all three songs performed by SEOLHYUN for Netflix series 천천히 강렬하게 entered Melon HOT100 within one day of the soundtrack's December 25 release.",
+      "tag": "成绩",
+      "time": "12/27 · 报道",
+      "source_label": "www.tenasia.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "9": {
+      "headline": "JUNG KOOK’s GOLDEN passes 3.1 million cumulative Circle sales",
+      "summary": "Two reports on December 27 cite Circle album-chart data showing GOLDEN surpassed 3.1 million cumulative copies. It ranked 28th on the weekly album chart and 49th on the retail album chart for week 50 of 2026.",
+      "tag": "成绩",
+      "time": "12/27 · 报道",
+      "source_label": "www.tenasia.co.kr",
+      "source_tier": "C · Media report"
+    },
+    "10": {
+      "headline": "AND2BLE shares Bo Peep Bo Peep dance practice",
+      "summary": "Reports on December 27 confirm the group posted a dance practice on December 26 recreating its SBS year-end cover of T-ARA’s song. This is a performance video, not a new recorded release.",
+      "tag": "内容",
+      "time": "12/27 · 报道",
+      "source_label": "www.etnews.com",
+      "source_tier": "C · Media report"
+    }
+  },
+  "news_insights": {
+    "title": "News insights",
+    "basis": "Counts are based on the verified items in this edition. They measure coverage, not popularity or public sentiment.",
+    "topics": "Story topics",
+    "release": "Music releases",
+    "events": "Shows and lineups",
+    "content": "Teasers and fan content",
+    "legal": "Legal and disputes",
+    "other": "Other updates",
+    "sources": "Source breakdown",
+    "official": "Official, authorized ticketing, or release platforms",
+    "reported": "Original reporting by named media",
+    "mixed": "Independently corroborated",
+    "unspecified": "Source type unconfirmed",
+    "all": "Total items",
+    "detail": "See related stories",
+    "legal_updates": "Legal and dispute updates",
+    "no_legal": "No verified legal or dispute updates in this edition.",
+    "comment": "Comment sentiment",
+    "no_comment": "There is no verified comment sample for this edition, so sentiment and trends are not shown."
+  }
+}

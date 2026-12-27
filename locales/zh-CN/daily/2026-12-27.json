@@ -1,0 +1,121 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-27",
+  "locale": "zh-CN",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "來源核實",
+    "summary": "12月27日韩国榜期：FLO官方午夜24小时滚动榜100名，Spotify韩国官方播放列表50名仅参考，合计150个唯一榜位（正式100、暂定0、纯参考50）。Melon、Genie、Bugs、VIBE、Spotify正式日榜、Apple Music待核，不套用旧日数据。Circle第51周（12月13日至19日）独立列出。"
+  },
+  "news": {
+    "0": {
+      "headline": "YOUNGHOON演唱会上宣布明年2月入伍",
+      "summary": "27日首尔KSPO DOME演唱会上，YOUNGHOON亲自透露已收到入伍通知，预计2027年2月中旬入伍，并表示组合会继续活动。",
+      "tag": "日程",
+      "time": "12/27 · 现场",
+      "source_label": "enews.imbc.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "1": {
+      "headline": "LEE KNOW首张个人特别专辑《KNOW》公开曲目",
+      "summary": "27日报道称JYP公开五首曲目的名单及预告图；先行曲《Phone Me (Feat. PENOMECO)》计划2027年1月12日14:00 KST发表，专辑和主打《You or Nothing》计划1月19日14:00 KST发行。",
+      "tag": "发行",
+      "time": "12/27 · 报道",
+      "source_label": "news.jtbc.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "2": {
+      "headline": "IU《White Blackberry》将推出两版MV",
+      "summary": "27日报道称EDAM已公开Side B预告。两版MV计划2027年1月7日和20日发布，正规六辑《Unknown Person》将于1月4日18:00 KST发行，12首曲目均由IU独立作词。",
+      "tag": "发行",
+      "time": "12/27 · 报道",
+      "source_label": "www.news1.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "3": {
+      "headline": "J.Y. Park首尔《WET》年末三场演唱会结束",
+      "summary": "JYP于27日确认J.Y. Park已完成24至26日首尔奥林匹克厅三场演出，采用海滩派对布景及现场乐队。2027年1月30至31日东京、2月27日台北为后续安排。",
+      "tag": "演出",
+      "time": "12/27 · 报道",
+      "source_label": "www.newsis.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "4": {
+      "headline": "NOWZ迎来出道1000天",
+      "summary": "CUBE于27日零时公布出道千日纪念内容，并安排当日18:00 KST首尔Ilji Art Hall年终粉丝会；明年1月23日澳门、30日台北另有粉丝演唱会。",
+      "tag": "纪念",
+      "time": "12/27 · 当日",
+      "source_label": "www.k-trendynews.com",
+      "source_tier": "C · 媒体报道"
+    },
+    "5": {
+      "headline": "MBC歌谣大祭典公布第二批合作舞台",
+      "summary": "27日公布12月31日20:50 KST直播的追加合作阵容，包括TXT SOOBIN与崔有利、LNGSHOT与IShowSpeed、fromis_9 HAYOUNG与NMIXX LILY及Hearts2Hearts YUHA、STELLA；BESTie亦追加加盟。",
+      "tag": "节目",
+      "time": "12/27 · 公告",
+      "source_label": "www.slist.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "6": {
+      "headline": "oftheblue公开出道专辑收录曲MV",
+      "summary": "27日报道，JYP旗下SQU4D男团oftheblue于26日公开《Don't Forget Sweet》MV，出道迷你专辑《out of the blue》及主打《100번 Bye》计划2027年1月11日18:00 KST发行。",
+      "tag": "发行",
+      "time": "12/27 · 报道",
+      "source_label": "www.tenasia.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "7": {
+      "headline": "N.Flying宣布首次登上KSPO DOME",
+      "summary": "27日报道称，组合于24至26日完成三场售罄的圣诞演唱会，并在末场宣布2027年6月将在首尔KSPO DOME举办《&CON6》，为出道以来首次进入该场馆举行专场。",
+      "tag": "演出",
+      "time": "12/27 · 报道",
+      "source_label": "www.ize.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "8": {
+      "headline": "SEOLHYUN演唱的三首影视原声进入Melon HOT100",
+      "summary": "27日报道称，12月25日发行的Netflix剧集《천천히 강렬하게》三首原声均在发行一天内进入Melon HOT100（30/100日口径），由SEOLHYUN演唱。",
+      "tag": "成绩",
+      "time": "12/27 · 报道",
+      "source_label": "www.tenasia.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "9": {
+      "headline": "JUNG KOOK《GOLDEN》Circle累计销量突破310万张",
+      "summary": "27日两家媒体均报道JUNG KOOK首张个人专辑《GOLDEN》按Circle专辑榜累计销量超过310万张，专辑在2026年第50周周榜第28、零售专辑榜第49。",
+      "tag": "成绩",
+      "time": "12/27 · 报道",
+      "source_label": "www.tenasia.co.kr",
+      "source_tier": "C · 媒体报道"
+    },
+    "10": {
+      "headline": "AND2BLE公开T-ARA《Bo Peep Bo Peep》舞蹈练习视频",
+      "summary": "27日报道称五位成员于26日通过官方频道发布年末SBS特别翻唱舞台的练习视频，保留原曲经典编舞动作。该内容为演出再现，不是音源新发行。",
+      "tag": "内容",
+      "time": "12/27 · 报道",
+      "source_label": "www.etnews.com",
+      "source_tier": "C · 媒体报道"
+    }
+  },
+  "news_insights": {
+    "title": "新闻增强",
+    "basis": "从当期核实的新闻自动统计。数字表示收录条数，不是热搜排名或舆论倾向。",
+    "topics": "新闻类别",
+    "release": "音源发行",
+    "events": "演出与阵容",
+    "content": "预告与粉丝内容",
+    "legal": "法务与争议",
+    "other": "其他动态",
+    "sources": "来源构成",
+    "official": "官方、授权票务或发行平台",
+    "reported": "具名媒体原文",
+    "mixed": "多源交叉确认",
+    "unspecified": "来源类别待确认",
+    "all": "本期总数",
+    "detail": "查看这些条目",
+    "legal_updates": "法务与争议进展",
+    "no_legal": "本期没有经核实的法务与争议进展。",
+    "comment": "评论情绪",
+    "no_comment": "本期没有可核验的评论样本，不显示情绪分数或走势。"
+  }
+}

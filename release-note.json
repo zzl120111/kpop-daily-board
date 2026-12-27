@@ -1,10 +1,10 @@
 {
   "schema": "kpulse-release-note.v1",
-  "id": "23.0.50-508",
-  "title": "26日Apple Music暂定实际补录",
+  "id": "23.0.50-509",
+  "title": "27日零点阶段刊",
   "items": [
-    "26日Apple Music Captunes同日第三方榜完整100名经24小时规则暂代实际；500正式、100暂定、50纯参考。",
-    "原始升降与早期快照保留，不重复计算。"
+    "12月27日韩国榜期：FLO官方午夜24小时滚动榜100名，Spotify韩国官方播放列表50名仅参考，合计150个唯一榜位（正式100、暂定0、纯参考50）。Melon、Genie、Bugs、VIBE、Spotify正式日榜、Apple Music待核，不套用旧日数据。Circle第51周（12月13日至19日）独立列出。",
+    "11条经核实新闻，保留六语。MV当期未核，不套用历史值。"
   ],
   "localizations": {}
 }
