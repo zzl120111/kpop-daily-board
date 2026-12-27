@@ -88,7 +88,7 @@ def test(base, args):
             page.locator("#sfab").click()
             search = page.locator("#sInput")
             search.fill("SULLYOON")
-            result = page.locator('#sRes [data-member$="@nmixx"]').filter(has_text="SULLYOON")
+            result = page.locator('#sRes [data-member="nmixx-sullyoon"]').filter(has_text="SULLYOON")
             expect(result).to_be_visible(timeout=18000)
             result.click()
             expect(page.locator("#dpane.on h1")).to_contain_text("SULLYOON", ignore_case=True)
@@ -96,9 +96,9 @@ def test(base, args):
             page.locator("#dpClose").click()
             page.locator("#sfab").click()
             search.fill("JIWOO")
-            h = page.locator('#sRes [data-member$="@hearts2hearts"]').filter(has_text="Jiwoo").first
+            h = page.locator('#sRes [data-member="hearts2hearts-jiwoo"]').filter(has_text="Jiwoo").first
             expect(h).to_be_visible()
-            expect(page.locator('#sRes [data-member$="@nmixx"]').filter(has_text="JIWOO").first).to_be_visible()
+            expect(page.locator('#sRes [data-member="nmixx-jiwoo"]').filter(has_text="JIWOO").first).to_be_visible()
             h.click()
             expect(page.locator("#dpane.on h1")).to_contain_text("Jiwoo", ignore_case=True)
             expect(page.locator("#dpane.on")).to_contain_text("Hearts2Hearts", ignore_case=True)

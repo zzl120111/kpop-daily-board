@@ -207,6 +207,46 @@
       "time": "12/26 19:29 KST · 보도",
       "source_label": "mobile.newsis.com",
       "source_tier": "C · 언론 보도"
+    },
+    "25": {
+      "headline": "코르티스 ‘REDRED’ 음악방송 13번째 1위",
+      "summary": "26일 스포츠경향에 따르면 전날 공개된 뮤직뱅크 12월 4주 K-차트에서 REDRED가 1위를 차지해 통산 13관왕에 올랐다. SBS 연말 무대에서는 Wassup의 첫 방송 공연도 선보였다.",
+      "time": "12/26 08:44 KST · 보도",
+      "tag": "성과",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "26": {
+      "headline": "문별 ‘겨울이 오면’ 라이브 클립 공개",
+      "summary": "26일 보도에 따르면 마마무 공식 채널에 25일 스페셜 싱글 타이틀곡 라이브 영상이 올라왔다. 문별은 작사·작곡에 참여했으며 2027년 1월 16일 홍콩 단독 팬미팅을 열 예정이다.",
+      "time": "12/26 10:27 KST · 보도",
+      "tag": "동향",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "C · 언론 보도"
+    },
+    "27": {
+      "headline": "권은비 ‘Snow In California’ 커버 영상",
+      "summary": "26일 보도에 따르면 RBW는 전날 오후 6시 권은비의 아리아나 그란데 캐럴 커버 라이브 영상을 공식 채널에 공개했다. 솔로 데뷔 5주년의 연말 콘텐츠다.",
+      "time": "12/26 07:42 KST · 보도",
+      "tag": "동향",
+      "source_label": "www.topstarnews.net",
+      "source_tier": "C · 언론 보도"
+    },
+    "28": {
+      "headline": "플라이 투 더 스카이 창원 크리스마스 공연 마무리",
+      "summary": "26일 보도에 따르면 두 멤버는 24·25일 KBS창원홀에서 합동 및 개인 무대를 펼쳤다. 다음 전국투어 일정은 2027년 1월 2·3일 부산 공연이다.",
+      "time": "12/26 07:18 KST · 보도",
+      "tag": "공연",
+      "source_label": "www.topstarnews.net",
+      "source_tier": "C · 언론 보도"
+    },
+    "29": {
+      "headline": "소연, SBS 연말 무대서 icebluerabbit 변신",
+      "summary": "26일 CBC뉴스는 소연이 전날 가요대전에서 솔로 타이틀곡을 선보인 뒤 프로듀서 활동명 icebluerabbit으로 전자음악 무대를 꾸몄다고 보도했다. 31일 MBC 연말 무대에도 출연할 예정이다.",
+      "time": "12/26 09:07 KST · 보도",
+      "tag": "공연",
+      "source_label": "www.cbci.co.kr",
+      "source_tier": "C · 언론 보도"
     }
   },
   "news_insights": {

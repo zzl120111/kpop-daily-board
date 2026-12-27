@@ -1,7 +1,7 @@
 {
   "schema": "kpulse-daily-edition.v1",
   "report_date": "2026-12-26",
-  "assembled_at": "2026-12-27T06:00:00+08:00",
+  "assembled_at": "2026-12-27T08:00:00+08:00",
   "timezone": "Asia/Seoul",
   "release_status": "published_daily",
   "source_count": 2,
@@ -365,6 +365,91 @@
         "https://mobile.newsis.com/view/NISX20261226_0003924196"
       ],
       "id": "20261226-news-25"
+    },
+    {
+      "artist": "CORTIS",
+      "tag": "成绩",
+      "time": "12/26 08:44 KST",
+      "title": "CORTIS凭《REDRED》获第13个音乐节目冠军",
+      "summary": "《体育京乡》26日报道，25日KBS2《Music Bank》12月第四周K-Chart由《REDRED》夺冠，成为该曲第13次音乐节目一位；同日SBS舞台首次在电视上表演《Wassup》。",
+      "analysis": "26日媒体报道的是25日已公布的节目成绩；不同于日榜或MV观看量。",
+      "source": "https://sports.khan.co.kr/article/202612260844003",
+      "source_text": "sports.khan.co.kr",
+      "source_category": "media",
+      "source_tier": "media",
+      "sources": [
+        "https://sports.khan.co.kr/article/202612260844003",
+        "https://www.chosun.com/english/kpop-culture-en/2026/12/26/6YJYKAOXIJGCRMIFI7TEZJDLQ4/"
+      ],
+      "id": "20261226-news-26"
+    },
+    {
+      "artist": "MOONBYUL / MAMAMOO",
+      "tag": "动态",
+      "time": "12/26 10:27 KST",
+      "title": "MOONBYUL公开《Our Winter》现场演唱片段",
+      "summary": "26日报道称，MAMAMOO官方频道25日发布《BDAY RECORD : 1222》主打《Our Winter》的现场演唱视频。MOONBYUL参与歌曲创作，计划2027年1月16日在香港举行个人粉丝会。",
+      "analysis": "报道确认公开现场版本视频；不认作第二次数字音源发行。香港粉丝会为预告。",
+      "source": "https://sports.khan.co.kr/article/202612261027003",
+      "source_text": "sports.khan.co.kr",
+      "source_category": "media",
+      "source_tier": "media",
+      "sources": [
+        "https://sports.khan.co.kr/article/202612261027003",
+        "https://www.topstarnews.net/news/articleView.html?idxno=16309612"
+      ],
+      "id": "20261226-news-27"
+    },
+    {
+      "artist": "KWON EUNBI",
+      "tag": "动态",
+      "time": "12/26 07:42 KST",
+      "title": "KWON EUNBI圣诞翻唱视频公开",
+      "summary": "26日媒体报道，RBW于25日18:00 KST公开KWON EUNBI翻唱Ariana Grande《Snow In California》的现场视频，为其个人出道五周年的年末活动再添内容。",
+      "analysis": "翻唱现场影片与数字录音发行分开，不推定新音源。",
+      "source": "https://www.topstarnews.net/news/articleView.html?idxno=16309618",
+      "source_text": "www.topstarnews.net",
+      "source_category": "media",
+      "source_tier": "media",
+      "sources": [
+        "https://www.topstarnews.net/news/articleView.html?idxno=16309618",
+        "https://m.cbci.co.kr/news/articleView.html?idxno=639323"
+      ],
+      "id": "20261226-news-28"
+    },
+    {
+      "artist": "FLY TO THE SKY",
+      "tag": "演出",
+      "time": "12/26 07:18 KST",
+      "title": "FLY TO THE SKY完成昌原圣诞两场演出",
+      "summary": "26日报道确认双人组合24、25日在KBS昌原大厅举办圣诞专场，分别展示合唱及成员个人舞台。2027年巡演计划于1月2、3日在釜山继续。",
+      "analysis": "已结束的昌原两场演出；后续巡演为计划，不虚报实际入场人数。",
+      "source": "https://www.topstarnews.net/news/articleView.html?idxno=16309601",
+      "source_text": "www.topstarnews.net",
+      "source_category": "media",
+      "source_tier": "media",
+      "sources": [
+        "https://www.topstarnews.net/news/articleView.html?idxno=16309601",
+        "https://www.rnx.kr/news/articleView.html?idxno=937563"
+      ],
+      "id": "20261226-news-29"
+    },
+    {
+      "artist": "SOYEON / i-dle",
+      "tag": "演出",
+      "time": "12/26 09:07 KST",
+      "title": "SOYEON以icebluerabbit形象亮相SBS年末舞台",
+      "summary": "26日报道确认，SOYEON在25日SBS歌谣大战演唱《퇴사할게여 (Narr. 기안84)》，随后以制作人活动名icebluerabbit呈现电子舞曲表演；31日计划登上MBC歌谣大祭典。",
+      "analysis": "现场演出及已公开活动计划；icebluerabbit是制作人活动名，不另建艺人身份。",
+      "source": "https://www.cbci.co.kr/news/articleView.html?idxno=639315",
+      "source_text": "www.cbci.co.kr",
+      "source_category": "media",
+      "source_tier": "media",
+      "sources": [
+        "https://www.cbci.co.kr/news/articleView.html?idxno=639315",
+        "https://www.gpkorea.com/news/articleView.html?idxno=149997"
+      ],
+      "id": "20261226-news-30"
     }
   ],
   "platforms": [
