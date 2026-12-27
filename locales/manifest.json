@@ -2,29 +2,29 @@
   "schema": "kpulse-locale-packs.v1",
   "default": "zh-CN",
   "shared_facts": "../daily/",
-  "release_revision": "20261227-0800",
+  "release_revision": "20261227-2000",
   "locales": {
     "zh-CN": {
       "edition_path": "zh-CN/daily/{date}.json",
-      "sha256": "9310a8a8855ebedd48c8468ff583b052558d71307fd0678b76ed21631abacb57",
+      "sha256": "34b584806c4324b4ca476bb045abe6c5ac9964d4f5d072aad7a29942aa09c37a",
       "ui_path": "zh-CN/ui-interface-v1.json",
       "ui_sha256": "9fc0bdb0b60c114341c150812bcc0c6361fa10806d0874d455f93002ef6e8b3a"
     },
     "zh-TW": {
       "edition_path": "zh-TW/daily/{date}.json",
-      "sha256": "a44b2eeefd16a006911bc91a3e13dcd5caeb2a3b0a384f3bf500733df7b7b36c",
+      "sha256": "28cf5c9f1014c0f6d8c3138212020c7612f0c0a992b2e985d8cc347b16923f55",
       "ui_path": "zh-TW/ui-interface-v1.json",
       "ui_sha256": "e2ae129bd2f11e27be832c0b15a9f4ae79115dcde79ec290fbe5aa1c45cf23d0"
     },
     "en": {
       "edition_path": "en/daily/{date}.json",
-      "sha256": "1259e5c86cb57565e58d17299b51fb4d06eb917201bbb0386aeeb6817a3cbbf1",
+      "sha256": "ecd41eb15ffe8ef67ba76b2cecb38dfe36bdbfb456f75818afe1f04b8e8f147e",
       "ui_path": "en/ui-interface-v1.json",
       "ui_sha256": "f6b25eb8c6a746c1809cb7c779857f97724c646d91258de7f62c6aa0145fe812"
     },
     "ko": {
       "edition_path": "ko/daily/{date}.json",
-      "sha256": "d0dc9e47dddc1a8a5cf90dce53d1b9e186ca94edf27d9276f9d6cbeefdd01c35",
+      "sha256": "62a3adbca6d2960dad24e16f7b146ac888c9e22c6cac5cba64e14f22d9f98319",
       "ui_path": "ko/ui-interface-v1.json",
       "ui_sha256": "712bcd7e6b1996b0d13d6608da78edbdb9fc7ef84b5ac07ae7f1c79d3eea66cd"
     }
