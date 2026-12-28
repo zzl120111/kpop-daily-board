@@ -255,6 +255,38 @@
       "time": "12/28 · 04:00 KST",
       "source_label": "nwww.newsis.com",
       "source_tier": "媒體報道"
+    },
+    "31": {
+      "headline": "SEOLHYUN三首原聲歌曲進入Melon HOT100前30名",
+      "summary": "28日下午2時韓國時間，SEOLHYUN演唱的Netflix《천천히 강렬하게》原聲，以劇中歌手名義登錄；三曲《별이 떨어지네》、《비 오는 새벽 소리》、《눈물이 나》在發行100日內HOT100分列第9、20、27名，並非日榜。",
+      "tag": "榜單",
+      "time": "12/28 · 14:00 KST",
+      "source_label": "www.topstarnews.net",
+      "source_tier": "媒體報道"
+    },
+    "32": {
+      "headline": "NMIXX台北演出陣容異動，退票期限引發爭議",
+      "summary": "28日報道指出，27日K-WONDER演唱會開場後，主辦公告SULLYOON因身體不適缺席，並要求公告後10分鐘內申請退票。其餘五名成員照常登台。韓國媒體另報道她本人表示彩排後公司要求休息。",
+      "tag": "演出陣容",
+      "time": "12/28 · 报道",
+      "source_label": "news.tvbs.com.tw",
+      "source_tier": "媒體報道"
+    },
+    "33": {
+      "headline": "ZEROBASEONE公布迷你七輯六首曲目",
+      "summary": "28日零時公開《Fine Control》六曲名單，主打為《Irresponsible》，MATTHEW和GUNWOOK參與《Bluffin’》填詞及作曲。專輯預定2027年1月18日18時韓國時間推出。",
+      "tag": "發行",
+      "time": "12/28 · 00:00 KST",
+      "source_label": "news.tf.co.kr",
+      "source_tier": "媒體報道"
+    },
+    "34": {
+      "headline": "KARA韓勝妍宣布東京兩場個人粉絲見面會",
+      "summary": "主辦NURIM於28日宣布2027年2月11日在東京日經Hall舉行《2027 Han Seung Yeon Fanmeeting in Japan ~RE:PLAY》，日本時間14時、18時兩場。粉絲會優先售票1月4日起開放，屬個人活動。",
+      "tag": "日程",
+      "time": "12/28 · 公告",
+      "source_label": "prtimes.com",
+      "source_tier": "官方公告"
     }
   }
 }
