@@ -1,0 +1,281 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-28",
+  "locale": "en",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "Verified sources",
+    "summary": "Korean chart date Dec 28: FLO midnight rolling 24-hour 100 positions. Genie’s claimed Dec 28 list has 200 identical track IDs, ranks and source movement labels to Dec 27, including 173 repeated non-zero movements; archived pending verification, excluded from current totals. Spotify Top 50 and Apple RSS Top 100 after midnight KST Dec 29 are reference observations, not settled daily charts. Total 250: 100 formal, 0 provisional, 150 reference-only. Other formal charts unverified; Circle week 51 is separate."
+  },
+  "news": {
+    "0": {
+      "headline": "ERIC previews debut solo EP",
+      "summary": "ERIC plans to release his first solo EP THE ENERGY PART.1 on Jan 21, 2027 at 18:00 KST; its release is still upcoming.",
+      "tag": "Release",
+      "time": "12/28 · report",
+      "source_label": "enter.etoday.co.kr",
+      "source_tier": "Media report"
+    },
+    "1": {
+      "headline": "BIGBANG wraps Japanese dome tour in Fukuoka",
+      "summary": "The ten shows across four Japanese domes drew a reported 485,000 admissions; Fukuoka hosted the Dec 26–27 finale.",
+      "tag": "Performance",
+      "time": "12/28 · report",
+      "source_label": "enter.etoday.co.kr",
+      "source_tier": "Media report"
+    },
+    "2": {
+      "headline": "SM's nine-member project XTNS announces debut plan",
+      "summary": "Reports on Dec 28 put the nine-member project's planned debut on Jan 11, 2027; it has not yet released music.",
+      "tag": "Release",
+      "time": "12/28 · report",
+      "source_label": "enter.etoday.co.kr",
+      "source_tier": "Media report"
+    },
+    "3": {
+      "headline": "BAE JIN YOUNG reveals '26' video teaser",
+      "summary": "The teaser appeared on Dec 27 and was reported on Dec 28. The single is scheduled for Dec 29 at 18:00 KST.",
+      "tag": "Release",
+      "time": "12/28 · report",
+      "source_label": "enter.etoday.co.kr",
+      "source_tier": "Media report"
+    },
+    "4": {
+      "headline": "THE BOYZ releases winter single 'Gravity'",
+      "summary": "Melon confirms the Dec 28 release at 18:00 KST. The song was debuted live Dec 24–27, and SANGYEON participated in its creation.",
+      "tag": "Release",
+      "time": "12/28 · report",
+      "source_label": "www.melon.com",
+      "source_tier": "Official / distributor"
+    },
+    "5": {
+      "headline": "IU unveils 'Good girl recipe' teaser",
+      "summary": "The official teaser appeared at midnight on Dec 28; the album and title track are due Jan 4, 2027 at 18:00 KST.",
+      "tag": "Release",
+      "time": "12/28 · report",
+      "source_label": "www.etoday.co.kr",
+      "source_tier": "Media report"
+    },
+    "6": {
+      "headline": "SBS announces year-end celebration lineup",
+      "summary": "On Dec 28, reports named Young K, A2O LITE and BEBE among scheduled Dec 31 performers and P.O among its hosts.",
+      "tag": "Schedule",
+      "time": "12/28 · report",
+      "source_label": "www.joynews24.com",
+      "source_tier": "Media report"
+    },
+    "7": {
+      "headline": "Jellyfish introduces five-member n Moi",
+      "summary": "Dec 28 reports showed the five members ahead of a January 2027 debut; no exact date was announced.",
+      "tag": "Release",
+      "time": "12/28 · report",
+      "source_label": "www.dispatch.co.kr",
+      "source_tier": "Media report"
+    },
+    "8": {
+      "headline": "KQ reports artist-protection legal measures for ATEEZ",
+      "summary": "Dec 28 coverage said KQ was collecting evidence and pursuing criminal complaints. Allegations not adjudicated are not established facts.",
+      "tag": "Rights",
+      "time": "12/28 · report",
+      "source_label": "www.dispatch.co.kr",
+      "source_tier": "Media report"
+    },
+    "9": {
+      "headline": "FTISLAND closes Seoul shows, sets 20th-anniversary dates",
+      "summary": "FTSODE took place Dec 26–27 in Seoul. The group announced its anniversary concerts for June 5–6, 2027.",
+      "tag": "Performance",
+      "time": "12/28 · report",
+      "source_label": "np.newspim.com",
+      "source_tier": "Media report"
+    },
+    "10": {
+      "headline": "LEE KNOW teaser records reported YouTube trend result",
+      "summary": "Dec 28 coverage reported four days atop YouTube's global MV trends and over 2.21 million views on Dec 27 within the reported window, not a formal daily chart. The album is due Jan 19.",
+      "tag": "Chart",
+      "time": "12/28 · report",
+      "source_label": "www.topstarnews.net",
+      "source_tier": "Media report"
+    },
+    "11": {
+      "headline": "WONHO debuts new song live at Christmas fan event",
+      "summary": "His agency said on Dec 28 that the Dec 27 Christmas on Screen event featured the first live performance of Blinded By Yellow, released Dec 18.",
+      "tag": "Performance",
+      "time": "12/28 · report",
+      "source_label": "www.cbci.co.kr",
+      "source_tier": "Media report"
+    },
+    "12": {
+      "headline": "BIGHIT MUSIC updates artist-protection action",
+      "summary": "The Dec 28 notice described malicious posts, impersonation and stalking cases, with some penalties determined and other investigations continuing; other HYBE labels issued their own notices.",
+      "tag": "Rights",
+      "time": "12/28 · report",
+      "source_label": "weverse.io",
+      "source_tier": "Media report"
+    },
+    "13": {
+      "headline": "2AM concludes Seoul year-end concerts",
+      "summary": "The four members performed group and solo stages during their Dec 26–27 year-end concerts.",
+      "tag": "Performance",
+      "time": "12/28 · report",
+      "source_label": "www.rnx.kr",
+      "source_tier": "Media report"
+    },
+    "14": {
+      "headline": "WONPIL appears with Pink Sweat$ in studio photo",
+      "summary": "Pink Sweat$ posted a studio photo on Dec 28 with DAY6's WONPIL and a Feels Right Creative representative; no release was confirmed.",
+      "tag": "Activity",
+      "time": "12/28 · 21:53 KST",
+      "source_label": "www.newsen.com",
+      "source_tier": "Media report"
+    },
+    "15": {
+      "headline": "KRYSTAL previews first full-length solo album",
+      "summary": "On Dec 28, BANA confirmed a Christmas-period Shibuya teaser for Solitary, featuring Solitary, PWLT and the previously unreleased Dance.",
+      "tag": "Release",
+      "time": "12/28 · 19:07 KST",
+      "source_label": "nwww.newsis.com",
+      "source_tier": "Media report"
+    },
+    "16": {
+      "headline": "KWON JIN AH finishes nationwide tour in Busan",
+      "summary": "The agency confirmed on Dec 28 that the final two KBS Hall shows took place Dec 25–26, with 21 songs reported in the set.",
+      "tag": "Performance",
+      "time": "12/28 · 17:41 KST",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "Media report"
+    },
+    "17": {
+      "headline": "CRUSH finishes Christmas shows with IU at finale",
+      "summary": "CRUSH H♥UR took place Dec 25–27 in Seoul; WENDY, LEE JIHYE and IU guested on successive nights, and a new song was debuted live.",
+      "tag": "Performance",
+      "time": "12/28 · report",
+      "source_label": "world.kbs.co.kr",
+      "source_tier": "Media report"
+    },
+    "18": {
+      "headline": "AKMU performs for children's hospital at Christmas",
+      "summary": "Chonnam National University Hospital confirmed a roughly 30-minute performance after AKMU's Dec 25 Gwangju concert; the agency donated 100 million won for children's care.",
+      "tag": "Charity",
+      "time": "12/28 · report",
+      "source_label": "news.jtbc.co.kr",
+      "source_tier": "Media report"
+    },
+    "19": {
+      "headline": "FANOMENON trademark applicant changes reported",
+      "summary": "Dec 28 reports cited applicant-change filings for 37 FANOMENON applications on Dec 23 and 22 FANDEMONIUM applications on Dec 24, totaling 59. Filings do not establish completed transfers.",
+      "tag": "Industry",
+      "time": "12/28 · 16:39 KST",
+      "source_label": "mobile.newsis.com",
+      "source_tier": "Media report"
+    },
+    "20": {
+      "headline": "Prosecutors question HYBE chair Bang Si-hyuk",
+      "summary": "Yonhap reported on Dec 28 that Seoul Southern District prosecutors questioned Bang on Dec 27 regarding alleged capital-markets-law violations. No adjudication is established.",
+      "tag": "Industry",
+      "time": "12/28 · 10:37 KST",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "Media report"
+    },
+    "21": {
+      "headline": "ILLIT's Japan encore draws about 40,000",
+      "summary": "BELIFT LAB confirmed four sold-out Chiba shows on Dec 23, 24, 26 and 27, with about 40,000 admissions. MOKA joined the five-member performance.",
+      "tag": "Performance",
+      "time": "12/28 · report",
+      "source_label": "www.slist.kr",
+      "source_tier": "Media report"
+    },
+    "22": {
+      "headline": "ROY KIM releases drama OST 'Left of Me'",
+      "summary": "The Signal sequel's OST Part.6 was released at 18:00 KST on Dec 28; Melon confirmed both the vocal and instrumental tracks.",
+      "tag": "Release",
+      "time": "12/28 · 11:39 KST",
+      "source_label": "www.melon.com",
+      "source_tier": "Official / distributor"
+    },
+    "23": {
+      "headline": "Fin.K.L sets four-member reunion special",
+      "summary": "KBS announced a Jan 21, 2027 concert at 19:00 KST at Seoul's Jangchung Arena, a Feb 7 broadcast and a Jan 15 preparation program.",
+      "tag": "Performance",
+      "time": "12/28 · 14:29 KST",
+      "source_label": "enews.imbc.com",
+      "source_tier": "Official / distributor"
+    },
+    "24": {
+      "headline": "BABYMONSTER adds two Kaohsiung dates",
+      "summary": "YG announced two CHOOM encore shows at Kaohsiung Arena on Apr 29–30, 2027, their planned first solo concerts in the city.",
+      "tag": "Performance",
+      "time": "12/28 · 15:00 KST",
+      "source_label": "www.starnewskorea.com",
+      "source_tier": "Official / distributor"
+    },
+    "25": {
+      "headline": "USPEER single reaches reported Melon new-song peak",
+      "summary": "iMBC cited the agency saying the Dec 25 single reached No. 20 on Melon's release-within-30-days HOT100. SOYEON composed and Kian84 contributed planning and narration; it is not a settled daily chart.",
+      "tag": "Chart",
+      "time": "12/28 · 15:07 KST",
+      "source_label": "enews.imbc.com",
+      "source_tier": "Media report"
+    },
+    "26": {
+      "headline": "PIPPP previews debut through an interactive rhythm game",
+      "summary": "A December 26 game featured excerpts of two songs. On Dec 28 media reported ATRP's first girl group plans PINK AURORA for Jan 18, 2027 at 18:00 KST.",
+      "tag": "Release preview",
+      "time": "12/28 · 11:59 KST",
+      "source_label": "www.starnewskorea.com",
+      "source_tier": "Media report"
+    },
+    "27": {
+      "headline": "NA YOON KWON completes two Seoul concerts",
+      "summary": "Dec 26–27 XSCALA shows included audience submissions and cover stages; the Dec 28 agency report also noted the earlier remake of 기대 with TWS's KYUNGMIN.",
+      "tag": "Performance",
+      "time": "12/28 · 13:56 KST",
+      "source_label": "www.xportsnews.com",
+      "source_tier": "Media report"
+    },
+    "28": {
+      "headline": "SBS apologizes for misused image and corrects episode",
+      "summary": "On Dec 28 the producer acknowledged the Dec 26 image error, replaced it and apologized. Media identified the image as a MAKTUB single cover; the artist was unrelated to the case.",
+      "tag": "Correction",
+      "time": "12/28 · 18:59 KST",
+      "source_label": "www.newsen.com",
+      "source_tier": "Media report"
+    },
+    "29": {
+      "headline": "SEVENTEEN annual activity figures reported",
+      "summary": "Dec 28 media coverage counted roughly 60 works including collaborations, five albums, 56 events and over 970,000 online and in-person admissions. This is an annual tally, not a new release.",
+      "tag": "Industry",
+      "time": "12/28 · 12:00 KST",
+      "source_label": "www.tenasia.co.kr",
+      "source_tier": "Media report"
+    },
+    "30": {
+      "headline": "Newsis publishes annual critics' poll",
+      "summary": "On Dec 28 an 18-person critics and journalists poll awarded HYUKOH eight album votes, AKMU six song votes and KiiiKiii four. A separate 17-person outlook poll gave TUIDE three and A2O LITE two votes. It is not a streaming chart.",
+      "tag": "Industry",
+      "time": "12/28 · 04:00 KST",
+      "source_label": "nwww.newsis.com",
+      "source_tier": "Media report"
+    }
+  },
+  "news_insights": {
+    "title": "News insights",
+    "basis": "Counts are based on the verified items in this edition. They measure coverage, not popularity or public sentiment.",
+    "topics": "Story topics",
+    "release": "Music releases",
+    "events": "Shows and lineups",
+    "content": "Teasers and fan content",
+    "legal": "Legal and disputes",
+    "other": "Other updates",
+    "sources": "Source breakdown",
+    "official": "Official, authorized ticketing, or release platforms",
+    "reported": "Original reporting by named media",
+    "mixed": "Independently corroborated",
+    "unspecified": "Source type unconfirmed",
+    "all": "Total items",
+    "detail": "See related stories",
+    "legal_updates": "Legal and dispute updates",
+    "no_legal": "No verified legal or dispute updates in this edition.",
+    "comment": "Comment sentiment",
+    "no_comment": "There is no verified comment sample for this edition, so sentiment and trends are not shown."
+  }
+}

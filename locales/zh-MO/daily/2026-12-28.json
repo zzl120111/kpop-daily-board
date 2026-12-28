@@ -1,0 +1,260 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-28",
+  "locale": "zh-MO",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "來源核實",
+    "summary": "12月28日韓國榜期：FLO午夜24小時流動榜100名。Genie日期28日但200名及升降重複27日，獨立留檔不計本期。Spotify Top50及Apple RSS Top100為29日零點後參考，非正式日榜；共250名（正式100、暫定0、純參考150），其餘正式榜待核；Circle第51周另列。"
+  },
+  "news": {
+    "0": {
+      "headline": "ERIC首張個人迷你專輯預告",
+      "summary": "ERIC首張個人EP《THE ENERGY PART.1》預定2027年1月21日18:00（KST）發行，尚未正式公開。",
+      "tag": "發行",
+      "time": "12/28 · 報導",
+      "source_label": "enter.etoday.co.kr",
+      "source_tier": "媒體報道"
+    },
+    "1": {
+      "headline": "BIGBANG日本巨蛋巡演福岡落幕",
+      "summary": "日本四座巨蛋共十場演出，報導約48.5萬人次；福岡站於12月26及27日舉行。",
+      "tag": "演出",
+      "time": "12/28 · 報導",
+      "source_label": "enter.etoday.co.kr",
+      "source_tier": "媒體報道"
+    },
+    "2": {
+      "headline": "SM九人企劃團XTNS預告出道",
+      "summary": "媒體28日報導XTNS預定2027年1月11日出道；尚未正式發行。",
+      "tag": "發行",
+      "time": "12/28 · 報導",
+      "source_label": "enter.etoday.co.kr",
+      "source_tier": "媒體報道"
+    },
+    "3": {
+      "headline": "BAE JIN YOUNG《26》釋出MV預告",
+      "summary": "27日發布影片預告，28日媒體報導；單曲預定29日18:00（KST）公開。",
+      "tag": "發行",
+      "time": "12/28 · 報導",
+      "source_label": "enter.etoday.co.kr",
+      "source_tier": "媒體報道"
+    },
+    "4": {
+      "headline": "THE BOYZ冬季特別單曲《Gravity》正式發行",
+      "summary": "28日18:00（KST）公開，Melon發行資料已確認；此前24至27日演出首次演唱，SANGYEON參與製作。",
+      "tag": "發行",
+      "time": "12/28 · 報導",
+      "source_label": "www.melon.com",
+      "source_tier": "官方／發行平台"
+    },
+    "5": {
+      "headline": "IU公開《Good girl recipe》預告",
+      "summary": "28日零點公開預告，專輯與主打曲預定2027年1月4日18:00（KST）發行。",
+      "tag": "發行",
+      "time": "12/28 · 報導",
+      "source_label": "www.etoday.co.kr",
+      "source_tier": "媒體報道"
+    },
+    "6": {
+      "headline": "SBS跨年祝賀舞台公布陣容",
+      "summary": "28日報導Young K、A2O LITE、BEBE預定演出12月31日慶典，P.O為主持之一。",
+      "tag": "日程",
+      "time": "12/28 · 報導",
+      "source_label": "www.joynews24.com",
+      "source_tier": "媒體報道"
+    },
+    "7": {
+      "headline": "Jellyfish新女團n Moi首度公開五人形象",
+      "summary": "預計2027年1月出道，28日報導時尚未公布確切日期。",
+      "tag": "發行",
+      "time": "12/28 · 報導",
+      "source_label": "www.dispatch.co.kr",
+      "source_tier": "媒體報道"
+    },
+    "8": {
+      "headline": "KQ公布ATEEZ權益保護進度",
+      "summary": "28日媒體報導KQ正進行刑事告訴及蒐證；尚未裁決的指控不視為事實。",
+      "tag": "權益",
+      "time": "12/28 · 報導",
+      "source_label": "www.dispatch.co.kr",
+      "source_tier": "媒體報道"
+    },
+    "9": {
+      "headline": "FTISLAND首爾演出落幕並預告20週年演唱會",
+      "summary": "FTSODE首爾站於26、27日舉行；團體宣布2027年6月5、6日20週年演出。",
+      "tag": "演出",
+      "time": "12/28 · 報導",
+      "source_label": "np.newspim.com",
+      "source_tier": "媒體報道"
+    },
+    "10": {
+      "headline": "LEE KNOW個人專輯預告影片取得媒體所載趨勢成績",
+      "summary": "28日報導指預告連四日登上YouTube全球MV趨勢首位，27日播放逾221萬；為媒體所述窗口，非正式日榜。專輯預計1月19日發行。",
+      "tag": "榜單",
+      "time": "12/28 · 報導",
+      "source_label": "www.topstarnews.net",
+      "source_tier": "媒體報道"
+    },
+    "11": {
+      "headline": "WONHO於聖誕粉絲活動首度現場演唱新曲",
+      "summary": "經紀方28日指出，27日活動首次現場演唱12月18日發行的《Blinded By Yellow》。",
+      "tag": "演出",
+      "time": "12/28 · 報導",
+      "source_label": "www.cbci.co.kr",
+      "source_tier": "媒體報道"
+    },
+    "12": {
+      "headline": "BIGHIT MUSIC更新藝人權益保護進度",
+      "summary": "28日公告涉及惡意貼文、冒充及跟蹤；部分案件已有處罰，另有案件持續調查，HYBE其他廠牌亦分別公告。",
+      "tag": "權益",
+      "time": "12/28 · 報導",
+      "source_label": "weverse.io",
+      "source_tier": "媒體報道"
+    },
+    "13": {
+      "headline": "2AM四人完成首爾年末演唱會",
+      "summary": "26至27日舉行年末演唱會，帶來團體與個人舞台。",
+      "tag": "演出",
+      "time": "12/28 · 報導",
+      "source_label": "www.rnx.kr",
+      "source_tier": "媒體報道"
+    },
+    "14": {
+      "headline": "WONPIL與Pink Sweat$公開錄音室合照",
+      "summary": "Pink Sweat$於28日公開與WONPIL及Feels Right Creative負責人的錄音室合照；未確認合作歌曲發行。",
+      "tag": "活動",
+      "time": "12/28 · 21:53 KST",
+      "source_label": "www.newsen.com",
+      "source_tier": "媒體報道"
+    },
+    "15": {
+      "headline": "KRYSTAL預告首張個人正規專輯《Solitary》",
+      "summary": "BANA於28日確認東京澀谷聖誕期間公開預告，其中列出《Solitary》《PWLT》及尚未公開的《Dance》。",
+      "tag": "發行",
+      "time": "12/28 · 19:07 KST",
+      "source_label": "nwww.newsis.com",
+      "source_tier": "媒體報道"
+    },
+    "16": {
+      "headline": "KWON JIN AH全國巡演於釜山落幕",
+      "summary": "經紀方28日確認25、26日釜山KBS Hall舉行最後兩場，報導列出21首曲目。",
+      "tag": "演出",
+      "time": "12/28 · 17:41 KST",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "媒體報道"
+    },
+    "17": {
+      "headline": "CRUSH完成三場聖誕演出、IU參與終場",
+      "summary": "25至27日首爾三場CRUSH H♥UR；WENDY、LEE JIHYE及IU分晚演出，首次現場公開新歌《영원이라는 이름으로》。",
+      "tag": "演出",
+      "time": "12/28 · 報導",
+      "source_label": "world.kbs.co.kr",
+      "source_tier": "媒體報道"
+    },
+    "18": {
+      "headline": "AKMU聖誕節赴兒童醫院演出",
+      "summary": "全南大學醫院28日確認，團隊25日光州巡演後赴醫院演出約30分鐘；經紀方另捐1億韓元予兒童醫療。",
+      "tag": "公益",
+      "time": "12/28 · 報導",
+      "source_label": "news.jtbc.co.kr",
+      "source_tier": "媒體報道"
+    },
+    "19": {
+      "headline": "FANOMENON音樂節商標申請人變更",
+      "summary": "28日報導指23日有37件FANOMENON、24日有22件FANDEMONIUM商標申請提交申請人變更，合計59件；不等於已完成所有權移轉。",
+      "tag": "產業",
+      "time": "12/28 · 16:39 KST",
+      "source_label": "mobile.newsis.com",
+      "source_tier": "媒體報道"
+    },
+    "20": {
+      "headline": "韓國檢方就HYBE上市相關案件訊問方時赫",
+      "summary": "韓聯社28日報導，首爾南部檢方27日以涉嫌違反資本市場法傳喚方時赫調查；尚無裁決。",
+      "tag": "產業",
+      "time": "12/28 · 10:37 KST",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "媒體報道"
+    },
+    "21": {
+      "headline": "ILLIT日本安可四場約四萬觀眾",
+      "summary": "BELIFT LAB於28日確認23、24、26、27日千葉四場售罄，約四萬人；MOKA參與五人同台版本。",
+      "tag": "演出",
+      "time": "12/28 · 報導",
+      "source_label": "www.slist.kr",
+      "source_tier": "媒體報道"
+    },
+    "22": {
+      "headline": "ROY KIM新劇OST《Left of Me》正式發行",
+      "summary": "《두번째 시그널》OST Part.6於28日18:00（KST）公開，Melon確認演唱版及伴奏共兩曲。",
+      "tag": "發行",
+      "time": "12/28 · 11:39 KST",
+      "source_label": "www.melon.com",
+      "source_tier": "官方／發行平台"
+    },
+    "23": {
+      "headline": "Fin.K.L四人特別演出日期確定",
+      "summary": "KBS宣布2027年1月21日19:00（KST）首爾獎忠體育館演出，2月7日KBS 2TV播出，1月15日先播準備節目。",
+      "tag": "演出",
+      "time": "12/28 · 14:29 KST",
+      "source_label": "enews.imbc.com",
+      "source_tier": "官方／發行平台"
+    },
+    "24": {
+      "headline": "BABYMONSTER追加高雄兩場巡演",
+      "summary": "YG於28日公布2027年4月29、30日高雄巨蛋追加安可場次，預計首次在高雄單獨開唱。",
+      "tag": "演出",
+      "time": "12/28 · 15:00 KST",
+      "source_label": "www.starnewskorea.com",
+      "source_tier": "官方／發行平台"
+    },
+    "25": {
+      "headline": "USPEER特別單曲取得Melon新歌榜階段成績",
+      "summary": "iMBC援引經紀方，25日發行的《사랑타령》曾達Melon 30日內HOT100第20；SOYEON作曲、旗安84參與企劃及旁白，非正式日榜。",
+      "tag": "榜單",
+      "time": "12/28 · 15:07 KST",
+      "source_label": "enews.imbc.com",
+      "source_tier": "媒體報道"
+    },
+    "26": {
+      "headline": "PIPPP以節奏遊戲預告出道迷你專輯",
+      "summary": "26日公開含兩首歌片段的互動遊戲；28日媒體報導ATRP首個女團預定2027年1月18日18:00（KST）發行《PINK AURORA》。",
+      "tag": "發行預告",
+      "time": "12/28 · 11:59 KST",
+      "source_label": "www.starnewskorea.com",
+      "source_tier": "媒體報道"
+    },
+    "27": {
+      "headline": "NA YOON KWON完成首爾年末個唱",
+      "summary": "26、27日於XSCALA舉行兩場演出；經紀方28日另提此前與TWS KYUNGMIN重唱《기대》。",
+      "tag": "演出",
+      "time": "12/28 · 13:56 KST",
+      "source_label": "www.xportsnews.com",
+      "source_tier": "媒體報道"
+    },
+    "28": {
+      "headline": "SBS更正誤用資料圖片並道歉",
+      "summary": "製作方28日確認26日節目誤用圖片，已替換並道歉。媒體核對為MAKTUB歌曲封面，歌手與案件無關。",
+      "tag": "媒體更正",
+      "time": "12/28 · 18:59 KST",
+      "source_label": "www.newsen.com",
+      "source_tier": "媒體報道"
+    },
+    "29": {
+      "headline": "SEVENTEEN年度活動統計公布",
+      "summary": "28日媒體統計小分隊及個人等約60首作品、5張專輯、56場演出及線上線下逾97萬人次。為年度報導，非新發行。",
+      "tag": "產業",
+      "time": "12/28 · 12:00 KST",
+      "source_label": "www.tenasia.co.kr",
+      "source_tier": "媒體報道"
+    },
+    "30": {
+      "headline": "Newsis年度音樂評論調查公布",
+      "summary": "28日18名評論家與記者投票：HYUKOH專輯8票、AKMU歌曲6票、KiiiKiii 4票；17人另選明年期待藝人，TUIDE 3票、A2O LITE 2票。非音源榜。",
+      "tag": "產業",
+      "time": "12/28 · 04:00 KST",
+      "source_label": "nwww.newsis.com",
+      "source_tier": "媒體報道"
+    }
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-28",
+  "locale": "ko",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "출처 확인",
+    "summary": "12월 28일 한국 차트: FLO 자정 기준 24시간 100곡. 지니 28일 표시 200곡은 27일 곡 ID·순위·등락이 전부 같아 별도 보관하고 이번 집계에서 제외한다. Spotify Top 50 및 Apple RSS Top 100은 29일 자정 이후 참고 관측이며 자연일 결산이 아니다. 총 250개(정식 100, 잠정 0, 순수 참고 150), 다른 정식 차트는 미확인. 써클 51주차 별도."
+  },
+  "news": {
+    "0": {
+      "headline": "에릭, 첫 솔로 EP 예고",
+      "summary": "에릭의 첫 솔로 EP THE ENERGY PART.1은 2027년 1월 21일 18:00 KST 발매 예정이며 아직 공개되지 않았다.",
+      "tag": "발매",
+      "time": "12/28 · 보도",
+      "source_label": "enter.etoday.co.kr",
+      "source_tier": "언론 보도"
+    },
+    "1": {
+      "headline": "빅뱅 일본 돔 투어 후쿠오카서 마무리",
+      "summary": "일본 4개 돔 10회 공연에 약 48만 5천 명이 찾았다는 보도가 나왔다. 마지막 공연은 12월 26~27일 후쿠오카에서 열렸다.",
+      "tag": "공연",
+      "time": "12/28 · 보도",
+      "source_label": "enter.etoday.co.kr",
+      "source_tier": "언론 보도"
+    },
+    "2": {
+      "headline": "SM 9인 프로젝트 XTNS 데뷔 예고",
+      "summary": "28일 보도에 따르면 XTNS는 2027년 1월 11일 데뷔할 예정이다. 아직 발매된 것은 아니다.",
+      "tag": "발매",
+      "time": "12/28 · 보도",
+      "source_label": "enter.etoday.co.kr",
+      "source_tier": "언론 보도"
+    },
+    "3": {
+      "headline": "배진영 ‘26’ 뮤직비디오 티저 공개",
+      "summary": "27일 티저가 공개됐으며 28일 보도됐다. 싱글은 29일 18:00 KST 발매 예정이다.",
+      "tag": "발매",
+      "time": "12/28 · 보도",
+      "source_label": "enter.etoday.co.kr",
+      "source_tier": "언론 보도"
+    },
+    "4": {
+      "headline": "더보이즈 겨울 특별 싱글 ‘Gravity’ 발매",
+      "summary": "멜론 발매 정보로 28일 18:00 KST 공개를 확인했다. 24~27일 공연에서 처음 불렀으며 상연이 제작에 참여했다.",
+      "tag": "발매",
+      "time": "12/28 · 보도",
+      "source_label": "www.melon.com",
+      "source_tier": "공식 / 발매처"
+    },
+    "5": {
+      "headline": "아이유 ‘Good girl recipe’ 티저 공개",
+      "summary": "28일 자정 공식 예고가 공개됐다. 앨범과 타이틀곡은 2027년 1월 4일 18:00 KST 발매 예정이다.",
+      "tag": "발매",
+      "time": "12/28 · 보도",
+      "source_label": "www.etoday.co.kr",
+      "source_tier": "언론 보도"
+    },
+    "6": {
+      "headline": "SBS 연말 축하 무대 출연진 공개",
+      "summary": "28일 보도에 따르면 Young K, A2O LITE, BEBE가 31일 행사에 출연할 예정이며 피오가 진행진에 포함됐다.",
+      "tag": "일정",
+      "time": "12/28 · 보도",
+      "source_label": "www.joynews24.com",
+      "source_tier": "언론 보도"
+    },
+    "7": {
+      "headline": "젤리피쉬 신인 걸그룹 n Moi 5인 공개",
+      "summary": "28일 보도에서 다섯 멤버가 공개됐다. 2027년 1월 데뷔 예정이나 정확한 날짜는 미정이다.",
+      "tag": "발매",
+      "time": "12/28 · 보도",
+      "source_label": "www.dispatch.co.kr",
+      "source_tier": "언론 보도"
+    },
+    "8": {
+      "headline": "KQ, 에이티즈 권익 보호 법적 조치 안내",
+      "summary": "28일 보도에는 형사 고소 및 증거 수집 진행 상황이 담겼다. 아직 판단되지 않은 혐의는 확정 사실이 아니다.",
+      "tag": "권익",
+      "time": "12/28 · 보도",
+      "source_label": "www.dispatch.co.kr",
+      "source_tier": "언론 보도"
+    },
+    "9": {
+      "headline": "FT아일랜드 서울 공연 마무리·20주년 일정 공개",
+      "summary": "26~27일 서울 FTSODE 공연을 마치고 2027년 6월 5~6일 20주년 콘서트를 예고했다.",
+      "tag": "공연",
+      "time": "12/28 · 보도",
+      "source_label": "np.newspim.com",
+      "source_tier": "언론 보도"
+    },
+    "10": {
+      "headline": "리노 솔로 앨범 티저, 유튜브 트렌드 성과 보도",
+      "summary": "28일 언론은 티저가 글로벌 MV 트렌드 4일 연속 1위였고 27일 조회 수가 221만 회를 넘었다고 전했다. 보도 기준이며 공식 일간 차트와 다르다. 앨범은 1월 19일 예정이다.",
+      "tag": "차트",
+      "time": "12/28 · 보도",
+      "source_label": "www.topstarnews.net",
+      "source_tier": "언론 보도"
+    },
+    "11": {
+      "headline": "원호, 크리스마스 팬 행사에서 신곡 첫 라이브",
+      "summary": "소속사는 28일, 27일 행사에서 12월 18일 발매한 ‘Blinded By Yellow’를 처음 라이브로 선보였다고 밝혔다.",
+      "tag": "공연",
+      "time": "12/28 · 보도",
+      "source_label": "www.cbci.co.kr",
+      "source_tier": "언론 보도"
+    },
+    "12": {
+      "headline": "빅히트 뮤직, 아티스트 권익 보호 진행 상황 공개",
+      "summary": "28일 공지에는 악성 게시물·사칭·스토킹 관련 일부 처분과 수사 중인 사건이 포함됐다. 다른 HYBE 레이블도 별도 공지했다.",
+      "tag": "권익",
+      "time": "12/28 · 보도",
+      "source_label": "weverse.io",
+      "source_tier": "언론 보도"
+    },
+    "13": {
+      "headline": "2AM, 서울 연말 콘서트 마무리",
+      "summary": "네 멤버는 26~27일 연말 콘서트에서 단체·개인 무대를 선보였다.",
+      "tag": "공연",
+      "time": "12/28 · 보도",
+      "source_label": "www.rnx.kr",
+      "source_tier": "언론 보도"
+    },
+    "14": {
+      "headline": "원필·Pink Sweat$, 작업실 사진 공개",
+      "summary": "28일 Pink Sweat$가 데이식스 원필 및 Feels Right Creative 관계자와 함께 찍은 작업실 사진을 공개했다. 음원 발매는 확인되지 않았다.",
+      "tag": "활동",
+      "time": "12/28 · 21:53 KST",
+      "source_label": "www.newsen.com",
+      "source_tier": "언론 보도"
+    },
+    "15": {
+      "headline": "크리스탈 첫 솔로 정규 앨범 ‘Solitary’ 예고",
+      "summary": "BANA는 28일 크리스마스 기간 도쿄 시부야에서 공개한 티저를 확인했다. ‘Solitary’, ‘PWLT’, 미공개곡 ‘Dance’가 표시됐다.",
+      "tag": "발매",
+      "time": "12/28 · 19:07 KST",
+      "source_label": "nwww.newsis.com",
+      "source_tier": "언론 보도"
+    },
+    "16": {
+      "headline": "권진아, 부산서 전국 투어 피날레",
+      "summary": "소속사는 28일 부산 KBS홀의 25~26일 마지막 두 공연을 확인했다. 보도된 세트리스트는 21곡이다.",
+      "tag": "공연",
+      "time": "12/28 · 17:41 KST",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "언론 보도"
+    },
+    "17": {
+      "headline": "크러쉬 성탄절 콘서트 3회 마무리",
+      "summary": "25~27일 서울 CRUSH H♥UR에 웬디·이지혜·아이유가 각각 게스트로 나섰고 신곡 ‘영원이라는 이름으로’를 처음 무대에서 공개했다.",
+      "tag": "공연",
+      "time": "12/28 · 보도",
+      "source_label": "world.kbs.co.kr",
+      "source_tier": "언론 보도"
+    },
+    "18": {
+      "headline": "악뮤, 성탄절 어린이병원 공연·소속사 기부",
+      "summary": "전남대병원은 28일 악뮤 팀이 25일 광주 공연 뒤 약 30분간 병원에서 공연했다고 확인했다. 소속사는 어린이 의료 지원에 1억 원을 기부했다.",
+      "tag": "기부",
+      "time": "12/28 · 보도",
+      "source_label": "news.jtbc.co.kr",
+      "source_tier": "언론 보도"
+    },
+    "19": {
+      "headline": "FANOMENON 상표출원 59건 신청인 변경 신고 보도",
+      "summary": "28일 보도는 23일 37건과 24일 22건의 신청인 변경 신고를 전했다. 신고 단계로 권리 이전 완료를 의미하지 않는다.",
+      "tag": "산업",
+      "time": "12/28 · 16:39 KST",
+      "source_label": "mobile.newsis.com",
+      "source_tier": "언론 보도"
+    },
+    "20": {
+      "headline": "검찰, 하이브 상장 관련 방시혁 소환 조사 보도",
+      "summary": "연합뉴스는 서울남부지검이 27일 자본시장법 위반 혐의와 관련해 방시혁 의장을 조사했다고 28일 전했다. 판단이 확정된 것은 아니다.",
+      "tag": "산업",
+      "time": "12/28 · 10:37 KST",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "언론 보도"
+    },
+    "21": {
+      "headline": "아일릿 일본 앙코르 4회 약 4만 관객",
+      "summary": "빌리프랩은 28일 지바 23·24·26·27일 4회 매진과 약 4만 관객을 확인했다. 모카가 5인 무대에 참여했다.",
+      "tag": "공연",
+      "time": "12/28 · 보도",
+      "source_label": "www.slist.kr",
+      "source_tier": "언론 보도"
+    },
+    "22": {
+      "headline": "로이킴 드라마 OST ‘Left of Me’ 발매",
+      "summary": "‘두번째 시그널’ OST Part.6가 28일 18:00 KST 발매됐다. 멜론에서 가창곡과 반주곡 두 트랙을 확인했다.",
+      "tag": "발매",
+      "time": "12/28 · 11:39 KST",
+      "source_label": "www.melon.com",
+      "source_tier": "공식 / 발매처"
+    },
+    "23": {
+      "headline": "핑클 4인 특별 공연 일정 확정",
+      "summary": "KBS는 2027년 1월 21일 19:00 KST 장충체육관 공연, 2월 7일 방송과 1월 15일 준비 프로그램을 발표했다.",
+      "tag": "공연",
+      "time": "12/28 · 14:29 KST",
+      "source_label": "enews.imbc.com",
+      "source_tier": "공식 / 발매처"
+    },
+    "24": {
+      "headline": "베이비몬스터 가오슝 앙코르 2회 추가",
+      "summary": "YG는 28일 2027년 4월 29~30일 가오슝 아레나 앙코르 2회 일정을 공개했다. 현지 첫 단독 공연 예정이다.",
+      "tag": "공연",
+      "time": "12/28 · 15:00 KST",
+      "source_label": "www.starnewskorea.com",
+      "source_tier": "공식 / 발매처"
+    },
+    "25": {
+      "headline": "유스피어 특별 싱글, 멜론 신곡 차트 성과 보도",
+      "summary": "iMBC는 소속사 자료를 인용해 25일 신곡이 멜론 발매 30일 이내 HOT100 최고 20위에 올랐다고 전했다. 소연이 작곡하고 기안84가 기획·내레이션에 참여했다. 공식 일간 차트와는 다르다.",
+      "tag": "차트",
+      "time": "12/28 · 15:07 KST",
+      "source_label": "enews.imbc.com",
+      "source_tier": "언론 보도"
+    },
+    "26": {
+      "headline": "PIPPP, 리듬 게임으로 데뷔 앨범 예고",
+      "summary": "26일 두 곡의 일부를 담은 인터랙티브 게임을 공개했다. 28일 보도에 따르면 ATRP 첫 걸그룹의 앨범은 2027년 1월 18일 18:00 KST 예정이다.",
+      "tag": "발매 예고",
+      "time": "12/28 · 11:59 KST",
+      "source_label": "www.starnewskorea.com",
+      "source_tier": "언론 보도"
+    },
+    "27": {
+      "headline": "나윤권, 서울 연말 단독 공연 마무리",
+      "summary": "26~27일 XSCALA에서 관객 사연과 커버 무대를 포함한 공연을 열었다. 소속사는 28일 TWS 경민과의 기존 ‘기대’ 듀엣도 언급했다.",
+      "tag": "공연",
+      "time": "12/28 · 13:56 KST",
+      "source_label": "www.xportsnews.com",
+      "source_tier": "언론 보도"
+    },
+    "28": {
+      "headline": "SBS, 자료 화면 오사용 정정 및 사과",
+      "summary": "제작진은 28일 26일 방송의 자료 사진 오류를 인정하고 교체·사과했다. 언론은 해당 이미지가 마크툽의 싱글 표지이며 가수는 사건과 무관하다고 확인했다.",
+      "tag": "언론 정정",
+      "time": "12/28 · 18:59 KST",
+      "source_label": "www.newsen.com",
+      "source_tier": "언론 보도"
+    },
+    "29": {
+      "headline": "세븐틴 연간 활동 집계 보도",
+      "summary": "28일 언론은 협업 포함 약 60곡, 앨범 5장, 행사 56회와 온·오프라인 합계 97만 명 이상을 집계했다. 연간 통계이며 신규 발매가 아니다.",
+      "tag": "산업",
+      "time": "12/28 · 12:00 KST",
+      "source_label": "www.tenasia.co.kr",
+      "source_tier": "언론 보도"
+    },
+    "30": {
+      "headline": "뉴시스 연말 음악 평론가 설문 공개",
+      "summary": "28일 평론가·기자 18명의 조사에서 혁오 앨범 8표, 악뮤 곡 6표, 키키 4표를 얻었다. 별도 17명 기대 신인 조사에서 TUIDE 3표와 A2O LITE 2표를 기록했다. 음원 차트가 아니다.",
+      "tag": "산업",
+      "time": "12/28 · 04:00 KST",
+      "source_label": "nwww.newsis.com",
+      "source_tier": "언론 보도"
+    }
+  },
+  "news_insights": {
+    "title": "뉴스 분석",
+    "basis": "이번 일보에서 확인한 뉴스만 집계했습니다. 수치는 기사 건수이며 인기 순위나 여론을 뜻하지 않습니다.",
+    "topics": "뉴스 주제",
+    "release": "음원 발매",
+    "events": "공연 및 출연진",
+    "content": "티저 및 팬 콘텐츠",
+    "legal": "법무·분쟁",
+    "other": "기타 소식",
+    "sources": "출처별 집계",
+    "official": "공식·공인 예매·발매 플랫폼",
+    "reported": "언론사 원문 보도",
+    "mixed": "독립 출처 교차 확인",
+    "unspecified": "출처 유형 미확인",
+    "all": "전체 건수",
+    "detail": "관련 소식 보기",
+    "legal_updates": "법무·분쟁 진행 상황",
+    "no_legal": "이번 일보에는 확인된 법무·분쟁 소식이 없습니다.",
+    "comment": "댓글 감성",
+    "no_comment": "검증된 댓글 표본이 없어 감성 점수와 추이를 표시하지 않습니다."
+  }
+}

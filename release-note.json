@@ -1,1 +1,11 @@
-{"schema":"kpulse-release-note.v1","id":"23.0.50-511","title":"27日Melon、Genie日榜及新闻补录","items":["12月27日韩国榜期：Melon官方日榜100名、Genie官方日榜200名、Bugs官方日榜100名、FLO官方午夜24小时滚动榜100名、VIBE官方日榜300名，共800个正式榜位；Spotify韩国官方歌单50及Captunes韩国Apple Music Top100第三方100仅为参考，合计950个唯一榜位（正式800、暂定0、纯参考150）。Spotify及Apple Music正式日榜待核。Circle第51周（12月13日至19日）独立列出。","新增3条经核实新闻，共14条，六语同步。"],"localizations":{}}
+{
+  "schema": "kpulse-release-note.v1",
+  "id": "23.0.50-512",
+  "title": "28日刊：午夜正式榜与待核参考",
+  "items": [
+    "12月28日FLO午夜24小时滚动榜完整100名；Spotify韩国Top50及Apple官方RSS Top100为独立参考，未冒称正式日榜。",
+    "Genie日期声明28日但200名曲ID与原涨跌重复27日，另留档；Melon、Bugs、VIBE等待正式数据。",
+    "31条有出处新闻，六语及新闻增强同步；保留原看板设计。"
+  ],
+  "localizations": {}
+}
