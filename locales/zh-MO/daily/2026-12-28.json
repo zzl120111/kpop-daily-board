@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "來源核實",
-    "summary": "12月28日韓國榜期：FLO午夜24小時流動榜100名。Genie日期28日但200名及升降重複27日，獨立留檔不計本期。Spotify Top50及Apple RSS Top100為29日零點後參考，非正式日榜；共250名（正式100、暫定0、純參考150），其餘正式榜待核；Circle第51周另列。"
+    "summary": "12月28日韓國榜期：FLO午夜滾動100名及VIBE日榜300名，VIBE於29日07:00 KST更新，只公布升降方向。Spotify韓國Top50及Apple RSS100屬參考；Genie疑似快取，Melon、Bugs、Spotify及Apple正式日榜待核。550個榜位中正式400、純參考150。Circle第51周另列。"
   },
   "news": {
     "0": {
@@ -333,6 +333,38 @@
       "summary": "StarNews於28日報道，KISS OF LIFE所屬公司S2 Entertainment正籌備七人男團，預計2027年3月推出。公司官方公布及具體日期尚待確認。",
       "tag": "產業",
       "time": "12/28 · 11:07 KST",
+      "source_label": "www.starnewskorea.com",
+      "source_tier": "媒體報道"
+    },
+    "41": {
+      "headline": "HAERIN新刊專訪談舞台及個人成長",
+      "summary": "Elle Korea於28日公開HAERIN的2027年1月刊特別封面及訪問，她分享重新投入演藝活動後的自我探索，期望將個人方式融入舞台和作品。NewsEn同日報道她與HYEIN籌備NewJeans回歸。",
+      "tag": "藝人動態",
+      "time": "12/28 · 09:14 KST",
+      "source_label": "www.newsen.com",
+      "source_tier": "媒體報道"
+    },
+    "42": {
+      "headline": "HONG ISAAC九場《결》小劇場演出售罄收官",
+      "summary": "Sports Kyunghyang於28日報道，HONG ISAAC於12月11至27日在首爾梨花女子大學ECC英山劇場完成九場《결》，全部滿座，以現場錄音及原聲改編詮釋11月推出的同名EP。",
+      "tag": "演出",
+      "time": "12/28 · 13:14 KST",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "媒體報道"
+    },
+    "43": {
+      "headline": "AKMU李秀賢擬明年刪除Instagram帳號",
+      "summary": "News1於28日報道，李秀賢在27日公開短片中透露，希望與急速變化的潮流保持距離，計劃在2027年刪除約有300萬追蹤者的Instagram帳號；此為計劃。",
+      "tag": "藝人動態",
+      "time": "12/28 · 07:51 KST",
+      "source_label": "www.news1.kr",
+      "source_tier": "媒體報道"
+    },
+    "44": {
+      "headline": "媒體報道V的Spotify追蹤者超過2300萬",
+      "summary": "StarNews於28日報道，BTS成員V截至12月27日的Spotify累計追蹤人數已突破2300萬。這項數字並非日榜成績或當日播放量。",
+      "tag": "成績",
+      "time": "12/28 · 07:06 KST",
       "source_label": "www.starnewskorea.com",
       "source_tier": "媒體報道"
     }

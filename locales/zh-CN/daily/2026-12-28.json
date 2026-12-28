@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "来源核实",
-    "summary": "12月28日韩国榜期：FLO官方午夜24小时滚动榜100名；Genie指定28日的200名与27日全部曲ID、榜位及173个非零涨跌重复，暂留档不计本期。Spotify韩国官方Top50 50及Apple官方RSS 100为跨29日KST零点的独立参考，非日榜结算。共250个榜位（正式100、暂定0、纯参考150）。Melon、Genie、Bugs、VIBE、Spotify及Apple正式日榜待核；Circle第51周（12月13–19日）单独列出。"
+    "summary": "12月28日韩国榜期：FLO官方午夜滚动100名及VIBE官方自然日300名。VIBE于29日07:00 KST更新，仅公布涨跌方向。Spotify韩国Top50及Apple RSS100仍属参考；Genie疑似缓存，Melon、Bugs、Spotify及Apple正式日榜待核。共550位：正式400、纯参考150。Circle第51周独立。"
   },
   "news": {
     "0": {
@@ -333,6 +333,38 @@
       "summary": "StarNews于28日独家报道，KISS OF LIFE所属的S2 Entertainment正在筹备七人男团，目标于2027年3月推出。尚未核实经纪公司正式公告或具体日期。",
       "tag": "产业",
       "time": "12/28 · 11:07 KST",
+      "source_label": "www.starnewskorea.com",
+      "source_tier": "媒体报道"
+    },
+    "41": {
+      "headline": "HAERIN公开新刊封面并谈舞台成长",
+      "summary": "28日Elle Korea发布HAERIN的2027年1月刊特别封面及采访。她谈及活动回归后的自我认识，希望把自己的表达方式带入舞台与作品。NewsEn同日报道她正与HYEIN准备NewJeans回归。",
+      "tag": "艺人动态",
+      "time": "12/28 · 09:14 KST",
+      "source_label": "www.newsen.com",
+      "source_tier": "媒体报道"
+    },
+    "42": {
+      "headline": "HONG ISAAC九场小剧场演唱会全部售罄收官",
+      "summary": "体育京乡28日报道，创作歌手HONG ISAAC于12月11日至27日在首尔梨花女子大学ECC英山剧场举办九场《결》演出，全部售罄，并以现场声音录制、原声改编演绎其11月发行的同名EP。",
+      "tag": "演出",
+      "time": "12/28 · 13:14 KST",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "媒体报道"
+    },
+    "43": {
+      "headline": "AKMU李秀贤表示计划于明年退出Instagram",
+      "summary": "News1于28日报道，李秀贤在27日公开视频中表示，希望远离不断追赶潮流的生活方式，计划2027年删除拥有约300万关注者的Instagram账号。暂未宣称账号已删除。",
+      "tag": "艺人动态",
+      "time": "12/28 · 07:51 KST",
+      "source_label": "www.news1.kr",
+      "source_tier": "媒体报道"
+    },
+    "44": {
+      "headline": "媒体称V的Spotify关注者突破2300万",
+      "summary": "StarNews于28日报道，BTS成员V截至12月27日的Spotify累计关注者超过2300万。这是媒体记录的累计关注数，并非当日播放量或日榜排名。",
+      "tag": "成绩",
+      "time": "12/28 · 07:06 KST",
       "source_label": "www.starnewskorea.com",
       "source_tier": "媒体报道"
     }

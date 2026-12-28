@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "Verified sources",
-    "summary": "Korean chart date Dec 28: FLO midnight rolling 24-hour 100 positions. Genie’s claimed Dec 28 list has 200 identical track IDs, ranks and source movement labels to Dec 27, including 173 repeated non-zero movements; archived pending verification, excluded from current totals. Spotify Top 50 and Apple RSS Top 100 after midnight KST Dec 29 are reference observations, not settled daily charts. Total 250: 100 formal, 0 provisional, 150 reference-only. Other formal charts unverified; Circle week 51 is separate."
+    "summary": "Korean chart date Dec 28: FLO midnight rolling Top 100 and VIBE official calendar-day Top 300 (updated Dec 29, 07:00 KST; direction only). Spotify Korea Top 50 and Apple RSS Top 100 remain reference snapshots. Genie appears cached; official daily Melon, Bugs, Spotify and Apple figures remain unverified. Total 550 positions: 400 formal and 150 reference. Circle week 51 is separate."
   },
   "news": {
     "0": {
@@ -333,6 +333,38 @@
       "summary": "A Dec 28 StarNews exclusive reports that KISS OF LIFE’s agency S2 Entertainment is preparing a seven-member boy group with a March 2027 launch target. No formal agency announcement or exact date was independently verified.",
       "tag": "Industry",
       "time": "12/28 · 11:07 KST",
+      "source_label": "www.starnewskorea.com",
+      "source_tier": "Media report"
+    },
+    "41": {
+      "headline": "HAERIN discusses creative growth in new cover interview",
+      "summary": "Elle Korea unveiled HAERIN’s January 2027 special cover and interview on Dec 28. She discussed self-discovery after returning to activities and bringing her own expression to performances and work. NewsEn also reported ongoing NewJeans comeback preparations with HYEIN.",
+      "tag": "Artist update",
+      "time": "12/28 · 09:14 KST",
+      "source_label": "www.newsen.com",
+      "source_tier": "Media report"
+    },
+    "42": {
+      "headline": "HONG ISAAC wraps nine sold-out theatre concerts",
+      "summary": "Sports Kyunghyang reported on Dec 28 that HONG ISAAC completed nine sold-out Gyeol (결) shows at Ewha Womans University’s ECC Youngsan Theatre in Seoul from Dec 11–27, reworking his November EP with acoustic arrangements and live-recorded sounds.",
+      "tag": "Performance",
+      "time": "12/28 · 13:14 KST",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "Media report"
+    },
+    "43": {
+      "headline": "AKMU’s Lee Suhyun plans to leave Instagram",
+      "summary": "News1 reported on Dec 28 that Lee Suhyun said in a Dec 27 video she intends to delete her Instagram account, with about three million followers, in 2027 to step away from pressure to chase trends. It is a plan, not a completed deletion.",
+      "tag": "Artist update",
+      "time": "12/28 · 07:51 KST",
+      "source_label": "www.news1.kr",
+      "source_tier": "Media report"
+    },
+    "44": {
+      "headline": "Media reports V surpassed 23 million Spotify followers",
+      "summary": "StarNews reported on Dec 28 that BTS member V had surpassed 23 million cumulative Spotify followers as of Dec 27. This is a reported follower milestone, not daily streams or a chart rank.",
+      "tag": "Milestone",
+      "time": "12/28 · 07:06 KST",
       "source_label": "www.starnewskorea.com",
       "source_tier": "Media report"
     }
