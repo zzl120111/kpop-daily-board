@@ -1,0 +1,209 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-29",
+  "locale": "ko",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "출처 확인",
+    "summary": "12월 29일 한국 차트: 확인된 공식 순위 100개(FLO100), Spotify 한국 Top 50 및 Apple RSS Top 100 참고 순위 150개. 공식 일간 집계가 아니며 나머지 공식 자료는 확인 중. Circle 51주는 별도."
+  },
+  "news": {
+    "0": {
+      "headline": "투어스 지훈, A형 독감으로 사전녹화 불참",
+      "summary": "플레디스는 29일 지훈이 A형 독감 확진으로 당일 MBC 가요대제전 사전녹화에 불참하며 이후 일정은 회복 상태에 따라 결정한다고 밝혔다.",
+      "tag": "건강·일정",
+      "time": "2026-12-29 10:06 KST",
+      "source_label": "enews.imbc.com",
+      "source_tier": "mixed"
+    },
+    "1": {
+      "headline": "선우 마카오 팬미팅 취소",
+      "summary": "주최 측은 불가항력 사유로 2027년 1월 16일 예정된 마카오 단독 팬미팅을 취소한다고 28일 공지했으며 국내 언론은 29일 보도했다.",
+      "tag": "일정 변경",
+      "time": "2026-12-29 17:41 KST",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "mixed"
+    },
+    "2": {
+      "headline": "라잇썸, 일본 데뷔 쇼케이스 2회 매진",
+      "summary": "큐브는 29일 도쿄 스포티파이 오이스트에서 28일 열린 두 공연이 매진됐으며 애니메이션 주제가 せーのでジャンプ를 1월 29일 선공개할 예정이라고 밝혔다.",
+      "tag": "공연",
+      "time": "2026-12-29 11:29 KST",
+      "source_label": "newsen.com",
+      "source_tier": "mixed"
+    },
+    "3": {
+      "headline": "핍, My Vibe 뮤직비디오로 실물 공개",
+      "summary": "29일 0시 공개된 영상에서 멤버 다섯 명의 실제 모습이 처음 공개됐다. PINK AURORA는 1월 18일 발매 예정이다.",
+      "tag": "뮤직비디오",
+      "time": "2026-12-29 10:00 KST",
+      "source_label": "www.news1.kr",
+      "source_tier": "mixed"
+    },
+    "4": {
+      "headline": "한해, 브랜뉴뮤직과 세 번째 재계약",
+      "summary": "브랜뉴뮤직은 29일 한해와 세 번째 재계약을 체결하며 16년 인연을 이어간다고 밝혔다. 계약 기간은 공개하지 않았다.",
+      "tag": "계약",
+      "time": "2026-12-29 09:36 KST",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "mixed"
+    },
+    "5": {
+      "headline": "음악 실연자 조사, 85.1% AI 음성 합성 사전 동의 찬성",
+      "summary": "29일 공개된 851명 조사에서 50.8%가 수입 감소를 예상했고 85.1%는 사전 동의, 82.3%는 원 가수 수익 배분에 찬성했다.",
+      "tag": "산업",
+      "time": "2026-12-29 09:43 KST",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "mixed"
+    },
+    "6": {
+      "headline": "MBC 방송연예대상, K팝 아티스트 수상",
+      "summary": "29일 공식 실시간 명단에 리센느 여자 신인상, 김태래 라디오 신인상, 유리 여자 베스트 엔터테이너상, 효연 디지털 콘텐츠상이 확인됐다.",
+      "tag": "수상",
+      "time": "2026-12-29 22:04 SGT（官方实时获奖榜观察，非发稿时刻）",
+      "source_label": "m.imbc.com",
+      "source_tier": "mixed"
+    },
+    "7": {
+      "headline": "하기와, 온라인 의혹에 입장",
+      "summary": "29일 보도에 따르면 하기와는 온라인 의혹을 부인하며 회사와 확인 중이라고 밝혔다. 의혹 자체는 독립적으로 확인되지 않았다.",
+      "tag": "입장",
+      "time": "2026-12-29 11:08 KST",
+      "source_label": "files.newsis.com",
+      "source_tier": "mixed"
+    },
+    "8": {
+      "headline": "더윈드 신보 트랙리스트 공개",
+      "summary": "타이틀곡 SOS 등 다섯 곡에 박경이 작사·작곡으로 참여했으며 1월 5일 오후 6시 발매할 예정이다.",
+      "tag": "발매 예고",
+      "time": "12/29 · 09:24 KST",
+      "source_label": "news.tf.co.kr",
+      "source_tier": "media"
+    },
+    "9": {
+      "headline": "HYNN, 소속사와 4000만원 기부",
+      "summary": "28일 뉴오더엔터테인먼트와 사랑의열매에 3000만원, 연세의료원에 1000만원을 기부했다고 밝혔다.",
+      "tag": "기부",
+      "time": "12/29 · 09:26 KST",
+      "source_label": "www.news1.kr",
+      "source_tier": "mixed"
+    },
+    "10": {
+      "headline": "배진영 싱글 26 발매",
+      "summary": "29일 오후 6시 두 곡을 발매했다. 도코가 타이틀곡 제작에 참여했고 선공개곡 Deja Vu는 나영과 함께 불렀다.",
+      "tag": "발매",
+      "time": "12/29 · 18:00 KST",
+      "source_label": "www.melon.com",
+      "source_tier": "mixed"
+    },
+    "11": {
+      "headline": "이무진 첫 정규앨범 11곡 공개",
+      "summary": "1월 12일 오후 6시 발매 예정인 ?는 이무진이 전곡 작사·작곡에 참여했으며 메인 타이틀 실존주의와 서브 타이틀 허무주의가 수록된다.",
+      "tag": "발매 예고",
+      "time": "12/29 · 07:40 KST",
+      "source_label": "enews.imbc.com",
+      "source_tier": "mixed"
+    },
+    "12": {
+      "headline": "한터뮤직어워즈 1차 라인업 6팀 공개",
+      "summary": "2027년 1월 29일 고양 킨텍스 행사에 리센느, 베스티, 영탁, 싸이커스, 트리플에스, 클로즈 유어 아이즈가 공개됐다. 세부 시간은 미공개다.",
+      "tag": "공연",
+      "time": "12/29 · 07:38 KST",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "mixed"
+    },
+    "13": {
+      "headline": "화사 측 대만 행사 출연료 해명",
+      "summary": "피네이션은 29일 지난 24일 대만 기업 행사 개런티가 약 1억원이라며 약 4억원이라는 보도를 부인했다. 개인 실수령액과는 다르다.",
+      "tag": "입장",
+      "time": "12/29 · 17:05 KST",
+      "source_label": "www.newsen.com",
+      "source_tier": "mixed"
+    },
+    "14": {
+      "headline": "배너 혜성·성국, 유닛명 VANNER H&S 공개",
+      "summary": "27일 서울 팬미팅 두 회에서 유닛명을 공개했고 28일 0시 공식 SNS에 로고 영상을 게시했다고 29일 보도됐다.",
+      "tag": "공연",
+      "time": "12/29 · 17:54 KST",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "mixed"
+    },
+    "15": {
+      "headline": "코르티스, 한터 주간차트 2주 연속 2관왕",
+      "summary": "21~27일 집계한 월드·음반 차트가 28일 발표됐으며 코르티스는 2주 연속 두 부문 1위에 올랐다고 29일 보도됐다.",
+      "tag": "성과",
+      "time": "12/29 · 08:58 KST",
+      "source_label": "enter.etoday.co.kr",
+      "source_tier": "mixed"
+    },
+    "16": {
+      "headline": "모카, silent 커버 영상 공개",
+      "summary": "28일 아일릿 공식 유튜브에 세카이노 오와리의 silent 커버가 공개됐다. 모카가 선곡과 편곡 아이디어에 참여했다고 29일 보도됐다.",
+      "tag": "뮤직비디오",
+      "time": "12/29 · 10:36 KST",
+      "source_label": "www.etnews.com",
+      "source_tier": "mixed"
+    },
+    "17": {
+      "headline": "에릭, 솔로 EP 상세 프로모션 일정 공개",
+      "summary": "29일 THE ENERGY PART.1 플랜 포스터를 공개했다. 1월 20일 오후 8시 리스닝 파티, 21일 0시 This Pitch 뮤직비디오, 오후 6시 전곡 발매 예정이다.",
+      "tag": "발매 예고",
+      "time": "12/29 · 11:42 KST",
+      "source_label": "www.etnews.com",
+      "source_tier": "mixed"
+    },
+    "18": {
+      "headline": "나우즈 진혁, 프로농구 시투 예정",
+      "summary": "구단은 29일 진혁이 1월 3일 울산동천체육관에서 열리는 현대모비스와 창원 LG 경기 시투자로 나선다고 밝혔다.",
+      "tag": "공연",
+      "time": "12/29 · 14:18 KST",
+      "source_label": "ent.sbs.co.kr",
+      "source_tier": "mixed"
+    },
+    "19": {
+      "headline": "윤산하, SUN & GLOVES 콘셉트 트레일러 공개",
+      "summary": "28일 공개된 트레일러에 이어 비의 2002년 곡 안녕이란 말 대신 리메이크를 포함한 두 곡이 1월 12일 오후 6시에 발매될 예정이다.",
+      "tag": "발매 예고",
+      "time": "12/29 · 当日报道 KST",
+      "source_label": "world.kbs.co.kr",
+      "source_tier": "mixed"
+    },
+    "20": {
+      "headline": "김재중, 제이파티 콘서트 트레일러 공개",
+      "summary": "29일 공식 SNS에 여러 모습의 자신을 담은 RE:AL 트레일러를 게시했다. 서울 KBS아레나 공연은 1월 23~24일 예정이다.",
+      "tag": "공연",
+      "time": "12/29 · 15:43 KST",
+      "source_label": "www.etnews.com",
+      "source_tier": "mixed"
+    },
+    "21": {
+      "headline": "NCT WISH 연말 결산, 고척돔 3회 매진",
+      "summary": "29일 보도는 2027년 1월 14~16일 첫 고척돔 공연 세 회 매진과 I SPY 발매 당일 판매량 100만장 돌파 등 올해 성과를 정리했다.",
+      "tag": "성과",
+      "time": "12/29 · 13:37 KST",
+      "source_label": "newsen.com",
+      "source_tier": "mixed"
+    }
+  },
+  "news_insights": {
+    "title": "뉴스 분석",
+    "basis": "이번 일보에서 확인한 뉴스만 집계했습니다. 수치는 기사 건수이며 인기 순위나 여론을 뜻하지 않습니다.",
+    "topics": "뉴스 주제",
+    "release": "음원 발매",
+    "events": "공연 및 출연진",
+    "content": "티저 및 팬 콘텐츠",
+    "legal": "법무·분쟁",
+    "other": "기타 소식",
+    "sources": "출처별 집계",
+    "official": "공식·공인 예매·발매 플랫폼",
+    "reported": "언론사 원문 보도",
+    "mixed": "독립 출처 교차 확인",
+    "unspecified": "출처 유형 미확인",
+    "all": "전체 건수",
+    "detail": "관련 소식 보기",
+    "legal_updates": "법무·분쟁 진행 상황",
+    "no_legal": "이번 일보에는 확인된 법무·분쟁 소식이 없습니다.",
+    "comment": "댓글 감성",
+    "no_comment": "검증된 댓글 표본이 없어 감성 점수와 추이를 표시하지 않습니다."
+  }
+}

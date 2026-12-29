@@ -1,0 +1,188 @@
+{
+  "schema": "kpulse-edition-copy.v1",
+  "edition": "2026-12-29",
+  "locale": "zh-MO",
+  "method": "independent-source-editing",
+  "chart_evidence": {
+    "title": "來源核實",
+    "summary": "12月29日韓國榜期：已核實正式100個榜位（FLO100）；Spotify韓國Top50及Apple RSS100共150個參考榜位，非正式日榜。其餘榜單待核。Circle第51周獨立列示。"
+  },
+  "news": {
+    "0": {
+      "headline": "JIHOON因流感缺席TWS預錄",
+      "summary": "Pledis在29日確認JIHOON患甲型流感，缺席當天MBC歌謠大祭典預錄；之後行程待康復情況決定。",
+      "tag": "健康及行程",
+      "time": "2026-12-29 10:06 KST",
+      "source_label": "enews.imbc.com",
+      "source_tier": "mixed"
+    },
+    "1": {
+      "headline": "SUNWOO澳門個人見面會取消",
+      "summary": "主辦單位28日公告，原定明年1月16日澳門粉絲見面會因不可抗力取消，韓媒29日確認。",
+      "tag": "行程變動",
+      "time": "2026-12-29 17:41 KST",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "mixed"
+    },
+    "2": {
+      "headline": "LIGHTSUM日本出道演出兩場售罄",
+      "summary": "公司29日確認28日東京Spotify O-EAST兩場售罄，動畫主題曲《せーのでジャンプ》預定1月29日先行公開。",
+      "tag": "演出",
+      "time": "2026-12-29 11:29 KST",
+      "source_label": "newsen.com",
+      "source_tier": "mixed"
+    },
+    "3": {
+      "headline": "PIPPP新MV首度展示真人成員",
+      "summary": "29日零時公開《My Vibe》MV，展示五人真人形象；《PINK AURORA》預計1月18日發行。",
+      "tag": "MV",
+      "time": "2026-12-29 10:00 KST",
+      "source_label": "www.news1.kr",
+      "source_tier": "mixed"
+    },
+    "4": {
+      "headline": "HANHAE與Brand New Music再次續約",
+      "summary": "公司29日公布第三次續約，雙方合作16年，合約期限未公開。",
+      "tag": "合約",
+      "time": "2026-12-29 09:36 KST",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "mixed"
+    },
+    "5": {
+      "headline": "韓國音樂表演者調查：85.1%支持AI聲音合成事前同意",
+      "summary": "29日公布851名受訪者的結果，50.8%預期收入下降，85.1%支持事先同意，82.3%支持分配收益予原歌手。",
+      "tag": "業界",
+      "time": "2026-12-29 09:43 KST",
+      "source_label": "www.yna.co.kr",
+      "source_tier": "mixed"
+    },
+    "6": {
+      "headline": "MBC演藝大賞公布多名K-pop得獎者",
+      "summary": "29日官方即時名單確認RESCENE女子新人獎、金泰來廣播新人獎、YURI女子最佳藝人獎、HYOYEON數碼內容獎。",
+      "tag": "獎項",
+      "time": "2026-12-29 22:04 SGT（官方实时获奖榜观察，非发稿时刻）",
+      "source_label": "m.imbc.com",
+      "source_tier": "mixed"
+    },
+    "7": {
+      "headline": "HAGIWA就網絡指稱作回應",
+      "summary": "29日媒體報道HAGIWA否認相關指稱，正與公司核對，指稱本身未獲獨立證實。",
+      "tag": "聲明",
+      "time": "2026-12-29 11:08 KST",
+      "source_label": "files.newsis.com",
+      "source_tier": "mixed"
+    },
+    "8": {
+      "headline": "The Wind公布新專輯曲目",
+      "summary": "共五首，以《SOS》為主打，Park Kyung參與全部詞曲創作，預定1月5日18時推出。",
+      "tag": "發行預告",
+      "time": "12/29 · 09:24 KST",
+      "source_label": "news.tf.co.kr",
+      "source_tier": "media"
+    },
+    "9": {
+      "headline": "HYNN與公司捐出4000萬韓元",
+      "summary": "28日公布與New Order Entertainment合捐，愛心果實3000萬、延世醫療院1000萬韓元。",
+      "tag": "慈善",
+      "time": "12/29 · 09:26 KST",
+      "source_label": "www.news1.kr",
+      "source_tier": "mixed"
+    },
+    "10": {
+      "headline": "BAE JIN YOUNG發行《26》",
+      "summary": "29日18時推出兩曲單曲專輯，DOKO參與主打製作，先行曲《Deja Vu》與NAYOUNG合作演唱。",
+      "tag": "發行",
+      "time": "12/29 · 18:00 KST",
+      "source_label": "www.melon.com",
+      "source_tier": "mixed"
+    },
+    "11": {
+      "headline": "李茂珍公開首張正規專輯曲目",
+      "summary": "《?》共11首，全部有李茂珍參與詞曲創作，主打《실존주의》、副主打《허무주의》，預定1月12日18時推出。",
+      "tag": "發行預告",
+      "time": "12/29 · 07:40 KST",
+      "source_label": "enews.imbc.com",
+      "source_tier": "mixed"
+    },
+    "12": {
+      "headline": "HMA首批六組名單公布",
+      "summary": "活動預定2027年1月29日於高陽KINTEX舉行，首批RESCENE、BESTie、YOUNGTAK、xikers、tripleS及CLOSE YOUR EYES，具體時間待公布。",
+      "tag": "演出",
+      "time": "12/29 · 07:38 KST",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "mixed"
+    },
+    "13": {
+      "headline": "HWASA公司澄清台灣演出酬金",
+      "summary": "P NATION於29日稱24日台灣企業活動演出費約1億韓元，否認先前約4億韓元說法，不代表個人淨收入。",
+      "tag": "聲明",
+      "time": "12/29 · 17:05 KST",
+      "source_label": "www.newsen.com",
+      "source_tier": "mixed"
+    },
+    "14": {
+      "headline": "VANNER HYESUNG及SUNGKOOK公布分隊名",
+      "summary": "27日首爾兩場見面會公布VANNER H&S，28日零時官方社交平台公開團標影片，29日報道。",
+      "tag": "演出",
+      "time": "12/29 · 17:54 KST",
+      "source_label": "sports.khan.co.kr",
+      "source_tier": "mixed"
+    },
+    "15": {
+      "headline": "CORTIS獲Hanteo每週雙冠",
+      "summary": "12月21至27日統計期，28日公布世界榜及專輯榜均第一，連續兩週雙冠，29日報道。",
+      "tag": "成績",
+      "time": "12/29 · 08:58 KST",
+      "source_label": "enter.etoday.co.kr",
+      "source_tier": "mixed"
+    },
+    "16": {
+      "headline": "MOKA公開《silent》翻唱影片",
+      "summary": "28日ILLIT官方YouTube公開MOKA翻唱SEKAI NO OWARI的《silent》，她參與選曲和編曲構思，29日報道。",
+      "tag": "MV",
+      "time": "12/29 · 10:36 KST",
+      "source_label": "www.etnews.com",
+      "source_tier": "mixed"
+    },
+    "17": {
+      "headline": "ERIC公布個人EP詳細宣傳安排",
+      "summary": "29日公開《THE ENERGY PART.1》海報，1月20日20時試聽會，21日零時主打《This Pitch》MV先行、18時全輯推出。",
+      "tag": "發行預告",
+      "time": "12/29 · 11:42 KST",
+      "source_label": "www.etnews.com",
+      "source_tier": "mixed"
+    },
+    "18": {
+      "headline": "NOWZ JINHYUK獲邀籃球賽投球",
+      "summary": "球隊29日公布，JINHYUK將於1月3日在蔚山東川體育館參與現代摩比斯對昌原LG比賽開場投球。",
+      "tag": "演出",
+      "time": "12/29 · 14:18 KST",
+      "source_label": "ent.sbs.co.kr",
+      "source_tier": "mixed"
+    },
+    "19": {
+      "headline": "YOON SANHA公開特別單曲概念影片",
+      "summary": "28日公開《SUN & GLOVES》預告，兩首曲目包含Rain 2002年《안녕이란 말 대신》重製，預定1月12日18時發行。",
+      "tag": "發行預告",
+      "time": "12/29 · 当日报道 KST",
+      "source_label": "world.kbs.co.kr",
+      "source_tier": "mixed"
+    },
+    "20": {
+      "headline": "金在中公開J-Party演唱會預告影片",
+      "summary": "29日官方社交平台公開《RE:AL》預告，以不同身份呈現自我；首爾KBS Arena場預定1月23、24日。",
+      "tag": "演出",
+      "time": "12/29 · 15:43 KST",
+      "source_label": "www.etnews.com",
+      "source_tier": "mixed"
+    },
+    "21": {
+      "headline": "NCT WISH年度回顧：高尺巨蛋三場售罄",
+      "summary": "29日媒體整理全年專輯與演出成績，2027年1月14至16日首度高尺巨蛋三場售罄，《I SPY》首日銷量超百萬。",
+      "tag": "成績",
+      "time": "12/29 · 13:37 KST",
+      "source_label": "newsen.com",
+      "source_tier": "mixed"
+    }
+  }
+}
