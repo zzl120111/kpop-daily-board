@@ -6,25 +6,25 @@
   "locales": {
     "zh-CN": {
       "edition_path": "zh-CN/daily/{date}.json",
-      "sha256": "bb8c1f2c833e4071d8a2516d74d364b172c5d09df1d3981845f1d478fc9f11ee",
+      "sha256": "29355f1c0f52a717bc7ad1d9871b68bf9b49787f252611dafd3b1e5b33ea56ab",
       "ui_path": "zh-CN/ui-interface-v1.json",
       "ui_sha256": "9fc0bdb0b60c114341c150812bcc0c6361fa10806d0874d455f93002ef6e8b3a"
     },
     "zh-TW": {
       "edition_path": "zh-TW/daily/{date}.json",
-      "sha256": "b14a6baa5b7906e3bef544c02b3cc873e51c60bfe5e1e7054f0703ca4493f263",
+      "sha256": "03c05a66c89c705c752016a353729a59acf4512b8920eed005c800a1c7654280",
       "ui_path": "zh-TW/ui-interface-v1.json",
       "ui_sha256": "e2ae129bd2f11e27be832c0b15a9f4ae79115dcde79ec290fbe5aa1c45cf23d0"
     },
     "en": {
       "edition_path": "en/daily/{date}.json",
-      "sha256": "ac642e76811ef7122418188a3ca02c32db19dbe295962bde0ad1d26d743df8b2",
+      "sha256": "cd185b7ed5e1c2b2c0f58b53b7e68204856323e3e221977fbf087d0482ff42f9",
       "ui_path": "en/ui-interface-v1.json",
       "ui_sha256": "f6b25eb8c6a746c1809cb7c779857f97724c646d91258de7f62c6aa0145fe812"
     },
     "ko": {
       "edition_path": "ko/daily/{date}.json",
-      "sha256": "61a7bed45572286d6cb12b4e14e2a059633d821f41910d0c17aba9e9d464c3d0",
+      "sha256": "100b00ea9e1eda600bc6d27465a0ea3a6456620c1816746d7d728ad7b98e5ee0",
       "ui_path": "ko/ui-interface-v1.json",
       "ui_sha256": "712bcd7e6b1996b0d13d6608da78edbdb9fc7ef84b5ac07ae7f1c79d3eea66cd"
     }
