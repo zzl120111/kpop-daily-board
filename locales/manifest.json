@@ -2,7 +2,7 @@
   "schema": "kpulse-locale-packs.v1",
   "default": "zh-CN",
   "shared_facts": "../daily/",
-  "release_revision": "20261229-0600",
+  "release_revision": "20261229-0800",
   "locales": {
     "zh-CN": {
       "edition_path": "zh-CN/daily/{date}.json",
