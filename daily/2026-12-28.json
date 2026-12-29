@@ -11323,7 +11323,7 @@
   ],
   "dated_supplements": [],
   "verified_panels": {
-    "ranking_matrix_scope": "12月28日韩国榜期：Melon官方日榜100名、Genie官方日榜200名、FLO官方午夜滚动100名、VIBE官方自然日300名。VIBE仅公布涨跌方向。Spotify韩国Top50及Apple RSS100仍属参考；Bugs、Spotify及Apple正式日榜待核。共850位：正式700、纯参考150。Circle第51周独立。",
+    "ranking_matrix_scope": "12月28日韩国榜期：Melon官方日榜100名、Genie官方日榜200名、FLO官方午夜滚动100名、VIBE官方自然日300名（仅公布涨跌方向），共700个正式榜位。满24小时未获正式Spotify及Apple Music日榜，Spotify韩国Top50官方歌单50名及Apple韩国官方RSS100名作为暂定实际参考快照；共850个唯一榜位（正式700、暂定实际150、纯参考0）。不计算正式升降或综合评分，获正式数据后修正。Bugs仍待核。Circle第51周独立。",
     "daily_comparison": "Melon同口径百名：55升、22降、22持平、1新进、1退出；与平台标记一致。FLO午夜滚动观察另列；VIBE仅公布方向。 Genie相邻Top200：122升、47降、28平、3进3退；平台公布125升、47降、28平（3项前日不在Top200），不混作快照幅度。",
     "rolling_observation": {
       "platform": "flo",
@@ -13228,7 +13228,7 @@
       "source": "https://open.spotify.com/playlist/37i9dQZEVXbNxXF4SkHj9F",
       "chart_date": "2026-12-28",
       "source_header": "2026-12-28 23:05 SGT",
-      "period_note": "2026-12-28 · Spotify KR 历史参考窗口：23:05 SGT前后韩国29日零点后实采，来源同地区当前公开榜，非28自然日正式结算；不得作为正式日榜升降或综合评分。",
+      "period_note": "2026-12-28 · 暂定实际（参考快照）· Spotify韩国官方Top50完整50名，2026-12-28 23:05 SGT实采。距28日韩国自然日结束已满24小时，正式日榜仍未核实；保留原同地区观察，非Spotify Charts自然日结算，不计算正式升降或综合评分，获正式数据再修正。",
       "referenceOnly": true,
       "include_in_current_period": true,
       "sourceObservedAt": "2026-12-28 23:05 SGT",
@@ -13733,7 +13733,9 @@
           "referenceOnly": true,
           "delta": null
         }
-      ]
+      ],
+      "provisionalActual": true,
+      "provisional_since": "2026-12-29T23:00:00+08:00"
     },
     {
       "platform": "apple_kr",
@@ -13741,7 +13743,7 @@
       "source": "https://rss.marketingtools.apple.com/api/v2/kr/music/most-played/100/songs.json",
       "chart_date": "2026-12-28",
       "source_header": "2026-12-28 23:05 SGT",
-      "period_note": "2026-12-28 · Apple Music KR 历史参考窗口：23:05 SGT前后韩国29日零点后实采，来源同地区当前公开榜，非28自然日正式结算；不得作为正式日榜升降或综合评分。",
+      "period_note": "2026-12-28 · 暂定实际（参考快照）· Apple Music韩国官方RSS完整100名，2026-12-28 23:05 SGT实采。距28日韩国自然日结束已满24小时，正式日榜仍未核实；保留原同地区观察，非Apple官方自然日结算，不计算正式升降或综合评分，获正式数据再修正。",
       "referenceOnly": true,
       "include_in_current_period": true,
       "sourceObservedAt": "2026-12-28 23:05 SGT",
@@ -14646,7 +14648,9 @@
           "referenceOnly": true,
           "delta": null
         }
-      ]
+      ],
+      "provisionalActual": true,
+      "provisional_since": "2026-12-29T23:00:00+08:00"
     }
   ],
   "archived_reference_charts": [
@@ -17062,9 +17066,9 @@
       ]
     }
   ],
-  "provisional_row_count": 0,
-  "provisional_source_count": 0,
-  "effective_row_count": 700,
-  "pure_reference_row_count": 150,
-  "effective_source_count": 4
+  "provisional_row_count": 150,
+  "provisional_source_count": 2,
+  "effective_row_count": 850,
+  "pure_reference_row_count": 0,
+  "effective_source_count": 6
 }
