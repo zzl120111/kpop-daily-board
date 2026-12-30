@@ -5,7 +5,7 @@
   "method": "independent-source-editing",
   "chart_evidence": {
     "title": "Verified sources",
-    "summary": "December 29 Korea chart period: 100 verified formal positions (FLO100); 150 reference positions from Spotify Korea Top 50 and Apple RSS Top 100, not settled daily charts. Other formal data remain unverified. Circle week 51 is separate."
+    "summary": "December 29 Korean chart period: Melon official daily Top 100, Genie official daily Top 200 and FLO official midnight rolling Top 100 provide 400 official positions. Spotify Korea Top 50 and Apple RSS Top 100 provide 150 reference positions, not settled official daily charts. Bugs and VIBE remain unverified. Circle week 51 is separate."
   },
   "news": {
     "0": {
