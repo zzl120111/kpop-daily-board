@@ -657,7 +657,7 @@ function renderBoard(i){
     const workCredit=window.KPTrackCredits?.find(r.title,r.artist);
     const key=nm(r.title)+'|'+nm(r.artist);
     SONG[key]=`${r.title} - ${r.artist} · ${t.name} #${r.rank}`;
-    return `<div class="bcell"><div class="brow ${r.rank<=3?'top':''}" data-k="${esc(key)}" style="--ac:${t.color};animation-delay:${Math.min(k,24)*16}ms">
+    return `<div class="bcell"><div class="brow ${r.rank<=3?'top':''}" data-k="${esc(key)}" data-board="${esc(t.id)}" data-rank="${r.rank}" style="--ac:${t.color};animation-delay:${Math.min(k,24)*16}ms">
       <span class="n">${r.rank}</span>
       <span class="info"><span class="t">${hl(r.title)}</span>${workCredit?'<small class="kp-recording-credit">'+esc(workCredit.label)+'</small>':""}${t.weeklyReference?'<small class="kp-recording-credit">上周 ' + esc(r.lastWeek??"—")+' · 在榜 ' + esc(r.weeks)+' 周 · 周观看量 ' + Number(r.views).toLocaleString()+'</small>':Number.isFinite(r.digitalIndex)?'<small class="kp-recording-credit">数字指数 ' + r.digitalIndex.toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2})+'</small>':""}<a class="a ar" data-ar="${esc(artistKey(r.artist))}" data-artist="${esc(r.artist)}">${hl(window.KPHomeArtists.display(r.artist))}</a></span>
       <span class="inb">在榜 ${ranksOf(r).filter(x=>x.rank).length}/${S.tabs.filter(x=>x.rows.length).length}</span>
@@ -677,10 +677,27 @@ function switchBoard(i){
   bar.querySelectorAll('button').forEach((x,k)=>x.classList.toggle('on',k===i));
   renderBoard(i);
 }
-function findRow(k){
+function findRow(k,boardId,rank){
+  const hasSelection=typeof boardId==='string'&&boardId!==''&&String(rank??'')!=='';
+  if(hasSelection){
+    const t=S.tabs.find(x=>x.id===boardId);
+    const r=t?.rows.find(x=>x.rank===Number(rank));
+    return r&&nm(r.title)+'|'+nm(r.artist)===k?r:null;
+  }
   for(const t of S.tabs){ const f=t.rows.find(x=>nm(x.title)+'|'+nm(x.artist)===k); if(f) return f; }
   return null;
 }
+function jumpToExactBoardRow(boardId,rank){
+  const i=S.tabs.findIndex(t=>t.id===boardId), target=Number(rank);
+  if(i<0||!S.tabs[i].rows.some(r=>r.rank===target))return false;
+  const search=document.getElementById('bq2');
+  if(search)search.value='';
+  bq=''; bsort='rank'; fuzzyHit=false;
+  blimit=boardDepths(S.tabs[i].rows.length).find(n=>n>=target)||S.tabs[i].rows.length;
+  switchBoard(i);
+  return true;
+}
+
 const bbox=document.getElementById('boardBox');
 bbox.addEventListener('click',e=>{
   if(e.target.closest('.brow .t,.brow .a')) return;   // 交给详情面板的统一委托
@@ -707,7 +724,7 @@ function dice(){
   const rows=rowsFor(bi).slice(0,20); if(!rows.length) return;
   const r=rows[Math.floor(Math.random()*rows.length)];
   requestAnimationFrame(()=>{
-    const row=[...document.querySelectorAll('.brow')].find(x=>x.dataset.k===nm(r.title)+'|'+nm(r.artist));
+    const row=[...document.querySelectorAll('.brow')].find(x=>x.dataset.board===S.tabs[bi].id&&Number(x.dataset.rank)===r.rank);
     if(row){ row.scrollIntoView({block:'center'}); const t=row.querySelector('.t'); t&&t.click(); }
   });
 }
