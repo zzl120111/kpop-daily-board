@@ -26,10 +26,10 @@
     return row=>{const cr=creditsOf(row.artist);return cr.length>1&&[...new Set(cr.map(artistKey))].sort().join('|')===key;};
   };
   const archiveCollect=match=>S.tabs.flatMap(t=>t.rows.filter(r=>match(r,t)).map(r=>({t,r})));
-  const archiveDateSeries=date=>{
+  const archiveDateSeries=(date,days=1)=>{
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return [];
     const end=Date.parse(date+'T12:00:00Z');if(!Number.isFinite(end))return [];
-    return Array.from({length:7},(_,i)=>new Date(end-(6-i)*86400000).toISOString().slice(0,10));
+    return Array.from({length:7},(_,i)=>new Date(end-(6-i)*days*86400000).toISOString().slice(0,10));
   };
   const archivePlatformId=t=>t.key||t.id||({'melon':'melon','genie':'genie','bugs':'bugs','flo':'flo','vibe':'vibe','spotify kr':'spotify_kr','apple music kr':'apple_kr','hanteo digital':'hanteo_digital','youtube music kr':'youtube_music_kr'}[archiveKey(t.platform||t.name)]||'');
   function archiveDailySource(day,id){
@@ -65,17 +65,30 @@
     const scope=tab.referenceOnly?'reference':id==='flo'||/rolling/.test(tab.kind||'')?'rolling':'official';
     return {date,rank:Math.min(...ranks),scope,period:archivePeriod(tab)};
   }
-  function archiveHistoricalSeries(ctx,id){
-    const dates=archiveDateSeries(S.date),current=S.tabs.find(t=>t.id===id);
-    if(!dates.length||current?.weeklyReference)return Promise.resolve([]);
+  async function archiveHistoricalSeries(ctx,id){
+    const current=S.tabs.find(t=>t.id===id);
+    if(current?.weeklyReference){
+      const end=archiveShortPeriod(current).match(/\d{4}-\d{2}-\d{2}/g)?.at(-1),dates=archiveDateSeries(end||'',7);
+      const points=await Promise.all(dates.map(async date=>{
+        let tab=current,scope='official';
+        if(date!==end){
+          try{const res=await fetch(new URL('ytm-kr-'+date+'.json',document.baseURI),{credentials:'omit',signal:AbortSignal.timeout(9000)});if(!res.ok)return {date,rank:null};const a=await res.json();if(a.periodEnd!==date||a.platform!==current.name||a.region!=='KR'||a.rows?.length!==100)return {date,rank:null};tab={...current,rows:a.rows,sub:a.periodStart+' — '+a.periodEnd};scope=a.referenceOnly?'reference':'official';}catch{return {date,rank:null}}
+        }
+        const matched=tab.rows.filter(r=>ctx.match(r,tab,id,date===end?S.date:date));if(ctx.single&&matched.length!==1)return {date,rank:null};
+        const r=matched.sort((a,b)=>a.rank-b.rank)[0];return r?{date,rank:r.rank,scope,row:r,period:archivePeriod(tab)}:{date,rank:null};
+      }));
+      if(ctx.single)for(let i=points.length-1;i>0;i--){const p=points[i],n=p.row?.lastWeek;if(Number.isInteger(n)&&n>0&&(!Number.isInteger(points[i-1].rank)||(p.scope==='official'&&points[i-1].scope==='reference'&&points[i-1].rank===n)))points[i-1]={date:dates[i-1],rank:n,scope:p.scope,previousEvidence:true};}
+      return points;
+    }
+    const dates=archiveDateSeries(S.date);
     return Promise.all(dates.map(async date=>{
       const t=date===S.date?current:archiveDailySource(await archiveLoadDay(date),id);
       return archivePoint(date,t,ctx,id);
     }));
   }
-  function archiveSpark(points){
+  function archiveSpark(points,weekly=false){
     const observed=points.filter(p=>Number.isInteger(p.rank));
-    if(!observed.length)return '<p class="wnote">近7天暂未取得同榜同口径的可核位次；不补数、不连线。</p>';
+    if(!observed.length)return '<p class="wnote">对应榜期暂未取得同榜同口径的可核位次；不补数、不连线。</p>';
     const W=340,H=118, left=32,right=12,top=10,bottom=24, max=Math.max(10,...observed.map(p=>p.rank));
     const x=i=>left+i*(W-left-right)/6, y=r=>top+(r-1)*(H-top-bottom)/Math.max(1,max-1);
     const colors={official:'#9f91ff',reference:'#ffc777',rolling:'#75d7c8'};
@@ -88,7 +101,7 @@
     });
     const labels=points.map((p,i)=>'<text x="'+x(i)+'" y="'+(H-5)+'" text-anchor="middle" fill="currentColor" opacity=".7" font-size="9">'+esc(p.date.slice(5))+'</text>').join('');
     const dates=points.map(p=>'<span style="display:inline-block;white-space:nowrap;margin-right:9px">'+esc(p.date.slice(5))+' <b>'+(Number.isInteger(p.rank)?'#'+p.rank+' <small>'+esc(p.scope==='reference'?'参考':p.scope==='rolling'?'观察':'')+'</small>':'—')+'</b></span>').join('');
-    return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="最近7天同平台位次，缺失断线"><path d="M'+left+' '+top+'V'+(H-bottom)+'H'+(W-right)+'" fill="none" stroke="currentColor" opacity=".25"/><text x="2" y="'+(top+4)+'" font-size="10" fill="currentColor">#1</text><text x="2" y="'+(H-bottom)+'" font-size="10" fill="currentColor">#'+max+'</text>'+lines+dots+labels+'</svg><div class="wnote" aria-label="7日位次数值">'+dates+'</div>';
+    return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+(weekly?'最近7周':'最近7天')+'同平台位次，缺失断线"><path d="M'+left+' '+top+'V'+(H-bottom)+'H'+(W-right)+'" fill="none" stroke="currentColor" opacity=".25"/><text x="2" y="'+(top+4)+'" font-size="10" fill="currentColor">#1</text><text x="2" y="'+(H-bottom)+'" font-size="10" fill="currentColor">#'+max+'</text>'+lines+dots+labels+'</svg><div class="wnote" aria-label="榜期位次数值">'+dates+'</div>';
   }
   function wireArchiveRankTrends(root){
     root.querySelectorAll('[data-kp-rank-trend]').forEach(details=>{
@@ -101,7 +114,7 @@
         output.textContent='正在读取对应日期的原始榜单…';
         const points=await archiveHistoricalSeries(context,id);
         if(tag!==seq||!details.isConnected)return;
-        output.innerHTML=archiveSpark(points);
+        output.innerHTML=archiveSpark(points,!!S.tabs.find(t=>t.id===id)?.weeklyReference);
       };
       details.addEventListener('toggle',draw);select.addEventListener('change',draw);if(details.open)draw();
     });
@@ -113,9 +126,9 @@
       grouped.get(t.id).rows.push(r);
     }
     const groups=[...grouped.values()].map(g=>({...g,rows:g.rows.slice().sort((a,b)=>a.rank-b.rank)}));
-    const names=S.tabs.filter(t=>!t.weeklyReference);
+    const names=S.tabs;
     const choices=names;
-    const prefer=groups.find(g=>!g.t.weeklyReference&&!g.t.referenceOnly)||groups.find(g=>!g.t.weeklyReference);
+    const prefer=groups.find(g=>!g.t.weeklyReference&&!g.t.referenceOnly)||groups.find(g=>!g.t.weeklyReference)||groups[0];
     const key=String(++archiveRankSerial);
     if(archiveRankContexts.size>=64)archiveRankContexts.delete(archiveRankContexts.keys().next().value);
     archiveRankContexts.set(key,ctx);
@@ -124,7 +137,7 @@
       const metric=t.weeklyReference?' · 上周 '+esc(r.lastWeek??'—')+' · 在榜 '+esc(r.weeks??'—')+' 周 · 周观看量 '+(Number.isFinite(r.views)?r.views.toLocaleString('zh-CN'):'—'):Number.isFinite(r.digitalIndex)?' · 数字指数 '+r.digitalIndex.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}):'';
       const m=moveVal(r,t);return '<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding:5px 0"><span class="wsl" data-t="'+esc(r.title)+'" data-a="'+esc(r.artist)+'" data-board="'+esc(t.id)+'" data-rank="'+r.rank+'">'+esc(r.title)+' <small>'+esc(r.artist)+'</small></span><button type="button" data-jump="'+esc(t.id)+'" data-rank="'+r.rank+'" style="white-space:normal">#'+r.rank+dchg(m)+metric+'</button></div>';
     }).join('')+'</div></details>').join('');
-    const trend=choices.length?'<details data-kp-rank-trend="'+key+'"><summary>近7天同平台位次折线</summary><label>平台 <select aria-label="选择历史榜单">'+choices.map(t=>'<option value="'+esc(t.id)+'"'+(t.id===prefer?.t.id?' selected':'')+'>'+esc(t.name)+'</option>').join('')+'</select></label><div data-kp-rank-plot class="wnote" aria-live="polite">展开后加载原始七日榜单。</div><p class="wnote">固定7个刊期；缺失断线，正式／午夜滚动／参考不混合连线；周榜只显示独立榜期。</p></details>':'';
+    const trend=choices.length?'<details data-kp-rank-trend="'+key+'"><summary>日榜近7天 / 周榜近7周折线</summary><label>平台 <select aria-label="选择历史榜单">'+choices.map(t=>'<option value="'+esc(t.id)+'"'+(t.id===prefer?.t.id?' selected':'')+'>'+esc(t.name)+'</option>').join('')+'</select></label><div data-kp-rank-plot class="wnote" aria-live="polite">展开后加载原始对应榜期。</div><p class="wnote">固定7个刊期；缺失断线，正式／午夜滚动／参考不混合连线；周榜以真实周结束日为横轴。</p></details>':'';
     return '<div data-kp-archive-ranks><div class="rgrid">'+(compact||'<div class="rc na"><em>本期未核得位次记录</em><b>—</b></div>')+'</div>'+(full?'<details><summary>全部 '+entries.length+' 条原始位次与榜期</summary>'+full+'</details>':'')+trend+'</div>';
   }
 
@@ -1299,6 +1312,7 @@ function artistView(name){
       const e=songEntries.find(x=>x.t.id===id);
       if(date===S.date)return !!e&&e.r.rank===r.rank&&!!e.r;
       if(selectedAmbiguous)return false;
+      if(e?.r.videoId&&r.videoId)return e.r.videoId===r.videoId;
       if(e?.r.platform_track_id&&r.platform_track_id)return String(e.r.platform_track_id)===String(r.platform_track_id);
       if(canonTitle(r.title)!==CK)return false;
       if((versioned(title)||versioned(r.title))&&fullTitle(title)!==fullTitle(r.title))return false;

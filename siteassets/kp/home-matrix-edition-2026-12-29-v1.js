@@ -547,8 +547,8 @@ function hl(txt){
   return esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+bq.length))+'</mark>'+esc(s.slice(i+bq.length));
 }
 const officialMove=r=>Number.isInteger(r.providerDailyDelta)?r.providerDailyDelta:null;
-const moveVal=(r,t)=>stageTab(t)?null:typeof r.snapDelta==='number'&&S.snapshotComparison?.supported?.includes(t.id)?r.snapDelta:officialMove(r);
-const moveNew=(r,t)=>!stageTab(t)&&(r.providerDailyStatus==='new'||(S.snapshotComparison?.supported?.includes(t.id)&&r.snapStatus==='new'));
+const moveVal=(r,t)=>t.weeklyReference?(Number.isInteger(r.lastWeek)&&r.lastWeek>0?r.lastWeek-r.rank:null):t.id==='flo'&&Number.isInteger(r.observedDelta)?r.observedDelta:t.referenceOnly&&Number.isInteger(r.sourcePreviousRank)&&r.sourcePreviousRank>0&&r.sourcePreviousRank-r.rank===r.sourceReportedDelta?r.sourceReportedDelta:stageTab(t)?null:typeof r.snapDelta==='number'&&S.snapshotComparison?.supported?.includes(t.id)?r.snapDelta:officialMove(r);
+const moveNew=(r,t)=>t.weeklyReference?(!Number.isInteger(r.lastWeek)&&Number.isInteger(r.weeks)&&r.weeks>0):t.id==='flo'&&r.observedMovement==='new'||((stageTab(t)||t.referenceOnly)?r.sourceMovementText==='Re-entry':r.providerDailyStatus==='new'||r.providerDailyStatus==='reentry'||r.movement==='new_entry'||r.movement==='reentry'||(S.snapshotComparison?.supported?.includes(t.id)&&r.snapStatus==='new'));
 function rowsFor(i){
   let out=S.tabs[i].rows.slice();
   if(bq){
@@ -643,7 +643,7 @@ function syncLimits(t){
 function renderBoard(i){
   curBoard=i;
   const t=S.tabs[i], hasDelta=t.rows.some(r=>moveVal(r,t)!==null), hasNew=t.rows.some(r=>moveNew(r,t));
-  const showSort=k=>k==='rank'||(k==='new'?hasNew:hasDelta);
+  const showSort=k=>k==='rank'||(k==='new'?true:hasDelta);
   if(!showSort(bsort))bsort='rank';
   document.querySelectorAll('#bsortbar [data-bs]').forEach(el=>{
     const k=el.dataset.bs, available=showSort(k);
@@ -655,7 +655,7 @@ function renderBoard(i){
   document.getElementById('boardBox').innerHTML = list.length? list.map((r,k)=>{
     const md=r.rank===1?'🥇':r.rank===2?'🥈':r.rank===3?'🥉':'';
     const d=moveVal(r,t), source=t.movementSource||t.name, src=' title="'+esc(source+' · '+S.prevDate+' → '+S.date)+'"';
-    const rk=stageTab(t)?'':moveNew(r,t)?'<span class="rk new"'+src+'>NEW</span>':
+    const rk=moveNew(r,t)?'<span class="rk new"'+src+'>'+esc((t.weeklyReference?'周榜 ':t.id==='flo'?'观察 ':t.referenceOnly?'参考 ':'')+(r.providerDailyStatus==='reentry'||r.sourceMovementText==='Re-entry'||t.weeklyReference&&r.weeks>1?'回榜':'新进'))+'</span>':
       r.providerDailyStatus==='reentry'?'<span class="rk new"'+src+'>RE</span>':
       d===null?'':d>0?'<span class="rk up"'+src+'>▲+'+d+'</span>':d<0?'<span class="rk dn"'+src+'>▼'+d+'</span>':'<span class="rk eq"'+src+'>=</span>';
     const workCredit=window.KPTrackCredits?.find(r.title,r.artist);
@@ -667,14 +667,14 @@ function renderBoard(i){
       <span class="inb">在榜 ${ranksOf(r).filter(x=>x.rank).length}/${S.tabs.filter(x=>x.rows.length).length}</span>
       ${rk}<span class="md">${md}</span><span class="chev">›</span></div></div>`;
   }).join('') : `<div class="bempty">${(()=>{
-      if(!bq) return esc(t.sub||'没有可显示的曲目');
+      if(!bq) return esc(bsort==='new'?'本期无已核实新进或回榜；无可比数据时不作推定。':t.sub||'没有可显示的曲目');
       const q=_fold(bq);
       const other=S.tabs.map((t2,i)=>({t:t2,i,n:i===curBoard?0:t2.rows.filter(r=>rowScore(r,String(bq))>0).length})).filter(x=>x.n>0);
       const tip=other.length?`<div class="bxhint">其他榜有：${other.map(x=>`<a data-xb="${x.i}">${esc(x.t.name)} ${x.n}</a>`).join('、')}</div>`:'';
       return `本榜没有匹配「${esc(bq)}」的曲目，换个关键词试试${tip}`;
     })()}</div>`;
   const hit=document.getElementById('bhit');
-  if(hit){ const tag=t.weeklyReference?"官方歌曲周榜 · ":stageTab(t)?'暂定实际 · 参考快照 · ':t.referenceOnly?(S.date>="2026-12-22"?(!t.rows.length?"待发布 · ":t.id==="melon"&&t.sub.includes("00:00 KST")?"零点参考 · ":"榜期待核参考 · "):t.id==="bugs"?"榜期待核参考 · ":t.id==="melon"&&t.sub.includes("00:00 KST")?"零点参考 · ":"19 日参考 · "):"";hit.title=t.referenceOnly?t.sub:"";hit.textContent=tag+(bq? `${rows.length} 命中${fuzzyHit?' · 模糊':''}` : `${Math.min(blimit,t.rows.length)} / ${t.rows.length}`); }
+  if(hit){ const tag=t.weeklyReference?"官方歌曲周榜 · ":stageTab(t)?'暂定实际 · 参考快照 · ':t.referenceOnly?(S.date>="2026-12-22"?(!t.rows.length?"待发布 · ":t.id==="melon"&&t.sub.includes("00:00 KST")?"零点参考 · ":"榜期待核参考 · "):t.id==="bugs"?"榜期待核参考 · ":t.id==="melon"&&t.sub.includes("00:00 KST")?"零点参考 · ":"19 日参考 · "):"";hit.title=t.referenceOnly?t.sub:"";hit.textContent=tag+(bq? `${rows.length} 命中${fuzzyHit?' · 模糊':''}` : `${Math.min(blimit,rows.length)} / ${t.rows.length}`); }
 }
 function switchBoard(i){
   i=(i+S.tabs.length)%S.tabs.length;
