@@ -575,12 +575,16 @@ function ranksOf(r){
 }
 const artistKey=a=>{const direct=window.KPHomeArtists.known(a); if(direct)return _dia(direct).toLowerCase(); const k=_dia(nm(a)).replace(/@.*$/,'').replace(/\(.*?\)/g,'').replace(/\s+/g,' ').trim();const v=ALIAS[_aliasKey(a)]||ALIAS[k];return _dia(v||k).toLowerCase();};
 /* 含分隔符但并非合作的单体名（保留原样，不拆分） */
-const CRED_KEEP=['she & him','tyler, the creator','car, the garden','dan + shay','huntrix','huntr/x','sg 워너비','먼데이 키즈','앤 마리','10cm','wave to earth','hyukoh'];
+const CRED_KEEP=['she & him','tyler, the creator','car, the garden','dan + shay','huntrix','huntr/x','k/da','sg 워너비','먼데이 키즈','앤 마리','10cm','wave to earth','hyukoh'];
 function creditsOf(raw){
   const s=String(raw||'').trim();
   if(!s) return [];
   if(CRED_KEEP.includes(s.toLowerCase())) return [s];
-  const parts=s.split(/\s*[,&/]\s*|\s+and\s+/i).map(x=>x.replace(/\s*\([^)]*\)\s*/g,' ').trim()).filter(Boolean);
+  const protectedNames=[];
+  const escapeRx=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const identityPattern=new RegExp('(^|\\s*[,/&]\\s*|\\s+and\\s+)('+CRED_KEEP.slice().sort((a,b)=>b.length-a.length).map(escapeRx).join('|')+')(?=$|\\s*[,/&]\\s*|\\s+and\\s+|\\s*[(])','gi');
+  const safe=s.replace(identityPattern,(_,sep,name)=>{const n=protectedNames.push(name)-1;return sep+'__KP_CREDIT_'+n+'__';});
+  const parts=safe.split(/\s*[,&/]\s*|\s+and\s+/i).map(x=>x.replace(/__KP_CREDIT_(\d+)__/g,(_,i)=>protectedNames[Number(i)]||'').replace(/\s*\([^)]*\)\s*/g,' ').trim()).filter(Boolean);
   const out=[];
   parts.forEach(p=>{ if(p&&!out.includes(p)) out.push(p); });
   return out.length?out:[s];

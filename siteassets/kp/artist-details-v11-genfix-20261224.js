@@ -2,6 +2,132 @@
 /* ==== 艺人 / 单曲详情抽屉 ==== */
 (function(){
   const NM=s=>String(s||'').toLowerCase().trim();
+/* Exact source positions inside the existing official artist/song drawer.
+   No new artist/song records are inferred; weekly and reference evidence stay distinct. */
+  const archiveRankContexts=new Map(), archiveDailyCache=new Map();
+  let archiveRankSerial=0;
+  const archiveKey=s=>String(s??'').normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ');
+  const archivePeriod=t=>String(t.sub||t.period||t.period_note||t.sourceObservedAt||'来源未注明榜期');
+  const archiveLabel=t=>t.weeklyReference?'官方周榜 · 参考':t.referenceOnly?(t.provisionalActual?'暂定实际 · 参考':'参考快照'):t.id==='flo'||/rolling/.test(t.kind||'')?'午夜滚动观察':'正式榜源';
+  const archiveShortPeriod=t=>{
+    const dates=archivePeriod(t).match(/\d{4}-\d{2}-\d{2}/g)||[];
+    if(t.weeklyReference&&dates.length>=2)return dates[0]+' — '+dates[1];
+    return dates[0]||'见原始榜期';
+  };
+  const archiveArtistMatch=name=>{
+    const keys=keySetOf(name), key=artistKey(name);
+    return row=>creditsOf(row.artist).some(c=>{
+      if(key==='a2o'||key==='a2o lite')return artistKey(c)===key;
+      return homeRankSameIdentity(c,name)||keys.has(artistKey(c));
+    });
+  };
+  const archiveCollabMatch=names=>{
+    const key=[...new Set(names.map(artistKey))].sort().join('|');
+    return row=>{const cr=creditsOf(row.artist);return cr.length>1&&[...new Set(cr.map(artistKey))].sort().join('|')===key;};
+  };
+  const archiveCollect=match=>S.tabs.flatMap(t=>t.rows.filter(r=>match(r,t)).map(r=>({t,r})));
+  const archiveDateSeries=date=>{
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return [];
+    const end=Date.parse(date+'T12:00:00Z');if(!Number.isFinite(end))return [];
+    return Array.from({length:7},(_,i)=>new Date(end-(6-i)*86400000).toISOString().slice(0,10));
+  };
+  const archivePlatformId=t=>t.key||t.id||({'melon':'melon','genie':'genie','bugs':'bugs','flo':'flo','vibe':'vibe','spotify kr':'spotify_kr','apple music kr':'apple_kr','hanteo digital':'hanteo_digital','youtube music kr':'youtube_music_kr'}[archiveKey(t.platform||t.name)]||'');
+  function archiveDailySource(day,id){
+    if(!day)return null;
+    const official=(day.platforms||[]).find(t=>archivePlatformId(t)===id&&t.rows?.length&&!t.weeklyReference);
+    if(official)return {...official,id,sub:official.period||official.evidence||'',referenceOnly:!!official.referenceOnly};
+    const ref=(day.reference_charts||[]).find(t=>archivePlatformId(t)===id&&t.rows?.length&&t.include_in_current_period!==false&&t.chart_date===day.report_date);
+    return ref?{...ref,id,sub:ref.period_note||ref.source_header||'',referenceOnly:true}:null;
+  }
+  function archiveLoadDay(date){
+    if(archiveDailyCache.has(date))return archiveDailyCache.get(date);
+    const req=(async()=>{
+      try{
+        const endpoint=new URL('daily/'+date+'.json',document.baseURI);
+        if(endpoint.origin!==location.origin)return null;
+        const res=await fetch(endpoint.href,{credentials:'omit',signal:AbortSignal.timeout(9000)});
+        if(!res.ok)return null;
+        const day=await res.json();
+        if(day.report_date!==date)return null;
+        return {report_date:date,platforms:day.platforms||[],reference_charts:day.reference_charts||[]};
+      }catch(_){return null;}
+    })();
+    if(archiveDailyCache.size>=14)archiveDailyCache.delete(archiveDailyCache.keys().next().value);
+    archiveDailyCache.set(date,req);
+    return req;
+  }
+  function archivePoint(date,tab,ctx,id){
+    if(!tab||tab.weeklyReference||!tab.rows?.length)return {date,rank:null};
+    let matched=tab.rows.filter(r=>ctx.match(r,tab,id,date));
+    if(ctx.single&&matched.length!==1)return {date,rank:null};
+    const ranks=matched.map(r=>Number(r.rank)).filter(n=>Number.isInteger(n)&&n>0);
+    if(!ranks.length)return {date,rank:null};
+    const scope=tab.referenceOnly?'reference':id==='flo'||/rolling/.test(tab.kind||'')?'rolling':'official';
+    return {date,rank:Math.min(...ranks),scope,period:archivePeriod(tab)};
+  }
+  function archiveHistoricalSeries(ctx,id){
+    const dates=archiveDateSeries(S.date),current=S.tabs.find(t=>t.id===id);
+    if(!dates.length||current?.weeklyReference)return Promise.resolve([]);
+    return Promise.all(dates.map(async date=>{
+      const t=date===S.date?current:archiveDailySource(await archiveLoadDay(date),id);
+      return archivePoint(date,t,ctx,id);
+    }));
+  }
+  function archiveSpark(points){
+    const observed=points.filter(p=>Number.isInteger(p.rank));
+    if(!observed.length)return '<p class="wnote">近7天暂未取得同榜同口径的可核位次；不补数、不连线。</p>';
+    const W=340,H=118, left=32,right=12,top=10,bottom=24, max=Math.max(10,...observed.map(p=>p.rank));
+    const x=i=>left+i*(W-left-right)/6, y=r=>top+(r-1)*(H-top-bottom)/Math.max(1,max-1);
+    const colors={official:'#9f91ff',reference:'#ffc777',rolling:'#75d7c8'};
+    let lines='',dots='';
+    points.forEach((p,i)=>{
+      if(!Number.isInteger(p.rank))return;
+      const c=colors[p.scope]||colors.official,q=points[i-1];
+      if(q&&Number.isInteger(q.rank)&&q.scope===p.scope)lines+='<line x1="'+x(i-1)+'" y1="'+y(q.rank)+'" x2="'+x(i)+'" y2="'+y(p.rank)+'" stroke="'+c+'" stroke-width="2.5"'+(p.scope==='reference'?' stroke-dasharray="4 3"':'')+'/>';
+      dots+='<circle cx="'+x(i)+'" cy="'+y(p.rank)+'" r="3.6" fill="'+c+'"><title>'+esc(p.date)+' · #'+p.rank+' · '+esc(p.scope==='reference'?'参考':p.scope==='rolling'?'午夜观察':'正式')+'</title></circle>';
+    });
+    const labels=points.map((p,i)=>'<text x="'+x(i)+'" y="'+(H-5)+'" text-anchor="middle" fill="currentColor" opacity=".7" font-size="9">'+esc(p.date.slice(5))+'</text>').join('');
+    const dates=points.map(p=>'<span style="display:inline-block;white-space:nowrap;margin-right:9px">'+esc(p.date.slice(5))+' <b>'+(Number.isInteger(p.rank)?'#'+p.rank+' <small>'+esc(p.scope==='reference'?'参考':p.scope==='rolling'?'观察':'')+'</small>':'—')+'</b></span>').join('');
+    return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="最近7天同平台位次，缺失断线"><path d="M'+left+' '+top+'V'+(H-bottom)+'H'+(W-right)+'" fill="none" stroke="currentColor" opacity=".25"/><text x="2" y="'+(top+4)+'" font-size="10" fill="currentColor">#1</text><text x="2" y="'+(H-bottom)+'" font-size="10" fill="currentColor">#'+max+'</text>'+lines+dots+labels+'</svg><div class="wnote" aria-label="7日位次数值">'+dates+'</div>';
+  }
+  function wireArchiveRankTrends(root){
+    root.querySelectorAll('[data-kp-rank-trend]').forEach(details=>{
+      const context=archiveRankContexts.get(details.dataset.kpRankTrend),select=details.querySelector('select'),output=details.querySelector('[data-kp-rank-plot]');
+      if(!context||!select||!output)return;
+      let seq=0,loaded='';
+      const draw=async()=>{
+        if(!details.open||loaded===select.value)return;
+        const id=select.value,tag=++seq;loaded=id;
+        output.textContent='正在读取对应日期的原始榜单…';
+        const points=await archiveHistoricalSeries(context,id);
+        if(tag!==seq||!details.isConnected)return;
+        output.innerHTML=archiveSpark(points);
+      };
+      details.addEventListener('toggle',draw);select.addEventListener('change',draw);if(details.open)draw();
+    });
+  }
+  function archiveRankView(entries,ctx){
+    const grouped=new Map();
+    for(const {t,r} of entries){
+      if(!grouped.has(t.id))grouped.set(t.id,{t,rows:[]});
+      grouped.get(t.id).rows.push(r);
+    }
+    const groups=[...grouped.values()].map(g=>({...g,rows:g.rows.slice().sort((a,b)=>a.rank-b.rank)}));
+    const names=S.tabs.filter(t=>!t.weeklyReference);
+    const choices=names;
+    const prefer=groups.find(g=>!g.t.weeklyReference&&!g.t.referenceOnly)||groups.find(g=>!g.t.weeklyReference);
+    const key=String(++archiveRankSerial);
+    if(archiveRankContexts.size>=64)archiveRankContexts.delete(archiveRankContexts.keys().next().value);
+    archiveRankContexts.set(key,ctx);
+    const compact=groups.map(({t,rows})=>'<div class="rc"><em>'+esc(t.name)+'</em><b style="color:'+esc(t.color)+'">#'+rows[0].rank+'</b><small class="kp-platform-credit">'+esc(archiveShortPeriod(t))+' · '+esc(archiveLabel(t))+(rows.length>1?' · '+rows.length+' 条':'')+'</small></div>').join('');
+    const full=groups.map(({t,rows})=>'<details class="kp-archive-position"><summary>'+esc(t.name)+' · '+esc(archiveShortPeriod(t))+' · '+rows.length+' 条</summary><p class="wnote">'+esc(archivePeriod(t))+'</p><div class="songs">'+rows.map(r=>{
+      const metric=t.weeklyReference?' · 上周 '+esc(r.lastWeek??'—')+' · 在榜 '+esc(r.weeks??'—')+' 周 · 周观看量 '+(Number.isFinite(r.views)?r.views.toLocaleString('zh-CN'):'—'):Number.isFinite(r.digitalIndex)?' · 数字指数 '+r.digitalIndex.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}):'';
+      const m=moveVal(r,t);return '<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding:5px 0"><span class="wsl" data-t="'+esc(r.title)+'" data-a="'+esc(r.artist)+'" data-board="'+esc(t.id)+'" data-rank="'+r.rank+'">'+esc(r.title)+' <small>'+esc(r.artist)+'</small></span><button type="button" data-jump="'+esc(t.id)+'" data-rank="'+r.rank+'" style="white-space:normal">#'+r.rank+dchg(m)+metric+'</button></div>';
+    }).join('')+'</div></details>').join('');
+    const trend=choices.length?'<details data-kp-rank-trend="'+key+'"><summary>近7天同平台位次折线</summary><label>平台 <select aria-label="选择历史榜单">'+choices.map(t=>'<option value="'+esc(t.id)+'"'+(t.id===prefer?.t.id?' selected':'')+'>'+esc(t.name)+'</option>').join('')+'</select></label><div data-kp-rank-plot class="wnote" aria-live="polite">展开后加载原始七日榜单。</div><p class="wnote">固定7个刊期；缺失断线，正式／午夜滚动／参考不混合连线；周榜只显示独立榜期。</p></details>':'';
+    return '<div data-kp-archive-ranks><div class="rgrid">'+(compact||'<div class="rc na"><em>本期未核得位次记录</em><b>—</b></div>')+'</div>'+(full?'<details><summary>全部 '+entries.length+' 条原始位次与榜期</summary>'+full+'</details>':'')+trend+'</div>';
+  }
+
   const PLAT={
     melon:{n:'Melon',c:'#00cd3c',k:'M',u:q=>'https://www.melon.com/search/total/index.htm?q='+encodeURIComponent(q)},
     genie:{n:'Genie',c:'#4b6ef5',k:'G',u:q=>'https://www.genie.co.kr/search/searchMain?search_text='+encodeURIComponent(q)},
@@ -25,7 +151,9 @@
 
   function render(view,crumb){
     stack[stack.length-1]={view,crumb};
+    delete BODY.dataset.kpSongToken;
     BODY.innerHTML=view;
+    wireArchiveRankTrends(BODY);
     BODY.querySelectorAll('.wsec').forEach((el,i)=>el.style.setProperty('--wi',Math.min(i,9)));
     BODY.scrollTop=0;
     CR.textContent=crumb||'详情';
@@ -472,6 +600,7 @@ let MEMBK={};
   /* ---------- 艺人页 ---------- */
 function collabView(name,cr){
     const tgt=[...new Set(cr.map(c=>artistKey(c)))].sort().join('|');
+    const rankMatch=archiveCollabMatch(cr),rankEntries=archiveCollect(rankMatch);
     const songs=[];
     S.tabs.forEach(t=>t.rows.forEach(r=>{
       const rc=creditsOf(r.artist);
@@ -490,21 +619,12 @@ function collabView(name,cr){
     const add=(id,label,html)=>{idx++;TOC.push('<a data-toc="w-'+id+'">'+label+'</a>');SEC.push('<section class="wsec" id="w-'+id+'"><h3><i>'+idx+'</i>'+label+'</h3>'+html+'</section>');};
     add('who','参与艺人','<div class="wrel kp-collab-credits">'+cr.map(c=>'<a data-artist="'+esc(c)+'">'+esc(c)+' →</a>').join('')+'</div>'
       +'<p class="wnote">此处保留平台列出的 '+cr.length+' 个原始署名。点击名称打开对应档案；共同署名不代表同一团体。</p>');
-    add('stat','合作曲目今日成绩','<div class="dstats"><div>合作曲目<b>'+songs.length+'</b></div><div>最好名次<b>'+(best?'#'+best:'—')+'</b></div><div>覆盖平台<b>'+boards+'/7</b></div></div>');
-    if(songs.length){
-      add('tab','七榜位次','<div class="twrap"><table class="wtab"><thead><tr><th>曲目</th>'+S.tabs.map(t=>'<th>'+(SHORT[t.id]||t.name)+'</th>').join('')+'</tr></thead><tbody>'
-        +songs.slice(0,12).map(s=>'<tr><td><span class="wsl" data-t="'+esc(s.title)+'" data-a="'+esc(s.cred.join(', '))+'">'+esc(s.title)+'</span></td>'
-        +S.tabs.map(t=>{const rk=s.rk[t.id];return rk?'<td><b style="color:'+t.color+'">'+rk+'</b>'+dchg(s.dl[t.id])+'</td>':'<td class="na">—</td>';}).join('')+'</tr>').join('')
-        +'</tbody></table></div>');
-      add('list','合作曲目明细','<div class="songs kp-collab-tracks">'+songs.slice(0,10).map(s=>
-        '<div class="song" data-t="'+esc(s.title)+'" data-a="'+esc(s.cred.join(', '))+'"><span class="st">'+esc(s.title)+'</span>'
-        +'<span class="sr">'+Object.keys(s.rk).length+' 榜 · 最好 #'+Math.min(...Object.values(s.rk))+'</span><span class="sx">›</span></div>').join('')+'</div>');
-    }
+    add('stat','合作曲目榜位与榜期',archiveRankView(rankEntries,{match:rankMatch,single:false}));
     const nb=(newsListOf(cr[0],songs[0]&&songs[0].title).length||newsListOf(cr[1],songs[0]&&songs[0].title).length)?newsBox(cr[0],songs[0]&&songs[0].title,5):'';
     if(nb) add('news','相关新闻（页内直达）',nb);
     return '<h1 class="wtitle">'+esc(name)+'</h1>'
       +'<div class="wmeta">合作演出 · '+cr.length+' 位艺人 · 今日 '+songs.length+' 首在榜</div>'
-      +'<div class="wlead">'+esc(cr.join(' 与 '))+' 共同署名的作品汇总页：包含合作曲的七榜位次、逐日变化，以及每位参与者的独立介绍页入口。'+'</div>'
+      +'<div class="wlead">'+esc(cr.join(' 与 '))+' 共同署名的作品汇总页：包含合作曲已核榜位及榜期、逐日变化，以及每位参与者的独立介绍页入口。'+'</div>'
       +'<nav class="wtoc">'+TOC.join('')+'</nav>'+SEC.join('')
       +'<p class="wnote">合作判定口径：先对各平台署名做「韩文/英文/中文写法 + 重音符号（ROSÉ/ROSE）+ 空格与括号」归并，再比较艺人集合；归并后仍为 2 位及以上不同艺人（如 PLAVE &amp; RIIZE、ROSÉ &amp; Bruno Mars）才建合作页。同一人以不同语言或写法出现（에픽하이 / EPIK HIGH、버즈 / BUZZ、Michael Bublé / Buble）已合并为同一页，不再被误判为合作。部分平台漏写 feat. 时，按最完整的一版署名归位。</p>';
   }
@@ -675,6 +795,7 @@ function artistView(name){
     const arr=[...songMapOf(AK).values()].sort((x,y)=>Math.min(...Object.values(x.rk))-Math.min(...Object.values(y.rk)));
     const best=bestOf(arr);
     const boards=S.tabs.filter(t=>arr.some(s=>s.rk[t.id]));
+    const rankMatch=archiveArtistMatch(name), rankEntries=archiveCollect(rankMatch);
     const mvs=mvHits(name), mvTot=mvs.reduce((a,v)=>a+(+v.total||0),0);
     const GKS=new Set([AK]); if(b&&b.keys) b.keys.forEach(k=>GKS.add(artistKey(k)));
     const mems=rosterView(MEML.filter(m=>GKS.has(m.gkey)));
@@ -704,7 +825,7 @@ function artistView(name){
     const _namesOfficial=(p?.roster_source||bk?.roster_source)?String(p?.mem||bk?.members||''):'';
     const description=(isA2OProject?'A2O 是 A2O Entertainment 的音乐企划及统一发行署名，A2O LITE、A2O SOUL 和 A2O MAY 是各自独立的团体。':(_namesOfficial?name+' 的成员名单按官方艺名显示：'+_namesOfficial+'。':(_bt.length>_bl.length?_bt:_bl)))
     ;
-    const lead=`截至 ${esc(S.date)} 当日快照，${isA2OProject?'以该企划署名':isGroup?'该团体':''}共 ${arr.length} 首曲目进入七榜、覆盖 ${boards.length} 个平台${best?`，最好位列第 ${best} 位`:''}`
+    const lead=`截至 ${esc(S.date)} 刊期，${isA2OProject?'以该企划署名':isGroup?'该团体':''}共 ${rankEntries.length} 条可核榜位，覆盖 ${new Set(rankEntries.map(x=>x.t.id)).size} 个榜源${rankEntries.length?`，最高位次 #${Math.min(...rankEntries.map(x=>x.r.rank))}`:''}`
       +(mvs.length?`；MV 累计播放 ${fN(mvTot)} 次。`:'。');
     const TOC=[],SEC=[];let idx=0;
     const add=(id,label,html)=>{idx++;TOC.push('<a data-toc="w-'+id+'">'+label+'</a>');SEC.push('<section class="wsec" id="w-'+id+'"><h3><i>'+idx+'</i>'+label+'</h3>'+html+'</section>');};
@@ -772,12 +893,9 @@ function artistView(name){
           +'<div class="k">'+[u.ts?'上报于 '+esc(u.ts):'',u.rid?'编号 '+esc(u.rid):''].filter(Boolean).join(' · ')+'</div></div>').join('')
         +'<p class="wnote">'+(_pend?'本条为读者上报补录，尚未与官方资料核对；核对后会补全公司、出道年与作品。':'上报说明仅用于区分同名，档案内容取自榜单与官方资料。')+'</p></div>');
     }
-    add('stat','今日榜单成绩',
-      '<div class="dstats"><div>在榜曲目<b>'+arr.length+'</b></div><div>最好名次<b>'+(best?'#'+best:'—')+'</b></div>'
-      +'<div>覆盖平台<b>'+boards.length+'/7</b></div><div>MV 累计<b>'+(mvTot?fN(mvTot):'—')+'</b></div></div>'
-      +'<div class="rgrid" style="margin-top:12px">'
-      +(platBest.map(x=>'<div class="rc"><em>'+x.t.name+'</em><b style="color:'+x.t.color+'">#'+x.r+dchg(x.d)+'</b><s>'+esc(x.song)+'</s></div>').join('')||'<div class="rc na"><em>平台</em><b>—</b></div>')
-      +'</div>');
+    add('stat','榜位与榜期',
+      '<div class="dstats"><div>原始榜位<b>'+rankEntries.length+'</b></div><div>最高位次<b>'+(rankEntries.length?'#'+Math.min(...rankEntries.map(x=>x.r.rank)):'—')+'</b></div><div>已收录榜源<b>'+new Set(rankEntries.map(x=>x.t.id)).size+'</b></div><div>MV 累计<b>'+(mvTot?fN(mvTot):'—')+'</b></div></div>'
+      +archiveRankView(rankEntries,{match:rankMatch,single:false}));
     if(genTxt&&!isA2OProject){
       const _peers=genPeers(_gen,name);
       add('gen','代际定位',
@@ -804,23 +922,6 @@ function artistView(name){
         +tBlock('a'+String(name||'').replace(/[^0-9a-zA-Z\uac00-\ud7a3]/g,'').slice(0,10),pls,pl=>plSeriesPts(HS,pl),'melon')+'</div>'
         +(plRows?'<div class="rgrid">'+plRows+'</div>':'')
         +'<p class="wnote">时序口径：按曲目档案库中该艺人在同一平台的在榜曲目按日取最好名次；未在榜的日期留空不插值。共 '+dfull+' 个快照日。</p>');
-    }
-
-    if(arr.length){
-      const head='<tr><th>曲目</th>'+S.tabs.map(t=>'<th>'+(SHORT[t.id]||t.name)+'</th>').join('')+'</tr>';
-      const rows=arr.slice(0,16).map(s=>'<tr><td><span class="wsl" data-t="'+esc(s.title)+'" data-a="'+esc(s.artist)+'">'+esc(songDisp(s.title))+'</span></td>'
-        +S.tabs.map(t=>{const rk=s.rk[t.id];return rk?'<td><b style="color:'+t.color+'">'+rk+'</b>'+dchg(s.dl[t.id])+'</td>':'<td class="na">—</td>';}).join('')+'</tr>').join('');
-      add('tab','七榜位次总表','<div class="twrap"><table class="wtab"><thead>'+head+'</thead><tbody>'+rows+'</tbody></table></div>'
-        +(arr.length>16?'<p class="wnote">仅列出前 16 首，其余 '+(arr.length-16)+' 首可在分榜明细中检索。</p>':''));
-    }
-
-    if(arr.length){
-      add('work','在榜作品明细','<div class="songs">'+arr.slice(0,14).map(s=>{
-        const chs=S.tabs.filter(t=>s.rk[t.id]);
-        const chips=chs.slice(0,4).map(t=>'<i style="--c:'+t.color+'">'+(SHORT[t.id]||t.name)+' '+s.rk[t.id]+dchg(s.dl[t.id])+'</i>').join('')+(chs.length>4?'<i>+'+(chs.length-4)+'</i>':'');
-        const cl=(s.cred||[]).filter(c=>artistKey(c)!==AK);
-        return '<div class="song" data-t="'+esc(s.title)+'" data-a="'+esc(s.artist)+'"><span class="st">'+esc(s.title)+(cl.length?'<em class="cft">合作 '+esc(cl.join(' · '))+'</em>':'')+'</span><span class="sr">'+chips+'</span><span class="sx">›</span></div>';
-      }).join('')+'</div>');
     }
 
     if(p&&(p.tl||[]).length){
@@ -992,6 +1093,11 @@ function artistView(name){
     };
     const soloKeys=new Set(soloNames);
     const allowed=soloNames.filter(unambiguous);
+    const soloRankMatch=r=>{
+      const owner=identity?.chartOwner(r.title,r.artist);
+      return owner?owner===verifiedId:creditsOf(r.artist).some(c=>unambiguous(c));
+    };
+    const soloRankEntries=archiveCollect(soloRankMatch);
     const soloProfs=[];allowed.forEach(n=>{const q=profOf(n);if(q&&soloProfs.indexOf(q)<0)soloProfs.push(q);});
     const soloSp=soloProfs[0]||null;
     const soloName=allowed.length?(SOLOBYNAME.get(m.zh)||null):null;
@@ -1030,6 +1136,7 @@ function artistView(name){
     const profile=preProfile||shares?.r.find(p=>p.slice(1).some(n=>n&&titles.includes(shareKey(n))));
     const sourcedRole=window.KPRoleEvidence?.get(profile?.[0]);
     const oldRole=(mi['队内职务']||x.pos||'');
+    if(verifiedId||allowed.length)add('rank-evidence','个人榜位与榜期',archiveRankView(soloRankEntries,{match:soloRankMatch,single:false}));
     add('gstat','团体今日成绩','<div class="dstats"><div>团体在榜曲目<b>'+gsongs.length+'</b></div><div>最好名次<b>'+(gbest?'#'+gbest:'—')+'</b></div>'
       +'<div>MV 累计<b>'+fN(gmvs.reduce((a,v)=>a+(+v.total||0),0))+'</b></div></div>'
       +'<div class="rgrid" style="margin-top:12px">'+S.tabs.map(t=>{
@@ -1187,6 +1294,17 @@ function artistView(name){
       if(!selected&&hit.title&&/[\uac00-\ud7a3]/.test(hit.title))showTitle=hit.title;
     });
     title=showTitle;
+    const songEntries=rows.map(r=>{const t=S.tabs.find(t=>t.id===r.id);return {t,r:t.rows.find(x=>x.rank===r.rank)};}).filter(x=>x.r);
+    const songRankMatch=(r,t,id,date)=>{
+      const e=songEntries.find(x=>x.t.id===id);
+      if(date===S.date)return !!e&&e.r.rank===r.rank&&!!e.r;
+      if(selectedAmbiguous)return false;
+      if(e?.r.platform_track_id&&r.platform_track_id)return String(e.r.platform_track_id)===String(r.platform_track_id);
+      if(canonTitle(r.title)!==CK)return false;
+      if((versioned(title)||versioned(r.title))&&fullTitle(title)!==fullTitle(r.title))return false;
+      if(workCredit)return window.KPTrackCredits.find(r.title,r.artist)?.id===workCredit.id;
+      return homeRankSameIdentity(r.artist,artist);
+    };
     const best=rows.length?Math.min(...rows.map(r=>r.rank)):null;
     const avg=rows.length?(rows.reduce((a,r)=>a+r.rank,0)/rows.length):0;
     const mv=selectedAmbiguous||versioned(title)?null:mvOf(title,artist);
@@ -1229,16 +1347,7 @@ function artistView(name){
         +'<p class="wnote">曲目档案按曲名与主署名归并，仅取不晚于本页快照日（'+_lim+'）的 '+dA+' 天；同一平台同日多条只取最好名次，不跨平台混合。</p>');
     }
 
-    if(rows.length){
-      const bars=rows.map(r=>{
-        const w=Math.max(6,Math.round((1-r.rank/100)*100));
-        return '<div class="rbar"><em>'+esc(r.name)+' <small>'+esc(r.label)+'</small></em><div class="rbt"><i style="width:'+w+'%;background:'+r.color+'"></i></div><b>#'+r.rank+dchg(r.d)+'</b></div>';
-      }).join('');
-      add('board','各榜位次与变化',bars+'<div class="rgrid" style="margin-top:12px">'+S.tabs.map(t=>{
-        const hit=rows.find(r=>r.id===t.id);
-        return '<div class="rc'+(hit?'':' na')+'" '+(hit?'data-jump="'+t.id+'" data-rank="'+hit.rank+'"':'')+'><em>'+esc(t.name)+'</em><b style="'+(hit?'color:'+t.color:'')+'">'+(hit?'#'+hit.rank:'—')+'</b>'+(hit?'<small class="kp-platform-credit">'+esc(hit.label)+' · '+esc(hit.credit)+(hit.weeklyReference?' · 上周 '+esc(hit.lastWeek??'—')+' · 在榜 '+esc(hit.weeks)+' 周 · 周观看量 '+Number(hit.views).toLocaleString('zh-CN'):Number.isFinite(hit.digitalIndex)?' · 数字指数 '+hit.digitalIndex.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}):'')+'</small>':'')+'</div>';
-      }).join('')+'</div>');
-    }
+    if(songEntries.length||REC)add('board','各榜位次与榜期',archiveRankView(songEntries,{match:songRankMatch,single:true}));
 
     if(mv){
       const d=(mv.vals||[]).slice(-20);
@@ -1341,7 +1450,7 @@ function artistView(name){
     const r=(window.findRow&&findRow(row.dataset.k,row.dataset.board,row.dataset.rank))||null;
     if(!r) return;
     if(el.classList.contains('a')) window.__openHomeArtist(r.artist);
-    else open(songView(r.title,r.artist,{boardId:row.dataset.board,rank:r.rank}),`单曲 · ${r.title}`);
+    else openSongArchive(r.title,r.artist,{boardId:row.dataset.board,rank:r.rank});
   },true);
 
   pane.addEventListener('click',e=>{
@@ -1396,11 +1505,11 @@ function artistView(name){
     const gni=e.target.closest('[data-gni]');
     if(gni){ jumpNewsEl(gni.dataset.gni); return; }
     const wsl=e.target.closest('.wsl[data-t]');
-    if(wsl){ push(songView(wsl.dataset.t,wsl.dataset.a),`单曲 · ${wsl.dataset.t}`); return; }
+    if(wsl){ openSongArchive(wsl.dataset.t,wsl.dataset.a,wsl.dataset.board?{boardId:wsl.dataset.board,rank:Number(wsl.dataset.rank)}:null,true); return; }
     const artist=e.target.closest('[data-artist]');
     if(artist){ e.preventDefault(); window.openArtist(artist.dataset.artist); return; }
     const song=e.target.closest('.song[data-t]');
-    if(song){ push(songView(song.dataset.t,song.dataset.a),`单曲 · ${song.dataset.t}`); return; }
+    if(song){ openSongArchive(song.dataset.t,song.dataset.a,song.dataset.board?{boardId:song.dataset.board,rank:Number(song.dataset.rank)}:null,true); return; }
   });
   document.addEventListener('click',e=>{
     if(e.target.closest('[data-nfclear]')){
@@ -1412,7 +1521,7 @@ function artistView(name){
   document.addEventListener('click',e=>{
     if(e.target.closest('#dpane')) return;          // 面板内由自身逻辑处理
     const sl=e.target.closest('[data-song]');
-    if(sl){ e.preventDefault(); open(songView(sl.dataset.song, sl.dataset.sartist),`单曲 · ${sl.dataset.song}`); return; }
+    if(sl){ e.preventDefault(); openSongArchive(sl.dataset.song, sl.dataset.sartist); return; }
     let el=e.target.closest('[data-artist]');
     if(!el){
       const card=e.target.closest('#mxCards .mxc'), tr=e.target.closest('#matrix tbody tr');
@@ -1492,7 +1601,18 @@ function artistView(name){
   });
   window.__openHomeArtist=openArtistCredit;
   window.openArtist=openArtistCredit;
-  window.__openSong=_withLib((t,a)=>open(songView(t,a),`单曲 · ${t}`));
+  let archiveSongOpenSerial=0;
+  function openSongArchive(title,artist,selection=null,fromArchive=false){
+    const seq=String(++archiveSongOpenSerial), crumb='单曲 · '+title;
+    (fromArchive?push:open)(songView(title,artist,selection),crumb);
+    BODY.dataset.kpSongToken=seq;
+    if(!window.__LIBV)Promise.resolve().then(()=>window.__ensureLib?.()).then(ok=>{
+      if(!ok||BODY.dataset.kpSongToken!==seq||!pane.classList.contains('on'))return;
+      const y=BODY.scrollTop;
+      render(songView(title,artist,selection),crumb);BODY.dataset.kpSongToken=seq;BODY.scrollTop=y;
+    }).catch(()=>{});
+  }
+  window.__openSong=openSongArchive;
   window.__openMember=_withLib(id=>{
     try{window.__memSync?.();window.__MEMMV=window.__LIBV;}catch(_){}
     const m=MEMM.get(id)||MEMBK[id];
@@ -1512,7 +1632,8 @@ function artistView(name){
       +row('所属团体','<a data-artist="'+esc(p.group)+'">'+esc(p.group)+'</a>')
       +row('资料来源','<a href="'+esc(p.source)+'" target="_blank" rel="noopener noreferrer">'+esc(p.publisher||'查看原始出处')+'</a>')
       +(kpSoloWork(p.id)?row('个人署名作品',kpSoloWork(p.id)):'')
-      +'</div></div>'+(window.KPArtistIdentity?.panel(p.id)||'');
+      +'</div></div>'+(window.KPArtistIdentity?.panel(p.id)||'')
+      +'<section class="wsec"><h3>个人榜位与榜期</h3>'+archiveRankView(archiveCollect(r=>window.KPArtistIdentity?.chartOwner(r.title,r.artist)===p.id),{match:r=>window.KPArtistIdentity?.chartOwner(r.title,r.artist)===p.id,single:false})+'</section>';
   };
   window.__openMemberRoute=async(id,fromArtist=false)=>{
     const graph=window.KPArtistIdentity;
@@ -1520,7 +1641,8 @@ function artistView(name){
     if(!data){
       const p=graph?.get(id);if(!p)return;
       const label=graph.label(p);
-      const body='<h1 class="wtitle" data-member-id="'+esc(id)+'">'+esc(label)+'</h1><div class="wmeta">'+esc(graph.line(p))+'</div>'+graph.panel(id);
+      const rankMatch=r=>graph.chartOwner(r.title,r.artist)===id;
+      const body='<h1 class="wtitle" data-member-id="'+esc(id)+'">'+esc(label)+'</h1><div class="wmeta">'+esc(graph.line(p))+'</div>'+graph.panel(id)+'<section class="wsec"><h3>个人榜位与榜期</h3>'+archiveRankView(archiveCollect(rankMatch),{match:rankMatch,single:false})+'</section>';
       return (fromArtist?push:open)(body,'成员 · '+label);
     }
     const loading=Promise.resolve().then(()=>window.__ensureLib?.()).catch(()=>null);
@@ -1540,7 +1662,13 @@ function artistView(name){
       if(html){const y=BODY.scrollTop;render(html,crumb);BODY.scrollTop=y;}
     });
   };
-  const linkedMember=new URLSearchParams(location.search).get('member');
+  const linkedParams=new URLSearchParams(location.search);
+  const linkedBoard=linkedParams.get('board'),linkedRank=linkedParams.get('rank');
+  if(linkedBoard&&/^\d+$/.test(linkedRank||'')){
+    const t=S.tabs.find(t=>t.id===linkedBoard),r=t?.rows.find(r=>r.rank===Number(linkedRank));
+    if(r){const launch=()=>openSongArchive(r.title,r.artist,{boardId:t.id,rank:r.rank});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',launch,{once:true});else launch();}
+  }
+  const linkedMember=linkedParams.get('member');
   if(linkedMember&&(window.KPMemberFacts?.get(linkedMember)||window.KPArtistIdentity?.get(linkedMember))){
     const launch=()=>window.__openMemberRoute(linkedMember);
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',launch,{once:true});else launch();
