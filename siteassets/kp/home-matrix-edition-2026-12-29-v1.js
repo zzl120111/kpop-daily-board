@@ -37,7 +37,7 @@ if(S.circle?.length)KPI.push(leader("Circle Digital",currentPeriod,"#6f78ff",S.c
 if(S.circleGl?.length)KPI.push(leader("Circle Global K-pop",currentPeriod,"#875bfe",S.circleGl));
 const CIRC_MAX = Math.max(0,...(S.circle||[]).map(r=>Number(r.index)||0));
 const stageTab=t=>t.provisionalActual===true;
-const tabLabel=t=>t.name+(stageTab(t)?"（暂定实际·参考）":t.referenceOnly?"（参考）":"");
+const tabLabel=t=>t.name+(t.weeklyReference?"（周榜·参考）":stageTab(t)?"（暂定实际·参考）":t.referenceOnly?"（参考）":"");
 const CH = S.tabs.map(t=>({id:t.id,name:tabLabel(t),color:t.color}));
 /* Preserve the source's credited artists. The official NEON video has its
    own verified performer; correct the MV labels by exact video identity only. */
@@ -537,7 +537,7 @@ renderMatrix();
 /* ===== 分榜 tabs ===== */
 const bar = document.getElementById('tabbar');
 window.__tabs=S.tabs;
-bar.innerHTML = S.tabs.map((t,i)=>`<button data-i="${i}" class="${i===0?'on':''}" style="--c:${t.color}"><i></i>${t.name}</button>`).join('');
+bar.innerHTML = S.tabs.map((t,i)=>`<button data-i="${i}" class="${i===0?'on':''}" style="--c:${t.color}"><i></i>${t.weeklyReference?t.name+"（周榜）":t.name}</button>`).join('');
 let blimit=20, curBoard=Math.max(0,S.tabs.findIndex(t=>!t.referenceOnly&&t.rows?.length)), bq='', bsort='rank', fuzzyHit=false;
 const nm=s=>String(s||'').toLowerCase().trim();
 const SONG={};
@@ -659,8 +659,8 @@ function renderBoard(i){
     SONG[key]=`${r.title} - ${r.artist} · ${t.name} #${r.rank}`;
     return `<div class="bcell"><div class="brow ${r.rank<=3?'top':''}" data-k="${esc(key)}" style="--ac:${t.color};animation-delay:${Math.min(k,24)*16}ms">
       <span class="n">${r.rank}</span>
-      <span class="info"><span class="t">${hl(r.title)}</span>${workCredit?'<small class="kp-recording-credit">'+esc(workCredit.label)+'</small>':""}<a class="a ar" data-ar="${esc(artistKey(r.artist))}" data-artist="${esc(r.artist)}">${hl(window.KPHomeArtists.display(r.artist))}</a></span>
-      <span class="inb">在榜 ${ranksOf(r).filter(x=>x.rank).length}/7</span>
+      <span class="info"><span class="t">${hl(r.title)}</span>${workCredit?'<small class="kp-recording-credit">'+esc(workCredit.label)+'</small>':""}${t.weeklyReference?'<small class="kp-recording-credit">上周 ' + esc(r.lastWeek??"—")+' · 在榜 ' + esc(r.weeks)+' 周 · 周观看量 ' + Number(r.views).toLocaleString()+'</small>':Number.isFinite(r.digitalIndex)?'<small class="kp-recording-credit">数字指数 ' + r.digitalIndex.toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2})+'</small>':""}<a class="a ar" data-ar="${esc(artistKey(r.artist))}" data-artist="${esc(r.artist)}">${hl(window.KPHomeArtists.display(r.artist))}</a></span>
+      <span class="inb">在榜 ${ranksOf(r).filter(x=>x.rank).length}/${S.tabs.filter(x=>x.rows.length).length}</span>
       ${rk}<span class="md">${md}</span><span class="chev">›</span></div></div>`;
   }).join('') : `<div class="bempty">${(()=>{
       if(!bq) return esc(t.sub||'没有可显示的曲目');
@@ -670,7 +670,7 @@ function renderBoard(i){
       return `本榜没有匹配「${esc(bq)}」的曲目，换个关键词试试${tip}`;
     })()}</div>`;
   const hit=document.getElementById('bhit');
-  if(hit){ const tag=stageTab(t)?'暂定实际 · 参考快照 · ':t.referenceOnly?(S.date>="2026-12-22"?(!t.rows.length?"待发布 · ":t.id==="melon"&&t.sub.includes("00:00 KST")?"零点参考 · ":"榜期待核参考 · "):t.id==="bugs"?"榜期待核参考 · ":t.id==="melon"&&t.sub.includes("00:00 KST")?"零点参考 · ":"19 日参考 · "):"";hit.title=t.referenceOnly?t.sub:"";hit.textContent=tag+(bq? `${rows.length} 命中${fuzzyHit?' · 模糊':''}` : `${Math.min(blimit,t.rows.length)} / ${t.rows.length}`); }
+  if(hit){ const tag=t.weeklyReference?"官方歌曲周榜 · ":stageTab(t)?'暂定实际 · 参考快照 · ':t.referenceOnly?(S.date>="2026-12-22"?(!t.rows.length?"待发布 · ":t.id==="melon"&&t.sub.includes("00:00 KST")?"零点参考 · ":"榜期待核参考 · "):t.id==="bugs"?"榜期待核参考 · ":t.id==="melon"&&t.sub.includes("00:00 KST")?"零点参考 · ":"19 日参考 · "):"";hit.title=t.referenceOnly?t.sub:"";hit.textContent=tag+(bq? `${rows.length} 命中${fuzzyHit?' · 模糊':''}` : `${Math.min(blimit,t.rows.length)} / ${t.rows.length}`); }
 }
 function switchBoard(i){
   i=(i+S.tabs.length)%S.tabs.length;
