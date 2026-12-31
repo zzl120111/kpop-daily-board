@@ -77,7 +77,7 @@
         const matched=tab.rows.filter(r=>ctx.match(r,tab,id,date===end?S.date:date));if(ctx.single&&matched.length!==1)return {date,rank:null};
         const r=matched.sort((a,b)=>a.rank-b.rank)[0];return r?{date,rank:r.rank,scope,row:r,period:archivePeriod(tab)}:{date,rank:null};
       }));
-      if(ctx.single)for(let i=points.length-1;i>0;i--){const p=points[i],n=p.row?.lastWeek;if(Number.isInteger(n)&&n>0&&(!Number.isInteger(points[i-1].rank)||(p.scope==='official'&&points[i-1].scope==='reference'&&points[i-1].rank===n)))points[i-1]={date:dates[i-1],rank:n,scope:p.scope,previousEvidence:true};}
+      if(ctx.single)for(let i=1;i<points.length;i++){const p=points[i],n=p.row?.lastWeek;if(Number.isInteger(n)&&n>0&&(!Number.isInteger(points[i-1].rank)||(p.scope==='official'&&points[i-1].scope==='reference'&&points[i-1].rank===n)))points[i-1]={date:dates[i-1],rank:n,scope:p.scope,previousEvidence:true};}
       return points;
     }
     const dates=archiveDateSeries(S.date);
